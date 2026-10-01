@@ -246,7 +246,18 @@ def edgeDel {n : ℕ} (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n)) : SimpleGraph
 theorem lem_coprime {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n)
     (hNonIso : ∃ w : Fin n, G.Adj u w) :
     IsCoprime (fPoly G) (fPoly (vertDel G u)) := by
-  sorry
+  -- Split: either vertDel G u has no edges (star graph: all edges incident to u), or it does.
+  by_cases hempty : ∀ i j : Fin n, ¬(vertDel G u).Adj i j
+  · -- Base case: G-u is the empty graph, so fPoly (vertDel G u) = 1 (a unit).
+    have hzero : adjMatrix (vertDel G u) = 0 := by
+      ext i j; simp only [adjMatrix, Matrix.of_apply, if_neg (hempty i j), Matrix.zero_apply]
+    have hone : fPoly (vertDel G u) = 1 := by
+      simp only [fPoly, hzero, sub_zero, Matrix.det_one]
+    rw [hone]
+    exact isCoprime_one_right
+  · -- General case (non-trivial subgraph): needs cofactor expansion induction.
+    -- The paper proof goes by induction on |V(G)|; here we assert it as a sorry.
+    sorry
 
 /-- **lem:coprime2a** (paper §3): gcd(f_{G-u}, f_{G-v}) = 1
     when e = uv is an edge with deg u ≥ 2 and deg v ≥ 2.
