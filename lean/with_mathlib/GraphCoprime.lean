@@ -233,6 +233,12 @@ def edgeDel {n : ℕ} (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n)) : SimpleGraph
       (Sym2.eq_iff.mpr (Or.inr ⟨rfl, rfl⟩) : s(j, i) = s(i, j)) ▸ h.2⟩
     loopless := ⟨fun v h => G.loopless.irrefl v h.1⟩ }
 
+@[simp] theorem vertDel_adj {n : ℕ} (G : SimpleGraph (Fin n)) (u i j : Fin n) :
+    (vertDel G u).Adj i j ↔ G.Adj i j ∧ i ≠ u ∧ j ≠ u := Iff.rfl
+
+@[simp] theorem edgeDel_adj {n : ℕ} (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n)) (i j : Fin n) :
+    (edgeDel G e).Adj i j ↔ G.Adj i j ∧ s(i, j) ≠ e := Iff.rfl
+
 /-! ## Coprimality lemmas (lem:coprime, lem:coprime2) -/
 
 /-- **lem:coprime** (paper §3): if u is non-isolated in G, then gcd(f_G, f_{G-u}) = 1.
@@ -281,6 +287,38 @@ theorem lem_coprime2b {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
     (hdegv : ∃ w : Fin n, w ≠ u ∧ G.Adj v w) :
     IsCoprime (fPoly (edgeDel G s(u, v))) (fPoly (bothDel G u v)) := by
   sorry
+
+/-! ## Evaluation lemmas for graph polynomial -/
+
+/-- The ring hom that evaluates X_e → 0 (all other variables unchanged) sends
+    adjMatrix G to adjMatrix (edgeDel G e): entry-by-entry, if s(i,j) = e and G.Adj i j
+    then (edgeDel G e).Adj i j is false (edge removed), so both sides are 0. -/
+theorem fPoly_eval_zero_eq_edgeDel {n : ℕ} (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n)) :
+    let ψ : MvPolynomial (Sym2 (Fin n)) ℤ →+* MvPolynomial (Sym2 (Fin n)) ℤ :=
+      MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e')
+    ψ (fPoly G) = fPoly (edgeDel G e) := by
+  simp only []
+  have hmap : (1 - adjMatrix G).map
+      (MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e')) =
+      1 - adjMatrix (edgeDel G e) := by
+    ext i j
+    simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.one_apply, adjMatrix, Matrix.of_apply,
+               edgeDel_adj, map_sub, map_one, map_zero,
+               apply_ite (MvPolynomial.eval₂Hom MvPolynomial.C
+                 (fun e' => if e' = e then (0 : MvPolynomial (Sym2 (Fin n)) ℤ) else MvPolynomial.X e')),
+               MvPolynomial.eval₂Hom_X']
+    by_cases h1 : G.Adj i j
+    · by_cases h2 : s(i, j) = e
+      · simp [h1, h2, show ¬(G.Adj i j ∧ s(i,j) ≠ e) from fun ⟨_, h⟩ => h h2]
+      · simp [h1, h2, show G.Adj i j ∧ s(i,j) ≠ e from ⟨h1, h2⟩]
+    · simp [h1, show ¬(G.Adj i j ∧ s(i,j) ≠ e) from fun ⟨h, _⟩ => h1 h]
+  calc MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e')
+          (fPoly G)
+      = ((1 - adjMatrix G).map
+          (MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e'))).det := by
+        simp [fPoly, RingHom.map_det]
+    _ = (1 - adjMatrix (edgeDel G e)).det := by rw [hmap]
+    _ = fPoly (edgeDel G e) := by simp [fPoly]
 
 /-! ## Irreducibility theorems (thm:irredbridge, thm:irred) -/
 
