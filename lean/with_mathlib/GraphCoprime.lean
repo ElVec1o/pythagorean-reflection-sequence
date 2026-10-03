@@ -356,15 +356,45 @@ lemma dvd_degreeOf_zero {n : ℕ} (e : Sym2 (Fin n))
     that the support of the determinant only involves variables from the matrix entries. -/
 lemma fPoly_vertDel_degreeOf_uvar {n : ℕ} (G : SimpleGraph (Fin n)) (u w : Fin n) :
     MvPolynomial.degreeOf s(u, w) (fPoly (vertDel G u)) = 0 := by
-  -- The evaluation map ψ (setting X_{s(u,w)} → 0) fixes fPoly(G-u):
-  -- fPoly_eval_zero_uvar_self shows ψ(fPoly(G-u)) = fPoly(G-u).
-  -- Since ψ(X_{s(u,w)}) = 0, every monomial in the image of ψ has s(u,w)-exponent 0.
-  -- The support-level argument connecting "ψ(f) = f" to "degreeOf e f = 0" is:
-  -- for any m with m(s(u,w)) > 0, coeff m (ψ(f)) = 0 (ψ kills such monomials),
-  -- and since ψ(f) = f, coeff m (f) = 0, so m ∉ f.support.
-  -- Formalising coeff m (ψ f) = 0 for m(e) > 0 via MvPolynomial.coeff_eval₂Hom
-  -- is deferred as a sorry pending MvPolynomial support API.
-  sorry
+  -- Strategy: show s(u,w) ∉ vars(fPoly(G-u)) via the Leibniz expansion.
+  -- Every entry of (I - adjMatrix(G-u)) involves only variables s(i,j) with i ≠ u ∧ j ≠ u,
+  -- so s(u,w) cannot appear in any entry, hence not in the determinant.
+  have hmem : s(u, w) ∉ (fPoly (vertDel G u)).vars := by
+    simp only [fPoly, Matrix.det_apply']
+    apply Finset.notMem_mono (MvPolynomial.vars_sum_subset _ _)
+    simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, not_exists]
+    intro σ
+    -- Each term: (ε σ : MvPolynomial _ ℤ) * ∏ i, (1 - adjMatrix(G-u)) (σ i) i
+    -- The sign ε σ is a constant (integer ±1), so its vars are empty.
+    apply Finset.notMem_mono (MvPolynomial.vars_mul _ _)
+    simp only [Finset.mem_union, not_or]
+    refine ⟨?_, ?_⟩
+    · -- vars of the sign factor (an integer constant) is empty
+      have hcast : (Equiv.Perm.sign σ : MvPolynomial (Sym2 (Fin n)) ℤ) =
+          MvPolynomial.C (Equiv.Perm.sign σ : ℤˣ).val := by
+        rw [← MvPolynomial.algebraMap_eq]; norm_cast
+      rw [hcast, MvPolynomial.vars_C]
+      exact Finset.notMem_empty _
+    · -- vars of ∏ i, entry(σ i, i) is contained in ⋃ i, vars(entry(σ i, i))
+      apply Finset.notMem_mono (MvPolynomial.vars_prod _)
+      simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, not_exists]
+      intro i
+      simp only [Matrix.sub_apply, Matrix.one_apply, adjMatrix, Matrix.of_apply, vertDel_adj]
+      -- entry = (if σi = i then 1 else 0) - (if G.Adj (σi) i ∧ σi ≠ u ∧ i ≠ u then X s(σi,i) else 0)
+      apply Finset.notMem_mono (MvPolynomial.vars_sub_subset _)
+      simp only [Finset.mem_union, not_or]
+      refine ⟨?_, ?_⟩
+      · split_ifs <;> simp [MvPolynomial.vars_one]
+      · split_ifs with hadj
+        · -- adj case: entry is X s(σi, i), need s(u,w) ≠ s(σi, i)
+          simp only [MvPolynomial.vars_X, Finset.mem_singleton]
+          intro heq
+          rw [Sym2.eq_iff] at heq
+          rcases heq with ⟨h1, _⟩ | ⟨h1, _⟩
+          · exact hadj.2.1 h1.symm  -- h1 : u = σi, hadj.2.1 : σi ≠ u
+          · exact hadj.2.2 h1.symm  -- h1 : u = i, hadj.2.2 : i ≠ u
+        · simp
+  simpa [MvPolynomial.mem_vars_iff_degreeOf_ne_zero] using hmem
 
 /-- **lem:coprime** (paper §3): if u is non-isolated in G, then gcd(f_G, f_{G-u}) = 1.
     Here G-u = vertDel G u (all edges incident to u removed).
@@ -509,3 +539,4 @@ end GraphCoprime
 #print axioms GraphCoprime.edgeDel_vertDel_eq_self
 #print axioms GraphCoprime.fPoly_eval_zero_uvar_self
 #print axioms GraphCoprime.dvd_degreeOf_zero
+#print axioms GraphCoprime.fPoly_vertDel_degreeOf_uvar
