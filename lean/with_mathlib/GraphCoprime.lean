@@ -551,11 +551,35 @@ private theorem lem_coprime_aux {n : ℕ} (k : ℕ) :
               MvPolynomial.X e ^ 2 * fPoly (bothDel G u w)) =
               MvPolynomial.X e ^ 2 * fPoly (bothDel G u w) := by ring
           rwa [heq] at h1
-        -- SORRY 2: X_e-free divisibility.
-        -- In a UFD, X_e is prime, d is X_e-free (degreeOf e d = 0 → X_e ∤ d),
-        -- so IsRelPrime (X_e^2) d, hence d | X_e^2 * Q → d | Q.
+        -- PROVED: X_e-free divisibility.
+        -- X_e prime, degreeOf e d = 0 → X_e ∤ d → IsRelPrime (X_e^2) d → d | Q.
         have hdBoth : d ∣ fPoly (bothDel G u w) := by
-          sorry
+          have hd_ne : d ≠ 0 := by
+            intro h; rw [h, zero_dvd_iff] at hdGu; exact hne hdGu
+          -- ¬ X_e | d: if X_e | d then degreeOf e d ≥ 1
+          have hXne : (MvPolynomial.X e : MvPolynomial (Sym2 (Fin n)) ℤ) ≠ 0 :=
+            MvPolynomial.X_ne_zero e
+          have hnd : ¬ (MvPolynomial.X e ∣ d) := by
+            intro ⟨q, hq⟩
+            have hq_ne : q ≠ 0 := fun h => hd_ne (by rw [hq, h, mul_zero])
+            have hdeg : MvPolynomial.degreeOf e (MvPolynomial.X e * q) =
+                MvPolynomial.degreeOf e (MvPolynomial.X e) + MvPolynomial.degreeOf e q :=
+              MvPolynomial.degreeOf_mul_eq hXne hq_ne
+            have hXdeg : MvPolynomial.degreeOf e (MvPolynomial.X e : MvPolynomial (Sym2 (Fin n)) ℤ) = 1 := by
+              simp [MvPolynomial.degreeOf_X]
+            have heq : MvPolynomial.degreeOf e d = 1 + MvPolynomial.degreeOf e q :=
+              calc MvPolynomial.degreeOf e d
+                  = MvPolynomial.degreeOf e (MvPolynomial.X e * q) := by rw [← hq]
+                _ = MvPolynomial.degreeOf e (MvPolynomial.X e) + MvPolynomial.degreeOf e q := hdeg
+                _ = 1 + MvPolynomial.degreeOf e q := by rw [hXdeg]
+            linarith [hfree_e]
+          -- IsRelPrime (X_e^2) d from IsRelPrime (X_e) d
+          have hXprime : Prime (MvPolynomial.X e : MvPolynomial (Sym2 (Fin n)) ℤ) :=
+            MvPolynomial.X_prime
+          have hcop : IsRelPrime d (MvPolynomial.X e ^ 2) := by
+            rw [isRelPrime_comm, IsRelPrime.pow_left_iff (by norm_num : 0 < 2)]
+            exact hXprime.irreducible.isRelPrime_iff_not_dvd.mpr hnd
+          exact hcop.dvd_of_dvd_mul_left hdiff
         -- G-u has strictly fewer edges than G (u had degree 1, so lost edge e)
         have hmem_e : e ∈ G.edgeFinset := by
           rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]; exact hAdj
