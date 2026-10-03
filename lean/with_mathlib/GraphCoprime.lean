@@ -497,20 +497,99 @@ private lemma dvd_vertDel_free_uvar {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin
       (c) d | fPoly(G-e) and d | fPoly(G-u) = fPoly(vertDel(G-e) u) → by IH on G-e,
           d is a unit.
     Atom A (evaluation at X_e=0) and well-founded induction are the missing pieces. -/
+-- Well-founded induction helper: for all G with ≤ k edges, coprimality holds.
+private theorem lem_coprime_aux {n : ℕ} (k : ℕ) :
+    ∀ (G : SimpleGraph (Fin n)) (u : Fin n),
+    G.edgeFinset.card ≤ k →
+    (∃ w : Fin n, G.Adj u w) →
+    IsRelPrime (fPoly G) (fPoly (vertDel G u)) := by
+  induction k with
+  | zero =>
+    intro G u hk hNonIso
+    obtain ⟨w, hAdj⟩ := hNonIso
+    have hmem : s(u, w) ∈ G.edgeFinset := by
+      rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]; exact hAdj
+    exact absurd (Finset.card_pos.mpr ⟨_, hmem⟩) (by omega)
+  | succ k IH =>
+    intro G u hk hNonIso
+    -- Base: G-u has no edges → fPoly(G-u) = 1
+    by_cases hempty : ∀ i j : Fin n, ¬(vertDel G u).Adj i j
+    · have hzero : adjMatrix (vertDel G u) = 0 := by
+        ext i j; simp only [adjMatrix, Matrix.of_apply, if_neg (hempty i j), Matrix.zero_apply]
+      simp only [fPoly, hzero, sub_zero, Matrix.det_one]
+      exact isRelPrime_one_right
+    · -- Inductive: G-u has an edge. Pick a neighbor w of u.
+      obtain ⟨w, hAdj⟩ := hNonIso
+      set e := s(u, w)
+      -- Check if u has another neighbor (degree ≥ 2)
+      by_cases hDeg1 : ∀ v : Fin n, G.Adj u v → v = w
+      · -- Degree-1 case: u has only one neighbor w.
+        -- Requires cofactor expansion of det(I - adj G) along row u (bridge formula).
+        -- TODO: prove fPoly G = fPoly(G-u) - X_e^2 * fPoly(bothDel G u w)
+        -- then d | X_e^2 * fPoly(G-u-w) with d X_e-free → d | fPoly(G-u-w)
+        -- → apply IH(G-u, w) if w non-isolated in G-u.
+        sorry
+      · -- Degree-≥-2 case: u has another neighbor w' ≠ w.
+        push_neg at hDeg1
+        obtain ⟨w', hAdj', hw'ne⟩ := hDeg1
+        -- Evaluation hom zeroing X_e
+        set ψ_e : MvPolynomial (Sym2 (Fin n)) ℤ →+* MvPolynomial (Sym2 (Fin n)) ℤ :=
+          MvPolynomial.eval₂Hom MvPolynomial.C
+            (fun e' => if e' = e then 0 else MvPolynomial.X e')
+        intro d hdG hdGu
+        -- d is free of X_e (from d | fPoly(G-u) and fPoly_vertDel_degreeOf_uvar)
+        have hne : fPoly (vertDel G u) ≠ 0 := by
+          intro h; have := fPoly_constantTerm (vertDel G u)
+          rw [h, map_zero] at this; exact one_ne_zero this.symm
+        have hfree_e : MvPolynomial.degreeOf e d = 0 :=
+          dvd_degreeOf_zero e d (fPoly (vertDel G u)) hdGu
+            (fPoly_vertDel_degreeOf_uvar G u w) hne
+        -- ψ_e(d) = d
+        have hψd : ψ_e d = d := eval_zero_of_degreeOf_zero e d hfree_e
+        -- ψ_e(fPoly G) = fPoly(G-e)
+        have hψG : ψ_e (fPoly G) = fPoly (edgeDel G e) :=
+          fPoly_eval_zero_eq_edgeDel G e
+        -- d | fPoly(G-e) via evaluation
+        have hdGe : d ∣ fPoly (edgeDel G e) := by
+          rw [← hψG, ← hψd]; exact map_dvd ψ_e hdG
+        -- vertDel(G-e) u = vertDel G u
+        have hvert_eq : vertDel (edgeDel G e) u = vertDel G u := by
+          ext i j; simp only [vertDel_adj, edgeDel_adj]
+          constructor
+          · rintro ⟨⟨hadj, _⟩, hiu, hju⟩; exact ⟨hadj, hiu, hju⟩
+          · intro ⟨hadj, hiu, hju⟩
+            exact ⟨⟨hadj, fun heq => by
+              rw [Sym2.eq_iff] at heq
+              rcases heq with ⟨rfl, _⟩ | ⟨_, rfl⟩ <;> [exact hiu rfl; exact hju rfl]⟩, hiu, hju⟩
+        -- G-e has strictly fewer edges
+        have hmem_e : e ∈ G.edgeFinset := by
+          rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]; exact hAdj
+        have hmem_e_not : e ∉ (edgeDel G e).edgeFinset := by
+          intro h
+          have hadj_del : (edgeDel G e).Adj u w := by
+            rwa [← SimpleGraph.mem_edgeSet, ← SimpleGraph.mem_edgeFinset]
+          exact hadj_del.2 rfl
+        have hcard_Ge : (edgeDel G e).edgeFinset.card ≤ k := by
+          have hsub : (edgeDel G e).edgeFinset ⊆ G.edgeFinset :=
+            SimpleGraph.edgeFinset_mono (fun _ _ h => h.1)
+          have hlt : (edgeDel G e).edgeFinset.card < G.edgeFinset.card :=
+            Finset.card_lt_card ⟨hsub, fun h => hmem_e_not (h hmem_e)⟩
+          omega
+        -- u non-isolated in G-e (has neighbor w' ≠ w)
+        have hnoniso_Ge : ∃ v : Fin n, (edgeDel G e).Adj u v :=
+          ⟨w', by
+            rw [edgeDel_adj]
+            exact ⟨hAdj', fun heq => by
+              rcases Sym2.eq_iff.mp heq with ⟨_, h2⟩ | ⟨_, h2⟩
+              · exact hw'ne h2
+              · exact hAdj'.ne h2.symm⟩⟩
+        -- Apply IH to G-e with vertex u
+        exact IH (edgeDel G e) u hcard_Ge hnoniso_Ge hdGe (hvert_eq ▸ hdGu)
+
 theorem lem_coprime {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n)
     (hNonIso : ∃ w : Fin n, G.Adj u w) :
-    IsRelPrime (fPoly G) (fPoly (vertDel G u)) := by
-  -- Split: either vertDel G u has no edges (star graph: all edges incident to u), or it does.
-  by_cases hempty : ∀ i j : Fin n, ¬(vertDel G u).Adj i j
-  · -- Base case: G-u is the empty graph, so fPoly (vertDel G u) = 1 (a unit).
-    have hzero : adjMatrix (vertDel G u) = 0 := by
-      ext i j; simp only [adjMatrix, Matrix.of_apply, if_neg (hempty i j), Matrix.zero_apply]
-    have hone : fPoly (vertDel G u) = 1 := by
-      simp only [fPoly, hzero, sub_zero, Matrix.det_one]
-    rw [hone]
-    exact isRelPrime_one_right
-  · -- General case (non-trivial subgraph): needs evaluation + induction argument.
-    sorry
+    IsRelPrime (fPoly G) (fPoly (vertDel G u)) :=
+  lem_coprime_aux G.edgeFinset.card G u le_rfl hNonIso
 
 /-- **lem:coprime2a** (paper §3): any common divisor of f_{G-u} and f_{G-v} is a unit
     when e = uv is an edge with deg u ≥ 2 and deg v ≥ 2.
