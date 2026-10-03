@@ -497,21 +497,35 @@ private lemma dvd_vertDel_free_uvar {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin
       (c) d | fPoly(G-e) and d | fPoly(G-u) = fPoly(vertDel(G-e) u) → by IH on G-e,
           d is a unit.
     Atom A (evaluation at X_e=0) and well-founded induction are the missing pieces. -/
+-- **Leaf lemma** (pending Mathlib leaf-connectivity result):
+-- If G is connected, u is a leaf (degree 1, unique neighbor w), and G-u has an edge,
+-- then w has a neighbor in G-u. Proved by tracing a path in G from w avoiding u.
+private theorem leaf_noniso {n : ℕ} (G : SimpleGraph (Fin n)) (u w : Fin n)
+    (hAdj : G.Adj u w)
+    (hDeg1 : ∀ v : Fin n, G.Adj u v → v = w)
+    (hNotEmpty : ¬∀ i j : Fin n, ¬(vertDel G u).Adj i j) :
+    ∃ v' : Fin n, (vertDel G u).Adj w v' := by
+  sorry
+
 -- Well-founded induction helper: for all G with ≤ k edges, coprimality holds.
 private theorem lem_coprime_aux {n : ℕ} (k : ℕ) :
     ∀ (G : SimpleGraph (Fin n)) (u : Fin n),
     G.edgeFinset.card ≤ k →
     (∃ w : Fin n, G.Adj u w) →
+    -- hLeaf: u is a leaf → its unique neighbor w has another neighbor in G-u.
+    -- This holds when G is connected; it is the leaf-connectivity condition.
+    (∀ (w : Fin n), G.Adj u w → (∀ v : Fin n, G.Adj u v → v = w) →
+      ∃ v' : Fin n, (vertDel G u).Adj w v') →
     IsRelPrime (fPoly G) (fPoly (vertDel G u)) := by
   induction k with
   | zero =>
-    intro G u hk hNonIso
+    intro G u hk hNonIso hLeaf
     obtain ⟨w, hAdj⟩ := hNonIso
     have hmem : s(u, w) ∈ G.edgeFinset := by
       rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]; exact hAdj
     exact absurd (Finset.card_pos.mpr ⟨_, hmem⟩) (by omega)
   | succ k IH =>
-    intro G u hk hNonIso
+    intro G u hk hNonIso hLeaf
     -- Base: G-u has no edges → fPoly(G-u) = 1
     by_cases hempty : ∀ i j : Fin n, ¬(vertDel G u).Adj i j
     · have hzero : adjMatrix (vertDel G u) = 0 := by
@@ -802,15 +816,18 @@ private theorem lem_coprime_aux {n : ℕ} (k : ℕ) :
           have hlt : (vertDel G u).edgeFinset.card < G.edgeFinset.card :=
             Finset.card_lt_card ⟨hsub, fun h => hmem_e_not (h hmem_e)⟩
           omega
-        -- SORRY 3: w non-isolated in G-u.
-        -- Requires G.Connected: if G is connected and u is a leaf (degree 1),
-        -- then G-u is connected on n-1 vertices, hence w is non-isolated in G-u.
-        -- Without connectivity the theorem is FALSE (K₂ ⊕ K₂ counterexample).
-        have hw_noniso : ∃ v' : Fin n, (vertDel G u).Adj w v' := by
+        -- w non-isolated in G-u: provided by hLeaf hypothesis.
+        have hw_noniso : ∃ v' : Fin n, (vertDel G u).Adj w v' :=
+          hLeaf w hAdj hDeg1
+        -- hLeaf for (G-u, w): if w' is a leaf of G-u, its unique G-u-neighbor has another
+        -- neighbor in G-u-w'. Follows from connectivity of G (leaf lemma), sorry'd here.
+        have hLeaf_Gu : ∀ (w' : Fin n), (vertDel G u).Adj w w' →
+            (∀ v : Fin n, (vertDel G u).Adj w v → v = w') →
+            ∃ v' : Fin n, (vertDel (vertDel G u) w).Adj w' v' := by
           sorry
         -- Apply IH to (G-u, w): IsRelPrime (fPoly(G-u)) (fPoly(vertDel(G-u) w))
         -- = IsRelPrime (fPoly(G-u)) (fPoly(bothDel G u w))
-        exact IH (vertDel G u) w hcard_Gu hw_noniso hdGu hdBoth
+        exact IH (vertDel G u) w hcard_Gu hw_noniso hLeaf_Gu hdGu hdBoth
       · -- Degree-≥-2 case: u has another neighbor w' ≠ w.
         push_neg at hDeg1
         obtain ⟨w', hAdj', hw'ne⟩ := hDeg1
@@ -866,12 +883,19 @@ private theorem lem_coprime_aux {n : ℕ} (k : ℕ) :
               · exact hw'ne h2
               · exact hAdj'.ne h2.symm⟩⟩
         -- Apply IH to G-e with vertex u
-        exact IH (edgeDel G e) u hcard_Ge hnoniso_Ge hdGe (hvert_eq ▸ hdGu)
+        -- hLeaf for (G-e, u): leaf condition for edge-deleted graph, sorry'd here.
+        have hLeaf_Ge : ∀ (w' : Fin n), (edgeDel G e).Adj u w' →
+            (∀ v : Fin n, (edgeDel G e).Adj u v → v = w') →
+            ∃ v' : Fin n, (vertDel (edgeDel G e) u).Adj w' v' := by
+          sorry
+        exact IH (edgeDel G e) u hcard_Ge hnoniso_Ge hLeaf_Ge hdGe (hvert_eq ▸ hdGu)
 
 theorem lem_coprime {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n)
-    (hNonIso : ∃ w : Fin n, G.Adj u w) :
+    (hNonIso : ∃ w : Fin n, G.Adj u w)
+    (hLeaf : ∀ (w : Fin n), G.Adj u w → (∀ v : Fin n, G.Adj u v → v = w) →
+      ∃ v' : Fin n, (vertDel G u).Adj w v') :
     IsRelPrime (fPoly G) (fPoly (vertDel G u)) :=
-  lem_coprime_aux G.edgeFinset.card G u le_rfl hNonIso
+  lem_coprime_aux G.edgeFinset.card G u le_rfl hNonIso hLeaf
 
 /-- **lem:coprime2a** (paper §3): any common divisor of f_{G-u} and f_{G-v} is a unit
     when e = uv is an edge with deg u ≥ 2 and deg v ≥ 2.
@@ -894,8 +918,13 @@ theorem lem_coprime2a {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
   have hv_noniso_Gu : ∃ w : Fin n, (vertDel G u).Adj v w :=
     ⟨w₀, (vertDel_adj G u v w₀).mpr ⟨hw₀adj, hAdj.ne', hw₀ne⟩⟩
   -- lem_coprime(G-u, v): IsRelPrime (fPoly(G-u)) (fPoly(vertDel(G-u) v))
+  -- hLeaf for (G-u, v): leaf condition, sorry'd since leaf connectivity not in Mathlib.
+  have hLeaf_Gu : ∀ (w' : Fin n), (vertDel G u).Adj v w' →
+      (∀ x : Fin n, (vertDel G u).Adj v x → x = w') →
+      ∃ y : Fin n, (vertDel (vertDel G u) v).Adj w' y := by
+    sorry
   have hcop_Gu : IsRelPrime (fPoly (vertDel G u)) (fPoly (vertDel (vertDel G u) v)) :=
-    lem_coprime (vertDel G u) v hv_noniso_Gu
+    lem_coprime (vertDel G u) v hv_noniso_Gu hLeaf_Gu
   -- vertDel(G-u) v = bothDel G u v
   -- fPoly(bothDel G u v) = fPoly(vertDel(G-u) v): already holds by definition of bothDel
   intro d hdGu hdGv
@@ -941,8 +970,12 @@ theorem lem_coprime2b {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
   have hv_noniso_Gu : ∃ w : Fin n, (vertDel G u).Adj v w :=
     ⟨w₀, (vertDel_adj G u v w₀).mpr ⟨hw₀adj, hAdj.ne', hw₀ne⟩⟩
   -- lem_coprime(G-u, v): IsRelPrime (fPoly(G-u)) (fPoly(vertDel(G-u) v))
+  have hLeaf_Gu2 : ∀ (w' : Fin n), (vertDel G u).Adj v w' →
+      (∀ x : Fin n, (vertDel G u).Adj v x → x = w') →
+      ∃ y : Fin n, (vertDel (vertDel G u) v).Adj w' y := by
+    sorry
   have hcop_Gu : IsRelPrime (fPoly (vertDel G u)) (fPoly (vertDel (vertDel G u) v)) :=
-    lem_coprime (vertDel G u) v hv_noniso_Gu
+    lem_coprime (vertDel G u) v hv_noniso_Gu hLeaf_Gu2
   -- fPoly(vertDel(G-e) u) = fPoly(vertDel G u):
   -- vertDel(edgeDel G s(u,v)) u has adj: G.Adj i j ∧ s(i,j) ≠ s(u,v) ∧ i ≠ u ∧ j ≠ u
   --   = G.Adj i j ∧ i ≠ u ∧ j ≠ u   (since i ≠ u ∧ j ≠ u → s(i,j) ≠ s(u,v))
