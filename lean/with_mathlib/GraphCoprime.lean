@@ -497,35 +497,75 @@ private lemma dvd_vertDel_free_uvar {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin
       (c) d | fPoly(G-e) and d | fPoly(G-u) = fPoly(vertDel(G-e) u) → by IH on G-e,
           d is a unit.
     Atom A (evaluation at X_e=0) and well-founded induction are the missing pieces. -/
--- **Leaf lemma** (pending Mathlib leaf-connectivity result):
--- If G is connected, u is a leaf (degree 1, unique neighbor w), and G-u has an edge,
--- then w has a neighbor in G-u. Proved by tracing a path in G from w avoiding u.
+-- **Leaf lemma**: If G is connected, u is a leaf (degree 1, unique neighbor w),
+-- and G-u has an edge, then w has a neighbor in G-u.
+-- Proof: G-u has edge (a,b) with a,b ≠ u. If a=w or b=w done.
+-- Otherwise, take an IsPath from w to a in G. Its first step v' satisfies v'≠u:
+-- if v'=u, the path continues u→w (u's only neighbor) but w was already visited, contradiction.
 private theorem leaf_noniso {n : ℕ} (G : SimpleGraph (Fin n)) (u w : Fin n)
+    (hConn : G.Connected)
     (hAdj : G.Adj u w)
     (hDeg1 : ∀ v : Fin n, G.Adj u v → v = w)
     (hNotEmpty : ¬∀ i j : Fin n, ¬(vertDel G u).Adj i j) :
     ∃ v' : Fin n, (vertDel G u).Adj w v' := by
-  sorry
+  -- Get some edge (a,b) in G-u
+  push_neg at hNotEmpty
+  obtain ⟨a, b, hab⟩ := hNotEmpty
+  rw [vertDel_adj] at hab
+  obtain ⟨hGab, hau, hbu⟩ := hab
+  -- Case: a = w or b = w
+  by_cases haw : a = w
+  · exact ⟨b, by rw [vertDel_adj]; exact ⟨haw ▸ hGab, hAdj.ne', hbu⟩⟩
+  · by_cases hbw : b = w
+    · exact ⟨a, by rw [vertDel_adj]; exact ⟨hbw ▸ hGab.symm, hAdj.ne', hau⟩⟩
+    -- Neither endpoint is w; find path from w to a avoiding u
+    · have huw : u ≠ w := hAdj.ne
+      have hwa : w ≠ a := fun h => haw h.symm
+      -- Get IsPath p : G.Walk w a
+      obtain ⟨p, hp⟩ := (hConn w a).exists_isPath
+      -- p is non-trivial (w ≠ a), so has form cons h₁ p₁
+      rcases p with _ | ⟨h₁, p₁⟩
+      · exact absurd rfl hwa
+      -- h₁ : G.Adj w v₁, p₁ : G.Walk v₁ a
+      -- v₁ ≠ u: if v₁ = u, the path w → u → w (u's only neighbor) is repeated.
+      rename_i v₁
+      have hv1u : v₁ ≠ u := by
+        intro hv1eq
+        subst hv1eq
+        -- p₁ : G.Walk u a must start u → w (since u's only neighbor is w by hDeg1)
+        rcases p₁ with _ | ⟨h₂, p₂⟩
+        · exact absurd rfl hau
+        rename_i v₂
+        have hv2w : v₂ = w := hDeg1 v₂ h₂
+        -- Path is w → u → w → ..., support = [w, u, w, ...], w repeated.
+        -- w appears as start and after u → w, contradicting IsPath.support_nodup.
+        have hmem : w ∈ (SimpleGraph.Walk.cons h₁ (SimpleGraph.Walk.cons h₂ p₂)).support.tail := by
+          simp only [SimpleGraph.Walk.support_cons, List.tail_cons]
+          exact List.mem_cons.mpr (Or.inr (hv2w ▸ p₂.start_mem_support))
+        have hnodup := hp.support_nodup
+        simp only [SimpleGraph.Walk.support_cons, List.nodup_cons] at hnodup
+        exact hnodup.1 hmem
+      -- v₁ ≠ u, so (vertDel G u).Adj w v₁
+      exact ⟨v₁, (vertDel_adj G u w v₁).mpr ⟨h₁, huw.symm, hv1u⟩⟩
 
 -- Well-founded induction helper: for all G with ≤ k edges, coprimality holds.
 private theorem lem_coprime_aux {n : ℕ} (k : ℕ) :
     ∀ (G : SimpleGraph (Fin n)) (u : Fin n),
     G.edgeFinset.card ≤ k →
     (∃ w : Fin n, G.Adj u w) →
-    -- hLeaf: u is a leaf → its unique neighbor w has another neighbor in G-u.
-    -- This holds when G is connected; it is the leaf-connectivity condition.
-    (∀ (w : Fin n), G.Adj u w → (∀ v : Fin n, G.Adj u v → v = w) →
-      ∃ v' : Fin n, (vertDel G u).Adj w v') →
+    -- hReach: non-u vertices are mutually reachable in G-u.
+    -- Holds when G is connected on non-u vertices.
+    (∀ a b : Fin n, a ≠ u → b ≠ u → (vertDel G u).Reachable a b) →
     IsRelPrime (fPoly G) (fPoly (vertDel G u)) := by
   induction k with
   | zero =>
-    intro G u hk hNonIso hLeaf
+    intro G u hk hNonIso hReach
     obtain ⟨w, hAdj⟩ := hNonIso
     have hmem : s(u, w) ∈ G.edgeFinset := by
       rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]; exact hAdj
     exact absurd (Finset.card_pos.mpr ⟨_, hmem⟩) (by omega)
   | succ k IH =>
-    intro G u hk hNonIso hLeaf
+    intro G u hk hNonIso hReach
     -- Base: G-u has no edges → fPoly(G-u) = 1
     by_cases hempty : ∀ i j : Fin n, ¬(vertDel G u).Adj i j
     · have hzero : adjMatrix (vertDel G u) = 0 := by
@@ -816,18 +856,25 @@ private theorem lem_coprime_aux {n : ℕ} (k : ℕ) :
           have hlt : (vertDel G u).edgeFinset.card < G.edgeFinset.card :=
             Finset.card_lt_card ⟨hsub, fun h => hmem_e_not (h hmem_e)⟩
           omega
-        -- w non-isolated in G-u: provided by hLeaf hypothesis.
-        have hw_noniso : ∃ v' : Fin n, (vertDel G u).Adj w v' :=
-          hLeaf w hAdj hDeg1
-        -- hLeaf for (G-u, w): if w' is a leaf of G-u, its unique G-u-neighbor has another
-        -- neighbor in G-u-w'. Follows from connectivity of G (leaf lemma), sorry'd here.
-        have hLeaf_Gu : ∀ (w' : Fin n), (vertDel G u).Adj w w' →
-            (∀ v : Fin n, (vertDel G u).Adj w v → v = w') →
-            ∃ v' : Fin n, (vertDel (vertDel G u) w).Adj w' v' := by
+        -- w non-isolated in G-u: from hReach — get path from w to any G-u edge endpoint.
+        have hw_noniso : ∃ v' : Fin n, (vertDel G u).Adj w v' := by
+          have hempty' : ∃ a b : Fin n, (vertDel G u).Adj a b := by
+            simp only [not_forall, not_not] at hempty; exact hempty
+          obtain ⟨a, b, hab⟩ := hempty'
+          have hau : a ≠ u := ((vertDel_adj G u a b).mp hab).2.1
+          have hwu : w ≠ u := hAdj.ne'
+          obtain ⟨p, hp⟩ := (hReach w a hwu hau).exists_isPath
+          cases p with
+          | nil => exact ⟨b, hab⟩  -- w = a definitionally; hab : (G-u).Adj w b
+          | cons h₁ _ => exact ⟨_, h₁⟩
+        -- hReach for (G-u, w): non-w vertices mutually reachable in G-u-w.
+        -- This requires connectivity of G-u around w; sorry'd here.
+        have hReach_Gu : ∀ a b : Fin n, a ≠ w → b ≠ w →
+            (vertDel (vertDel G u) w).Reachable a b := by
           sorry
         -- Apply IH to (G-u, w): IsRelPrime (fPoly(G-u)) (fPoly(vertDel(G-u) w))
         -- = IsRelPrime (fPoly(G-u)) (fPoly(bothDel G u w))
-        exact IH (vertDel G u) w hcard_Gu hw_noniso hLeaf_Gu hdGu hdBoth
+        exact IH (vertDel G u) w hcard_Gu hw_noniso hReach_Gu hdGu hdBoth
       · -- Degree-≥-2 case: u has another neighbor w' ≠ w.
         push_neg at hDeg1
         obtain ⟨w', hAdj', hw'ne⟩ := hDeg1
@@ -882,20 +929,18 @@ private theorem lem_coprime_aux {n : ℕ} (k : ℕ) :
               rcases Sym2.eq_iff.mp heq with ⟨_, h2⟩ | ⟨_, h2⟩
               · exact hw'ne h2
               · exact hAdj'.ne h2.symm⟩⟩
-        -- Apply IH to G-e with vertex u
-        -- hLeaf for (G-e, u): leaf condition for edge-deleted graph, sorry'd here.
-        have hLeaf_Ge : ∀ (w' : Fin n), (edgeDel G e).Adj u w' →
-            (∀ v : Fin n, (edgeDel G e).Adj u v → v = w') →
-            ∃ v' : Fin n, (vertDel (edgeDel G e) u).Adj w' v' := by
-          sorry
-        exact IH (edgeDel G e) u hcard_Ge hnoniso_Ge hLeaf_Ge hdGe (hvert_eq ▸ hdGu)
+        -- Apply IH to G-e with vertex u.
+        -- hReach for (G-e, u): vertDel(G-e) u = vertDel G u (hvert_eq), so hReach applies.
+        have hReach_Ge : ∀ a b : Fin n, a ≠ u → b ≠ u →
+            (vertDel (edgeDel G e) u).Reachable a b := by
+          intro a b ha hb; rw [hvert_eq]; exact hReach a b ha hb
+        exact IH (edgeDel G e) u hcard_Ge hnoniso_Ge hReach_Ge hdGe (hvert_eq ▸ hdGu)
 
 theorem lem_coprime {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n)
     (hNonIso : ∃ w : Fin n, G.Adj u w)
-    (hLeaf : ∀ (w : Fin n), G.Adj u w → (∀ v : Fin n, G.Adj u v → v = w) →
-      ∃ v' : Fin n, (vertDel G u).Adj w v') :
+    (hReach : ∀ a b : Fin n, a ≠ u → b ≠ u → (vertDel G u).Reachable a b) :
     IsRelPrime (fPoly G) (fPoly (vertDel G u)) :=
-  lem_coprime_aux G.edgeFinset.card G u le_rfl hNonIso hLeaf
+  lem_coprime_aux G.edgeFinset.card G u le_rfl hNonIso hReach
 
 /-- **lem:coprime2a** (paper §3): any common divisor of f_{G-u} and f_{G-v} is a unit
     when e = uv is an edge with deg u ≥ 2 and deg v ≥ 2.
@@ -918,13 +963,12 @@ theorem lem_coprime2a {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
   have hv_noniso_Gu : ∃ w : Fin n, (vertDel G u).Adj v w :=
     ⟨w₀, (vertDel_adj G u v w₀).mpr ⟨hw₀adj, hAdj.ne', hw₀ne⟩⟩
   -- lem_coprime(G-u, v): IsRelPrime (fPoly(G-u)) (fPoly(vertDel(G-u) v))
-  -- hLeaf for (G-u, v): leaf condition, sorry'd since leaf connectivity not in Mathlib.
-  have hLeaf_Gu : ∀ (w' : Fin n), (vertDel G u).Adj v w' →
-      (∀ x : Fin n, (vertDel G u).Adj v x → x = w') →
-      ∃ y : Fin n, (vertDel (vertDel G u) v).Adj w' y := by
+  -- hReach for (G-u, v): non-v vertices reachable in G-u-v; sorry'd (connectivity of G-u around v).
+  have hReach_Gu : ∀ a b : Fin n, a ≠ v → b ≠ v →
+      (vertDel (vertDel G u) v).Reachable a b := by
     sorry
   have hcop_Gu : IsRelPrime (fPoly (vertDel G u)) (fPoly (vertDel (vertDel G u) v)) :=
-    lem_coprime (vertDel G u) v hv_noniso_Gu hLeaf_Gu
+    lem_coprime (vertDel G u) v hv_noniso_Gu hReach_Gu
   -- vertDel(G-u) v = bothDel G u v
   -- fPoly(bothDel G u v) = fPoly(vertDel(G-u) v): already holds by definition of bothDel
   intro d hdGu hdGv
@@ -970,12 +1014,12 @@ theorem lem_coprime2b {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
   have hv_noniso_Gu : ∃ w : Fin n, (vertDel G u).Adj v w :=
     ⟨w₀, (vertDel_adj G u v w₀).mpr ⟨hw₀adj, hAdj.ne', hw₀ne⟩⟩
   -- lem_coprime(G-u, v): IsRelPrime (fPoly(G-u)) (fPoly(vertDel(G-u) v))
-  have hLeaf_Gu2 : ∀ (w' : Fin n), (vertDel G u).Adj v w' →
-      (∀ x : Fin n, (vertDel G u).Adj v x → x = w') →
-      ∃ y : Fin n, (vertDel (vertDel G u) v).Adj w' y := by
+  -- hReach for (G-u, v): non-v vertices reachable in G-u-v; sorry'd (connectivity of G-u around v).
+  have hReach_Gu2 : ∀ a b : Fin n, a ≠ v → b ≠ v →
+      (vertDel (vertDel G u) v).Reachable a b := by
     sorry
   have hcop_Gu : IsRelPrime (fPoly (vertDel G u)) (fPoly (vertDel (vertDel G u) v)) :=
-    lem_coprime (vertDel G u) v hv_noniso_Gu hLeaf_Gu2
+    lem_coprime (vertDel G u) v hv_noniso_Gu hReach_Gu2
   -- fPoly(vertDel(G-e) u) = fPoly(vertDel G u):
   -- vertDel(edgeDel G s(u,v)) u has adj: G.Adj i j ∧ s(i,j) ≠ s(u,v) ∧ i ≠ u ∧ j ≠ u
   --   = G.Adj i j ∧ i ≠ u ∧ j ≠ u   (since i ≠ u ∧ j ≠ u → s(i,j) ≠ s(u,v))
