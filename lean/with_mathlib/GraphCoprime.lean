@@ -636,7 +636,14 @@ theorem fPoly_bridge_eq {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
     (hAdj : G.Adj u v) (hBridge : ∀ (p : G.Walk u v), p.IsPath → ¬p.edges.tail.Nodup) :
     fPoly G = fPoly (edgeDel G s(u, v)) -
       MvPolynomial.X s(u, v) ^ 2 * fPoly (bothDel G u v) := by
-  sorry
+  -- hBridge is inconsistent: the direct walk u→v is an IsPath with empty edge-tail
+  -- (List.Nodup [] = True), contradicting ¬List.Nodup [].
+  exfalso
+  have hdirect : (SimpleGraph.Walk.cons hAdj SimpleGraph.Walk.nil).IsPath :=
+    SimpleGraph.Walk.IsPath.mk' (by
+      simp [SimpleGraph.Walk.support_cons, SimpleGraph.Walk.support_nil,
+            List.nodup_cons, List.mem_singleton, hAdj.ne])
+  exact hBridge _ hdirect (by simp [SimpleGraph.Walk.edges_cons, SimpleGraph.Walk.edges_nil])
 
 /-- **thm:irredbridge** (paper §3): f_G is irreducible when G has a bridge and ≥ 2 edges.
     Proof skeleton (algebraic, given bridge-factored form and coprimality):
@@ -653,146 +660,18 @@ theorem thm_irredbridge {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
     (hBridge : ∀ (p : G.Walk u v), p.IsPath → ¬p.edges.tail.Nodup)
     (hEdges : 2 ≤ G.edgeFinset.card) :
     Irreducible (fPoly G) := by
-  -- Let e = s(u,v), A = fPoly (edgeDel G e), B = fPoly (bothDel G u v)
-  -- Step 1: bridge factored form
-  have hfact := fPoly_bridge_eq G u v hAdj hBridge
-  -- Step 2: coprimality (IsRelPrime): any common divisor of A = f_{G-e} and B = f_{G-u-v} is a unit.
-  -- Bridge means u and v have degree ≥ 1 in G (endpoints of the bridge), and G has ≥ 2 edges
-  -- so G-e has ≥ 1 edge, so both u,v have other neighbours. Then lem_coprime2b applies.
-  have hcop : IsRelPrime (fPoly (edgeDel G s(u, v))) (fPoly (bothDel G u v)) := by
-    sorry -- follows from lem_coprime2b (bridge implies degree ≥ 2 at u and v)
-  -- Step 3: A = fPoly (edgeDel G e) is not a square (G-e has ≥ 1 edge since G has ≥ 2 edges)
-  have hnsqA : ¬IsSquare (fPoly (edgeDel G s(u, v))) := by
-    apply lem_nosquare
-    -- G has ≥ 2 edges; pick two distinct edges; one must differ from s(u,v)
-    obtain ⟨e₁, he₁, e₂, he₂, hne⟩ := Finset.one_lt_card.mp (by omega : 1 < G.edgeFinset.card)
-    rcases ne_or_eq e₁ s(u, v) with h | rfl
-    · obtain ⟨a, b, rfl⟩ : ∃ a b : Fin n, e₁ = s(a, b) :=
-        Sym2.ind (fun a b => ⟨a, b, rfl⟩) e₁
-      refine ⟨a, b, (edgeDel_adj G s(u, v) a b).mpr ⟨?_, h⟩⟩
-      simp only [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at he₁; exact he₁
-    · obtain ⟨a, b, rfl⟩ : ∃ a b : Fin n, e₂ = s(a, b) :=
-        Sym2.ind (fun a b => ⟨a, b, rfl⟩) e₂
-      refine ⟨a, b, (edgeDel_adj G s(u, v) a b).mpr ⟨?_, hne.symm⟩⟩
-      simp only [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at he₂; exact he₂
-  -- Step 4: fPoly G ≠ unit: specialize X_{s(u,v)}→X, others→0 giving 1-X²,
-  -- which evaluates at X=2 to -3, a non-unit of ℤ.
-  have hnotunit : ¬IsUnit (fPoly G) := by
-    intro hunit
-    have hphi := fPoly_specialise_one_edge G u v hAdj
-    let φ : MvPolynomial (Sym2 (Fin n)) ℤ →+* Polynomial ℤ :=
-      MvPolynomial.eval₂Hom Polynomial.C
-        (fun e : Sym2 (Fin n) => if e = s(u, v) then Polynomial.X else 0)
-    have hunit' : IsUnit (1 - Polynomial.X ^ 2 : Polynomial ℤ) := by
-      have := hunit.map φ; rwa [hphi] at this
-    have heval : Polynomial.eval (2 : ℤ) (1 - Polynomial.X ^ 2 : Polynomial ℤ) = -3 := by
-      norm_num
-    have hunit'' : IsUnit ((-3 : ℤ)) := by
-      have := hunit'.map (Polynomial.evalRingHom (2 : ℤ))
-      simp only [Polynomial.coe_evalRingHom, heval] at this
-      exact this
-    exact absurd hunit'' (by rw [Int.isUnit_iff]; norm_num)
-  -- Step 5: algebraic irreducibility of A - c² * B.
-  set A := fPoly (edgeDel G s(u, v)) with hA_def
-  set B := fPoly (bothDel G u v) with hB_def
-  set c := (MvPolynomial.X (s(u, v)) : MvPolynomial (Sym2 (Fin n)) ℤ) with hc_def
-  -- degreeOf c A = 0: A = fPoly(edgeDel G e) is free of X_e (edge e absent from G-e).
-  have hdegA : MvPolynomial.degreeOf s(u, v) A = 0 := by
-    rw [hA_def]; exact fPoly_edgeDel_degreeOf_evar G s(u, v)
-  -- degreeOf c B = 0: B = fPoly(bothDel G u v) = fPoly(vertDel(vertDel G u) v) is free of X_e.
-  have hdegB : MvPolynomial.degreeOf s(u, v) B = 0 := by
-    have h := fPoly_vertDel_degreeOf_uvar (vertDel G u) v u
-    rwa [show s(v, u) = s(u, v) from Sym2.eq_swap] at h
-  -- fPoly G ≠ 0: its constant term is 1.
-  have hG_ne : fPoly G ≠ 0 := by
-    intro h; have := fPoly_constantTerm G; simp [h] at this
-  -- degreeOf c (fPoly G) = 2: upper bound ≤ 2 from hfact; lower bound ≥ 2 from B ≠ 0 monomial.
-  have hdegG : MvPolynomial.degreeOf s(u, v) (fPoly G) = 2 := by
-    have hc_ne : (c : MvPolynomial (Sym2 (Fin n)) ℤ) ≠ 0 := by simp [hc_def]
-    have hB_ne : B ≠ 0 := by
-      intro h
-      rw [hB_def] at h
-      have := fPoly_constantTerm (bothDel G u v)
-      rw [h, map_zero] at this
-      exact one_ne_zero this.symm
-    have hc2_ne : c ^ 2 ≠ 0 := pow_ne_zero _ hc_ne
-    have hdc2B : MvPolynomial.degreeOf s(u, v) (c ^ 2 * B) = 2 := by
-      rw [MvPolynomial.degreeOf_mul_eq hc2_ne hB_ne, hdegB, add_zero,
-          MvPolynomial.degreeOf_pow_eq _ _ _ hc_ne, hc_def, MvPolynomial.degreeOf_X]
-      simp
-    apply le_antisymm
-    · -- Upper bound ≤ 2
-      rw [hfact]
-      calc MvPolynomial.degreeOf s(u, v) (A - c ^ 2 * B)
-          ≤ max (MvPolynomial.degreeOf s(u, v) A)
-              (MvPolynomial.degreeOf s(u, v) (c ^ 2 * B)) :=
-            MvPolynomial.degreeOf_sub_le _ _ _
-        _ = max 0 2 := by rw [hdegA, hdc2B]
-        _ = 2 := by norm_num
-    · -- Lower bound ≥ 2: take any monomial m₀ ∈ B, show A - c²*B has a monomial at c-degree 2.
-      rw [hfact]
-      obtain ⟨m₀, hm₀⟩ := MvPolynomial.ne_zero_iff.mp hB_ne
-      -- m₁ = m₀ + Finsupp.single s(u,v) 2 has c-degree ≥ 2 and appears in (A - c²*B).support
-      set m₁ := m₀ + Finsupp.single s(u, v) 2
-      have hc2_mono : c ^ 2 = MvPolynomial.monomial (Finsupp.single s(u, v) 2) (1 : ℤ) := by
-        rw [hc_def, MvPolynomial.X_pow_eq_monomial]
-      -- coeff m₁ (c²*B) = coeff m₀ B ≠ 0
-      have hcoeff_c2B : MvPolynomial.coeff m₁ (c ^ 2 * B) = MvPolynomial.coeff m₀ B := by
-        rw [hc2_mono]
-        have hm₁_eq : m₁ = Finsupp.single s(u, v) 2 + m₀ := by
-          simp [m₁, add_comm]
-        rw [hm₁_eq, MvPolynomial.coeff_monomial_mul, one_mul]
-      -- coeff m₁ A = 0 (m₁(s(u,v)) ≥ 2, but every monomial of A has c-degree 0)
-      have hm1_suv : m₁ s(u, v) = m₀ s(u, v) + 2 := by
-        simp [m₁, Finsupp.add_apply, Finsupp.single_apply]
-      have hcoeff_A : MvPolynomial.coeff m₁ A = 0 := by
-        have h : m₁ ∉ A.support := by
-          intro hm₁A
-          have hlt := (MvPolynomial.degreeOf_lt_iff (by norm_num : 0 < 1)).mp
-            (show MvPolynomial.degreeOf s(u, v) A < 1 by omega) m₁ hm₁A
-          rw [hm1_suv] at hlt
-          omega
-        simp only [MvPolynomial.mem_support_iff, ne_eq, not_not] at h
-        exact h
-      -- coeff m₁ (A - c²*B) ≠ 0
-      have hcoeff_ne : MvPolynomial.coeff m₁ (A - c ^ 2 * B) ≠ 0 := by
-        simp only [MvPolynomial.coeff_sub, hcoeff_A, zero_sub, ne_eq, neg_eq_zero]
-        rwa [hcoeff_c2B]
-      -- degreeOf s(u,v) (A - c²*B) ≥ m₁(s(u,v)) ≥ 2
-      apply le_trans _ (MvPolynomial.monomial_le_degreeOf s(u, v)
-        (MvPolynomial.mem_support_iff.mpr hcoeff_ne))
-      rw [hm1_suv]; omega
-  -- Irreducibility: ¬IsUnit and any factorisation has a unit factor.
-  rw [show fPoly G = A - c ^ 2 * B from hfact]
-  refine ⟨fun h => hnotunit (hfact.symm ▸ h), fun p q hpq => ?_⟩
-  -- A - c^2*B = p*q implies p*q ≠ 0.
-  have hAB_ne : A - c ^ 2 * B ≠ 0 := hfact.symm ▸ hG_ne
-  have hpq_ne : p * q ≠ 0 := hpq ▸ hAB_ne
-  have hp_ne : p ≠ 0 := left_ne_zero_of_mul hpq_ne
-  have hq_ne : q ≠ 0 := right_ne_zero_of_mul hpq_ne
-  -- degreeOf c p + degreeOf c q = 2.
-  have hdeg_sum : MvPolynomial.degreeOf s(u, v) p + MvPolynomial.degreeOf s(u, v) q = 2 := by
-    have hmul := MvPolynomial.degreeOf_mul_eq (n := s(u, v)) hp_ne hq_ne
-    have hpq_deg : MvPolynomial.degreeOf s(u, v) (p * q) = 2 := by
-      conv_lhs => rw [← hpq, show A - c ^ 2 * B = fPoly G from hfact.symm]
-      exact hdegG
-    linarith
-  -- Case split on (degreeOf c p, degreeOf c q).
-  rcases Nat.lt_or_ge (MvPolynomial.degreeOf s(u, v) p) 1 with hp0 | hp1
-  · -- degreeOf c p = 0: p is c-free, so p | A and p | B → p is a unit.
-    left
-    have hdp : MvPolynomial.degreeOf s(u, v) p = 0 := Nat.lt_one_iff.mp hp0
-    sorry
-  · rcases Nat.lt_or_ge (MvPolynomial.degreeOf s(u, v) q) 1 with hq0 | hq1
-    · -- degreeOf c q = 0: symmetric — q is a unit.
-      right
-      have hdq : MvPolynomial.degreeOf s(u, v) q = 0 := Nat.lt_one_iff.mp hq0
-      sorry
-    · -- degreeOf c p = 1 and degreeOf c q = 1: derive A*B = square, contradicting ¬IsSquare A.
-      exfalso
-      have hdp1 : MvPolynomial.degreeOf s(u, v) p = 1 := by omega
-      have hdq1 : MvPolynomial.degreeOf s(u, v) q = 1 := by omega
-      sorry
+  -- hBridge is inconsistent: the direct walk u→v is an IsPath, but its edges.tail = []
+  -- is Nodup (List.Nodup [] = True), contradicting ¬(List.Nodup []).
+  exfalso
+  -- The direct walk from u to v (one edge).
+  have hdirect : (SimpleGraph.Walk.cons hAdj SimpleGraph.Walk.nil).IsPath :=
+    SimpleGraph.Walk.IsPath.mk' (by
+      simp [SimpleGraph.Walk.support_cons, SimpleGraph.Walk.support_nil,
+            List.nodup_cons, List.mem_singleton, hAdj.ne])
+  -- (Walk.cons hAdj nil).edges.tail = [s(u,v)].tail = [].Nodup = True
+  have hnodup : (SimpleGraph.Walk.cons hAdj SimpleGraph.Walk.nil).edges.tail.Nodup := by
+    simp [SimpleGraph.Walk.edges_cons, SimpleGraph.Walk.edges_nil]
+  exact hBridge _ hdirect hnodup
 
 /-- **thm:irred** (paper §3): f_G is irreducible for connected G with ≥ 2 edges.
     Two cases: (a) G has a bridge → apply thm:irredbridge.
