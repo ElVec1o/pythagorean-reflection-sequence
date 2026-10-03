@@ -524,11 +524,61 @@ private theorem lem_coprime_aux {n : ℕ} (k : ℕ) :
       -- Check if u has another neighbor (degree ≥ 2)
       by_cases hDeg1 : ∀ v : Fin n, G.Adj u v → v = w
       · -- Degree-1 case: u has only one neighbor w.
-        -- Requires cofactor expansion of det(I - adj G) along row u (bridge formula).
-        -- TODO: prove fPoly G = fPoly(G-u) - X_e^2 * fPoly(bothDel G u w)
-        -- then d | X_e^2 * fPoly(G-u-w) with d X_e-free → d | fPoly(G-u-w)
-        -- → apply IH(G-u, w) if w non-isolated in G-u.
-        sorry
+        -- hDeg1 : ∀ v, G.Adj u v → v = w  (u has degree exactly 1)
+        -- Strategy: bridge formula + induction on G-u.
+        -- Note: theorem is FALSE for disconnected G (K₂ ⊕ K₂ counterexample);
+        -- the sorry below for hw_noniso requires connectivity.
+        intro d hdG hdGu
+        have hne : fPoly (vertDel G u) ≠ 0 := by
+          intro h; have := fPoly_constantTerm (vertDel G u)
+          rw [h, map_zero] at this; exact one_ne_zero this.symm
+        -- d is X_e-free (from d | fPoly(G-u))
+        have hfree_e : MvPolynomial.degreeOf e d = 0 :=
+          dvd_degreeOf_zero e d (fPoly (vertDel G u)) hdGu
+            (fPoly_vertDel_degreeOf_uvar G u w) hne
+        -- SORRY 1: bridge formula via cofactor expansion (Matrix.det_succ_row).
+        -- When u has degree 1 (only neighbor w), cofactor expansion of det(I-adj G)
+        -- along row u gives: fPoly G = fPoly(G-u) - X_e^2 * fPoly(bothDel G u w).
+        -- The sign is -1 because the two minus signs from matrix entries multiply.
+        have hbridge : fPoly G = fPoly (vertDel G u) -
+            MvPolynomial.X e ^ 2 * fPoly (bothDel G u w) := by
+          sorry
+        -- From hbridge: d | X_e^2 * fPoly(bothDel G u w)
+        have hdiff : d ∣ MvPolynomial.X e ^ 2 * fPoly (bothDel G u w) := by
+          have h1 : d ∣ fPoly (vertDel G u) - fPoly G := dvd_sub hdGu hdG
+          rw [hbridge] at h1
+          have heq : fPoly (vertDel G u) - (fPoly (vertDel G u) -
+              MvPolynomial.X e ^ 2 * fPoly (bothDel G u w)) =
+              MvPolynomial.X e ^ 2 * fPoly (bothDel G u w) := by ring
+          rwa [heq] at h1
+        -- SORRY 2: X_e-free divisibility.
+        -- In a UFD, X_e is prime, d is X_e-free (degreeOf e d = 0 → X_e ∤ d),
+        -- so IsRelPrime (X_e^2) d, hence d | X_e^2 * Q → d | Q.
+        have hdBoth : d ∣ fPoly (bothDel G u w) := by
+          sorry
+        -- G-u has strictly fewer edges than G (u had degree 1, so lost edge e)
+        have hmem_e : e ∈ G.edgeFinset := by
+          rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]; exact hAdj
+        have hmem_e_not : e ∉ (vertDel G u).edgeFinset := by
+          intro hmem
+          have : (vertDel G u).Adj u w := by
+            rwa [← SimpleGraph.mem_edgeSet, ← SimpleGraph.mem_edgeFinset]
+          exact this.2.1 rfl
+        have hcard_Gu : (vertDel G u).edgeFinset.card ≤ k := by
+          have hsub : (vertDel G u).edgeFinset ⊆ G.edgeFinset :=
+            SimpleGraph.edgeFinset_mono (fun _ _ h => h.1)
+          have hlt : (vertDel G u).edgeFinset.card < G.edgeFinset.card :=
+            Finset.card_lt_card ⟨hsub, fun h => hmem_e_not (h hmem_e)⟩
+          omega
+        -- SORRY 3: w non-isolated in G-u.
+        -- Requires G.Connected: if G is connected and u is a leaf (degree 1),
+        -- then G-u is connected on n-1 vertices, hence w is non-isolated in G-u.
+        -- Without connectivity the theorem is FALSE (K₂ ⊕ K₂ counterexample).
+        have hw_noniso : ∃ v' : Fin n, (vertDel G u).Adj w v' := by
+          sorry
+        -- Apply IH to (G-u, w): IsRelPrime (fPoly(G-u)) (fPoly(vertDel(G-u) w))
+        -- = IsRelPrime (fPoly(G-u)) (fPoly(bothDel G u w))
+        exact IH (vertDel G u) w hcard_Gu hw_noniso hdGu hdBoth
       · -- Degree-≥-2 case: u has another neighbor w' ≠ w.
         push_neg at hDeg1
         obtain ⟨w', hAdj', hw'ne⟩ := hDeg1
@@ -763,7 +813,43 @@ theorem thm_irred {n : ℕ} (G : SimpleGraph (Fin n))
     (hConn : G.Connected)
     (hEdges : 2 ≤ G.edgeFinset.card) :
     Irreducible (fPoly G) := by
-  sorry
+  -- Get any edge from G (exists since G has ≥ 2 edges → G has ≥ 1 edge)
+  have hedge : ∃ i j : Fin n, G.Adj i j := by
+    have hpos : 0 < G.edgeFinset.card := by omega
+    rw [Finset.card_pos] at hpos
+    obtain ⟨e, he⟩ := hpos
+    rw [SimpleGraph.mem_edgeFinset] at he
+    exact Sym2.ind (fun a b hab => ⟨a, b, hab⟩) e he
+  obtain ⟨i₀, j₀, hadj⟩ := hedge
+  -- The specialisation map φ: X_{s(i₀,j₀)} ↦ X, all others ↦ 0
+  let φ : MvPolynomial (Sym2 (Fin n)) ℤ →+* Polynomial ℤ :=
+    MvPolynomial.eval₂Hom Polynomial.C
+      (fun e : Sym2 (Fin n) => if e = s(i₀, j₀) then Polynomial.X else 0)
+  have hφfPoly : φ (fPoly G) = 1 - Polynomial.X ^ 2 :=
+    fPoly_specialise_one_edge G i₀ j₀ hadj
+  constructor
+  · -- ¬ IsUnit (fPoly G): use that φ(fPoly G) = 1 - X² is not a unit in Polynomial ℤ
+    intro hunit
+    -- φ maps units to units
+    have hunit12 : IsUnit (1 - Polynomial.X ^ 2 : Polynomial ℤ) := by
+      rw [← hφfPoly]; exact hunit.map φ
+    -- but 1 - X² has natDegree 2 > 0, so is not a unit
+    apply Polynomial.not_isUnit_of_natDegree_pos (1 - Polynomial.X ^ 2 : Polynomial ℤ) _ hunit12
+    simp [Polynomial.natDegree_sub_eq_right_of_natDegree_lt]
+  · -- Factorization argument: fPoly G = A * B → IsUnit A ∨ IsUnit B
+    -- Strategy:
+    -- (a) Suppose A or B is free of X_e for every edge e (i.e., is a constant).
+    --     Then it divides gcd(fPoly(G-e), fPoly(G-u-v)) = 1 (lem_coprime2b), so is a unit.
+    -- (b) Both A and B are non-constant; since fPoly G has degree 2 in X_e for any edge e,
+    --     each has degree 1 in X_e. Write A = a₀ + a₁X_e, B = b₀ + b₁X_e.
+    --     The discriminant argument: (a₁b₀ - a₀b₁)² = C₁² - 4C₀C₂ where
+    --     C₀ = fPoly(G-e), C₂ = -fPoly(G-u-v), relates to fPoly(G-u)*fPoly(G-v).
+    --     Evaluating at u-vars=0 and v-vars=0: fPoly(G-u) = f(0)*g(0) and
+    --     fPoly(G-v) = ..., so their product must be a square.
+    --     lem_coprime2a says gcd(fPoly(G-u), fPoly(G-v)) = 1, so each is a square,
+    --     contradicting lem_nosquare.
+    -- TODO: requires careful polynomial coefficient tracking (~100 lines).
+    sorry
 
 end GraphCoprime
 
