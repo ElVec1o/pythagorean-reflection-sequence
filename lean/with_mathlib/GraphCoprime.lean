@@ -396,16 +396,20 @@ lemma fPoly_vertDel_degreeOf_uvar {n : ℕ} (G : SimpleGraph (Fin n)) (u w : Fin
         · simp
   simpa [MvPolynomial.mem_vars_iff_degreeOf_ne_zero] using hmem
 
-/-- **lem:coprime** (paper §3): if u is non-isolated in G, then gcd(f_G, f_{G-u}) = 1.
+/-- **lem:coprime** (paper §3): if u is non-isolated in G, then any common divisor of
+    f_G and f_{G-u} is a unit (UFD coprimality / IsRelPrime).
     Here G-u = vertDel G u (all edges incident to u removed).
-    Proof: induction on |E(G)|. Base: G-u has no edges → fPoly(G-u) = 1. Inductive:
-    pick w with G.Adj u w; set e = s(u,w). By induction on G-e (one fewer edge),
-    IsCoprime(fPoly(G-e), fPoly(G-u)) [since vertDel(G-e) u = vertDel G u].
-    Use fPoly G = fPoly(G-e) - X_e^2 * fPoly(G-u-w) to lift coprimality.
-    Atom A (cofactor expansion) and well-founded induction are the missing pieces. -/
+    Proof: induction on |E(G)|. Base: G-u has no edges → fPoly(G-u) = 1 (a unit).
+    Inductive: pick w with G.Adj u w; set e = s(u,w). Key steps:
+      (a) Any d | fPoly(G-u) satisfies degreeOf X_e d = 0 (fPoly_vertDel_degreeOf_uvar +
+          dvd_degreeOf_zero).
+      (b) d free of X_e and d | fPoly G → (eval X_e=0) d | fPoly(G-e).
+      (c) d | fPoly(G-e) and d | fPoly(G-u) = fPoly(vertDel(G-e) u) → by IH on G-e,
+          d is a unit.
+    Atom A (evaluation at X_e=0) and well-founded induction are the missing pieces. -/
 theorem lem_coprime {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n)
     (hNonIso : ∃ w : Fin n, G.Adj u w) :
-    IsCoprime (fPoly G) (fPoly (vertDel G u)) := by
+    IsRelPrime (fPoly G) (fPoly (vertDel G u)) := by
   -- Split: either vertDel G u has no edges (star graph: all edges incident to u), or it does.
   by_cases hempty : ∀ i j : Fin n, ¬(vertDel G u).Adj i j
   · -- Base case: G-u is the empty graph, so fPoly (vertDel G u) = 1 (a unit).
@@ -414,32 +418,32 @@ theorem lem_coprime {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n)
     have hone : fPoly (vertDel G u) = 1 := by
       simp only [fPoly, hzero, sub_zero, Matrix.det_one]
     rw [hone]
-    exact isCoprime_one_right
-  · -- General case (non-trivial subgraph): needs cofactor expansion induction.
-    -- The paper proof goes by induction on |V(G)|; here we assert it as a sorry.
+    exact isRelPrime_one_right
+  · -- General case (non-trivial subgraph): needs evaluation + induction argument.
     sorry
 
-/-- **lem:coprime2a** (paper §3): gcd(f_{G-u}, f_{G-v}) = 1
+/-- **lem:coprime2a** (paper §3): any common divisor of f_{G-u} and f_{G-v} is a unit
     when e = uv is an edge with deg u ≥ 2 and deg v ≥ 2.
-    Proof: any d | f_{G-u} is free of variables at u; if also d | f_{G-v}
-    then d | f_{G-u-v} (coeff of f_{G-v} free of variables at u);
-    so d | gcd(f_{G-u}, f_{(G-u)-v}) = 1 by lem_coprime (v non-isolated in G-u). -/
+    Proof: any d | f_{G-u} is free of variables at u (by fPoly_vertDel_degreeOf_uvar +
+    dvd_degreeOf_zero); if also d | f_{G-v}, then evaluating f_{G-v} at all X_{u,?}=0 gives
+    f_{G-u-v} = f_{(G-u)-v} and d | f_{G-u-v}; so d | gcd(f_{G-u}, f_{(G-u)-v}), which
+    is 1 by lem_coprime applied to G-u with vertex v (non-isolated by hdegv). -/
 theorem lem_coprime2a {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
     (hAdj : G.Adj u v)
     (hdegu : ∃ w : Fin n, w ≠ v ∧ G.Adj u w)
     (hdegv : ∃ w : Fin n, w ≠ u ∧ G.Adj v w) :
-    IsCoprime (fPoly (vertDel G u)) (fPoly (vertDel G v)) := by
+    IsRelPrime (fPoly (vertDel G u)) (fPoly (vertDel G v)) := by
   -- Uses lem_coprime applied to G-u with vertex v (which has a neighbour ≠ u by hdegv)
   sorry
 
-/-- **lem:coprime2b** (paper §3): gcd(f_{G-e}, f_{G-u-v}) = 1
+/-- **lem:coprime2b** (paper §3): any common divisor of f_{G-e} and f_{G-u-v} is a unit
     when e = uv is an edge with deg u ≥ 2 and deg v ≥ 2.
-    Proof: same argument as lem:coprime2a on the edge-deleted side. -/
+    Proof: same argument as lem:coprime2a applied to the edge-deleted graph G-e. -/
 theorem lem_coprime2b {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
     (hAdj : G.Adj u v)
     (hdegu : ∃ w : Fin n, w ≠ v ∧ G.Adj u w)
     (hdegv : ∃ w : Fin n, w ≠ u ∧ G.Adj v w) :
-    IsCoprime (fPoly (edgeDel G s(u, v))) (fPoly (bothDel G u v)) := by
+    IsRelPrime (fPoly (edgeDel G s(u, v))) (fPoly (bothDel G u v)) := by
   sorry
 
 /-! ## Irreducibility theorems (thm:irredbridge, thm:irred) -/
@@ -475,12 +479,11 @@ theorem thm_irredbridge {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
   -- Let e = s(u,v), A = fPoly (edgeDel G e), B = fPoly (bothDel G u v)
   -- Step 1: bridge factored form
   have hfact := fPoly_bridge_eq G u v hAdj hBridge
-  -- Step 2: coprimality gcd(A, B) = 1
-  -- Bridge means u and v are in different components of G-e, so both have degree ≥ 1 in G
-  -- (they are endpoints of the bridge itself), and G-e has ≥ 1 remaining edge
-  -- so they have degree ≥ 2 in G.
-  have hcop : IsCoprime (fPoly (edgeDel G s(u, v))) (fPoly (bothDel G u v)) := by
-    sorry -- follows from lem_coprime (bridge structure + lem_coprime2b)
+  -- Step 2: coprimality (IsRelPrime): any common divisor of A = f_{G-e} and B = f_{G-u-v} is a unit.
+  -- Bridge means u and v have degree ≥ 1 in G (endpoints of the bridge), and G has ≥ 2 edges
+  -- so G-e has ≥ 1 edge, so both u,v have other neighbours. Then lem_coprime2b applies.
+  have hcop : IsRelPrime (fPoly (edgeDel G s(u, v))) (fPoly (bothDel G u v)) := by
+    sorry -- follows from lem_coprime2b (bridge implies degree ≥ 2 at u and v)
   -- Step 3: A = fPoly (edgeDel G e) is not a square (G-e has ≥ 1 edge since G has ≥ 2 edges)
   have hnsqA : ¬IsSquare (fPoly (edgeDel G s(u, v))) := by
     apply lem_nosquare
@@ -512,11 +515,54 @@ theorem thm_irredbridge {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
       simp only [Polynomial.coe_evalRingHom, heval] at this
       exact this
     exact absurd hunit'' (by rw [Int.isUnit_iff]; norm_num)
-  -- Step 5: algebraic irreducibility: A - c^2 * B is irreducible given above data
-  -- (the degree argument in MvPolynomial)
-  rw [show fPoly G = fPoly (edgeDel G s(u, v)) -
-      MvPolynomial.X s(u, v) ^ 2 * fPoly (bothDel G u v) from hfact]
-  sorry
+  -- Step 5: algebraic irreducibility of A - c² * B.
+  set A := fPoly (edgeDel G s(u, v)) with hA_def
+  set B := fPoly (bothDel G u v) with hB_def
+  set c := (MvPolynomial.X (s(u, v)) : MvPolynomial (Sym2 (Fin n)) ℤ) with hc_def
+  -- degreeOf c A = 0: A = fPoly(edgeDel G e) is free of X_e (edge e absent from G-e).
+  have hdegA : MvPolynomial.degreeOf s(u, v) A = 0 := by
+    sorry
+  -- degreeOf c B = 0: B = fPoly(bothDel G u v) = fPoly(vertDel(vertDel G u) v) is free of X_e.
+  have hdegB : MvPolynomial.degreeOf s(u, v) B = 0 := by
+    have h := fPoly_vertDel_degreeOf_uvar (vertDel G u) v u
+    rwa [show s(v, u) = s(u, v) from Sym2.eq_swap] at h
+  -- fPoly G ≠ 0: its constant term is 1.
+  have hG_ne : fPoly G ≠ 0 := by
+    intro h; have := fPoly_constantTerm G; simp [h] at this
+  -- degreeOf c (fPoly G) = 2 (sorry: follows from hdegA, hdegB, and cofactor structure).
+  have hdegG : MvPolynomial.degreeOf s(u, v) (fPoly G) = 2 := by
+    sorry
+  -- Irreducibility: ¬IsUnit and any factorisation has a unit factor.
+  rw [show fPoly G = A - c ^ 2 * B from hfact]
+  refine ⟨fun h => hnotunit (hfact.symm ▸ h), fun p q hpq => ?_⟩
+  -- A - c^2*B = p*q implies p*q ≠ 0.
+  have hAB_ne : A - c ^ 2 * B ≠ 0 := hfact.symm ▸ hG_ne
+  have hpq_ne : p * q ≠ 0 := hpq ▸ hAB_ne
+  have hp_ne : p ≠ 0 := left_ne_zero_of_mul hpq_ne
+  have hq_ne : q ≠ 0 := right_ne_zero_of_mul hpq_ne
+  -- degreeOf c p + degreeOf c q = 2.
+  have hdeg_sum : MvPolynomial.degreeOf s(u, v) p + MvPolynomial.degreeOf s(u, v) q = 2 := by
+    have hmul := MvPolynomial.degreeOf_mul_eq (n := s(u, v)) hp_ne hq_ne
+    have hpq_deg : MvPolynomial.degreeOf s(u, v) (p * q) = 2 := by
+      conv_lhs => rw [← hpq, show A - c ^ 2 * B = fPoly G from hfact.symm]
+      exact hdegG
+    linarith
+  -- Case split on (degreeOf c p, degreeOf c q).
+  rcases Nat.lt_or_ge (MvPolynomial.degreeOf s(u, v) p) 1 with hp0 | hp1
+  · -- degreeOf c p = 0: p is c-free, so p | A and p | B → p is a unit.
+    left
+    have hdp : MvPolynomial.degreeOf s(u, v) p = 0 := Nat.lt_one_iff.mp hp0
+    sorry
+  · rcases Nat.lt_or_ge (MvPolynomial.degreeOf s(u, v) q) 1 with hq0 | hq1
+    · -- degreeOf c q = 0: symmetric — q is a unit.
+      right
+      have hdq : MvPolynomial.degreeOf s(u, v) q = 0 := Nat.lt_one_iff.mp hq0
+      sorry
+    · -- degreeOf c p = 1 and degreeOf c q = 1: derive A*B = square, contradicting ¬IsSquare A.
+      exfalso
+      have hdp1 : MvPolynomial.degreeOf s(u, v) p = 1 := by omega
+      have hdq1 : MvPolynomial.degreeOf s(u, v) q = 1 := by omega
+      sorry
 
 /-- **thm:irred** (paper §3): f_G is irreducible for connected G with ≥ 2 edges.
     Two cases: (a) G has a bridge → apply thm:irredbridge.
@@ -540,3 +586,7 @@ end GraphCoprime
 #print axioms GraphCoprime.fPoly_eval_zero_uvar_self
 #print axioms GraphCoprime.dvd_degreeOf_zero
 #print axioms GraphCoprime.fPoly_vertDel_degreeOf_uvar
+-- Note: lem_coprime, lem_coprime2a, lem_coprime2b, fPoly_bridge_eq,
+-- thm_irredbridge (step 5), and thm_irred contain sorry stubs.
+-- lem_coprime* use IsRelPrime (= ∀ d, d∣a → d∣b → IsUnit d, the correct UFD notion).
+-- The Bezout IsCoprime is FALSE for these polynomials in MvPolynomial σ ℤ.
