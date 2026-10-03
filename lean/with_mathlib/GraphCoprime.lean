@@ -331,6 +331,50 @@ lemma fPoly_edgeDel_degreeOf_evar {n : ℕ} (G : SimpleGraph (Fin n)) (e : Sym2 
         · simp
   simpa [MvPolynomial.mem_vars_iff_degreeOf_ne_zero] using hmem
 
+/-- eval₂Hom C X is the identity on MvPolynomial. -/
+private lemma eval₂Hom_C_X_id {n : ℕ} (f : MvPolynomial (Sym2 (Fin n)) ℤ) :
+    MvPolynomial.eval₂Hom MvPolynomial.C MvPolynomial.X f = f := by
+  apply MvPolynomial.induction_on f
+  · intro a; simp
+  · intro p q hp hq; simp [map_add, hp, hq]
+  · intro p i hp; simp [map_mul, hp, MvPolynomial.eval₂Hom_X']
+
+/-- Evaluating X_e → 0 is the identity on any polynomial free of X_e
+    (degreeOf e f = 0). -/
+private lemma eval_zero_of_degreeOf_zero {n : ℕ} (e : Sym2 (Fin n))
+    (f : MvPolynomial (Sym2 (Fin n)) ℤ)
+    (hf : MvPolynomial.degreeOf e f = 0) :
+    (MvPolynomial.eval₂Hom MvPolynomial.C
+        (fun e' => if e' = e then (0 : MvPolynomial (Sym2 (Fin n)) ℤ)
+                   else MvPolynomial.X e')) f = f := by
+  have hfree : e ∉ f.vars := by simp [MvPolynomial.mem_vars_iff_degreeOf_ne_zero, hf]
+  conv_rhs => rw [← eval₂Hom_C_X_id f]
+  apply MvPolynomial.eval₂Hom_congr' rfl _ rfl
+  intro i hi _
+  have hie : i ≠ e := fun heq => hfree (heq ▸ hi)
+  simp [hie]
+
+/-- Evaluating all variables containing u to 0 is the identity on any polynomial
+    that is free of all such variables (degreeOf s(u,w) d = 0 for all w). -/
+private lemma eval_zero_uvars_id {n : ℕ} (u : Fin n)
+    (d : MvPolynomial (Sym2 (Fin n)) ℤ)
+    (hfree : ∀ w : Fin n, MvPolynomial.degreeOf s(u, w) d = 0) :
+    (MvPolynomial.eval₂Hom MvPolynomial.C
+        (fun e => if u ∈ e then (0 : MvPolynomial (Sym2 (Fin n)) ℤ)
+                  else MvPolynomial.X e)) d = d := by
+  conv_rhs => rw [← eval₂Hom_C_X_id d]
+  apply MvPolynomial.eval₂Hom_congr' rfl _ rfl
+  intro e he _
+  split_ifs with hue
+  · exfalso
+    induction e using Sym2.ind with
+    | h a b =>
+      rcases Sym2.mem_iff.mp hue with rfl | rfl
+      · exact (MvPolynomial.mem_vars_iff_degreeOf_ne_zero.mp he) (hfree b)
+      · rw [Sym2.eq_swap] at he
+        exact (MvPolynomial.mem_vars_iff_degreeOf_ne_zero.mp he) (hfree a)
+  · rfl
+
 /-- Deleting edge s(u,w) from the vertex-deleted graph G-u is a no-op: every edge in G-u
     has both endpoints ≠ u, so its Sym2 label cannot equal s(u,w). -/
 lemma edgeDel_vertDel_eq_self {n : ℕ} (G : SimpleGraph (Fin n)) (u w : Fin n) :
@@ -429,6 +473,19 @@ lemma fPoly_vertDel_degreeOf_uvar {n : ℕ} (G : SimpleGraph (Fin n)) (u w : Fin
         · simp
   simpa [MvPolynomial.mem_vars_iff_degreeOf_ne_zero] using hmem
 
+/-- For d | fPoly(G-u), d is free of all variables s(u,w): each variable s(u,w)
+    has degreeOf 0 in fPoly(G-u) (by fPoly_vertDel_degreeOf_uvar), so also in d. -/
+private lemma dvd_vertDel_free_uvar {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n)
+    (d : MvPolynomial (Sym2 (Fin n)) ℤ)
+    (hdvd : d ∣ fPoly (vertDel G u)) :
+    ∀ w : Fin n, MvPolynomial.degreeOf s(u, w) d = 0 := by
+  have hne : fPoly (vertDel G u) ≠ 0 := by
+    intro h; have := fPoly_constantTerm (vertDel G u)
+    rw [h, map_zero] at this; exact one_ne_zero this.symm
+  intro w
+  exact dvd_degreeOf_zero s(u, w) d (fPoly (vertDel G u)) hdvd
+    (fPoly_vertDel_degreeOf_uvar G u w) hne
+
 /-- **lem:coprime** (paper §3): if u is non-isolated in G, then any common divisor of
     f_G and f_{G-u} is a unit (UFD coprimality / IsRelPrime).
     Here G-u = vertDel G u (all edges incident to u removed).
@@ -466,8 +523,42 @@ theorem lem_coprime2a {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
     (hdegu : ∃ w : Fin n, w ≠ v ∧ G.Adj u w)
     (hdegv : ∃ w : Fin n, w ≠ u ∧ G.Adj v w) :
     IsRelPrime (fPoly (vertDel G u)) (fPoly (vertDel G v)) := by
-  -- Uses lem_coprime applied to G-u with vertex v (which has a neighbour ≠ u by hdegv)
-  sorry
+  -- Apply lem_coprime to (G-u, v): v non-isolated in G-u (has neighbor w≠u by hdegv)
+  -- Any d | fPoly(G-u) and d | fPoly(G-v) → d is free of all u-vars → d | fPoly(vertDel(G-u) v)
+  -- → by lem_coprime(G-u, v): IsUnit d.
+  set ψ_u : MvPolynomial (Sym2 (Fin n)) ℤ →+* MvPolynomial (Sym2 (Fin n)) ℤ :=
+    MvPolynomial.eval₂Hom MvPolynomial.C (fun e => if u ∈ e then 0 else MvPolynomial.X e)
+  -- v has a neighbor w₀ ≠ u in G, so v is non-isolated in G-u
+  obtain ⟨w₀, hw₀ne, hw₀adj⟩ := hdegv
+  have hv_noniso_Gu : ∃ w : Fin n, (vertDel G u).Adj v w :=
+    ⟨w₀, (vertDel_adj G u v w₀).mpr ⟨hw₀adj, hAdj.ne', hw₀ne⟩⟩
+  -- lem_coprime(G-u, v): IsRelPrime (fPoly(G-u)) (fPoly(vertDel(G-u) v))
+  have hcop_Gu : IsRelPrime (fPoly (vertDel G u)) (fPoly (vertDel (vertDel G u) v)) :=
+    lem_coprime (vertDel G u) v hv_noniso_Gu
+  -- vertDel(G-u) v = bothDel G u v
+  -- fPoly(bothDel G u v) = fPoly(vertDel(G-u) v): already holds by definition of bothDel
+  intro d hdGu hdGv
+  -- d | fPoly(G-u) → d is free of all u-vars
+  have hfree : ∀ w : Fin n, MvPolynomial.degreeOf s(u, w) d = 0 :=
+    dvd_vertDel_free_uvar G u d hdGu
+  -- ψ_u d = d
+  have hψd : ψ_u d = d := eval_zero_uvars_id u d hfree
+  -- ψ_u(fPoly(G-v)) = fPoly(vertDel(G-v) u) = fPoly(bothDel G v u) = fPoly(bothDel G u v)
+  --                 = fPoly(vertDel(G-u) v)
+  have hψfGv : ψ_u (fPoly (vertDel G v)) = fPoly (vertDel (vertDel G u) v) := by
+    have h1 : ψ_u (fPoly (vertDel G v)) = fPoly (vertDel (vertDel G v) u) :=
+      fPoly_eval_zero_vertDel (vertDel G v) u
+    rw [h1]
+    congr 1
+    -- vertDel(vertDel G v) u = vertDel(vertDel G u) v = bothDel G u v
+    ext i j
+    simp only [vertDel_adj]
+    tauto
+  -- d = ψ_u d | ψ_u(fPoly(G-v)) = fPoly(vertDel(G-u) v)
+  have hdGu_v : d ∣ fPoly (vertDel (vertDel G u) v) := by
+    rw [← hψfGv, ← hψd]; exact map_dvd ψ_u hdGv
+  -- Apply hcop_Gu
+  exact hcop_Gu hdGu hdGu_v
 
 /-- **lem:coprime2b** (paper §3): any common divisor of f_{G-e} and f_{G-u-v} is a unit
     when e = uv is an edge with deg u ≥ 2 and deg v ≥ 2.
@@ -477,7 +568,60 @@ theorem lem_coprime2b {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
     (hdegu : ∃ w : Fin n, w ≠ v ∧ G.Adj u w)
     (hdegv : ∃ w : Fin n, w ≠ u ∧ G.Adj v w) :
     IsRelPrime (fPoly (edgeDel G s(u, v))) (fPoly (bothDel G u v)) := by
-  sorry
+  -- Strategy: any d | fPoly(G-e) and d | fPoly(G-u-v) satisfies:
+  -- (1) d is free of all u-vars (from d | fPoly(G-u-v) = fPoly(vertDel(G-u) v), G-u-v free of u-vars)
+  -- (2) Evaluating all u-vars → 0 in fPoly(G-e) gives fPoly(vertDel(G-e) u) = fPoly(G-u)
+  -- (3) d | fPoly(G-u) and d | fPoly(vertDel(G-u) v) = fPoly(G-u-v) (given)
+  -- (4) Apply lem_coprime(G-u, v) with v non-isolated in G-u (by hdegv)
+  set ψ_u : MvPolynomial (Sym2 (Fin n)) ℤ →+* MvPolynomial (Sym2 (Fin n)) ℤ :=
+    MvPolynomial.eval₂Hom MvPolynomial.C (fun e => if u ∈ e then 0 else MvPolynomial.X e)
+  -- v has a neighbor w₀ ≠ u in G, so v is non-isolated in G-u
+  obtain ⟨w₀, hw₀ne, hw₀adj⟩ := hdegv
+  have hv_noniso_Gu : ∃ w : Fin n, (vertDel G u).Adj v w :=
+    ⟨w₀, (vertDel_adj G u v w₀).mpr ⟨hw₀adj, hAdj.ne', hw₀ne⟩⟩
+  -- lem_coprime(G-u, v): IsRelPrime (fPoly(G-u)) (fPoly(vertDel(G-u) v))
+  have hcop_Gu : IsRelPrime (fPoly (vertDel G u)) (fPoly (vertDel (vertDel G u) v)) :=
+    lem_coprime (vertDel G u) v hv_noniso_Gu
+  -- fPoly(vertDel(G-e) u) = fPoly(vertDel G u):
+  -- vertDel(edgeDel G s(u,v)) u has adj: G.Adj i j ∧ s(i,j) ≠ s(u,v) ∧ i ≠ u ∧ j ≠ u
+  --   = G.Adj i j ∧ i ≠ u ∧ j ≠ u   (since i ≠ u ∧ j ≠ u → s(i,j) ≠ s(u,v))
+  --   = (vertDel G u).Adj i j
+  have hvertDel_eq : vertDel (edgeDel G s(u, v)) u = vertDel G u := by
+    ext i j
+    simp only [vertDel_adj, edgeDel_adj]
+    constructor
+    · rintro ⟨⟨hadj, _⟩, hiu, hju⟩; exact ⟨hadj, hiu, hju⟩
+    · intro ⟨hadj, hiu, hju⟩
+      exact ⟨⟨hadj, fun heq => by
+        rw [Sym2.eq_iff] at heq
+        rcases heq with ⟨rfl, _⟩ | ⟨_, rfl⟩ <;> [exact hiu rfl; exact hju rfl]⟩, hiu, hju⟩
+  -- ψ_u(fPoly(G-e)) = fPoly(vertDel(G-e) u) = fPoly(G-u)
+  have hψfGe : ψ_u (fPoly (edgeDel G s(u, v))) = fPoly (vertDel G u) := by
+    have := fPoly_eval_zero_vertDel (edgeDel G s(u, v)) u
+    rw [hvertDel_eq] at this; exact this
+  intro d hdGe hdBoth
+  -- bothDel G u v = vertDel(G-u) v, so hdBoth : d | fPoly(vertDel(G-u) v)
+  -- d is free of all u-vars: fPoly(bothDel G u v) = fPoly(vertDel(vertDel G u) v)
+  -- which is free of all u-vars (fPoly_vertDel_degreeOf_uvar on (vertDel G v) with vertex u)
+  have hfree : ∀ w : Fin n, MvPolynomial.degreeOf s(u, w) d = 0 := by
+    have hne : fPoly (bothDel G u v) ≠ 0 := by
+      intro h; have := fPoly_constantTerm (bothDel G u v)
+      rw [h, map_zero] at this; exact one_ne_zero this.symm
+    intro w
+    -- bothDel G u v = vertDel(vertDel G v) u (by bothDel_comm and def)
+    have hbothDel_eq : bothDel G u v = vertDel (vertDel G v) u := by
+      ext i j; simp only [bothDel, vertDel_adj]; tauto
+    have hdeg : MvPolynomial.degreeOf s(u, w) (fPoly (bothDel G u v)) = 0 := by
+      rw [hbothDel_eq]
+      exact fPoly_vertDel_degreeOf_uvar (vertDel G v) u w
+    exact dvd_degreeOf_zero s(u, w) d (fPoly (bothDel G u v)) hdBoth hdeg hne
+  -- ψ_u d = d
+  have hψd : ψ_u d = d := eval_zero_uvars_id u d hfree
+  -- d = ψ_u d | ψ_u(fPoly(G-e)) = fPoly(G-u)
+  have hdGu : d ∣ fPoly (vertDel G u) := by
+    rw [← hψfGe, ← hψd]; exact map_dvd ψ_u hdGe
+  -- Apply hcop_Gu: d | fPoly(G-u) and d | fPoly(vertDel(G-u) v) = fPoly(bothDel G u v)
+  exact hcop_Gu hdGu (show d ∣ fPoly (vertDel (vertDel G u) v) from hdBoth)
 
 /-! ## Irreducibility theorems (thm:irredbridge, thm:irred) -/
 
