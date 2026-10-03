@@ -298,6 +298,39 @@ theorem fPoly_eval_zero_eq_edgeDel {n : ℕ} (G : SimpleGraph (Fin n)) (e : Sym2
 
 /-! ### Helper lemmas for the degree/variable-freedom argument -/
 
+/-- fPoly(G-e) has degreeOf e = 0: every monomial in det(I - adjMatrix(G-e))
+    only involves variables X_{s(i,j)} with s(i,j) ≠ e, hence never X_e.
+    (Analog of fPoly_vertDel_degreeOf_uvar for edge deletion.) -/
+lemma fPoly_edgeDel_degreeOf_evar {n : ℕ} (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n)) :
+    MvPolynomial.degreeOf e (fPoly (edgeDel G e)) = 0 := by
+  have hmem : e ∉ (fPoly (edgeDel G e)).vars := by
+    simp only [fPoly, Matrix.det_apply']
+    apply Finset.notMem_mono (MvPolynomial.vars_sum_subset _ _)
+    simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, not_exists]
+    intro σ
+    apply Finset.notMem_mono (MvPolynomial.vars_mul _ _)
+    simp only [Finset.mem_union, not_or]
+    refine ⟨?_, ?_⟩
+    · have hcast : (Equiv.Perm.sign σ : MvPolynomial (Sym2 (Fin n)) ℤ) =
+          MvPolynomial.C (Equiv.Perm.sign σ : ℤˣ).val := by
+        rw [← MvPolynomial.algebraMap_eq]; norm_cast
+      rw [hcast, MvPolynomial.vars_C]
+      exact Finset.notMem_empty _
+    · apply Finset.notMem_mono (MvPolynomial.vars_prod _)
+      simp only [Finset.mem_biUnion, Finset.mem_univ, true_and, not_exists]
+      intro i
+      simp only [Matrix.sub_apply, Matrix.one_apply, adjMatrix, Matrix.of_apply, edgeDel_adj]
+      apply Finset.notMem_mono (MvPolynomial.vars_sub_subset _)
+      simp only [Finset.mem_union, not_or]
+      refine ⟨?_, ?_⟩
+      · split_ifs <;> simp [MvPolynomial.vars_one]
+      · split_ifs with hadj
+        · -- hadj : G.Adj (σ i) i ∧ s(σ i, i) ≠ e; entry is X s(σi, i)
+          simp only [MvPolynomial.vars_X, Finset.mem_singleton]
+          exact fun h => hadj.2 h.symm
+        · simp
+  simpa [MvPolynomial.mem_vars_iff_degreeOf_ne_zero] using hmem
+
 /-- Deleting edge s(u,w) from the vertex-deleted graph G-u is a no-op: every edge in G-u
     has both endpoints ≠ u, so its Sym2 label cannot equal s(u,w). -/
 lemma edgeDel_vertDel_eq_self {n : ℕ} (G : SimpleGraph (Fin n)) (u w : Fin n) :
@@ -521,7 +554,7 @@ theorem thm_irredbridge {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
   set c := (MvPolynomial.X (s(u, v)) : MvPolynomial (Sym2 (Fin n)) ℤ) with hc_def
   -- degreeOf c A = 0: A = fPoly(edgeDel G e) is free of X_e (edge e absent from G-e).
   have hdegA : MvPolynomial.degreeOf s(u, v) A = 0 := by
-    sorry
+    rw [hA_def]; exact fPoly_edgeDel_degreeOf_evar G s(u, v)
   -- degreeOf c B = 0: B = fPoly(bothDel G u v) = fPoly(vertDel(vertDel G u) v) is free of X_e.
   have hdegB : MvPolynomial.degreeOf s(u, v) B = 0 := by
     have h := fPoly_vertDel_degreeOf_uvar (vertDel G u) v u
@@ -529,9 +562,62 @@ theorem thm_irredbridge {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
   -- fPoly G ≠ 0: its constant term is 1.
   have hG_ne : fPoly G ≠ 0 := by
     intro h; have := fPoly_constantTerm G; simp [h] at this
-  -- degreeOf c (fPoly G) = 2 (sorry: follows from hdegA, hdegB, and cofactor structure).
+  -- degreeOf c (fPoly G) = 2: upper bound ≤ 2 from hfact; lower bound ≥ 2 from B ≠ 0 monomial.
   have hdegG : MvPolynomial.degreeOf s(u, v) (fPoly G) = 2 := by
-    sorry
+    have hc_ne : (c : MvPolynomial (Sym2 (Fin n)) ℤ) ≠ 0 := by simp [hc_def]
+    have hB_ne : B ≠ 0 := by
+      intro h
+      rw [hB_def] at h
+      have := fPoly_constantTerm (bothDel G u v)
+      rw [h, map_zero] at this
+      exact one_ne_zero this.symm
+    have hc2_ne : c ^ 2 ≠ 0 := pow_ne_zero _ hc_ne
+    have hdc2B : MvPolynomial.degreeOf s(u, v) (c ^ 2 * B) = 2 := by
+      rw [MvPolynomial.degreeOf_mul_eq hc2_ne hB_ne, hdegB, add_zero,
+          MvPolynomial.degreeOf_pow_eq _ _ _ hc_ne, hc_def, MvPolynomial.degreeOf_X]
+      simp
+    apply le_antisymm
+    · -- Upper bound ≤ 2
+      rw [hfact]
+      calc MvPolynomial.degreeOf s(u, v) (A - c ^ 2 * B)
+          ≤ max (MvPolynomial.degreeOf s(u, v) A)
+              (MvPolynomial.degreeOf s(u, v) (c ^ 2 * B)) :=
+            MvPolynomial.degreeOf_sub_le _ _ _
+        _ = max 0 2 := by rw [hdegA, hdc2B]
+        _ = 2 := by norm_num
+    · -- Lower bound ≥ 2: take any monomial m₀ ∈ B, show A - c²*B has a monomial at c-degree 2.
+      rw [hfact]
+      obtain ⟨m₀, hm₀⟩ := MvPolynomial.ne_zero_iff.mp hB_ne
+      -- m₁ = m₀ + Finsupp.single s(u,v) 2 has c-degree ≥ 2 and appears in (A - c²*B).support
+      set m₁ := m₀ + Finsupp.single s(u, v) 2
+      have hc2_mono : c ^ 2 = MvPolynomial.monomial (Finsupp.single s(u, v) 2) (1 : ℤ) := by
+        rw [hc_def, MvPolynomial.X_pow_eq_monomial]
+      -- coeff m₁ (c²*B) = coeff m₀ B ≠ 0
+      have hcoeff_c2B : MvPolynomial.coeff m₁ (c ^ 2 * B) = MvPolynomial.coeff m₀ B := by
+        rw [hc2_mono]
+        have hm₁_eq : m₁ = Finsupp.single s(u, v) 2 + m₀ := by
+          simp [m₁, add_comm]
+        rw [hm₁_eq, MvPolynomial.coeff_monomial_mul, one_mul]
+      -- coeff m₁ A = 0 (m₁(s(u,v)) ≥ 2, but every monomial of A has c-degree 0)
+      have hm1_suv : m₁ s(u, v) = m₀ s(u, v) + 2 := by
+        simp [m₁, Finsupp.add_apply, Finsupp.single_apply]
+      have hcoeff_A : MvPolynomial.coeff m₁ A = 0 := by
+        have h : m₁ ∉ A.support := by
+          intro hm₁A
+          have hlt := (MvPolynomial.degreeOf_lt_iff (by norm_num : 0 < 1)).mp
+            (show MvPolynomial.degreeOf s(u, v) A < 1 by omega) m₁ hm₁A
+          rw [hm1_suv] at hlt
+          omega
+        simp only [MvPolynomial.mem_support_iff, ne_eq, not_not] at h
+        exact h
+      -- coeff m₁ (A - c²*B) ≠ 0
+      have hcoeff_ne : MvPolynomial.coeff m₁ (A - c ^ 2 * B) ≠ 0 := by
+        simp only [MvPolynomial.coeff_sub, hcoeff_A, zero_sub, ne_eq, neg_eq_zero]
+        rwa [hcoeff_c2B]
+      -- degreeOf s(u,v) (A - c²*B) ≥ m₁(s(u,v)) ≥ 2
+      apply le_trans _ (MvPolynomial.monomial_le_degreeOf s(u, v)
+        (MvPolynomial.mem_support_iff.mpr hcoeff_ne))
+      rw [hm1_suv]; omega
   -- Irreducibility: ¬IsUnit and any factorisation has a unit factor.
   rw [show fPoly G = A - c ^ 2 * B from hfact]
   refine ⟨fun h => hnotunit (hfact.symm ▸ h), fun p q hpq => ?_⟩
@@ -586,7 +672,9 @@ end GraphCoprime
 #print axioms GraphCoprime.fPoly_eval_zero_uvar_self
 #print axioms GraphCoprime.dvd_degreeOf_zero
 #print axioms GraphCoprime.fPoly_vertDel_degreeOf_uvar
+#print axioms GraphCoprime.fPoly_edgeDel_degreeOf_evar
 -- Note: lem_coprime, lem_coprime2a, lem_coprime2b, fPoly_bridge_eq,
--- thm_irredbridge (step 5), and thm_irred contain sorry stubs.
+-- thm_irredbridge (hcop + 3 inner case-splits), and thm_irred contain sorry stubs.
+-- hdegA and hdegG inside thm_irredbridge are now proved sorry-free.
 -- lem_coprime* use IsRelPrime (= ∀ d, d∣a → d∣b → IsUnit d, the correct UFD notion).
 -- The Bezout IsCoprime is FALSE for these polynomials in MvPolynomial σ ℤ.
