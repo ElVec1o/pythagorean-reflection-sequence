@@ -75,142 +75,122 @@ theorem fPoly_constantTerm {n : ℕ} (G : SimpleGraph (Fin n)) :
     _ = (1 : Matrix (Fin n) (Fin n) ℤ).det := by rw [hmap]
     _ = 1 := Matrix.det_one
 
-/-- **lem:nosquare**: if G has at least one edge, fPoly G is not a square.
-    Proof strategy: specialize X_{s(i₀,j₀)}→T, all others→0, giving φ(fPoly G)=1-T².
-    For the det computation, use the Weinstein–Aronszajn identity (det_one_sub_mul_comm)
-    to reduce to a 2×2 determinant. -/
-theorem lem_nosquare {n : ℕ} (G : SimpleGraph (Fin n))
-    (hH : ∃ i j : Fin n, G.Adj i j) :
-    ¬ IsSquare (fPoly G) := by
-  obtain ⟨i₀, j₀, hadj⟩ := hH
+/-- Specialising X_{s(i₀,j₀)} → X, all other edge variables → 0, gives 1 - X².
+    Used in both lem_nosquare and hnotunit proofs. -/
+theorem fPoly_specialise_one_edge {n : ℕ} (G : SimpleGraph (Fin n)) (i₀ j₀ : Fin n)
+    (hadj : G.Adj i₀ j₀) :
+    (MvPolynomial.eval₂Hom Polynomial.C
+        (fun e : Sym2 (Fin n) => if e = s(i₀, j₀) then Polynomial.X else 0)) (fPoly G) =
+      1 - Polynomial.X ^ 2 := by
   have hij : i₀ ≠ j₀ := hadj.ne
   let e₀ : Sym2 (Fin n) := s(i₀, j₀)
   let φ : MvPolynomial (Sym2 (Fin n)) ℤ →+* Polynomial ℤ :=
     MvPolynomial.eval₂Hom Polynomial.C (fun e => if e = e₀ then Polynomial.X else 0)
-  have hphi : φ (fPoly G) = 1 - Polynomial.X ^ 2 := by
-    have hdet : φ (fPoly G) = ((1 - adjMatrix G).map φ).det := by
-      simp [fPoly, RingHom.map_det]
-    rw [hdet]
-    -- A : n×2 matrix with columns e_{i₀}, e_{j₀}
-    -- B : 2×n matrix with rows X·e_{j₀}^T, X·e_{i₀}^T
-    -- so A*B = X·(E_{i₀j₀} + E_{j₀i₀}), the off-diagonal part
-    let A : Matrix (Fin n) (Fin 2) (Polynomial ℤ) :=
-      Matrix.of fun i k => if k = 0 then (if i = i₀ then 1 else 0)
-                           else (if i = j₀ then 1 else 0)
-    let B : Matrix (Fin 2) (Fin n) (Polynomial ℤ) :=
-      Matrix.of fun k j => if k = 0 then (if j = j₀ then Polynomial.X else 0)
-                           else (if j = i₀ then Polynomial.X else 0)
-    -- Step 1: (1 - adjMatrix G).map φ = 1 - A * B  (entry-by-entry)
-    have hAB : (1 - adjMatrix G).map φ = 1 - A * B := by
-      ext i j
-      -- LHS: expand matrix operations
-      simp only [Matrix.sub_apply, Matrix.one_apply, Matrix.map_apply,
-                 adjMatrix, Matrix.of_apply, A, B, Matrix.mul_apply,
-                 Fin.sum_univ_two, Matrix.of_apply]
-      -- Key: eval₂Hom_X' works when φ is explicitly spelled out
-      have hφX : φ (MvPolynomial.X s(i, j)) = if s(i, j) = e₀ then Polynomial.X else 0 :=
-        MvPolynomial.eval₂Hom_X' Polynomial.C (fun e => if e = e₀ then Polynomial.X else 0) s(i, j)
-      -- Distribute φ over the matrix entry
-      rw [map_sub,
-          show φ (if i = j then (1 : MvPolynomial (Sym2 (Fin n)) ℤ) else 0) =
-              if i = j then (1 : Polynomial ℤ) else 0 from by split_ifs <;> simp [map_one, map_zero],
-          show φ (if G.Adj i j then MvPolynomial.X s(i, j) else 0) =
-              if G.Adj i j then (if s(i, j) = e₀ then Polynomial.X else 0) else 0 from by
-            rw [show φ (if G.Adj i j then MvPolynomial.X s(i, j) else 0) =
-                    if G.Adj i j then φ (MvPolynomial.X s(i, j)) else φ 0 from
-                  apply_ite φ _ _ _, hφX, map_zero]]
-      -- e₀ = s(i₀,j₀) as an explicit equation for simp
-      have he₀ : e₀ = s(i₀, j₀) := rfl
-      -- Now case split on s(i,j) = e₀
-      by_cases hse : s(i, j) = e₀
-      · -- Use rw instead of subst to avoid issues with outer variables
-        rw [if_pos hse]
-        have hse' : s(i, j) = s(i₀, j₀) := by rw [← he₀]; exact hse
-        rw [Sym2.eq_iff] at hse'
-        rcases hse' with ⟨h1, h2⟩ | ⟨h1, h2⟩
-        · -- i = i₀, j = j₀
-          rw [h1, h2]; simp [hadj, hij, hij.symm]
-        · -- i = j₀, j = i₀
-          rw [h1, h2]; simp [hadj.symm, hij, hij.symm]
-      · rw [if_neg hse]
-        rw [he₀, Sym2.eq_iff] at hse
-        simp only [not_or, not_and] at hse
-        obtain ⟨hne1, hne2⟩ := hse
-        -- hne1 : i=i₀ → j≠j₀, hne2 : i=j₀ → j≠i₀
-        by_cases hi0 : i = i₀
-        · simp [hi0, hne1 hi0, hij, hij.symm]
-        · by_cases hi1 : i = j₀
-          · simp [hi0, hi1, hne2 hi1, hij, hij.symm]
-          · simp [hi0, hi1]
-    -- Step 2: apply Weinstein–Aronszajn
-    rw [hAB, Matrix.det_one_sub_mul_comm]
-    -- Step 3: compute the 2×2 determinant of 1 - B * A
-    -- Unfold B and A for the matrix entry proofs
-    have hB : B = Matrix.of (fun (k : Fin 2) (j : Fin n) =>
-        if k = 0 then (if j = j₀ then Polynomial.X else 0)
-        else (if j = i₀ then Polynomial.X else 0)) := rfl
-    have hA : A = Matrix.of (fun (i : Fin n) (k : Fin 2) =>
-        if k = 0 then (if i = i₀ then (1 : Polynomial ℤ) else 0)
-        else (if i = j₀ then 1 else 0)) := rfl
-    -- Entry lemmas: unfold B and A at each (row, col) index
-    -- B 0 k = if k=j₀ then X else 0
-    have hB0k : ∀ k, B 0 k = if k = j₀ then Polynomial.X else 0 := fun k => by
-      simp [hB, Matrix.of_apply]
-    -- B 1 k = if k=i₀ then X else 0
-    have hB1k : ∀ k, B 1 k = if k = i₀ then Polynomial.X else 0 := fun k => by
-      simp [hB, Matrix.of_apply]
-    -- A k 0 = if k=i₀ then 1 else 0
-    have hAk0 : ∀ k, A k 0 = if k = i₀ then (1:Polynomial ℤ) else 0 := fun k => by
-      simp [hA, Matrix.of_apply]
-    -- A k 1 = if k=j₀ then 1 else 0
-    have hAk1 : ∀ k, A k 1 = if k = j₀ then (1:Polynomial ℤ) else 0 := fun k => by
-      simp [hA, Matrix.of_apply]
-    -- (B*A) 0 0 = 0  (j₀ ≠ i₀)
-    have hsum00 : (B * A) 0 0 = 0 := by
-      rw [Matrix.mul_apply]
-      apply Finset.sum_eq_zero; intro k _
-      rw [hB0k, hAk0]
-      split_ifs with h1 h2
-      · exact absurd (h1.symm.trans h2) hij.symm
-      · ring
-      · ring
-      · ring
-    -- (B*A) 0 1 = X
-    have hsum01 : (B * A) 0 1 = Polynomial.X := by
-      rw [Matrix.mul_apply]
-      rw [Finset.sum_eq_single j₀
-          (by intro k _ hk; rw [hB0k, hAk1, if_neg hk, zero_mul])
-          (by simp)]
-      rw [hB0k, hAk1, if_pos rfl, if_pos rfl, mul_one]
-    -- (B*A) 1 0 = X
-    have hsum10 : (B * A) 1 0 = Polynomial.X := by
-      rw [Matrix.mul_apply]
-      rw [Finset.sum_eq_single i₀
-          (by intro k _ hk; rw [hB1k, hAk0, if_neg hk, zero_mul])
-          (by simp)]
-      rw [hB1k, hAk0, if_pos rfl, if_pos rfl, mul_one]
-    -- (B*A) 1 1 = 0  (i₀ ≠ j₀)
-    have hsum11 : (B * A) 1 1 = 0 := by
-      rw [Matrix.mul_apply]
-      apply Finset.sum_eq_zero; intro k _
-      rw [hB1k, hAk1]
-      split_ifs with h1 h2
-      · exact absurd (h1.symm.trans h2) hij
-      · ring
-      · ring
-      · ring
-    -- Assemble the 2×2 determinant
-    rw [Matrix.det_fin_two]
-    simp only [Matrix.sub_apply, Matrix.one_apply, hsum00, hsum01, hsum10, hsum11,
-               eq_self_iff_true, if_true,
-               show ((0:Fin 2) = 1) = False from by decide,
-               show ((1:Fin 2) = 0) = False from by decide, if_false]
-    ring
-  -- If fPoly G is a square, so is φ(fPoly G) = 1 - X², contradiction
-  intro ⟨s, hs⟩
+  change φ (fPoly G) = _
+  have hdet : φ (fPoly G) = ((1 - adjMatrix G).map φ).det := by
+    simp [fPoly, RingHom.map_det]
+  rw [hdet]
+  let A : Matrix (Fin n) (Fin 2) (Polynomial ℤ) :=
+    Matrix.of fun i k => if k = 0 then (if i = i₀ then 1 else 0)
+                         else (if i = j₀ then 1 else 0)
+  let B : Matrix (Fin 2) (Fin n) (Polynomial ℤ) :=
+    Matrix.of fun k j => if k = 0 then (if j = j₀ then Polynomial.X else 0)
+                         else (if j = i₀ then Polynomial.X else 0)
+  have hAB : (1 - adjMatrix G).map φ = 1 - A * B := by
+    ext i j
+    simp only [Matrix.sub_apply, Matrix.one_apply, Matrix.map_apply,
+               adjMatrix, Matrix.of_apply, A, B, Matrix.mul_apply,
+               Fin.sum_univ_two, Matrix.of_apply]
+    have hφX : φ (MvPolynomial.X s(i, j)) = if s(i, j) = e₀ then Polynomial.X else 0 :=
+      MvPolynomial.eval₂Hom_X' Polynomial.C (fun e => if e = e₀ then Polynomial.X else 0) s(i, j)
+    rw [map_sub,
+        show φ (if i = j then (1 : MvPolynomial (Sym2 (Fin n)) ℤ) else 0) =
+            if i = j then (1 : Polynomial ℤ) else 0 from by split_ifs <;> simp [map_one, map_zero],
+        show φ (if G.Adj i j then MvPolynomial.X s(i, j) else 0) =
+            if G.Adj i j then (if s(i, j) = e₀ then Polynomial.X else 0) else 0 from by
+          rw [show φ (if G.Adj i j then MvPolynomial.X s(i, j) else 0) =
+                  if G.Adj i j then φ (MvPolynomial.X s(i, j)) else φ 0 from
+                apply_ite φ _ _ _, hφX, map_zero]]
+    have he₀ : e₀ = s(i₀, j₀) := rfl
+    by_cases hse : s(i, j) = e₀
+    · rw [if_pos hse]
+      have hse' : s(i, j) = s(i₀, j₀) := by rw [← he₀]; exact hse
+      rw [Sym2.eq_iff] at hse'
+      rcases hse' with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · rw [h1, h2]; simp [hadj, hij, hij.symm]
+      · rw [h1, h2]; simp [hadj.symm, hij, hij.symm]
+    · rw [if_neg hse]
+      rw [he₀, Sym2.eq_iff] at hse
+      simp only [not_or, not_and] at hse
+      obtain ⟨hne1, hne2⟩ := hse
+      by_cases hi0 : i = i₀
+      · simp [hi0, hne1 hi0, hij, hij.symm]
+      · by_cases hi1 : i = j₀
+        · simp [hi0, hi1, hne2 hi1, hij, hij.symm]
+        · simp [hi0, hi1]
+  rw [hAB, Matrix.det_one_sub_mul_comm]
+  have hB : B = Matrix.of (fun (k : Fin 2) (j : Fin n) =>
+      if k = 0 then (if j = j₀ then Polynomial.X else 0)
+      else (if j = i₀ then Polynomial.X else 0)) := rfl
+  have hA : A = Matrix.of (fun (i : Fin n) (k : Fin 2) =>
+      if k = 0 then (if i = i₀ then (1 : Polynomial ℤ) else 0)
+      else (if i = j₀ then 1 else 0)) := rfl
+  have hB0k : ∀ k, B 0 k = if k = j₀ then Polynomial.X else 0 := fun k => by
+    simp [hB, Matrix.of_apply]
+  have hB1k : ∀ k, B 1 k = if k = i₀ then Polynomial.X else 0 := fun k => by
+    simp [hB, Matrix.of_apply]
+  have hAk0 : ∀ k, A k 0 = if k = i₀ then (1:Polynomial ℤ) else 0 := fun k => by
+    simp [hA, Matrix.of_apply]
+  have hAk1 : ∀ k, A k 1 = if k = j₀ then (1:Polynomial ℤ) else 0 := fun k => by
+    simp [hA, Matrix.of_apply]
+  have hsum00 : (B * A) 0 0 = 0 := by
+    rw [Matrix.mul_apply]
+    apply Finset.sum_eq_zero; intro k _
+    rw [hB0k, hAk0]
+    split_ifs with h1 h2
+    · exact absurd (h1.symm.trans h2) hij.symm
+    · ring
+    · ring
+    · ring
+  have hsum01 : (B * A) 0 1 = Polynomial.X := by
+    rw [Matrix.mul_apply]
+    rw [Finset.sum_eq_single j₀
+        (by intro k _ hk; rw [hB0k, hAk1, if_neg hk, zero_mul])
+        (by simp)]
+    rw [hB0k, hAk1, if_pos rfl, if_pos rfl, mul_one]
+  have hsum10 : (B * A) 1 0 = Polynomial.X := by
+    rw [Matrix.mul_apply]
+    rw [Finset.sum_eq_single i₀
+        (by intro k _ hk; rw [hB1k, hAk0, if_neg hk, zero_mul])
+        (by simp)]
+    rw [hB1k, hAk0, if_pos rfl, if_pos rfl, mul_one]
+  have hsum11 : (B * A) 1 1 = 0 := by
+    rw [Matrix.mul_apply]
+    apply Finset.sum_eq_zero; intro k _
+    rw [hB1k, hAk1]
+    split_ifs with h1 h2
+    · exact absurd (h1.symm.trans h2) hij
+    · ring
+    · ring
+    · ring
+  rw [Matrix.det_fin_two]
+  simp only [Matrix.sub_apply, Matrix.one_apply, hsum00, hsum01, hsum10, hsum11,
+             eq_self_iff_true, if_true,
+             show ((0:Fin 2) = 1) = False from by decide,
+             show ((1:Fin 2) = 0) = False from by decide, if_false]
+  ring
+
+/-- **lem:nosquare**: if G has at least one edge, fPoly G is not a square. -/
+theorem lem_nosquare {n : ℕ} (G : SimpleGraph (Fin n))
+    (hH : ∃ i j : Fin n, G.Adj i j) :
+    ¬ IsSquare (fPoly G) := by
+  obtain ⟨i₀, j₀, hadj⟩ := hH
+  intro ⟨q, hq⟩
   apply one_sub_sq_not_square
-  rw [← hphi]
-  exact ⟨φ s, by rw [← map_mul, ← hs]⟩
+  rw [← fPoly_specialise_one_edge G i₀ j₀ hadj]
+  exact ⟨(MvPolynomial.eval₂Hom Polynomial.C
+      (fun e : Sym2 (Fin n) => if e = s(i₀, j₀) then Polynomial.X else 0)) q,
+    by rw [← map_mul, ← hq]⟩
 
 /-! ## Graph deletion operations -/
 
@@ -238,6 +218,48 @@ def edgeDel {n : ℕ} (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n)) : SimpleGraph
 
 @[simp] theorem edgeDel_adj {n : ℕ} (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n)) (i j : Fin n) :
     (edgeDel G e).Adj i j ↔ G.Adj i j ∧ s(i, j) ≠ e := Iff.rfl
+
+/-- Deleting u then v is the same graph as deleting v then u. -/
+theorem bothDel_comm {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n) :
+    bothDel G u v = bothDel G v u := by
+  ext i j
+  simp only [bothDel, vertDel_adj]
+  tauto
+
+/-- Evaluating all edge variables at u to 0 maps fPoly G to fPoly (vertDel G u).
+    The ring hom sends X_{s(a,b)} to 0 when u ∈ {a,b}, else to X_{s(a,b)}. -/
+theorem fPoly_eval_zero_vertDel {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n) :
+    let ψ : MvPolynomial (Sym2 (Fin n)) ℤ →+* MvPolynomial (Sym2 (Fin n)) ℤ :=
+      MvPolynomial.eval₂Hom MvPolynomial.C (fun e => if u ∈ e then 0 else MvPolynomial.X e)
+    ψ (fPoly G) = fPoly (vertDel G u) := by
+  simp only []
+  set ψ : MvPolynomial (Sym2 (Fin n)) ℤ →+* MvPolynomial (Sym2 (Fin n)) ℤ :=
+    MvPolynomial.eval₂Hom MvPolynomial.C (fun e => if u ∈ e then 0 else MvPolynomial.X e) with hψ
+  have hψX : ∀ e : Sym2 (Fin n), ψ (MvPolynomial.X e) =
+      if u ∈ e then 0 else MvPolynomial.X e := fun e => by
+    simp [hψ, MvPolynomial.eval₂Hom_X']
+  have hmap : (1 - adjMatrix G).map ψ = 1 - adjMatrix (vertDel G u) := by
+    ext i j
+    simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.one_apply, adjMatrix, Matrix.of_apply,
+               vertDel_adj, map_sub, map_one, map_zero, apply_ite ψ, hψX]
+    -- goal: (if i=j then 1 else 0) - (if G.Adj i j then (if u∈s(i,j) then 0 else X s(i,j)) else 0)
+    --     = (if i=j then 1 else 0) - (if G.Adj i j ∧ i≠u ∧ j≠u then X s(i,j) else 0)
+    by_cases h1 : G.Adj i j
+    · simp only [h1, if_true, true_and]
+      by_cases h2 : u ∈ s(i, j)
+      · have hnotin : ¬(i ≠ u ∧ j ≠ u) := by
+          rcases Sym2.mem_iff.mp h2 with rfl | rfl
+          · exact fun h => h.1 rfl
+          · exact fun h => h.2 rfl
+        simp only [if_pos h2, if_neg hnotin]
+      · have hiu : i ≠ u := fun h => h2 (h ▸ Sym2.mem_iff.mpr (Or.inl rfl))
+        have hju : j ≠ u := fun h => h2 (h ▸ Sym2.mem_iff.mpr (Or.inr rfl))
+        simp only [if_neg h2, if_pos (And.intro hiu hju)]
+    · simp only [h1, if_false, false_and, if_false]
+  calc ψ (fPoly G)
+      = ((1 - adjMatrix G).map ψ).det := by simp [fPoly, RingHom.map_det]
+    _ = (1 - adjMatrix (vertDel G u)).det := by rw [hmap]
+    _ = fPoly (vertDel G u) := by simp [fPoly]
 
 /-! ## Coprimality lemmas (lem:coprime, lem:coprime2) -/
 
@@ -362,20 +384,34 @@ theorem thm_irredbridge {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
   -- Step 3: A = fPoly (edgeDel G e) is not a square (G-e has ≥ 1 edge since G has ≥ 2 edges)
   have hnsqA : ¬IsSquare (fPoly (edgeDel G s(u, v))) := by
     apply lem_nosquare
-    -- G has ≥ 2 edges and e = s(u,v) is one of them, so G-e has ≥ 1 edge
-    sorry
-  -- Step 4: fPoly G ≠ unit (constant term = 1, not ±1 as polynomial)
+    -- G has ≥ 2 edges; pick two distinct edges; one must differ from s(u,v)
+    obtain ⟨e₁, he₁, e₂, he₂, hne⟩ := Finset.one_lt_card.mp (by omega : 1 < G.edgeFinset.card)
+    rcases ne_or_eq e₁ s(u, v) with h | rfl
+    · obtain ⟨a, b, rfl⟩ : ∃ a b : Fin n, e₁ = s(a, b) :=
+        Sym2.ind (fun a b => ⟨a, b, rfl⟩) e₁
+      refine ⟨a, b, (edgeDel_adj G s(u, v) a b).mpr ⟨?_, h⟩⟩
+      simp only [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at he₁; exact he₁
+    · obtain ⟨a, b, rfl⟩ : ∃ a b : Fin n, e₂ = s(a, b) :=
+        Sym2.ind (fun a b => ⟨a, b, rfl⟩) e₂
+      refine ⟨a, b, (edgeDel_adj G s(u, v) a b).mpr ⟨?_, hne.symm⟩⟩
+      simp only [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at he₂; exact he₂
+  -- Step 4: fPoly G ≠ unit: specialize X_{s(u,v)}→X, others→0 giving 1-X²,
+  -- which evaluates at X=2 to -3, a non-unit of ℤ.
   have hnotunit : ¬IsUnit (fPoly G) := by
-    intro ⟨u_unit, hu⟩
-    -- Units of MvPolynomial (Sym2 (Fin n)) ℤ are ±1
-    have hconst := fPoly_constantTerm G
-    have : MvPolynomial.constantCoeff (fPoly G) = 1 := hconst
-    -- A unit u_unit in MvPolynomial ℤ must be a constant ±1
-    -- Its constant coeff times its inverse's constant coeff = 1 in ℤ
-    -- Since constantCoeff is a ring hom, constantCoeff(unit) is a unit of ℤ
-    -- Units of ℤ are ±1; constant term is 1 ≠ 0 is consistent with being ±1
-    -- But the polynomial fPoly G has degree ≥ 2 (it has edge terms), so it's not ±1
-    sorry
+    intro hunit
+    have hphi := fPoly_specialise_one_edge G u v hAdj
+    let φ : MvPolynomial (Sym2 (Fin n)) ℤ →+* Polynomial ℤ :=
+      MvPolynomial.eval₂Hom Polynomial.C
+        (fun e : Sym2 (Fin n) => if e = s(u, v) then Polynomial.X else 0)
+    have hunit' : IsUnit (1 - Polynomial.X ^ 2 : Polynomial ℤ) := by
+      have := hunit.map φ; rwa [hphi] at this
+    have heval : Polynomial.eval (2 : ℤ) (1 - Polynomial.X ^ 2 : Polynomial ℤ) = -3 := by
+      norm_num
+    have hunit'' : IsUnit ((-3 : ℤ)) := by
+      have := hunit'.map (Polynomial.evalRingHom (2 : ℤ))
+      simp only [Polynomial.coe_evalRingHom, heval] at this
+      exact this
+    exact absurd hunit'' (by rw [Int.isUnit_iff]; norm_num)
   -- Step 5: algebraic irreducibility: A - c^2 * B is irreducible given above data
   -- (the degree argument in MvPolynomial)
   rw [show fPoly G = fPoly (edgeDel G s(u, v)) -
