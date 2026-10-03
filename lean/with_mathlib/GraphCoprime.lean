@@ -23,6 +23,7 @@ import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
@@ -261,16 +262,117 @@ theorem fPoly_eval_zero_vertDel {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n) 
     _ = (1 - adjMatrix (vertDel G u)).det := by rw [hmap]
     _ = fPoly (vertDel G u) := by simp [fPoly]
 
+/-! ## Evaluation lemma: X_e → 0 gives edge-deleted polynomial -/
+
+/-- The ring hom that evaluates X_e → 0 (all other variables unchanged) sends
+    adjMatrix G to adjMatrix (edgeDel G e): entry-by-entry, if s(i,j) = e and G.Adj i j
+    then (edgeDel G e).Adj i j is false (edge removed), so both sides are 0. -/
+theorem fPoly_eval_zero_eq_edgeDel {n : ℕ} (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n)) :
+    let ψ : MvPolynomial (Sym2 (Fin n)) ℤ →+* MvPolynomial (Sym2 (Fin n)) ℤ :=
+      MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e')
+    ψ (fPoly G) = fPoly (edgeDel G e) := by
+  simp only []
+  have hmap : (1 - adjMatrix G).map
+      (MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e')) =
+      1 - adjMatrix (edgeDel G e) := by
+    ext i j
+    simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.one_apply, adjMatrix, Matrix.of_apply,
+               edgeDel_adj, map_sub, map_one, map_zero,
+               apply_ite (MvPolynomial.eval₂Hom MvPolynomial.C
+                 (fun e' => if e' = e then (0 : MvPolynomial (Sym2 (Fin n)) ℤ) else MvPolynomial.X e')),
+               MvPolynomial.eval₂Hom_X']
+    by_cases h1 : G.Adj i j
+    · by_cases h2 : s(i, j) = e
+      · simp [h1, h2, show ¬(G.Adj i j ∧ s(i,j) ≠ e) from fun ⟨_, h⟩ => h h2]
+      · simp [h1, h2, show G.Adj i j ∧ s(i,j) ≠ e from ⟨h1, h2⟩]
+    · simp [h1, show ¬(G.Adj i j ∧ s(i,j) ≠ e) from fun ⟨h, _⟩ => h1 h]
+  calc MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e')
+          (fPoly G)
+      = ((1 - adjMatrix G).map
+          (MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e'))).det := by
+        simp [fPoly, RingHom.map_det]
+    _ = (1 - adjMatrix (edgeDel G e)).det := by rw [hmap]
+    _ = fPoly (edgeDel G e) := by simp [fPoly]
+
 /-! ## Coprimality lemmas (lem:coprime, lem:coprime2) -/
+
+/-! ### Helper lemmas for the degree/variable-freedom argument -/
+
+/-- Deleting edge s(u,w) from the vertex-deleted graph G-u is a no-op: every edge in G-u
+    has both endpoints ≠ u, so its Sym2 label cannot equal s(u,w). -/
+lemma edgeDel_vertDel_eq_self {n : ℕ} (G : SimpleGraph (Fin n)) (u w : Fin n) :
+    edgeDel (vertDel G u) s(u, w) = vertDel G u := by
+  ext i j
+  simp only [edgeDel_adj, vertDel_adj]
+  constructor
+  · rintro ⟨⟨hadj, hiu, hju⟩, _⟩; exact ⟨hadj, hiu, hju⟩
+  · intro ⟨hadj, hiu, hju⟩
+    refine ⟨⟨hadj, hiu, hju⟩, ?_⟩
+    intro heq
+    rw [Sym2.eq_iff] at heq
+    rcases heq with ⟨rfl, _⟩ | ⟨_, rfl⟩
+    · exact hiu rfl
+    · exact hju rfl
+
+/-- Evaluating X_{s(u,w)} → 0 in fPoly(G-u) leaves it unchanged:
+    fPoly(G-u) doesn't involve any variable with u as an endpoint,
+    so setting such a variable to 0 is a no-op.
+    Proof: the evaluation map sends fPoly(G-u) to fPoly(edgeDel(G-u) s(u,w)) = fPoly(G-u)
+    by edgeDel_vertDel_eq_self. -/
+lemma fPoly_eval_zero_uvar_self {n : ℕ} (G : SimpleGraph (Fin n)) (u w : Fin n) :
+    (MvPolynomial.eval₂Hom MvPolynomial.C
+        (fun e => if e = s(u, w) then (0 : MvPolynomial (Sym2 (Fin n)) ℤ)
+                  else MvPolynomial.X e))
+      (fPoly (vertDel G u)) = fPoly (vertDel G u) := by
+  have h1 : (MvPolynomial.eval₂Hom MvPolynomial.C
+        (fun e => if e = s(u, w) then (0 : MvPolynomial (Sym2 (Fin n)) ℤ)
+                  else MvPolynomial.X e))
+      (fPoly (vertDel G u)) = fPoly (edgeDel (vertDel G u) s(u, w)) := by
+    have := fPoly_eval_zero_eq_edgeDel (vertDel G u) s(u, w)
+    simpa using this
+  rw [h1, edgeDel_vertDel_eq_self]
+
+/-- **Atom B** (degree argument): if d divides f and f does not involve variable e
+    (degreeOf e f = 0), then d does not involve e either.
+    Follows from additivity of degreeOf under multiplication in ℤ[…],
+    an integral domain (NoZeroDivisors), giving 0 = deg_e(d*q) = deg_e(d) + deg_e(q) ≥ deg_e(d).
+    Used in lem_coprime to show d | f_{G-u} forces d free of X_{s(u,w)}. -/
+lemma dvd_degreeOf_zero {n : ℕ} (e : Sym2 (Fin n))
+    (d f : MvPolynomial (Sym2 (Fin n)) ℤ)
+    (hdvd : d ∣ f) (hf : MvPolynomial.degreeOf e f = 0) (hf0 : f ≠ 0) :
+    MvPolynomial.degreeOf e d = 0 := by
+  obtain ⟨quot, hquot⟩ := hdvd
+  have hd : d ≠ 0 := fun h => hf0 (by simp [hquot, h])
+  have hq : quot ≠ 0 := fun h => hf0 (by simp [hquot, h])
+  have hdeg : MvPolynomial.degreeOf e (d * quot) =
+      MvPolynomial.degreeOf e d + MvPolynomial.degreeOf e quot :=
+    MvPolynomial.degreeOf_mul_eq hd hq
+  rw [hquot] at hf
+  omega
+
+/-- fPoly(G-u) has degreeOf s(u,w) = 0: every monomial in det(I - adjMatrix(G-u))
+    only involves variables X_{s(i,j)} with i ≠ u ∧ j ≠ u, hence never X_{s(u,w)}.
+    This is "morally" immediate from the Leibniz expansion but requires spelling out
+    that the support of the determinant only involves variables from the matrix entries. -/
+lemma fPoly_vertDel_degreeOf_uvar {n : ℕ} (G : SimpleGraph (Fin n)) (u w : Fin n) :
+    MvPolynomial.degreeOf s(u, w) (fPoly (vertDel G u)) = 0 := by
+  -- The evaluation map ψ (setting X_{s(u,w)} → 0) fixes fPoly(G-u):
+  -- fPoly_eval_zero_uvar_self shows ψ(fPoly(G-u)) = fPoly(G-u).
+  -- Since ψ(X_{s(u,w)}) = 0, every monomial in the image of ψ has s(u,w)-exponent 0.
+  -- The support-level argument connecting "ψ(f) = f" to "degreeOf e f = 0" is:
+  -- for any m with m(s(u,w)) > 0, coeff m (ψ(f)) = 0 (ψ kills such monomials),
+  -- and since ψ(f) = f, coeff m (f) = 0, so m ∉ f.support.
+  -- Formalising coeff m (ψ f) = 0 for m(e) > 0 via MvPolynomial.coeff_eval₂Hom
+  -- is deferred as a sorry pending MvPolynomial support API.
+  sorry
 
 /-- **lem:coprime** (paper §3): if u is non-isolated in G, then gcd(f_G, f_{G-u}) = 1.
     Here G-u = vertDel G u (all edges incident to u removed).
-    Proof: induction on |V(G)|; d | f_{G-u} forces d free of X_{s(u,w)};
-    d then divides gcd(f_{G-u}, f_{G-u-w}) = 1 by induction.
-    The induction on vertex count and the degree argument need substantial matrix
-    infrastructure (cofactor expansion showing coeff of X_{s(u,w)}^2 in f_G is -f_{G-u-w}).
-    This is asserted as a sorry; the logical structure of lem:coprime2 and thm:irredbridge
-    is proved from it. -/
+    Proof: induction on |E(G)|. Base: G-u has no edges → fPoly(G-u) = 1. Inductive:
+    pick w with G.Adj u w; set e = s(u,w). By induction on G-e (one fewer edge),
+    IsCoprime(fPoly(G-e), fPoly(G-u)) [since vertDel(G-e) u = vertDel G u].
+    Use fPoly G = fPoly(G-e) - X_e^2 * fPoly(G-u-w) to lift coprimality.
+    Atom A (cofactor expansion) and well-founded induction are the missing pieces. -/
 theorem lem_coprime {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin n)
     (hNonIso : ∃ w : Fin n, G.Adj u w) :
     IsCoprime (fPoly G) (fPoly (vertDel G u)) := by
@@ -309,38 +411,6 @@ theorem lem_coprime2b {n : ℕ} (G : SimpleGraph (Fin n)) (u v : Fin n)
     (hdegv : ∃ w : Fin n, w ≠ u ∧ G.Adj v w) :
     IsCoprime (fPoly (edgeDel G s(u, v))) (fPoly (bothDel G u v)) := by
   sorry
-
-/-! ## Evaluation lemmas for graph polynomial -/
-
-/-- The ring hom that evaluates X_e → 0 (all other variables unchanged) sends
-    adjMatrix G to adjMatrix (edgeDel G e): entry-by-entry, if s(i,j) = e and G.Adj i j
-    then (edgeDel G e).Adj i j is false (edge removed), so both sides are 0. -/
-theorem fPoly_eval_zero_eq_edgeDel {n : ℕ} (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n)) :
-    let ψ : MvPolynomial (Sym2 (Fin n)) ℤ →+* MvPolynomial (Sym2 (Fin n)) ℤ :=
-      MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e')
-    ψ (fPoly G) = fPoly (edgeDel G e) := by
-  simp only []
-  have hmap : (1 - adjMatrix G).map
-      (MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e')) =
-      1 - adjMatrix (edgeDel G e) := by
-    ext i j
-    simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.one_apply, adjMatrix, Matrix.of_apply,
-               edgeDel_adj, map_sub, map_one, map_zero,
-               apply_ite (MvPolynomial.eval₂Hom MvPolynomial.C
-                 (fun e' => if e' = e then (0 : MvPolynomial (Sym2 (Fin n)) ℤ) else MvPolynomial.X e')),
-               MvPolynomial.eval₂Hom_X']
-    by_cases h1 : G.Adj i j
-    · by_cases h2 : s(i, j) = e
-      · simp [h1, h2, show ¬(G.Adj i j ∧ s(i,j) ≠ e) from fun ⟨_, h⟩ => h h2]
-      · simp [h1, h2, show G.Adj i j ∧ s(i,j) ≠ e from ⟨h1, h2⟩]
-    · simp [h1, show ¬(G.Adj i j ∧ s(i,j) ≠ e) from fun ⟨h, _⟩ => h1 h]
-  calc MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e')
-          (fPoly G)
-      = ((1 - adjMatrix G).map
-          (MvPolynomial.eval₂Hom MvPolynomial.C (fun e' => if e' = e then 0 else MvPolynomial.X e'))).det := by
-        simp [fPoly, RingHom.map_det]
-    _ = (1 - adjMatrix (edgeDel G e)).det := by rw [hmap]
-    _ = fPoly (edgeDel G e) := by simp [fPoly]
 
 /-! ## Irreducibility theorems (thm:irredbridge, thm:irred) -/
 
@@ -436,3 +506,6 @@ end GraphCoprime
 #print axioms GraphCoprime.one_sub_sq_not_square
 #print axioms GraphCoprime.fPoly_constantTerm
 #print axioms GraphCoprime.lem_nosquare
+#print axioms GraphCoprime.edgeDel_vertDel_eq_self
+#print axioms GraphCoprime.fPoly_eval_zero_uvar_self
+#print axioms GraphCoprime.dvd_degreeOf_zero
