@@ -324,7 +324,7 @@ Transcendence of the number `beta_2` is open.
 
 ## Formalisation in Lean 4
 
-Two projects, no `sorry` in either.
+Two projects, no `sorry` in either. (Exception: the superseded `GraphCoprime.lean` in the second project, see "Status of the formalisation".)
 
 | | Toolchain | Targets | Contents |
 |---|---|---|---|
@@ -458,6 +458,24 @@ v10.3.0 content (`BlockAdditivity`, `BlockAdditivityGeneral`,
 `DihedralGeodesic`, `DmLength`, `PhiLipschitz`, `CorrectedSpan`) uses neither
 `native_decide` nor `ofReduceBool`. Claims below are machine-checked unless
 marked otherwise.
+
+**Graph-polynomial coprimality files.** Eleven files in `lean/with_mathlib/` formalise the corrected coprimality statements of `merged_novel_paper.tex`. They form the library `GraphCoprimeNarrow`, which is in `defaultTargets` and builds with `lake build GraphCoprimeNarrow` (observed: 1611 jobs, exit 0, no `sorry`, every `#print axioms` line lists only `propext`, `Classical.choice`, `Quot.sound`). The files import only individual Mathlib modules, not `Mathlib.Tactic`, so that the build stays within about 2.8 GB. The older `GraphCoprime.lean` keeps four `sorry` declarations superseded by these files; it remains a library but is no longer a default target.
+
+| Paper label | Statement (corrected) | Lean name | File |
+|---|---|---|---|
+| `lem:setcoprime` | If every edge of `H` lies in a component meeting `S`, and `d` divides `f_H` and every `f_{H-s}`, `s` in `S`, then `d` is a unit. | `GraphCoprime.lemS` | `GraphCoprimeS3.lean` (uses `GraphCoprimeCore`, `GraphCoprimeS1`, `GraphCoprimePendant`, `GraphCoprimeS2`) |
+| `lem:coprime` | `gcd(f_H, f_{H-u}) = 1` when `u` is non-isolated and every edge of `H` lies in the component of `u`. | `lem_coprime'` | `GraphCoprimeS4.lean` |
+| `lem:coprime2` | For connected `G` and an edge `uv` with both degrees at least 2: `gcd(f_{G-u}, f_{G-v}) = 1` and `gcd(f_{G-e}, f_{G-u-v}) = 1`. | `lem_coprime2a'`, `lem_coprime2b'` | `GraphCoprimeS4.lean` |
+| `thm:irred` | `f_G` is irreducible for connected `G` with at least 2 edges. | `thm_irred'` | `GraphCoprimeI5.lean` (via `GraphCoprimeI1` to `I4`) |
+
+The earlier statements of `lem:coprime` and `lem:coprime2` lacked the connectivity
+or component hypothesis and were not correct as stated. The old
+`lean/with_mathlib/GraphCoprime.lean` still carries those statements and four
+declarations closed by `sorry`; they are superseded by the files above. That file
+is not rebuilt, because it imports `Mathlib.Tactic` and does not elaborate within
+the 3200 MB memory budget used here. Until the new files are registered and built
+by `lake build`, the "0 `sorry`" and "all in `defaultTargets`" statements in this
+section do not cover the graph-polynomial lemmas.
 
 **New in v10.5.0.** Six files in `lean/with_mathlib/`, all in `defaultTargets`
 (130 targets from 129 source files). None uses `sorry` or `native_decide`; the recorded axiom output

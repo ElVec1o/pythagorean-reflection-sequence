@@ -7,7 +7,7 @@ Two Lean 4 projects sit here.
 | `lean/` (this one) | `leanprover/lean4:v4.13.0` | 6 | no |
 | `lean/with_mathlib/` | `leanprover/lean4:v4.30.0` | 130 | yes |
 
-Neither contains a `sorry`. Every target is registered both as a `[[lean_lib]]`
+Neither contains a `sorry`. Exception: `with_mathlib/GraphCoprime.lean` keeps four `sorry` declarations that are superseded by `GraphCoprimeCore`, `GraphCoprimeS1` to `S4`, `GraphCoprimePendant` and `GraphCoprimeI1` to `I5` (the library `GraphCoprimeNarrow` is a default target and builds clean; `GraphCoprime` is no longer a default target). The old file cannot be rebuilt in a 3200 MB budget because it imports `Mathlib.Tactic`. Every target is registered both as a `[[lean_lib]]`
 and in `defaultTargets`, so a clean `lake build` builds and checks all of them
 and all are covered by the axiom audit.
 

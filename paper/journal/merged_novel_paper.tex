@@ -1045,19 +1045,48 @@ $\alpha^2=-f_{H-u-v}$. Setting every variable to zero yields $\alpha(0)^2=-1$, i
 $\mathbb{R}$.
 \end{proof}
 
-\begin{lemma}[coprimality]\label{lem:coprime}
-If $u$ is a non-isolated vertex of $K$, then $\gcd(f_K,f_{K-u})=1$.
+\begin{lemma}[coprimality, set form]\label{lem:setcoprime}
+Let $H$ be a graph on a fixed vertex set and $S$ a set of vertices such that every edge of $H$ lies
+in a connected component of $H$ that meets $S$. If $d$ divides $f_H$ and divides $f_{H-s}$ for
+every $s\in S$, then $d$ is a unit.
 \end{lemma}
 
 \begin{proof}
-Induction on $|V(K)|$, the case of a single vertex being trivial since $f=1$. Let
-$d=\gcd(f_K,f_{K-u})$. As $d$ divides $f_{K-u}$, it lies in the polynomial ring on the edges of
-$K-u$ and so is free of the variables $c_{uw}$. Viewing $f_K$ as a polynomial in those variables
-over that ring, $d$ divides each coefficient. The coefficient free of them is $f_{K-u}$, and the
-coefficient of $c_{uw}^2$ is $-f_{K-u-w}$. Hence $d$ divides $\gcd(f_{K-u},f_{(K-u)-w})$ for any
-neighbour $w$ of $u$, which is $1$ by induction if $w$ is non-isolated in $K-u$, and is $1$ anyway
-if $f_{K-u}=1$.
+Induction on $|E(H)|$; here $H-s$ deletes the edges at $s$ and keeps the vertex set, and for a
+vertex set $T$ we write $H-T$ likewise. If $H$ has no edge then $f_H=1$ and $d$ is a unit. If every
+vertex of $S$ is isolated in $H$, the hypothesis on components forces $H$ to have no edge. So
+assume some $s\in S$ has a neighbour.
+
+Since $d$ divides $f_{H-s}$, it lies in the polynomial ring on the edges of $H-s$ and is free of
+the variables at $s$, for every $s\in S$. Let $R$ be the polynomial ring on the edges of $H-S$ and
+view $f_H$ as a polynomial in the remaining variables, those on edges meeting $S$, over $R$. As
+$d\in R$ divides $f_H$, it divides every coefficient. The constant coefficient is $f_{H-S}$, so
+$d\mid f_{H-S}$. Now let $s\in S$ and $y\notin S$ be adjacent. The ring homomorphism sending $c_{sy}$
+to $1$ and every other variable at $S$ to $0$ fixes $d$ and sends $f_H$ to the determinant for
+$H-S$ with the pendant edge $sy$ of weight $1$, namely $f_{H-S}-f_{H-S-y}$. Hence
+$d\mid f_{H-S-y}$.
+
+Put $S'=N(S)\setminus S$, a set of vertices of $H-S$. We have shown $d\mid f_{H-S}$ and
+$d\mid f_{(H-S)-y}$ for $y\in S'$. Every edge of $H-S$ lies in a component of $H-S$ meeting $S'$:
+a walk in $H$ from the edge to $S$, cut at its first vertex in $S$, stays in $H-S$ and ends at a
+vertex of $S'$. Since some vertex of $S$ has a neighbour, $|E(H-S)|<|E(H)|$, and the induction
+hypothesis applied to $(H-S,S')$ shows that $d$ is a unit.
 \end{proof}
+
+\begin{lemma}[coprimality]\label{lem:coprime}
+Let $H$ be a graph and $u$ a non-isolated vertex such that every edge of $H$ lies in the component
+of $u$; in particular, $H$ may be any connected graph with an edge and $u$ any vertex. Then
+$\gcd(f_H,f_{H-u})=1$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:setcoprime} with $S=\{u\}$.
+\end{proof}
+
+\begin{remark}
+Connectivity cannot be dropped: if $H$ is two disjoint edges $a=uw$ and $b=xy$, then
+$f_H=(1-c_a^2)(1-c_b^2)$ and $f_{H-u}=1-c_b^2$ have the common divisor $1-c_b^2$.
+\end{remark}
 
 \begin{theorem}[irreducibility for graphs with a bridge]\label{thm:irredbridge}
 Let $H$ be a graph with at least two edges having a bridge $e=uv$. Then $f_H$ is irreducible
@@ -1077,8 +1106,11 @@ because $H$ has at least two, so $A=f_{H-e}$ is not a square by Lemma~\ref{lem:n
 It remains to see $\gcd(A,B)=1$. As $e$ is a bridge, $H-e$ is the disjoint union of the component
 $H_u$ of $u$ and the component $H_v$ of $v$, so $A=f_{H_u}f_{H_v}$ and
 $B=f_{H_u-u}f_{H_v-v}$, the two pairs involving disjoint sets of variables. An irreducible common
-divisor would divide one of $f_{H_u},f_{H_v}$, say $f_{H_u}$, hence involve only variables of
-$H_u$, hence divide $f_{H_u-u}$; that contradicts Lemma~\ref{lem:coprime}.
+divisor would divide one of $f_{H_u},f_{H_v}$, say $f_{H_u}$; then $H_u$ has an edge, since
+otherwise $f_{H_u}=1$. It involves only variables of $H_u$, so it divides $f_{H_u-u}$, which is
+the only factor of $B$ in those variables. Now $H_u$ is connected with an edge, so
+$\gcd(f_{H_u},f_{H_u-u})=1$ by Lemma~\ref{lem:coprime} (if $u$ is isolated in $H_u$ then $H_u$ has
+no edge, excluded above); this is a contradiction.
 \end{proof}
 
 When $e$ lies on a cycle, $f_H$ acquires a term linear in $c_e$ and the criterion becomes a
@@ -1106,19 +1138,26 @@ $\gamma^2+4ab=4D_0^2+4f_{H-u}f_{H-v}-4D_0^2=4f_{H-u}f_{H-v}$.
 \end{proof}
 
 \begin{lemma}[coprimality across an edge]\label{lem:coprime2}
-Let $e=uv$ be an edge with $\deg u\ge2$ and $\deg v\ge2$. Then
-$\gcd(f_{H-u},f_{H-v})=1$ and $\gcd(f_{H-e},f_{H-u-v})=1$.
+Let $G$ be a connected graph and $e=uv$ an edge with $\deg u\ge2$ and $\deg v\ge2$. Then
+$\gcd(f_{G-u},f_{G-v})=1$ and $\gcd(f_{G-e},f_{G-u-v})=1$.
 \end{lemma}
 
 \begin{proof}
-Let $d$ divide $f_{H-u}$ and $f_{H-v}$. Dividing the first puts $d$ in the edge ring of $H-u$, so
-$d$ is free of the variables at $u$; dividing the second makes it free of those at $v$. Expanding
-$f_{H-v}$ in the variables at $u$, the divisor $d$ divides every coefficient, and the one free of
-them is $f_{H-u-v}$. So $d$ divides $\gcd(f_{H-u},f_{(H-u)-v})$, which is $1$ by
-Lemma~\ref{lem:coprime} since $\deg v\ge2$ leaves $v$ non-isolated in $H-u$. The second statement
-is the same argument: a common divisor of $f_{H-e}$ and $f_{H-u-v}$ is free of the variables at
-$u$ and $v$, hence divides the coefficient of $f_{H-e}$ free of the variables at $u$, namely
-$f_{H-u}$, and then divides $\gcd(f_{H-u},f_{(H-u)-v})=1$.
+Let $d$ divide $f_{G-u}$ and $f_{G-v}$. Then $d$ is free of the variables at $u$ and of those at
+$v$. Put $H=G-u-v$. Viewing $f_{G-u}$ as a polynomial in the variables at $v$, the divisor $d$
+divides every coefficient; the all-zero specialisation of those variables gives $d\mid f_H$. For
+$x\in N(v)\setminus\{u\}$, the homomorphism sending $c_{vx}$ to $1$ and the other variables at
+$v$ to $0$ fixes $d$ and sends $f_{G-u}$ to $f_H-f_{H-x}$, so $d\mid f_{H-x}$. Symmetrically,
+using $f_{G-v}$, $d\mid f_{H-x}$ for $x\in N(u)\setminus\{v\}$. Let
+$S=(N(u)\cup N(v))\setminus\{u,v\}$. Every edge of $H$ lies in a component of $H$ meeting $S$: as
+$G$ is connected, a walk in $G$ from the edge to $\{u,v\}$, cut at its first vertex in $\{u,v\}$,
+lies in $H$ except for that last vertex and ends in a neighbour of $u$ or $v$ outside $\{u,v\}$.
+Lemma~\ref{lem:setcoprime} applied to $(H,S)$ shows that $d$ is a unit.
+
+For the second statement let $d$ divide $f_{G-e}$ and $f_{G-u-v}$. Then $d$ is free of the
+variables at $u$ and at $v$. Setting the variables at $u$ to $0$ in $f_{G-e}$ gives $f_{G-u}$, and
+setting those at $v$ to $0$ gives $f_{G-v}$, so $d$ divides both, and the first statement shows
+that $d$ is a unit.
 \end{proof}
 
 \begin{theorem}[irreducibility]\label{thm:irred}

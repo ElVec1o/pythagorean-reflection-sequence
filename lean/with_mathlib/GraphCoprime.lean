@@ -486,6 +486,111 @@ private lemma dvd_vertDel_free_uvar {n : ℕ} (G : SimpleGraph (Fin n)) (u : Fin
   exact dvd_degreeOf_zero s(u, w) d (fPoly (vertDel G u)) hdvd
     (fPoly_vertDel_degreeOf_uvar G u w) hne
 
+-- IsRelPrime is preserved by rename for injective variable maps.
+-- Key: any common divisor D of rename σ P and rename σ Q has vars ⊆ range σ,
+-- hence D = rename σ E, and injectivity gives E | P and E | Q, so E (and D) is a unit.
+private lemma isRelPrime_rename {m n : Type*} [DecidableEq n]
+    (σ : m → n) (hσ : Function.Injective σ)
+    {P Q : MvPolynomial m ℤ} (h : IsRelPrime P Q) :
+    IsRelPrime (MvPolynomial.rename σ P) (MvPolynomial.rename σ Q) := by
+  -- Helper: i ∉ range σ → degreeOf i (rename σ F) = 0
+  have renameVarZero : ∀ (F : MvPolynomial m ℤ) (i : n), i ∉ Set.range σ →
+      MvPolynomial.degreeOf i (MvPolynomial.rename σ F) = 0 := by
+    intro F i hi
+    by_contra hne
+    have hmem : i ∈ (MvPolynomial.rename σ F).vars :=
+      MvPolynomial.mem_vars_iff_degreeOf_ne_zero.mpr hne
+    obtain ⟨j, _, hjσ⟩ := MvPolynomial.mem_vars_rename σ F hmem
+    exact hi ⟨j, hjσ⟩
+  -- Helper: if D | rename σ P and rename σ P ≠ 0, then D.vars ⊆ range σ
+  have getVarsSubset : ∀ (D : MvPolynomial n ℤ) (F : MvPolynomial m ℤ),
+      D ∣ MvPolynomial.rename σ F → MvPolynomial.rename σ F ≠ 0 →
+      (D.vars : Set n) ⊆ Set.range σ := by
+    intro D F hDF hF0 i hi
+    rw [Finset.mem_coe] at hi
+    by_contra hni
+    have hDi := MvPolynomial.mem_vars_iff_degreeOf_ne_zero.mp hi
+    obtain ⟨G, hG⟩ := hDF
+    have hD0 : D ≠ 0 := left_ne_zero_of_mul (hG ▸ hF0)
+    have hG0 : G ≠ 0 := right_ne_zero_of_mul (hG ▸ hF0)
+    have hmul := MvPolynomial.degreeOf_mul_eq hD0 hG0 (n := i)
+    rw [← hG, renameVarZero F i hni] at hmul
+    omega
+  -- Helper: rename σ E | rename σ F → E | F (using vars ⊆ range σ for the quotient)
+  have renameDvd : ∀ (E F : MvPolynomial m ℤ),
+      MvPolynomial.rename σ E ∣ MvPolynomial.rename σ F → E ∣ F := by
+    intro E F hEF
+    rcases eq_or_ne (MvPolynomial.rename σ F) 0 with hF0 | hF0
+    · rw [MvPolynomial.rename_eq_zero_iff_of_injective _ hσ] at hF0; exact hF0 ▸ dvd_zero E
+    obtain ⟨G, hG⟩ := hEF
+    have hGdvd : G ∣ MvPolynomial.rename σ F :=
+      ⟨MvPolynomial.rename σ E, hG.trans (mul_comm _ _)⟩
+    have hGsup := getVarsSubset G F hGdvd hF0
+    obtain ⟨E₂, hE₂⟩ := MvPolynomial.exists_rename_eq_of_vars_subset_range G σ hσ hGsup
+    exact ⟨E₂, (MvPolynomial.rename_injective σ hσ (by rw [map_mul, hE₂]; exact hG.symm)).symm⟩
+  intro D hDP hDQ
+  rcases eq_or_ne (MvPolynomial.rename σ P) 0 with hP0 | hP0
+  · rw [MvPolynomial.rename_eq_zero_iff_of_injective _ hσ] at hP0; subst hP0
+    exact isUnit_of_dvd_unit hDQ ((h (dvd_zero _) (dvd_refl _)).map (MvPolynomial.rename σ))
+  have hDsup := getVarsSubset D P hDP hP0
+  obtain ⟨E, hE⟩ := MvPolynomial.exists_rename_eq_of_vars_subset_range D σ hσ hDsup
+  exact hE ▸ (h (renameDvd E P (hE ▸ hDP)) (renameDvd E Q (hE ▸ hDQ))).map (MvPolynomial.rename σ)
+
+/-- fPoly(vertDel G u) = rename(Sym2.map(Fin.succAbove u))(fPoly(G.comap(Fin.succAbove u))).
+    Proof: u is isolated in vertDel G u, so row u of (1-adjMatrix(vertDel G u)) is e_u.
+    det_succ_row at u collapses the sum to the j=u term, which equals the (m×m) minor
+    at (u.succAbove, u.succAbove). That minor is the (rename)-image of (1-adjMatrix(G.comap f)),
+    and AlgHom.map_det gives the result. -/
+private lemma fPoly_vertDel_eq_rename {m : ℕ} (G : SimpleGraph (Fin (m + 1)))
+    (u : Fin (m + 1)) :
+    fPoly (vertDel G u) =
+    MvPolynomial.rename (Sym2.map (Fin.succAbove u))
+      (fPoly (G.comap (Fin.succAbove u))) := by
+  set f := Fin.succAbove u with hfdef
+  -- M = 1 - adjMatrix(vertDel G u)
+  set M : Matrix (Fin (m + 1)) (Fin (m + 1)) (MvPolynomial (Sym2 (Fin (m + 1))) ℤ) :=
+    1 - adjMatrix (vertDel G u) with hMdef
+  -- Row u of M is the unit vector e_u (u is isolated in vertDel G u)
+  have hMrowu : M u = Pi.single u 1 := by
+    funext j
+    simp only [hMdef, Matrix.sub_apply, Matrix.one_apply, adjMatrix, Matrix.of_apply,
+               vertDel_adj, Pi.single_apply]
+    -- Condition G.Adj u j ∧ u ≠ u ∧ j ≠ u is false (u ≠ u is false)
+    simp only [ne_eq, not_true, false_and, and_false, if_false, sub_zero, eq_comm]
+  -- Submatrix identity: M.submatrix f f = (rename(Sym2.map f)).mapMatrix (1 - adjMatrix(G.comap f))
+  have hsubmat : M.submatrix (Fin.succAbove u) (Fin.succAbove u) =
+      (MvPolynomial.rename (Sym2.map f)).mapMatrix
+        ((1 : Matrix (Fin m) (Fin m) (MvPolynomial (Sym2 (Fin m)) ℤ)) -
+         adjMatrix (G.comap f)) := by
+    funext i j
+    -- Unfold f first, then simplify matrix and rename lemmas
+    simp only [hfdef]
+    simp [Matrix.submatrix_apply, AlgHom.mapMatrix_apply, Matrix.map_apply,
+          hMdef, Matrix.sub_apply, Matrix.one_apply, adjMatrix, Matrix.of_apply,
+          vertDel_adj, SimpleGraph.comap_adj, Fin.succAbove_right_inj,
+          apply_ite (MvPolynomial.rename (Sym2.map (Fin.succAbove u))),
+          MvPolynomial.rename_X, Sym2.map_mk, Fin.succAbove_ne]
+  -- Expand det by det_succ_row at row u; sum collapses to j=u
+  unfold fPoly
+  rw [show (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) _) - adjMatrix (vertDel G u) = M from rfl,
+      Matrix.det_succ_row M u,
+      Finset.sum_eq_single_of_mem u (Finset.mem_univ u)]
+  · -- j=u term: (-1)^(2u) * M u u * det(submatrix)
+    have hMuu : M u u = 1 := by
+      have := congr_fun hMrowu u; simp [Pi.single_apply] at this; exact this
+    have hpow : (-1 : MvPolynomial (Sym2 (Fin (m + 1))) ℤ) ^ ((u : ℕ) + (u : ℕ)) = 1 :=
+      Even.neg_one_pow ⟨u, rfl⟩
+    rw [hpow, one_mul, hMuu, one_mul, hsubmat]
+    exact (AlgHom.map_det (MvPolynomial.rename (Sym2.map f))
+             ((1 : Matrix (Fin m) (Fin m) _) - adjMatrix (G.comap f))).symm
+  · -- j ≠ u: term is 0 because M u j = 0
+    intro j _ hju
+    have hMuj : M u j = 0 := by
+      have h1 := congr_fun hMrowu j
+      simp only [Pi.single_apply] at h1
+      simp [h1, hju]
+    simp [hMuj]
+
 /-- **lem:coprime** (paper §3): if u is non-isolated in G, then any common divisor of
     f_G and f_{G-u} is a unit (UFD coprimality / IsRelPrime).
     Here G-u = vertDel G u (all edges incident to u removed).
