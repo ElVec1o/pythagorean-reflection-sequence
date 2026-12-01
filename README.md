@@ -1,6 +1,6 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 11.0.0, 2026-12-01.
+Version 11.0.1, 2026-12-01.
 
 [![DOI](https://zenodo.org/badge/1235839920.svg)](https://doi.org/10.5281/zenodo.20370090)
 [![OEIS A396406](https://img.shields.io/badge/OEIS-A396406-blue)](https://oeis.org/A396406)
