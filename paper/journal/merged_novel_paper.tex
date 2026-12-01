@@ -45,7 +45,7 @@ being three rank-zero elliptic curves, and the corresponding statement over $\R$
 plane the kernel of the triangle representation is nontrivial and the growth series of the
 generic triangle group departs from the envelope at depth $11$. The growth rate of the planar
 right-triangle group is $\beta_2=1/\sqrt{q^\ast}=1.4916177871\ldots$, where $q^\ast$ is the
-smallest positive zero of a Hahn--Exton $q$-cosine; $\beta_2<3/2$ is unconditional. The travel
+smallest positive zero of a Hahn--Exton $q$-cosine. The lower bound uses the travel block; the upper bound, and with it $\beta_2<3/2$, also uses the transfer model of its companion, including a step proved by hand and not formalised. The travel
 resolvent is transcendental over $\Q(x)$ unconditionally.
 
 The material on embeddings is new and is stated first. Section~\ref{sec:embed} proves that an
@@ -131,8 +131,11 @@ The denominator $1-\Sigma_1$ is the identical, cycle-marker-free object in the g
 functions of $U$ and of $V$, so $U$ and $V$ share the travel poles.
 \end{hypothesis}
 
-Hypothesis~\ref{hyp:T} is PROVED (the travel-invariance proposition of paper~2, via
-that paper's no-gap theorem and local-zero corollary); it is listed above only to keep the
+Hypothesis~\ref{hyp:T} is PROVED (the travel-invariance proposition of paper~2, from the
+closed-form cycle count, which vanishes on pure-travel elements by the Lean theorem
+\texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel}, and from paper~2's hand-proved
+assembly theorem (M3$'$), which keeps the marker out of the travel operator; an earlier proof via
+that paper's no-gap theorem and local-zero corollary was incomplete); it is listed above only to keep the
 statements that cite it readable, and nothing is conditional on it. Its earlier HEURISTIC standing
 rested on the localisation of cycles, checked exhaustively on the $3869$ pure-travel elements of
 true length at most $16$, and on the metric identity $\ell_T=\ell_R+2c$, whose upper bound is
@@ -152,8 +155,9 @@ measure for $\beta_2$ is available. What is proved is $\beta_2\ne3/2$, by the sq
 Hahn--Exton function omits the value $0$ at the relevant rational points; that is a restatement,
 not a proof, and it supplies no exponent.
 \item Hypothesis~\ref{hyp:T} \emph{is} now a theorem, and this item is corrected: it is
-the travel-invariance proposition of paper~2, proved there from that paper's no-gap theorem and
-local-zero corollary. It is retained in the hypothesis list above only so that
+the travel-invariance proposition of paper~2, proved there from the closed-form cycle count
+(Lean) and the hand-proved assembly theorem (M3$'$); the earlier proof from the no-gap theorem
+and local-zero corollary was incomplete. It is retained in the hypothesis list above only so that
 statements citing $(T)$ remain readable; nothing is conditional on it.
 \item \textsc{Corrected.} The identification $c_{\mathrm{pred}}=c$ needed for the lower bound of
 the metric identity $\ell_T=\ell_R+2c$ -- open when this item was first written -- is now proved:
@@ -1853,8 +1857,13 @@ The growth rate of the planar right-triangle group is
 $\beta_2=1/\sqrt{q^\ast}=1.4916177871\ldots$, and $\beta_2<3/2$.
 \end{theorem}
 
-The proof squeezes the true count between the pure-travel and relaxed counts, which share the
-exponential rate, and locates $q^\ast$ by a contour argument with exact rational winding number.
+The proof squeezes the true count between the pure-travel and relaxed counts. The pure-travel
+count has $\limsup$ rate at least $1/\sqrt{q^\ast}$, by a chain-sum comparison with the travel
+$k$-sum of paper~2 at $k=1$ and the certified value $\Sigma_1(q^\ast)=1$, and it is a subcount of
+the true count because the word length of a pure-travel element is its closed-form relaxed length
+(Lean); the limit of the $d$-th root of the true count exists by Fekete's lemma. It locates $q^\ast$ by a contour argument with exact rational winding number. The upper bound also uses the transfer model of paper~2 and, since the relaxed series has
+non-negative coefficients, the theorem of Pringsheim together with the positivity segment lemma
+of paper~2, which excludes zeros of the bulk and gate factors on $(0,0.45]$.
 Irrationality of $\beta_2$ is open (Remark~\ref{rem:notclaimed}).
 
 \section{Transcendence: the unconditional part}\label{sec:trans}
@@ -1870,7 +1879,8 @@ $\Sigma_0/(1-\Sigma_1)$ is transcendental over $\Q(x)$, unconditionally.
 Transcendence of $V$ and of $U$ over $\Q(x)$ is PROVED in paper~2 \cite{paper2}, with no
 hypothesis: $(M)$ and $(R\!-\!J)$ are theorems there (Theorems~\ref{hyp:M} and~\ref{hyp:RJ}), the
 latter computer-assisted in the certificate ranges, and $(T)$ is the travel-invariance
-proposition of paper~2, proved there via that paper's no-gap theorem and local-zero corollary.
+proposition of paper~2, proved there from the closed-form cycle count (Lean) and the
+hand-proved assembly theorem (M3$'$).
 The proof is not repeated here.
 
 \section{The \texorpdfstring{$q$}{q}-cosine increment}\label{sec:qcos}
@@ -2378,6 +2388,11 @@ Are the zeros $z_k(q)$ of the Hahn--Exton $q$-cosine transcendental at algebraic
 is $\beta_2$ transcendental? This is the $q$-analogue of Siegel's theorem on the zeros of Bessel
 functions. Even irrationality of $\beta_2$ is open.
 \end{problem}
+
+\noindent\textbf{Use of AI tools.} An AI system (Claude, by Anthropic) was used in obtaining
+the results, in drafting, in computation and in the Lean formalisation; the questions, prompts and
+research directions came from the author, who takes responsibility for the content. Not every
+proof has been checked independently by a human.
 
 \begin{thebibliography}{9}
 \bibitem{orthoscheme}

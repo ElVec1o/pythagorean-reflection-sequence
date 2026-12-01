@@ -131,11 +131,13 @@ theorem bonfioli_completeness_totals :
 
 /-- The Steinberg–Poincaré series `W(t) = (1+t)²/(1-t-t²)` has coefficients
     defined by the Fibonacci recurrence (from the denominator) initialised by
-    `(1+t)²` (from the numerator): coeff(0)=1, coeff(1)=3. -/
+    `(1+t)²` (from the numerator): coeff(0)=1, coeff(1)=3, coeff(2)=5.
+    The numerator has degree 2, so the recurrence starts at degree 3. -/
 def steinbergCoeff : ℕ → ℕ
   | 0 => 1
   | 1 => 3
-  | (n + 2) => steinbergCoeff n + steinbergCoeff (n + 1)
+  | 2 => 5
+  | (n + 3) => steinbergCoeff (n + 1) + steinbergCoeff (n + 2)
 
 private theorem fib_step (n : ℕ) : fib (n + 2) = fib n + fib (n + 1) := rfl
 

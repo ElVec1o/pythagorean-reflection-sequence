@@ -194,9 +194,9 @@ Theorem~\ref{thm:barrier} also identifies what any argument of that shape would 
 establish, namely that $W_n$ admits no embedding whatsoever into $\Isom(\R^n)$, a statement
 strictly stronger than non-injectivity of the particular map $\rho_a$.
 
-Section~\ref{sec:open} states the three problems that remain: faithfulness on the $e=t=0$
-stratum (Conjecture~\ref{conj:master-C}, now refuted in Remark~\ref{rem:masterC-false}, with
-the generic and arithmetic forms of Problem~\ref{prob:alternative}), the embedding question
+Section~\ref{sec:open} states three problems and what is now known about them: faithfulness on
+the $e=t=0$ stratum (Conjecture~\ref{conj:master-C}, refuted in Remark~\ref{rem:masterC-false},
+with the generic and arithmetic forms of Problem~\ref{prob:alternative}), the embedding question
 just described
 (Problem~\ref{prob:embed}), and finite presentation of the generic $n$-orthoscheme group
 (Problem~\ref{prob:fp}). Each is stated with what is known about it. Nothing outside those
@@ -2030,7 +2030,7 @@ A21 & Rem.~\ref{rem:cremona-provenance}: the three ranks recomputed in PARI/GP &
 A22 & Lem.~\ref{lem:diagonal}: an interior pair with $a_i=a_{i+2}$ closes iff the triple is equal & proved$^\star$ & A1, lit.\ (Conway--Jones) & done \\
 A23 & Thm.~\ref{thm:rank2}: rank-two relations exist iff $e+t\ge1$, for $a\in\Q_{>0}^n$ & proved$^\star$ & A19, A20, A22 & done \\
 A24 & Rem.~\ref{rem:rank2-rational}: A23 fails over $\R$ at $(\sqrt3,1,5)$ & proved$^\star$ & A19, A23 & done \\
-A25 & Conj.~\ref{conj:master-C}: $\rho_a$ is injective on Class C tuples, $n\ge3$ & conjecture & A23 & open \\
+A25 & Conj.~\ref{conj:master-C}: $\rho_a$ is injective on Class C tuples, $n\ge3$ & false, Rem.~\ref{rem:masterC-false} & A23 & refuted \\
 A26 & Lem.~\ref{lem:uniform-detQ}: $\det Q_n=-\prod_ia_i^2$ & proved$^\star$ & A1 & done, side \\
 A27 & Rem.~\ref{rem:detQ-nonsequitur}: A26 does not imply faithfulness & proved$^\star$ & A26 & done, side \\
 A28 & Cor.~\ref{cor:K-eq-six}: $K(a)=6$ iff $t(a)\ge1$ & proved$^\star$ & A10, A11, A19, A20, A22 & done \\
@@ -2056,11 +2056,10 @@ that A29 leaves.}
 \end{longtable}
 \normalsize
 
-\section*{Acknowledgments}
-
-Computational assistance from large language model assistants was used at multiple stages of
-this work; all mathematical claims have been verified by the author, who is solely responsible
-for the content of this paper and for any errors.
+\noindent\textbf{Use of AI tools.} An AI system (Claude, by Anthropic) was used in obtaining
+the results, in drafting, in computation and in the Lean formalisation; the questions, prompts and
+research directions came from the author, who takes responsibility for the content. Not every
+proof has been checked independently by a human.
 
 \begin{thebibliography}{99}
 

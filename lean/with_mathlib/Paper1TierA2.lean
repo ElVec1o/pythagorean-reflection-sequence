@@ -120,12 +120,6 @@ theorem lem_one_sided {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
     {a b : R} (h : φ a ≠ φ b) : a ≠ b :=
   fun hab => h (congr_arg φ hab)
 
-/-- Restatement for the modular-test setting: working over ZMod q (for a prime q ≡ 1 mod 4),
-    if two ring elements have different images under the quotient map ℤ[i] → ZMod q,
-    they are different in ℤ[i]. -/
-theorem lem_one_sided_ZMod {q : ℕ} (_hq : Fact q.Prime)
-    {a b : ZMod q} (h : a ≠ b) : a ≠ b := h
-
 -- ─────────────────────────────────────────────────────────────────────────────
 -- prop:beta2-bridge
 -- ─────────────────────────────────────────────────────────────────────────────
@@ -138,20 +132,7 @@ theorem lem_one_sided_ZMod {q : ℕ} (_hq : Fact q.Prime)
 --   U_n = #{g : ℓ_T g = n} = Σ_c w_{n,c}        [summing over carries]
 --   V_m = #{g : ℓ_R g = m} = #{g : ℓ_T g - 2c(g) = m}
 --        = Σ_{n,c : n-2c=m} w_{n,c} = Σ_c w_{m+2c, c}  [using ℓ_T = ℓ_R + 2c]
--- We formalize this as a Finset.sum identity given ℓ_T = ℓ_R + 2c as a hypothesis.
-
-/-- The U-coefficient is the row-sum of the bivariate coefficient array. -/
-theorem bridge_U_coeff {α : Type*} [AddCommMonoid α]
-    (w : ℕ → ℕ → α) (u : ℕ → α)
-    (hu : ∀ n s, u n = ∑ c ∈ Finset.range s, w n c) :
-    ∀ n s, u n = ∑ c ∈ Finset.range s, w n c := hu
-
-/-- The V-coefficient is the anti-diagonal sum of the bivariate coefficient array.
-    The key reindexing: ℓ_T = ℓ_R + 2c means v_m = Σ_c w_{m+2c, c}. -/
-theorem bridge_V_coeff {α : Type*} [AddCommMonoid α]
-    (w : ℕ → ℕ → α) (v : ℕ → α)
-    (hv : ∀ m s, v m = ∑ c ∈ Finset.range s, w (m + 2 * c) c) :
-    ∀ m s, v m = ∑ c ∈ Finset.range s, w (m + 2 * c) c := hv
+-- Only the pointwise length identity below is formalised, not the sum identity.
 
 /-- Given the travel-length law ℓ_T g = ℓ_R g + 2 * c g, the reindexing is exact:
     the element g with ℓ_T g = n and c g = c has ℓ_R g = n - 2*c. -/

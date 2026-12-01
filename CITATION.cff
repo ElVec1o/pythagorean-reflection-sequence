@@ -32,9 +32,8 @@ abstract: >
   dimensions the right-angled
   Coxeter envelope of the orthoscheme has rational growth with rate
   r_n = 1 + 2 cos(2 pi / (n+3)); for n >= 3 every kernel element of word
-  length 6 lies in a rank-two standard parabolic, and the rank-two
-  relations are classified by rank-0 descent on the elliptic curves
-  24a1, 72a2 and y^2 = x^3 - x. These give the collision depth
+  length 6 lies in a rank-two standard parabolic, and for rational leg tuples the rank-two relations are classified by rank-0 descent on the elliptic curves
+  24a1, 72a2 and y^2 = x^3 - x. For rational leg tuples these give the collision depth
   unconditionally on two of the three strata. On the third, the depth is
   infinite exactly when the affine representation is injective. The
   envelope W_n itself embeds in O(n), hence in Isom(R^n), for every
@@ -59,10 +58,15 @@ abstract: >
   are not P-recursive) and |x| = 1 is a natural boundary of both; for the
   travel resolvent both statements are unconditional. The travel pole
   equation is a Fredholm determinant equal to the Hahn-Exton q-cosine, so
-  the travel poles are its zeros. The transcendence proof is computer-assisted in two finite
-  ranges (MPFR interval certificates at the first twelve travel poles
-  and at the six gate poles above tau = 5e-3), and the assembly step of
-  (M) is a hand proof that is not formalised. The growth rate is beta_2 = 1.4916177871..., which excludes
+  the travel poles are its zeros. The transcendence proof uses a gate
+  estimate proved partly with interval-arithmetic certificates; the
+  junction pairing is positive at all but finitely many travel poles, and
+  statements at every travel pole also rest on MPFR interval certificates
+  at the first twelve poles and on high-precision evaluation, without
+  interval arithmetic, at five of them. The assembly step of (M) is a hand
+  proof that is not formalised. Pole accumulation on arcs of the circle
+  and the case Q = -1 are computer-assisted and proved in full only in
+  repository notes. The growth rate beta_2 = 1.4916177871..., which excludes
   3/2.
 keywords:
   - right-triangle reflection group
@@ -81,8 +85,8 @@ keywords:
 license: CC-BY-4.0
 license-url: "https://creativecommons.org/licenses/by/4.0/"
 repository-code: "https://github.com/ElVec1o/pythagorean-reflection-sequence"
-date-released: 2026-09-23
-version: 10.23.0
+date-released: 2026-12-01
+version: 11.0.0
 doi: 10.5281/zenodo.20370090
 identifiers:
   - type: doi

@@ -71,7 +71,7 @@ defaultTargets = ["RoundNorm", "GapRuns", "NonDFinite", "OrthoschemeGram", "Fred
   "CoxeterGrowthAlg",
   "SymbolicForm",
   "CollisionBound",
-  "SymbolicGroup", "W3struct", "DimDropAssembly", "GraphCoprimeNarrow"]
+  "SymbolicGroup", "W3struct", "DimDropAssembly", "GraphCoprimeNarrow", "TravelInvCTrue"]
 
 [[require]]
 name = "mathlib"
@@ -617,3 +617,6 @@ name = "GraphCoprime"
 [[lean_lib]]
 name = "GraphCoprimeNarrow"
 roots = ["GraphCoprimeCore", "GraphCoprimeS1", "GraphCoprimePendant", "GraphCoprimeS2", "GraphCoprimeS3", "GraphCoprimeS4", "GraphCoprimeI1", "GraphCoprimeI2", "GraphCoprimeI3", "GraphCoprimeI4", "GraphCoprimeI5"]
+
+[[lean_lib]]
+name = "TravelInvCTrue"

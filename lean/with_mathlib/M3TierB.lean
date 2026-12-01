@@ -360,11 +360,6 @@ end SignDecoupling
 --   Surjection: any valid (kstar, eps, delta, d) with a finite support witness
 --   is realized by an Elt, obtained by the constructor.
 
-/-- `M3:lem:bij` (injection): two Elts in the same SameElt-class have identical
-    (kstar, eps, delta, d). -/
-theorem bij_injection {g h : EltBridge.Elt} (H : SameElt g h) :
-    g.kstar = h.kstar ∧ g.eps = h.eps ∧ g.delta = h.delta ∧ g.d = h.d := H
-
 /-- `M3:lem:bij` (surjection): any valid tuple (kstar, eps, delta, d) with a finite
     support witness is realized by some Elt.  The constructor delivers it directly. -/
 theorem bij_surjection (kstar eps : ℤ) (heps : eps = 1 ∨ eps = -1) (delta : Bool)
@@ -377,5 +372,4 @@ theorem bij_surjection (kstar eps : ℤ) (heps : eps = 1 ∨ eps = -1) (delta : 
 end M3TierB
 
 -- Rule 5 axiom audit.
-#print axioms M3TierB.bij_injection
 #print axioms M3TierB.bij_surjection

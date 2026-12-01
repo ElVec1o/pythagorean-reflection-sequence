@@ -1,5 +1,7 @@
 # The Universal Right-Triangle Reflection Sequence
 
+Version 11.0.0, 2026-12-01.
+
 [![DOI](https://zenodo.org/badge/1235839920.svg)](https://doi.org/10.5281/zenodo.20370090)
 [![OEIS A396406](https://img.shields.io/badge/OEIS-A396406-blue)](https://oeis.org/A396406)
 [![OEIS A396927](https://img.shields.io/badge/OEIS-A396927-blue)](https://oeis.org/A396927)
@@ -59,8 +61,8 @@ the four recovered terms.
 paper/
   journal/    the six release papers, .tex and .pdf
   OEIS/       b-files and the published-sequence index
-lean/         Lean 4, Mathlib-free project (6 targets)
-  with_mathlib/   Lean 4, Mathlib project (130 targets)
+lean/         Lean 4, Mathlib-free project (7 targets)
+  with_mathlib/   Lean 4, Mathlib project (174 default targets)
 code/
   data/       u_terms_43.txt
   zeta_probe/     symbolic group model, word metric, certificates, Rust tools
@@ -83,13 +85,13 @@ All the papers are in `paper/journal/`, source and PDF. Paper 2 is also split, i
 
 | File | Pages | Title |
 |---|---|---|
-| `paper1` | 68 | The Universal Right-Triangle Reflection Sequence: a word-length metric, effective universality, and the lamplighter structure of A396406 |
-| `paper2` | 103 | Transcendence of a planar reflection-group growth series and its relaxed companion (full archival version) |
-| `paper2a` | 28 | The growth series of the generic right-triangle reflection group is not D-finite |
-| `paper2b` | 86 | The growth series of the generic right-triangle reflection group: block assembly, analytic estimates and certificates |
+| `paper1` | 70 | The Universal Right-Triangle Reflection Sequence: a word-length metric, effective universality, and the lamplighter structure of A396406 |
+| `paper2` | 107 | Transcendence of a planar reflection-group growth series and its relaxed companion (full archival version) |
+| `paper2a` | 50 | The growth series of the generic right-triangle reflection group is not D-finite |
+| `paper2b` | 94 | The growth series of the generic right-triangle reflection group: block assembly, analytic estimates and certificates |
 | `paper4` | 34 | The shortest relations of planar triangle reflection groups |
 | `paper_orthoscheme` | 32 | Universality for orthoscheme reflection groups: the right-angled Coxeter envelope and the collision depth |
-| `merged_novel_paper` | 36 | Growth, collisions and lamplighter structure of generic triangle and orthoscheme reflection groups |
+| `merged_novel_paper` | 37 | Growth, collisions and lamplighter structure of generic triangle and orthoscheme reflection groups |
 | `hahn_exton_qcosine` | 25 | Differential transcendence of the Hahn-Exton q-cosine and the arithmetic of its zeros |
 
 The set was consolidated from seven documents on 2026-08-10. The former
@@ -135,13 +137,19 @@ papers state the same fact at different strengths, the weaker is used here.
   proved; a previous version deduced it from a finite-state argument that was
   circular, retracted in `rem:lowerbound-open`. Still verified, not proved:
   that the closed form `l_R` is also the minimum over relaxed realisations.
-- Growth rate `beta_2 = 1.4916177871...`, and `3/2` is excluded. Paper 1 proves
-  this by squeezing `u_d` between the pure-travel subcount and the relaxed
-  count. Paper 2's `cor:beta` records the dependency more finely: the lower
-  bound `beta_2` for both `u_n` and `v_n` is free of the transfer model (M);
-  identifying the rate of `v_n` with `beta_2` uses (M), now a theorem
-  (`thm:model`); the same rate for `u_n` additionally uses (T), now
-  `prop:travelinv`, and the positivity of the junction pairing at `q_1`.
+- Growth rate `beta_2 = 1.4916177871...`, and `3/2` is excluded; `lim u_d^(1/d)`
+  exists by Fekete's lemma. The lower bound counts pure-travel elements: their
+  word length is the closed form `l_R` (Lean,
+  `TravelInvCTrue.wordLength_eq_lRTrue_of_pureTravel`), and their count has
+  limsup rate at least `1/sqrt(q*)` (`prop:beta2-tlower`, from paper 2's
+  `prop:travelsum` at `k = 1` and the certified sign change at `q*`). The upper bound uses word length being at least the closed
+  form `l_R` (Lean, `metricAll`) and the transfer model (M), whose assembly step is
+  proved by hand and not formalised. Because the relaxed series has non-negative
+  coefficients, Pringsheim's theorem reduces the analytic part to the real segment,
+  where paper 2's `lem:posseg` excludes zeros of the bulk and gate factors on
+  `(0, 0.45]`; `code/beta2_gate` certifies this and the bracket for `q*` in exact
+  rational arithmetic. Neither bound uses (R-J). The termwise inequality
+  `u_n <= v_n` is not proved and is not used.
 
 ### The rational triangle groups `W_T` (paper 1, Section 8)
 
@@ -176,12 +184,18 @@ were carried as hypotheses by earlier versions. All three are now theorems:
   of the model to `W_univ` (`RJPhi.lean`) are formalised in Lean. The assembly
   step (M3'), in corrected form, has a hand proof in Appendix `app:M3prime` and
   is not formalised.
-- **(T)**, invariance of the travel block, is `prop:travelinv`.
+- **(T)**, invariance of the travel block, is `prop:travelinv`. The closed-form
+  cycle count vanishes on pure-travel elements (Lean, `TravelInvCTrue.lean`);
+  that the marker does not enter the travel operator rests on the hand-proved
+  (M3').
 - **(R-J)**, the junction pairing, is `thm:RJ`. `<lambda,R>` has an exact
-  closed form in `t_1` at `y = 1` and at `y = q`. It is positive at every
-  travel pole: analytically, from the gate, for `tau_m <= 5e-3` (all
-  `m >= 7`), and by MPFR interval certificate at `q_1, ..., q_12`
-  (`code/zeta_probe/rj_certificates/`).
+  closed form in `t_1` at `y = 1` and at `y = q`, at every travel pole where
+  `S_e != 0` and `1 - g t_1 != 0`. It is positive at all but finitely many
+  travel poles: analytically, from the gate, for `tau_m <= 5e-3` (all
+  `m >= 7`). An MPFR interval certificate gives positivity at `q_1, ..., q_12`
+  (`code/zeta_probe/rj_certificates/`), but at `q_2, ..., q_6` the hypothesis
+  `S_e != 0` rests on high-precision evaluation without interval arithmetic,
+  so "at every travel pole" carries that caveat.
 
 The results:
 
@@ -201,12 +215,13 @@ The results:
   against a computed worst value of 0.027; that bound is a verified enclosure
   over the parameter region, not a sampled one.
 - **`thm:V` and `thm:U` carry no hypotheses.** `V` and `U` are transcendental
-  over `Q(x)`. The proofs are computer-assisted in two finite ranges: the
-  interval certificates for (R-J) at the first twelve poles, and the six poles
-  above `tau = 5e-3` in the gate `thm:star`, checked at 120-digit precision. The
-  hand proof of (M3') is the one unformalised combinatorial step. Only
-  infinitely many poles are needed, and the analytic range supplies them, so
-  the pole certificate is needed only for the statement "at every travel pole".
+  over `Q(x)`. Transcendence uses the gate on `tau <= 5e-3`, proved with
+  interval-arithmetic certificates, and the poles in that range, which are all
+  but finitely many. Only the statements "at every travel pole" also use the
+  interval certificates for (R-J) at the first twelve poles and a
+  high-precision evaluation, without interval arithmetic, of `S_e` and of the
+  gate quantities at the six poles above `tau = 5e-3` (`thm:star`, 120 digits).
+  The hand proof of (M3') is the one unformalised combinatorial step.
 - **`thm:nonDfinite` and `thm:natboundary`.** `U` and `V` are not D-finite,
   even allowing coefficients holomorphic near the closed unit disc, so `u_n` and
   `v_n` are not P-recursive, and `|x| = 1` is a natural boundary of both
@@ -221,10 +236,13 @@ The results:
   the Hahn-Exton function `J^(3)_{-1/2}`, so the travel poles are its zeros; the
   eigenvalues are simple, and infinitely many poles follow without the `T_2`
   input (`sec:fredholmdet`).
-- The gate: the amplitude estimate `(star)` holds at every travel pole
-  (`thm:star`), as does the denominator bound `|S_e| >= 0.63 sqrt(tau)`.
-  `thm:L` gives the bulk dictionary and the finiteness of
-  `B_0 = 1/(1 - g t_1)` at every travel pole. The false positivity claim that
+- The gate: the amplitude estimate `(star)` and the denominator bound
+  `|S_e| >= 0.63 sqrt(tau)` are proved for every travel pole with
+  `tau <= 5e-3` (`thm:star`, `app:Se`); at the six poles above that threshold
+  the gate quantities are checked by high-precision evaluation without
+  interval arithmetic. `thm:L` gives the bulk dictionary and the finiteness of
+  `B_0 = 1/(1 - g t_1)` at every travel pole, with the same caveat at
+  `q_2, ..., q_6`. The false positivity claim that
   earlier versions attached to `thm:L`, and the identity `eq:liftident`, are
   removed.
 - **Evidence for the assembly.** Earlier versions cited agreement "to `v_14`".
@@ -274,11 +292,11 @@ Four statements are proved unconditionally: a dimension-free quotient
 dichotomy; rationality of the right-angled Coxeter envelope with growth rate
 `r_n = 1 + 2 cos(2 pi/(n+3))`; that for `n >= 3` every kernel element of word
 length 6 is `(R_i R_{i+1})^{+-3}` at a `pi/3` pair (`thm:len6`); and a complete
-classification of the rank-two relations, whose Diophantine input is that three
+classification, for rational leg tuples, of the rank-two relations, whose Diophantine input is that three
 quartics have only trivial rational points, their Jacobians being the rank-zero
 curves `24a1`, `72a2` and `y^2 = x^3 - x`.
 
-Together these give the collision depth from two positional statistics of the
+Together these give, for rational leg tuples, the collision depth from two positional statistics of the
 leg sequence: `cd_n = 3` when three consecutive legs are equal and `cd_n = 4`
 when only an endpoint pair is equal, both **unconditional**. On the remaining
 stratum `cd_n = infinity` exactly when the affine representation is injective.
@@ -324,24 +342,25 @@ Transcendence of the number `beta_2` is open.
 
 ## Formalisation in Lean 4
 
-Two projects, no `sorry` in either. (Exception: the superseded `GraphCoprime.lean` in the second project, see "Status of the formalisation".)
+Two projects. No default target contains a `sorry`. The superseded `GraphCoprime.lean` in the second project, which is not a default target, has four.
 
 | | Toolchain | Targets | Contents |
 |---|---|---|---|
-| `lean/` | `v4.13.0` | 6 | Mathlib-free. The eight length-10 affine relations on `(3,4,5)`, the Coxeter relations, a first-principles BFS of A396406 to depth 17, the Fibonacci coincidence, the Schur-complement determinant identity on concrete leg sequences, Euler's theorem for finite directed multigraphs, the combinatorial core of the metric bounds, the rotation-relation classification, and the finite content of paper 1's appendices. |
-| `lean/with_mathlib/` | `v4.30.0` | 130 | Requires Mathlib. Symbolic universality over `Q(a,b)` through `u_22`; the site-cost chain of paper 2's model; Mobius/Riccati factorisation at `l^1`; the Polya-Carlson coefficient bound; the mod-3 kernel censuses; the orthoscheme normals, rank-two exclusion and length-6 triple; the orthoscheme Gram continuant locus (`OrthoschemeGram`); the Fredholm minors of the travel kernel (`FredholmMinor`); the pole lemma for linear ODEs and the non-D-finiteness argument (`ODEPoles`, `NonDFinite`); the round stable norm (`RoundNorm`); the gap-run count of `cTrue` (`GapRuns`); the honeycomb distance and its graph realisation; the census identities and stratum censuses of paper 4; the Hahn-Exton exponent, ledger, exclusion and zero-series files; the corrected metric identity (`CorrectedSpan`, `PhiLipschitz`); and paper 2's junction pairing and model (`RJ*`, `Tstar*`, `RoomB34`, see below). |
+| `lean/` | `v4.13.0` | 7 | Mathlib-free. The eight length-10 affine relations on `(3,4,5)`, the Coxeter relations, a first-principles BFS of A396406 to depth 17, the Fibonacci coincidence, the Schur-complement determinant identity on concrete leg sequences, Euler's theorem for finite directed multigraphs, the combinatorial core of the metric bounds, the rotation-relation classification, and the finite content of paper 1's appendices; the translation-metric lower bound in graph-and-walk form without a connectivity hypothesis (`TriangleConnectors`; the identification of word length and translations with walk flows is not formalised). |
+| `lean/with_mathlib/` | `v4.30.0` | 174 default (178 libraries) | Requires Mathlib. Symbolic universality over `Q(a,b)` through `u_22`; the site-cost chain of paper 2's model; Mobius/Riccati factorisation at `l^1`; the Polya-Carlson coefficient bound; the mod-3 kernel censuses; the orthoscheme normals, rank-two exclusion and length-6 triple; the orthoscheme Gram continuant locus (`OrthoschemeGram`); the Fredholm minors of the travel kernel (`FredholmMinor`); the pole lemma for linear ODEs and the non-D-finiteness argument (`ODEPoles`, `NonDFinite`); the round stable norm (`RoundNorm`); the gap-run count of `cTrue` (`GapRuns`); `prop:travelinv`'s cycle count, `cTrue = 0` and word length `= lRTrue` on every pure-travel element (`TravelInvCTrue`); the honeycomb distance and its graph realisation; the census identities and stratum censuses of paper 4; the Hahn-Exton exponent, ledger, exclusion and zero-series files; the corrected metric identity (`CorrectedSpan`, `PhiLipschitz`); and paper 2's junction pairing and model (`RJ*`, `Tstar*`, `RoomB34`, see below). |
 
-Every target is registered both as a `[[lean_lib]]` and in `defaultTargets`, so
-a clean `lake build` builds and checks all of them and all are covered by the
-axiom audit. Certification is by exit status of a cold elaboration, then by
+Four libraries of the second project are not default targets (`GraphCoprime`,
+`P1eArcDensity`, `P3NoQRelation`, `Paper4TierA`), so a bare `lake build` does not
+check them. Not every file carries `#print axioms` lines. Certification is by exit status of a cold elaboration, then by
 `#print axioms`; an empty axiom line is not evidence of success, because it also
 appears for a failed constant.
 
-Nine files (`CensusUniversal`, `CensusWitness`, `ComputableUniversality`,
-`CylCensus`, `PolyaCarlson`, `QZeroSeries`, `SigmaKernel`, `SymbolicUniversality`,
-`UKernel`) use `native_decide` and so trust the Lean compiler in addition to
-the kernel, each such declaration carrying its own reflection axiom. This is
-declared in the papers. `CylCensus.lean` is the slowest target at about 21
+In `lean/with_mathlib/`, twelve files use `native_decide` (`BFSDataImport`,
+`CensusUniversal`, `CensusWitness`, `ComputableUniversality`, `CylCensus`,
+`Paper1TierACensus`, `Paper1TierB1`, `PolyaCarlson`, `QZeroSeries`,
+`SigmaKernel`, `SymbolicUniversality`, `UKernel`), as does
+`lean/RightTriangleReflection.lean`. The declarations proved that way trust the
+Lean compiler in addition to the kernel. `CylCensus.lean` is the slowest target at about 21
 minutes; `SymbolicVerification.lean` needs about 9.6 GB to elaborate and is
 cited by paper 1 as a tier-(i) result. The remaining files use only Lean's standard axioms.
 
@@ -369,6 +388,11 @@ Build:
 
 
 ## Reproducing the computations
+
+`code/reproduce.sh` runs the exact-rational certificates for the growth rate
+(about 20 seconds); with `--lean` it also builds `TriangleConnectors` and
+`GraphCoprimeNarrow`. It does not regenerate every number in the papers; the other
+computations are listed below.
 
 Python 3.10+ and Rust 1.70+.
 
@@ -448,16 +472,12 @@ which always resolves to the latest archived release. Metadata in
 `CITATION.cff`.
 
 
-## Status of the formalisation (v10.5.0)
+## Status of the formalisation
 
 The Lean development is in `lean/with_mathlib/` (Mathlib project) and `lean/`
-(Mathlib-free). The whole build is clean with **0 `sorry`** and every
-declaration carries a `#print axioms` line. Nine files use `native_decide`
-(named and scoped below); the rest use only Lean's standard axioms. The
-v10.3.0 content (`BlockAdditivity`, `BlockAdditivityGeneral`,
-`DihedralGeodesic`, `DmLength`, `PhiLipschitz`, `CorrectedSpan`) uses neither
-`native_decide` nor `ofReduceBool`. Claims below are machine-checked unless
-marked otherwise.
+(Mathlib-free). No default target contains a `sorry`. Files using
+`native_decide` are listed above. Claims below are machine-checked unless marked
+otherwise.
 
 **Graph-polynomial coprimality files.** Eleven files in `lean/with_mathlib/` formalise the corrected coprimality statements of `merged_novel_paper.tex`. They form the library `GraphCoprimeNarrow`, which is in `defaultTargets` and builds with `lake build GraphCoprimeNarrow` (observed: 1611 jobs, exit 0, no `sorry`, every `#print axioms` line lists only `propext`, `Classical.choice`, `Quot.sound`). The files import only individual Mathlib modules, not `Mathlib.Tactic`, so that the build stays within about 2.8 GB. The older `GraphCoprime.lean` keeps four `sorry` declarations superseded by these files; it remains a library but is no longer a default target.
 
@@ -468,17 +488,18 @@ marked otherwise.
 | `lem:coprime2` | For connected `G` and an edge `uv` with both degrees at least 2: `gcd(f_{G-u}, f_{G-v}) = 1` and `gcd(f_{G-e}, f_{G-u-v}) = 1`. | `lem_coprime2a'`, `lem_coprime2b'` | `GraphCoprimeS4.lean` |
 | `thm:irred` | `f_G` is irreducible for connected `G` with at least 2 edges. | `thm_irred'` | `GraphCoprimeI5.lean` (via `GraphCoprimeI1` to `I4`) |
 
-The earlier statements of `lem:coprime` and `lem:coprime2` lacked the connectivity
-or component hypothesis and were not correct as stated. The old
+The earlier statements of `lem:coprime` and `lem:coprime2` lacked the
+connectivity or component hypothesis and were not correct as stated. The old
 `lean/with_mathlib/GraphCoprime.lean` still carries those statements and four
-declarations closed by `sorry`; they are superseded by the files above. That file
-is not rebuilt, because it imports `Mathlib.Tactic` and does not elaborate within
-the 3200 MB memory budget used here. Until the new files are registered and built
-by `lake build`, the "0 `sorry`" and "all in `defaultTargets`" statements in this
-section do not cover the graph-polynomial lemmas.
+declarations closed by `sorry`; they are superseded by the files above, and it is
+not a default target. Irreducibility is proved over integer coefficients; the
+passage to rational coefficients is Gauss's lemma and is not part of the Lean
+statement.
+
+**Travel-block invariance (`TravelInvCTrue.lean`).** A default target, importing `GapRuns` and `RJMetricAll`. It defines `PureTravel` (deposit support inside the travel interval) and proves `noGap_of_pureTravel` and `cTrue_eq_zero_of_noGap` (for `k* != 0`), `cTrue_eq_zero_of_pureTravel` (all `k*`) and `wordLength_eq_lRTrue_of_pureTravel` (via `metricAll`). No `sorry` or `native_decide`; the `#print axioms` lines of all four list only `propext`, `Classical.choice`, `Quot.sound`. This is the combinatorial part of `prop:travelinv` (paper2, paper2a) and of `prop:beta2-euler` (paper1), and the lower bound for `beta_2` uses its last theorem. That the marker does not enter the travel operator rests on the hand-proved (M3') and is not formalised.
 
 **New in v10.5.0.** Six files in `lean/with_mathlib/`, all in `defaultTargets`
-(130 targets from 129 source files). None uses `sorry` or `native_decide`; the recorded axiom output
+(130 targets from 129 source files at that version). None uses `sorry` or `native_decide`; the recorded axiom output
 lists only the standard axioms.
 
 | File | Theorems | Contents |

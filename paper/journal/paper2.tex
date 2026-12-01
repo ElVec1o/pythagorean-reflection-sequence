@@ -65,13 +65,15 @@ the first $34$ square indices for $\Sigma_1$ and for all four blocks in the unif
 Hypothesis~\ref{hyp:growth} by exact integer arithmetic out to degree $1156$, and not proved
 (Theorem~\ref{thm:blocks}, Remark~\ref{rem:growthstatus}); what the pole route reaches for the
 numerators is the joint statement that $\Sigma_0$ and $S_0$ are not both rational;
-\item[\textup{(ii)}] the common growth rate is $\beta_2=1.4916177871\ldots$, and
-$\tfrac32$ is excluded;
+\item[\textup{(ii)}] the common growth rate, $\limsup_nu_n^{1/n}=\limsup_nv_n^{1/n}$, is
+$\beta_2=1.4916177871\ldots$, and $\tfrac32$ is excluded (Corollary~\ref{cor:beta});
 \item[\textup{(iii)}] the travel resolvent $\Sigma_0/(1-\Sigma_1)$ is transcendental over $\Q(x)$,
 unconditionally (Theorem~\ref{thm:travelres}), on three inputs all proved here: the pole set, from
 the rectangle bound of Lemma~\ref{lem:T2abs}; the non-vanishing of the denominator block at the
 travel poles, $|S_e(q_m)|\ge0.35\sqrt{\tau_m}$, by an elementary explicit chain with all constants
-numerical and no cited asymptotic theorem (Appendix~\ref{app:annulus}); and the non-vanishing of
+numerical and no cited asymptotic theorem for $\tau_m\le1.29\cdot10^{-4}$ (Appendix~\ref{app:annulus}),
+the finitely many poles above that threshold being checked by high-precision evaluation without
+interval arithmetic; and the non-vanishing of
 both numerators, from the exact identity $\Sigma_0(q_m)S_0(q_m)=2q_m/(1-q_m)$
 (Proposition~\ref{prop:numnonvanish}), a consequence of the $q$-Pythagorean identity at a zero of
 the $q$-cosine. The travel poles are the zeros of the Hahn--Exton $q$-Bessel function
@@ -83,8 +85,10 @@ $G^T_0=\Sigma_0/(1-\Sigma_1)$, the bulk dressing $b_0=S_0/(1-S_1)$, the reciproc
 (equivalently $\det P=1$), the identity $t_1=P_{12}/S_e$, the M\"obius factorisation of the
 gap-marked bulk resolvent, and the \emph{shape} of the local form at a travel pole: its leading
 numerator is the square of one junction pairing $\langle\lambda,R\rangle$, which has an exact closed
-form in $t_1$ and is positive at every travel pole (Theorem~\ref{thm:RJ}; analytic for
-$\tau\le5\cdot10^{-3}$, a certificate at the first twelve poles). Hence $V$ and $U$ are
+form in $t_1$ and is positive at all but finitely many travel poles (Theorem~\ref{thm:RJ}; analytic
+for $\tau\le5\cdot10^{-3}$, an interval certificate at the first twelve poles, where at five of them
+the non-vanishing of $S_e$ that the pairing needs rests on high-precision evaluation without
+interval arithmetic). Hence $V$ and $U$ are
 transcendental over $\Q(x)$ (Theorems~\ref{thm:V}, \ref{thm:U}). More holds: both are meromorphic on
 $|x|<1$ with infinitely many poles there, so they are not $D$-finite ($u_n$ and $v_n$ are not
 P-recursive), satisfy no linear $q$-difference equation with $Q$ not a root of unity and no Mahler
@@ -106,9 +110,10 @@ enumeration to $x^{26}$. The amplitude
 estimate $(\star)$ ($|P_{12}(q_m)|w_m^3<2$ at every travel pole) is proved: the gate block is the symmetric second
 difference of the $q$-cosine at its own zero, a two-interval uniform certificate bounds it by
 $0.619\,\tau^{3/2}<\tau^{3/2}/\sqrt2$ for every pole with $\tau\le5\cdot10^{-3}$, and the six
-poles above that threshold are checked directly at $120$-digit precision. An exact identity,
-$S_e=\tfrac{qZ}2\mathfrak s(Z)-P_{12}$, turns the same certificate into the denominator bound
-$|S_e|\ge0.63\sqrt\tau$, so the gate closes at every travel pole. The
+poles above that threshold are checked directly at $120$-digit precision, without interval
+arithmetic. An exact identity, $S_e=\tfrac{qZ}2\mathfrak s(Z)-P_{12}$, turns the same certificate into
+the denominator bound $|S_e|\ge0.63\sqrt\tau$, so the gate closes at every travel pole with
+$\tau\le5\cdot10^{-3}$, and at the six others by that direct evaluation. The
 turning-point
 amplitude atom on the $U$-side, long the special-function obstacle, is an explicit rational inequality
 \emph{formally verified in Lean~4 / Mathlib \cite{MathlibCommunity}} (Lemma~\ref{lem:atomN}), as is
@@ -122,11 +127,16 @@ non-automatic at $p=3,5$ and machine-checked at $p=3$, though a proof for dense-
 open.
 \end{enumerate}
 Every analytic input consumed by $V$ and by $U$ is proved here, and so is the algebra of the
-block assembly; the combinatorial assembly \textup{(M3)} is a hand proof, not formalised, and two
-finite ranges rest on computer-assisted interval certificates. On $U$ every coefficient is derived
-elementarily
-and machine-checked, the remainders are at the standard simple-saddle level, and the gate ($(\star)$ and the denominator bound) is proved, and with it the junction pairing at every travel pole
-(analytically for $\tau\le5\cdot10^{-3}$, by certificate at the first twelve poles). The precise rigor standing, including
+block assembly; the combinatorial assembly \textup{(M3)} is a hand proof, not formalised. The
+computer-assisted inputs are: the interval certificates behind the gate on $\tau\le5\cdot10^{-3}$
+and behind the bound on $T_2$ (needed for transcendence); and, needed only for statements ``at
+every travel pole'', the interval certificate of the junction pairing at the first twelve poles and
+the high-precision evaluation, without interval arithmetic, of $S_e$ and the gate quantities at the
+six poles with $\tau>5\cdot10^{-3}$ and of $S_e$ at the forty poles with $\tau>1.29\cdot10^{-4}$. On
+$U$ every coefficient is derived elementarily
+and machine-checked, the remainders are at the standard simple-saddle level, and the gate ($(\star)$ and the denominator bound) is proved on $\tau\le5\cdot10^{-3}$, and with it the junction pairing at all but finitely many travel poles
+(analytically for $\tau\le5\cdot10^{-3}$, by interval certificate at the first twelve poles, with the
+caveat on $S_e$ above at five of them). The precise rigor standing, including
 the arithmetic model of the committed certificates, is stated in the text. In sharp contrast with the rational growth of
 hyperbolic groups and the algebraic growth series of Parry's wreath products, the geometric word
 metric places this virtually-lamplighter group outside every algebraic class, and outside the
@@ -161,8 +171,9 @@ whose assembly step is a hand proof (Appendix~\ref{app:M3prime}) and is not form
 earlier versions of this paper carried as the hypotheses \textup{(R)} and \textup{(L)}, is proved
 in \S\ref{sec:assembly}, and so is the local cost law of \textup{(M)}, together with the correction
 of its marker clause (\S\ref{sec:sitecost}). The analytic side is closed on both: the amplitude estimate $(\star)$ and the
-gate (numerator bound and denominator lower bound) are proved at every travel pole in
-Appendix~\ref{app:star} (Theorem~\ref{thm:star}, Lemma~\ref{app:Se},
+gate (numerator bound and denominator lower bound) are proved at every travel pole with
+$\tau\le5\cdot10^{-3}$, and checked by high-precision evaluation without interval arithmetic at the
+six others, in Appendix~\ref{app:star} (Theorem~\ref{thm:star}, Lemma~\ref{app:Se},
 Corollary~\ref{app:gate}), and the two numerator non-vanishing statements the resolvents need are
 proved in \S\ref{sec:numerators}.
 Section~\ref{sec:beyond} goes past algebraicity. $U$ and $V$ continue meromorphically to $|x|<1$
@@ -172,7 +183,8 @@ $q$-difference equations with $Q$ not a root of unity and Mahler equations
 (Proposition~\ref{prop:noqdiff}); and, with the P\'olya--Bertrandias rationality theorem, they make
 $|x|=1$ a natural boundary (Theorem~\ref{thm:natboundary}). For the travel resolvent these
 statements are unconditional, with natural boundary $|q|=1$. $U$ also has a pole at $-x_m$ for
-every travel pole (Proposition~\ref{prop:minusx}).
+every travel pole with $\tau_m\le5\cdot10^{-3}$, and, with the non-interval standing stated there,
+for the six others (Proposition~\ref{prop:minusx}).
 
 \paragraph{Context.} For word-growth series of groups, rationality is the norm in the classical
 families: hyperbolic groups have rational growth series with respect to every finite generating set
@@ -211,15 +223,15 @@ series treated here; and whether every higher dimension is likewise eventually t
 an open problem.
 
 \paragraph{The relaxed/true dichotomy.} The word length $\ell_T(g)$ is realised by strand walks in
-a finite transition system; permitting free isolated cycles yields a smaller, analytically tamer
-\emph{relaxed} length $\ell_R(g)$, with $\ell_T=\ell_R+2c(g)$, $c(g)\in\Z_{\ge0}$ a cycle count.
-The inequality $\ell_T\le\ell_R+2c$ is proved in \cite{Bonfioli2026a}. With $\ell_R$ and $c$ the
-site-local closed forms of that paper, the identity $\ell_T=\ell_R+2c$ holds for every element and
-is formalised in Lean (\texttt{metricAll}; \S\ref{sec:bridge}); that the closed form $\ell_R$ is
-also the minimum over relaxed realisations is verified there, and bears only on reading $V$ as a
-relaxed count.
-The relaxed counting function is the companion $V$; one has $v_n\ge u_n$, equality for $n\le7$,
-first strict at $n=8$. Both are governed by a linear $q$-difference (dilation $t\mapsto q^2t$)
+a finite transition system. The \emph{relaxed} length $\ell_R(g)$ and the cycle count
+$c(g)\in\Z_{\ge0}$ are the site-local closed forms of \cite{Bonfioli2026a}; the closed form $\ell_R$
+is meant to be the least cost when free isolated cycles are permitted, a smaller, analytically
+tamer length. The inequality $\ell_T\le\ell_R+2c$ is proved in \cite{Bonfioli2026a}, and the
+identity $\ell_T=\ell_R+2c$ holds for every element and is formalised in Lean (\texttt{metricAll};
+\S\ref{sec:bridge}); that the closed form $\ell_R$ is also the minimum over relaxed realisations is
+verified there, not proved, and bears only on reading $V$ as a relaxed count.
+The relaxed counting function is the companion $V$. One has $v_n=u_n$ for $n\le7$ and $v_8>u_8$
+($v_8=91$, $u_8=89$); the termwise inequality $u_n\le v_n$ is not proved in general, and it is not used. Both are governed by a linear $q$-difference (dilation $t\mapsto q^2t$)
 \emph{catalytic functional equation} (\S\ref{sec:setup}) that is $q$-holonomic and not of
 polynomial-kernel type.
 
@@ -257,8 +269,9 @@ width $\tau$, delivered by a two-interval uniform certificate; an exact identity
 same certificate into the denominator lower bound, closing the gate
 (Corollary~\ref{app:gate}). The assembled residue at a travel pole is the square of a junction
 pairing $\langle\lambda,R\rangle$ (Proposition~\ref{prop:shape}), which has an exact closed form in
-$t_1$; the gate makes it positive at every pole with $\tau\le5\cdot10^{-3}$, and a certificate covers
-the first twelve (Theorem~\ref{thm:RJ}). The invariance of the travel block under the cycle marker,
+$t_1$; the gate makes it positive at every pole with $\tau\le5\cdot10^{-3}$, and an interval
+certificate covers the first twelve, subject at five of them to a non-interval evaluation of $S_e$
+(Theorem~\ref{thm:RJ}). The invariance of the travel block under the cycle marker,
 \textup{(T)}, is proved (Proposition~\ref{prop:travelinv}). The sharp constants behind the picture are \emph{derived} in
 Remark~\ref{rem:elemY3}: the pole--zero offset $\delta w=\tfrac{\sqrt2}8\tau^{3/2}$ and
 $|P_{12}|/\tau^{3/2}\to1/(4\sqrt2)$, a fourfold margin below the gate threshold. (The
@@ -308,22 +321,39 @@ The denominator $1-\Sigma_1$ is the identical, cycle-marker-free object in the g
 of $U$ and of $V$; hence $U$ and $V$ share the travel poles $q_m$.
 \end{proposition}
 \begin{proof}
-A pure-travel element has no gap edge, since its span is $I_k$ and $f_j=\pm1$ there, so
-Theorem~\ref{thm:nogap} gives $c=0$: some relaxed-optimal realisation has no isolated cycle. That
-realisation is a single open walk, hence admissible for $\ell_T$, so $\ell_T\le\ell_R$; and
-$\ell_T\ge\ell_R$ because the relaxed minimum ranges over a superset of the realisations. Therefore
-$\ell_T=\ell_R$ on pure-travel elements and the two gradings of $T$ agree termwise. The travel
-recursion is assembled from pure-travel runs alone, appending one $f=\pm1$ edge at a time, so it is
-computed in the sector $c\equiv0$ and the travel block carries $y^0$ only.
+By Theorem~\ref{thm:model}, $\mathcal W=\sum_g x^{\ell_R(g)}y^{c(g)}$ with $\ell_R,c$ the
+site-local closed forms \texttt{lRTrue}, \texttt{cTrue} of \texttt{CorrectedSpan.lean}
+(Appendix~\ref{app:M3prime}), and $U=\mathcal W(x,q)$ by \texttt{metricAll}. Here $c(g)$ counts
+the cut sites strictly inside the corrected span, the least interval of edges that contains every
+edge with $d_j\ne0$ or $f_j\ne0$ and has site $0$ among its sites, plus the boundary-shield term,
+which requires $k^\ast=0$ (Remark~\ref{rem:boundaryterm}). Let $g$ be pure travel. If $k^\ast\ne0$,
+the occupied edges are exactly $I_k$, so the corrected span is $I_k$ \textup{(}for $k^\ast<0$ it is
+$[k^\ast,-1]$ and does not contain edge $0$\textup{)}, every span edge has $f_j=\pm1$, and none is
+a gap edge. Every cut site is adjacent to a gap edge (\texttt{GapRuns.cut\_adj\_gap}, which
+includes the marker sites by the junction-cut lemmas of Appendix~\ref{app:M3prime},
+\texttt{RJLemmaJ.lean}), and both edges at an interior site lie in the span. Hence there is no cut
+site, and the shield term vanishes. If $k^\ast=0$, pure travel forces $d\equiv0$; the span is then
+empty and the shield clause $\exists j\ge0,\ d_j\ne0$ fails. So $c(g)=0$, and $|g|=\ell_R(g)$
+(Lean, standard axioms only: \texttt{TravelInvCTrue.cTrue\_eq\_zero\_of\_pureTravel},
+\texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel}). In \eqref{eq:assembly} the marker
+$y$ enters only through $\mathfrak g$ and $B_{0z}$, while the travel operator $\mathcal T=D_eK$,
+whose Neumann series gives $1-\Sigma_1$ (Proposition~\ref{prop:travelsum}), contains neither. So
+the denominator $1-\Sigma_1$ is the same series in $\mathcal W(x,1)$ and in $\mathcal W(x,q)$.
 \end{proof}
 
-\noindent Earlier versions of this paper recorded the proposition as a verified conjecture resting
-on two unproved statements, the localisation of cycles and the metric identity
-$\ell_T=\ell_R+2c$. The first is now Corollary~\ref{cor:localzero}. The second is not needed: only
-the inequality $\ell_T\le\ell_R$ is used, and it follows from the realisation exhibited by
-Theorem~\ref{thm:nogap} together with the trivial reverse inequality, so the open lower bound of the
-metric identity does not enter. Statements below that invoke this proposition no longer inherit a
-conditional standing from it; see Theorem~\ref{thm:U} and Remark~\ref{rem:Ustatus}.
+\noindent The proof uses neither the reading of $\ell_R$ as a relaxed minimum, nor
+Definition~\ref{def:pairing}, nor Theorem~\ref{thm:nogap} and Corollary~\ref{cor:localzero}. Its
+last step, that $y$ does not enter the travel operator in the assembly, rests on
+Theorem~\ref{thm:M3prime}, a hand proof that is not formalised.
+
+Earlier versions of this paper recorded the proposition as a verified conjecture resting on the
+localisation of cycles and the metric identity $\ell_T=\ell_R+2c$, and then proved it through the
+component count of the optimisation, using Theorem~\ref{thm:nogap} and $\ell_T\ge\ell_R$
+``because the relaxed minimum ranges over a superset of the realisations''. That step is the
+unproved half of the metric formula \cite[Remark \textup{rem:metric-formula-status}]{Bonfioli2026a},
+so that proof was incomplete; the statement is unchanged. Statements below that invoke this
+proposition do not inherit a conditional standing from it beyond Theorem~\ref{thm:M3prime}; see
+Theorem~\ref{thm:U} and Remark~\ref{rem:Ustatus}.
 
 \section{Transcendence of the blocks}\label{sec:blocks}
 
@@ -959,7 +989,9 @@ Proposition~\ref{prop:qtrig}.
 
 \noindent The zeros of $S_e$ are not the travel poles: those are the zeros of $\cos(Z;q^2)$, which
 is the same function a half $q$-step away (Proposition~\ref{prop:qtrig}), and $S_e$ is bounded away
-from $0$ at every travel pole by Proposition~\ref{prop:selower}. Lemma~\ref{lem:infzeros} is used
+from $0$ at every travel pole by Proposition~\ref{prop:selower} (proved for $\tau_m\le1.29\cdot10^{-4}$;
+for $\tau_m\le5\cdot10^{-3}$ also by Lemma~\ref{app:Se}, at $q_1$ by Lemma~\ref{lem:posseg}, and at
+$q_2,\dots,q_6$ only by high-precision evaluation without interval arithmetic). Lemma~\ref{lem:infzeros} is used
 only in Corollary~\ref{cor:polepath}. The alternation it asserts is checked directly for
 $4\le m\le40$ in \texttt{f2\_pole\_route.py}, at $60$ and again at $100$ digits: the series for
 $S_e$ cancels heavily against intermediate terms far larger than its value, and $30$ digits already
@@ -2035,8 +2067,10 @@ $G^R_1=1$.
 On $|q|<1$, the poles of $(I-M_0)^{-1}$ lie in the zero set of $S_e$ and the poles of
 $(I-\mathcal T)^{-1}$ lie in the zero set of $1-\Sigma_1$; conversely every travel pole is a pole
 of $(I-\mathcal T)^{-1}$.
-In particular $b_0,b_1,t_0,t_1$ are holomorphic at every travel pole $q_m$, where $S_e(q_m)\ne0$
-by Proposition~\ref{prop:selower}, and $b_0(q_m)=S_0(q_m)/S_e(q_m)\ne0$ by
+In particular $b_0,b_1,t_0,t_1$ are holomorphic at every travel pole $q_m$ where $S_e(q_m)\ne0$,
+which is Proposition~\ref{prop:selower} (with the standing recorded after Lemma~\ref{lem:infzeros}:
+proved except at $q_2,\dots,q_6$, where it rests on high-precision evaluation without interval
+arithmetic), and $b_0(q_m)=S_0(q_m)/S_e(q_m)\ne0$ by
 Proposition~\ref{prop:numnonvanish}.
 \end{corollary}
 
@@ -2609,16 +2643,22 @@ configuration does not occur.
 \end{proof}
 
 \begin{corollary}\label{cor:localzero}
-If the lamp support of $g$ lies inside its travel interval then $c(g)=0$.
+If $k^\ast>0$ and the lamp support of $g$ lies inside its travel interval then $c(g)=0$.
 \end{corollary}
 
 \begin{proof}
-Support inside $I_k$ makes the span equal to $I_k$, on which $f_j=\pm1$, so no edge is a gap edge;
-apply Theorem~\ref{thm:nogap}.
+Support inside $I_k=[0,k^\ast)$ makes the span equal to $I_k$, on which $f_j=\pm1$, so no edge is a
+gap edge; apply Theorem~\ref{thm:nogap}.
 \end{proof}
 
-Corollary~\ref{cor:localzero} is the statement used in the lifting argument for the true series, where it
-had been verified but not proved. Verification of Theorem~\ref{thm:nogap} independent of the proof:
+Earlier versions stated Corollary~\ref{cor:localzero} for every $k^\ast$. The span of
+Definition~\ref{def:pairing} and Corollary~\ref{cor:lRclosed} contains edge $0$ (as does the Lean
+\texttt{PathData}), so for a pure-travel element with $k^\ast<0$ it is $[k^\ast,0]$ and edge $0$ is
+a gap edge; for $k^\ast=0$ it is $[0,0]$, again a gap edge. Theorem~\ref{thm:nogap} does not apply
+there, and the corollary is restricted to $k^\ast>0$. The series use the closed-form count
+\texttt{cTrue} instead, which vanishes on every pure-travel element (Proposition~\ref{prop:travelinv}). The corollary
+was the statement used in earlier versions of the lifting argument for the true series; that
+argument no longer uses it. Verification of Theorem~\ref{thm:nogap} independent of the proof:
 $2\,505\,271$ elements of word length at most $31$, no exceptions
 (\texttt{code/zeta\_probe/tools/nogap}).
 
@@ -2830,7 +2870,8 @@ $\mathcal W$ is the site-local count \texttt{cTrue}, and \texttt{metricAll} prov
 $\mathrm{wordLength}=\ell_R+2c$ for it directly, so neither the reverse inequality nor the
 optimisation of Definition~\ref{def:pairing} is consumed. One caveat: $\ell_R$ in $\mathcal W$ is the
 closed-form relaxed length of \cite{Bonfioli2026a}. That it also equals the minimum over relaxed
-realisations (\cite{Bonfioli2026a}, \textup{rem:metric-formula-status}) affects only the
+realisations is verified, not proved (\cite{Bonfioli2026a}, \textup{rem:metric-formula-status}); it
+affects only the
 \emph{interpretation} of $V$ as a relaxed count, not $U$ and not the series identities. The third,
 \textup{(M3)}, is proved in Appendix~\ref{app:M3prime}, in the corrected form stated above. Nothing in \S\S\ref{sec:setup}--\ref{sec:numerators}, \S\ref{sec:sd},
 \S\S\ref{sec:sect}--\ref{sec:sitecost} above, or Appendices~\ref{app:annulus}--\ref{app:star} uses
@@ -2840,9 +2881,12 @@ operators just defined, and about the optimisation of Definition~\ref{def:pairin
 $V=\mathcal W(x,1)$ and $U=\mathcal W(x,q)$ (\S\ref{sec:bridge}), the two evaluations differing
 only through $\mathfrak g_V=\tfrac q{1-q}$, $\mathfrak g_U=\tfrac q{1-q^2}$ and the slot $B_{0z}$;
 and $\lambda^{(y)},\mu^{(y)},\mathcal W_0$ are holomorphic at a travel pole $q_m$, by
-\eqref{eq:smresolvent}, as soon as $S_e(q_m)\ne0$ and $1-\mathfrak gt_1\ne0$ there, which is
-Proposition~\ref{prop:selower} and Corollary~\ref{app:gate} ($|\mathfrak g_Vt_1|\le0.983$, and
-$|\mathfrak g_Ut_1|<|\mathfrak g_Vt_1|$). In particular $\mathcal W_0$ has no travel pole: by
+\eqref{eq:smresolvent}, as soon as $S_e(q_m)\ne0$ and $1-\mathfrak gt_1\ne0$ there. For
+$\tau_m\le5\cdot10^{-3}$ both hold: $|S_e|\ge0.63\sqrt{\tau_m}$ by Lemma~\ref{app:Se}, and
+$|\mathfrak g_Vt_1|\le0.983$, $|\mathfrak g_Ut_1|<|\mathfrak g_Vt_1|$ by Corollary~\ref{app:gate}. At
+$q_1$ both hold by Lemma~\ref{lem:posseg}. At $q_2,\dots,q_6$, $1-\mathfrak gt_1>0$ is enclosed by the
+interval certificate in the proof of Theorem~\ref{thm:RJ}, while $S_e\ne0$ rests on high-precision
+evaluation without interval arithmetic (Proposition~\ref{prop:selower}, Corollary~\ref{app:gate}). In particular $\mathcal W_0$ has no travel pole: by
 Remark~\ref{M3:rem:W0regroup} it is a polynomial in $B_0$ with coefficients built from the bulk
 vector $P$ and monomials, so its only possible singularities are at $S_e=0$ and at
 $1-\mathfrak gt_1=0$.
@@ -2928,12 +2972,15 @@ $1-\Sigma_1\not\equiv0$ are holomorphic on $|q|<1$ (Theorem~\ref{thm:blocks}, fi
 Let $q_m$ be a travel pole, let $p\ge1$ be the order of the zero of $1-\Sigma_1$ there
 \textup{(}finite, Lemma~\ref{lem:polefinite}\textup{)}, and let $\pi$ be the order of the pole of
 $(I-\mathcal T)^{-1}$ there \textup{(}finite, Lemma~\ref{lem:fred}\textup{)}. Then $\pi\ge p\ge1$
-and, for each $y$,
+and, for each $y$ such that $S_e(q_m)\ne0$ and $1-\mathfrak g(q_m,y)\,t_1(q_m)\ne0$ \textup{(}so that
+$\lambda^{(y)}$, $\mu^{(y)}$ and $\mathcal W_0$ are holomorphic at $q_m$; this holds for $y\in\{1,q\}$ at
+every travel pole with $\tau_m\le5\cdot10^{-3}$ and at $q_1$, see the discussion before
+Lemma~\ref{lem:mero}\textup{)},
 \[
    \mathcal W(x,y)=\frac{\mathcal N_y}{(q-q_m)^{\pi}}+\bigl(\text{poles of order}<\pi\bigr)+H_m ,
    \qquad H_m\ \text{holomorphic at }q_m,
 \]
-with the leading numerator a perfect square
+with the leading numerator a non-zero constant times the square of the junction pairing
 \begin{equation}\label{eq:junctionpairing}
    \mathcal N_y=\frac{c_\star}{2x_m}\,\Pi_y(q_m)^2,\qquad
    \Pi_y(q_m):=\langle\lambda^{(y)},R\rangle ,\qquad c_\star\ne0,\ x_m=\sqrt{q_m},
@@ -3003,7 +3050,10 @@ At every travel pole $q_m$ the factorisation \eqref{eq:mobius} holds with
 $\kappa=t_0b_1-b_0t_1$ and $t_0=b_1$, and the dictionary \eqref{eq:dict} holds identically in
 $0<q<1$, in the completed form of Corollary~\ref{cor:dict}. Consequently the bulk quantities
 $B_0=1/(1-\mathfrak gt_1)$ and $B=b_1/(1-\mathfrak gt_1)$ of Remark~\ref{rem:bulksource} are finite at
-every travel pole, for $y=1$ and $y=q$.
+every travel pole, for $y=1$ and $y=q$. \textup{(}At $q_2,\dots,q_6$ the inputs $S_e\ne0$ and the gate
+rest on high-precision evaluation without interval arithmetic; at $q_1$ they are
+Lemma~\ref{lem:posseg}, and for $\tau_m\le5\cdot10^{-3}$ Lemma~\ref{app:Se} and
+Corollary~\ref{app:gate}.\textup{)}
 \end{theorem}
 
 \begin{proof}
@@ -3034,7 +3084,9 @@ many travel poles, for $y=1$ and $y=q$. Earlier versions carried it as a hypothe
 theorem.
 
 \begin{theorem}[closed form of the junction pairing]\label{thm:RJ}
-Let $q_m$ be a travel pole, $x=\sqrt{q_m}$, and $R$ normalised as in
+Let $q_m$ be a travel pole with $S_e(q_m)\ne0$, $1-\mathfrak g_Vt_1(q_m)\ne0$ and
+$1-\mathfrak g_Ut_1(q_m)\ne0$ \textup{(}the hypotheses under which $t_1$, $B_0$ and $\lambda^{(y)}$,
+$y\in\{1,q\}$, are defined at $q_m$\textup{)}, $x=\sqrt{q_m}$, and $R$ normalised as in
 Proposition~\ref{prop:shape}. Then
 \begin{align}
    (1-\mathfrak g_Vt_1)\,\Pi_1(q_m)
@@ -3043,7 +3095,20 @@ Proposition~\ref{prop:shape}. Then
      &=\frac{2q\,B_0(1+x)}{1-x}\Bigl(t_1\frac{1-x+q}{1+q}+\frac1{2x}\Bigr),
      \qquad B_0=\frac1{1-\mathfrak g_Ut_1}. \label{eq:RJclosedq}
 \end{align}
-Consequently $\Pi_1(q_m)>0$ and $\Pi_q(q_m)>0$ at every travel pole $q_m$.
+Consequently:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=0.1em,topsep=0.2em]
+\item at every travel pole with $\tau_m\le5\cdot10^{-3}$, that is at all but six travel poles, the
+hypotheses hold and $\Pi_1(q_m)>0$, $\Pi_q(q_m)>0$;
+\item at $q_1,\dots,q_{12}$, wherever $S_e(q_m)\ne0$, the other two hypotheses hold and
+$\Pi_1(q_m)>0$, $\Pi_q(q_m)>0$, by an interval certificate. $S_e(q_m)\ne0$ holds at $q_1$
+\textup{(}Lemma~\ref{lem:posseg}\textup{)} and at $q_7,\dots,q_{12}$ \textup{(}by \textup{(a)}\textup{)};
+at $q_2,\dots,q_6$ it rests on high-precision evaluation without interval arithmetic
+\textup{(}Proposition~\ref{prop:selower}\textup{)}.
+\end{enumerate}
+So $\Pi_1(q_m)>0$ and $\Pi_q(q_m)>0$ at every travel pole, with that caveat at $q_2,\dots,q_6$.
+\textup{(}Standing: the closed forms are proved here; \textup{(a)} uses the gate, proved in
+Appendix~\ref{app:star} partly with interval-arithmetic certificates; \textup{(b)} is
+computer-assisted.\textup{)}
 \end{theorem}
 
 \begin{proof}
@@ -3105,13 +3170,15 @@ $\Pi_q=B_0\bigl((1+x)X+(q+x)Y\bigr)+(B_{0z}-B_0)R_0$, now with $B_0=1/(1-\mathfr
 collecting terms with $(1+x)^2(1-x+q)=(1+x)(1+q)-q(1-q)$ (both equal $1+x+x^3+x^4$) gives
 \eqref{eq:RJclosedq}.
 
-\emph{Positivity for $\tau_m\le5\cdot10^{-3}$.} By Corollary~\ref{app:gate}, $|\mathfrak g_Vt_1|\le0.983$,
+\emph{Positivity for $\tau_m\le5\cdot10^{-3}$ \textup{(}part \textup{(a)}\textup{)}.} Here
+$|S_e|\ge0.63\sqrt{\tau_m}>0$ by Lemma~\ref{app:Se}. By Corollary~\ref{app:gate}, $|\mathfrak g_Vt_1|\le0.983$,
 and $\mathfrak g_U<\mathfrak g_V$. Hence $1-\mathfrak gt_1\ge0.017$ for both $y$, and
 $q|t_1|\le0.983(1-q)$, so $|t_1|<0.12$ once $q\ge0.9$ (here $q\ge e^{-0.005}$). Since
 $(1+x)/(2x)\ge1$, $1/(2x)>1/2$ and $0<(1-x+q)/(1+q)<1$, both brackets are positive, and so are the
 prefactors.
 
-\emph{Positivity at the poles above that threshold.} This part is a computer-assisted certificate:
+\emph{Positivity at the poles above that threshold \textup{(}part \textup{(b)}\textup{)}.} This
+part is a computer-assisted certificate:
 at $q_1,\dots,q_{12}$, $\Pi_1$ and $\Pi_q$ are enclosed in MPFR interval arithmetic and found positive,
 together with $1-\mathfrak gt_1>0$ (\texttt{code/zeta\_probe/rj\_certificates/r35rust/src/bin/r54b.rs}). The pole
 index comes from \texttt{code/zeta\_probe/rj\_certificates/r39pole}, an interval-arithmetic zero count
@@ -3119,16 +3186,20 @@ of $1-\Sigma_1$ which isolates exactly $13$ zeros on $[0,0.9988]$ \textup{(}the 
 taken as its binary64 value\textup{)}, each in its own cell. Its tiling of the interval was repaired
 after a first review found gaps of order $10^{-77}$ between cells, and the repaired code was rebuilt
 and re-run from current source by a second reviewer; the trusted base is MPFR and the tool's own code.
+The certificate computes $t_1$ from the bulk system by shooting; it is not used here to establish
+$S_e(q_m)\ne0$, which is the separate input listed in \textup{(b)}.
 \end{proof}
 
 \noindent Only infinitely many poles are needed for Theorems~\ref{thm:V} and~\ref{thm:U}, and the
-analytic part ($\tau_m\le5\cdot10^{-3}$) supplies them; the certificate is needed only for the
-statement ``at every travel pole''. The algebraic core is formalised in Lean~4
+analytic part \textup{(a)} supplies them; the certificate \textup{(b)}, and the non-interval
+evaluation of $S_e$ at $q_2,\dots,q_6$, are needed only for the statement ``at every travel
+pole''. The algebraic core is formalised in Lean~4
 (\S\ref{sec:RJlean}); the eigen-relations of $R$, the gate and the analytic estimates behind it enter
 the formal statements as hypotheses and are not formalised.
 
 \begin{corollary}[\textup{(R-J)} at the dominant pole]\label{prop:RJdominant}
-$\Pi_1(q_1)>0$ and $\Pi_q(q_1)>0$; this is the case $m=1$ of Theorem~\ref{thm:RJ}.
+$\Pi_1(q_1)>0$ and $\Pi_q(q_1)>0$; this is the case $m=1$ of Theorem~\ref{thm:RJ}\textup{(b)}, where
+$S_e(q_1)\ge0.32$ by Lemma~\ref{lem:posseg}, a hand proof.
 \end{corollary}
 
 \subsection{Formalisation of the junction pairing and of the model}\label{sec:RJlean}
@@ -3170,8 +3241,8 @@ adds is an independent arithmetic model and the hypothesis deletions.
 $N=40$, no floating point}: Propositions~\ref{prop:travelsum}, \ref{prop:bulkdress} and
 \ref{prop:recip} and Corollaries~\ref{cor:cocycle} and \ref{cor:dict}, coefficient by
 coefficient; the bulk block $b_0$ has coefficients
-$2,2,6,2,18,6,42,18,118,50,282,190,706,594$ and the travel block the travel-run counts
-$2,6,10,26,54,114,274,582,1298$; $P_{11}=1+T_0$, $P_{12}=T_1$, $P_{21}=-S_0$, $P_{22}=S_e=1-S_1$,
+$2,2,6,2,18,6,42,18,118,50,282,190,706,594$ and the travel block the coefficients of $G^T_0$,
+$2,6,10,26,54,114,274,582,1298$ (not counts of pure-travel elements); $P_{11}=1+T_0$, $P_{12}=T_1$, $P_{21}=-S_0$, $P_{22}=S_e=1-S_1$,
 $P_{11}S_e+P_{12}S_0=1$, the Hahn--Exton form \eqref{eq:p12closed}, and $S_o=\frac{1-q}{2q}S_0$.
 
 \emph{Part 2, exact arithmetic in $\Q[\mathfrak g][[q]]/(q^{19})$}: the factorisation of
@@ -3261,15 +3332,18 @@ The relaxed growth series $V$ is transcendental over $\Q(x)$.
 By Lemma~\ref{lem:mero}, $V$ is meromorphic on $|x|<1$, and the local forms below are those of
 this continuation. By Proposition~\ref{prop:shape}, at a travel pole $q_m$ the relaxed series has the local form
 $V=\mathcal N_1(q-q_m)^{-\pi}+(\text{poles of order}<\pi)+H_m$ with $H_m$ holomorphic, $\pi\ge1$,
-and $\mathcal N_1=(2x_m)^{-1}c_\star\Pi_1(q_m)^2$ with $c_\star\ne0$. That proposition consumes two
-non-vanishing statements, and they are separate: $S_e(q_m)\ne0$, in the quantitative form
-$|S_e(q_m)|\ge0.35\sqrt{\tau_m}$ of Proposition~\ref{prop:selower}, which makes the bulk boundary
-vectors $\lambda^{(1)},\mu^{(1)}$ holomorphic at $q_m$ and says nothing about vanishing; and
-$\Sigma_0(q_m)\ne0$, from Proposition~\ref{prop:numnonvanish}, which pins the pole order
-$\pi\ge p\ge1$; and $\Pi_1(q_m)\ne0$ at every travel pole, by Theorem~\ref{thm:RJ}.
+and $\mathcal N_1=(2x_m)^{-1}c_\star\Pi_1(q_m)^2$ with $c_\star\ne0$, at every travel pole where
+$S_e(q_m)\ne0$ and $1-\mathfrak g_Vt_1(q_m)\ne0$. We use the travel poles with $\tau_m\le5\cdot10^{-3}$.
+The argument consumes three non-vanishing statements there, and they are separate: $S_e(q_m)\ne0$,
+in the quantitative form $|S_e(q_m)|\ge0.63\sqrt{\tau_m}$ of Lemma~\ref{app:Se}, which with the gate
+makes the bulk boundary vectors $\lambda^{(1)},\mu^{(1)}$ holomorphic at $q_m$ and says nothing about
+vanishing of the residue; $\Sigma_0(q_m)\ne0$, from Proposition~\ref{prop:numnonvanish}, which pins
+the pole order $\pi\ge p\ge1$; and $\Pi_1(q_m)\ne0$, by Theorem~\ref{thm:RJ}\textup{(a)}.
 
-So the leading Laurent coefficient is non-zero at every travel pole, and $V$ has a pole at each of
-them. The travel poles are infinite in number and accumulate at $q=1$, that is at $|x|=1$
+So the leading Laurent coefficient is non-zero at every travel pole with $\tau_m\le5\cdot10^{-3}$,
+and $V$ has a pole at each of them; by Theorem~\ref{thm:RJ}\textup{(b)} the same holds at $q_1$, and
+at $q_2,\dots,q_6$ subject to the non-interval evaluation of $S_e$ recorded there. Only finitely
+many travel poles have $\tau_m>5\cdot10^{-3}$ (Lemma~\ref{lem:polefinite}). The travel poles are infinite in number and accumulate at $q=1$, that is at $|x|=1$
 (Lemma~\ref{lem:infpoles}); this is the boundary of the disc $|x|<1$ of meromorphy, not of the disc
 of convergence $|x|<x_1$, which only the dominant pole bounds. They are locally finite in $(0,1)$
 (Lemma~\ref{lem:polefinite}), so an infinite subset of them accumulates at $q=1$ and nowhere else.
@@ -3313,27 +3387,67 @@ Theorem~\ref{thm:travelres}, Propositions~\ref{prop:numnonvanish} and \ref{prop:
 
 \emph{Evidence.} The blocks reproduce their own combinatorial series exactly: $S_0/(1-S_1)$
 against the bulk-run counts $2,2,6,2,18,6,42,18,118,50,282,190,706,594$ and
-$\Sigma_0/(1-\Sigma_1)$ against the travel-run counts $2,6,10,26,54,114,274,582,1298$
+$\Sigma_0/(1-\Sigma_1)$ against its chain-sum coefficients $2,6,10,26,54,114,274,582,1298$
 (\texttt{blocks\_growth.py}, and \texttt{assembly\_certificate.py} Part~1 in exact integer
 arithmetic at two truncation orders). $V$ itself is computed to $131$ exact terms by an
 independent catalytic transfer, not from the blocks.
 \end{remark}
 
 \begin{corollary}\label{cor:beta}
-The exponential growth rate of $v_n$ is $\beta_2=1.4916177871\ldots$, with
-$\beta_2^2$ the reciprocal of the smallest travel pole $q_1$; the value $\tfrac32$ is excluded.
-It needs only the location of the dominant travel pole: not Remark~\ref{lem:cos}, not
-Appendix~\ref{app:annulus}, and not Appendix~\ref{app:star}. It does share with
-Theorem~\ref{thm:V} the transfer model \textup{(M)}, which is what places $q_1$ on $V$ rather than
-on $G^T_0$ alone, and at the dominant pole the junction pairing is positive
-(Corollary~\ref{prop:RJdominant}). The
-lower bound $\beta_2$ for $u_n$ and $v_n$ is free even of \textup{(M)}, coming from the
-pure-travel subcount \cite{Bonfioli2026a}. The same rate for $u_n$
-follows from Proposition~\ref{prop:travelinv} (the former hypothesis \textup{(T)} of
-Theorem~\ref{thm:U}, now proved)
-together with the positivity of $\Pi_q(q_1)$; $u_n\le v_n$ gives the upper bound
-unconditionally.
+Let $q_1=0.4494536\ldots$ be the smallest travel pole, $x_1=\sqrt{q_1}$ and
+$\beta_2=1/x_1=1.4916177871\ldots$. Then $V$ and $U$ both have radius of convergence exactly $x_1$,
+so
+\[
+   \limsup_nv_n^{1/n}=\limsup_nu_n^{1/n}=\beta_2 ;
+\]
+in particular the value $\tfrac32$ is excluded as a growth rate. \textup{(}Standing:
+Theorem~\ref{thm:model}; the exact-rational certificate locating $q_1$
+\cite[Lemma \textup{lem:beta2-pole}]{Bonfioli2026a}; and, for the poles at $x_1$,
+Corollary~\ref{prop:RJdominant}, an interval certificate.\textup{)} It does not use
+Remark~\ref{lem:cos}, Appendix~\ref{app:annulus} or Appendix~\ref{app:star}.
 \end{corollary}
+
+\begin{proof}
+\emph{Upper bound for $v_n$.} By Lemma~\ref{lem:mero} at $y=1$, $V$ is the Taylor series at $0$ of a
+function $F$ meromorphic on $|x|<1$ whose poles in $0<|x|<1$ lie over zeros of $1-\Sigma_1$, of
+$S_e$, or of $1-\mathfrak g_Vt_1$. Let $R>0$ be the radius of convergence of $V$ and suppose
+$R<x_1$. Since $v_n\ge0$, Pringsheim's theorem makes $x=R$ a singular point of the power series;
+as $F$ continues the series to $|x|<1$, $F$ is not holomorphic at $R$, so $q=R^2\in(0,q_1)$ is a
+zero of one of the three factors. It is not a zero of $1-\Sigma_1$, which equals $1$ at $q=0$ and has
+no zero in $(0,q_1)$ by the definition of $q_1$. It is not a zero of the other two, because
+$S_e\ge0.32$ and $|\mathfrak g_Vt_1|\le0.78$ on $(0,0.45]\supset(0,q_1]$ (Lemma~\ref{lem:posseg}).
+Hence $R\ge x_1$ and $\limsup_nv_n^{1/n}\le\beta_2$. Only the real point $x=R$ enters this argument.
+
+\emph{Upper bound for $u_n$.} The word length is $\ell_R+2c\ge\ell_R$ for every element, with
+$\ell_R,c$ the site-local closed forms (Lean, \texttt{metricAll}). So the ball $\{\ell_T\le n\}$
+lies in $\{\ell_R\le n\}$ and $\sum_{k\le n}u_k\le\sum_{k\le n}v_k$. For every $r<x_1$ there is
+$C_r$ with $v_k\le C_rr^{-k}$, so $u_n\le\sum_{k\le n}v_k\le C_rr^{-n}/(1-r)$ and
+$\limsup_nu_n^{1/n}\le1/r$; letting $r\uparrow x_1$ gives $\limsup_nu_n^{1/n}\le\beta_2$. The
+termwise inequality $u_n\le v_n$ is not proved and is not used.
+
+\emph{Lower bounds.} By the same lemma, $S_e(q_1)\ge0.32$ and $|\mathfrak g_Vt_1(q_1)|\le0.78$, and
+$|\mathfrak g_Ut_1|=|\mathfrak g_Vt_1|/(1+q_1)$; so $\lambda^{(y)},\mu^{(y)}$ and $\mathcal W_0$ are
+holomorphic at $q_1$ for $y=1$ and $y=q$, and Proposition~\ref{prop:shape} applies there. By
+Corollary~\ref{prop:RJdominant}, $\Pi_1(q_1)>0$ and $\Pi_q(q_1)>0$, so $x=x_1$ is a pole of $V$ and of
+$U$. Hence both radii are at most $x_1$, and with the upper bounds both equal $x_1$. For $u_n$ the
+lower bound $\limsup_nu_n^{1/n}\ge\beta_2$ has a second proof, which uses neither \textup{(M)}
+nor Corollary~\ref{prop:RJdominant}: on pure-travel elements the word length is $\ell_R$ (Lean,
+\texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel}), so their count $t_n$ by $\ell_R$
+satisfies $t_n\le u_n$, and $\limsup_nt_n^{1/n}\ge\beta_2$ by
+\cite[Proposition \textup{prop:beta2-tlower}]{Bonfioli2026a}, from the travel $k$-sum at $k=1$
+(Proposition~\ref{prop:travelsum}) and the certified sign change of $1-\Sigma_1$ at $q_1$.
+
+\emph{The value.} The certified bracket of $q_1$ \cite[Lemma \textup{lem:beta2-pole}]{Bonfioli2026a}
+gives $\beta_2=1.4916177871\ldots<\tfrac32$.
+
+\emph{What is not proved.} The statement is about $\limsup$. $U$ also has a pole at $x=-x_1$
+(Proposition~\ref{prop:minusx} at $m=1$; for $V$ see Remark~\ref{rem:Vminusx}), the residues at
+$\pm x_1$ are not compared here, and singularities on $|x|=x_1$ off the real axis are not excluded;
+so the existence of $\lim_nv_n^{1/n}$, and an asymptotic $v_n\sim C\beta_2^n$, are not established
+here. For $u_n$ the limit exists for a different reason: sphere sizes of a finitely generated group
+are submultiplicative, $u_{m+n}\le u_mu_n$, so $\lim_nu_n^{1/n}$ exists by Fekete's lemma and equals
+$\beta_2$ \cite[Theorem \textup{thm:beta2}]{Bonfioli2026a}. No asymptotic for $u_n$ is claimed.
+\end{proof}
 
 Whether the \emph{number} $\beta_2$ is transcendental is a separate question, open, and with a
 clean reduction to a value statement for a Hahn--Exton $q$-Bessel function; it is treated in
@@ -3390,23 +3504,27 @@ Lemma~\ref{lem:infpoles} from $V$ to $U$, and in the same way in Corollary~\ref{
 growth rate of $u_n$. Nothing in \S\ref{sec:sd}, Appendix~\ref{app:annulus} or
 Appendix~\ref{app:star} touches it.
 
-\emph{What it rests on.} Nothing further: it is proved. The localisation of cycles, that a
-pure-travel element has $c=0$, is Corollary~\ref{cor:localzero}, a case of
-Theorem~\ref{thm:nogap}. The metric identity is not needed. Theorem~\ref{thm:nogap} exhibits a
-relaxed-optimal realisation with no isolated cycle; that realisation is a single open walk, so it is
-admissible for $\ell_T$ and gives $\ell_T\le\ell_R$, while $\ell_T\ge\ell_R$ holds because the
-relaxed minimum ranges over a superset of the realisations. Hence $\ell_T=\ell_R$ on pure-travel
-elements, the two gradings agree termwise, and the travel recursion \eqref{eq:krec}, assembled from
-pure-travel runs alone, is computed inside a $c\equiv0$ sector, so the marker cannot enter it.
+\emph{What it rests on.} It is proved, from the closed-form cycle count \texttt{cTrue} that grades
+$\mathcal W$. A pure-travel element has no gap edge in its corrected span and no boundary shield, so
+\texttt{cTrue}$=0$ and its word length is $\ell_R$ (Lean, standard axioms only,
+\texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel} in
+\texttt{lean/with\_mathlib/TravelInvCTrue.lean}, via \texttt{GapRuns.cut\_adj\_gap} and
+\texttt{metricAll}). That the marker $y$ does not enter the travel operator $\mathcal T=D_eK$ in
+the assembly is Theorem~\ref{thm:M3prime}, a hand proof that is not formalised. Neither the reading of $\ell_R$ as a
+relaxed minimum nor Corollary~\ref{cor:localzero} is used.
 
-In particular the reverse inequality of $\ell_T=\ell_R+2c$ -- open when earlier versions of this
-section listed it as a dependency, and since proved in \cite{Bonfioli2026a} -- plays no role here
-regardless: only the direction that follows from an exhibited realisation is used.
+The proof printed in earlier versions argued through the component count of the optimisation:
+Theorem~\ref{thm:nogap} exhibits a relaxed-optimal realisation with no isolated cycle, giving $\ell_T\le\ell_R$,
+and $\ell_T\ge\ell_R$ was asserted ``because the relaxed minimum ranges over a superset of the
+realisations''. That second step is the unproved half of the metric formula
+\cite[Remark \textup{rem:metric-formula-status}]{Bonfioli2026a}, and the proof of the corollary used there does
+not cover $k^\ast\le0$ (see the paragraph after Corollary~\ref{cor:localzero}). That proof was incomplete; the
+statement is unchanged.
 
 \emph{Evidence.} The pure-travel generating function computed in both gradings to radius $18$ is
 identical coefficient by coefficient,
-$1,3,5,8,12,17,24,35,52,78,116,173,256,383,572,858,1276,1907,2832$, with ratio tending to
-$\beta_2$.
+$1,3,5,8,12,17,24,35,52,78,116,173,256,383,572,858,1276,1907,2832$, with consecutive ratios close
+to $\beta_2$ \textup{(}they oscillate slightly with the parity of the length\textup{)}.
 
 \subsection{The former input \textup{(L)}: the bulk dictionary and the gate}\label{sec:inputL}
 
@@ -3527,8 +3645,9 @@ The growth series $U$ of $W_{\mathrm{univ}}$ is transcendental over $\Q(x)$.
 \textup{(}Standing: Theorems~\ref{thm:model} and~\ref{thm:RJ}.\textup{)}
 
 The input \textup{(T)} that earlier versions of this theorem carried is gone:
-Proposition~\ref{prop:travelinv} is proved, via Theorem~\ref{thm:nogap} and
-Corollary~\ref{cor:localzero}, and the proof does not use the metric identity.
+Proposition~\ref{prop:travelinv} is proved, from the closed-form cycle count (Lean,
+\texttt{TravelInvCTrue}) and Theorem~\ref{thm:M3prime}; the proof does not use the reading of
+$\ell_R$ as a relaxed minimum.
 
 The hypothesis \textup{(L)} that earlier versions of this theorem carried is gone: its content,
 the factorisation \eqref{eq:mobius} with the dictionary \eqref{eq:dict} and the reciprocity
@@ -3536,7 +3655,8 @@ $t_0=b_1$, is Theorem~\ref{thm:L}. The residue is the square of $\Pi_q(q_m)$, wh
 Theorem~\ref{thm:RJ}.
 
 Independently of \textup{(M)}, \textup{(T)} and \textup{(R-J)}, the half
-$|s|<1$ of the gate \eqref{eq:gate} holds at every travel pole. The numerator amplitude estimate
+$|s|<1$ of the gate \eqref{eq:gate} holds at every travel pole (at the six with
+$\tau>5\cdot10^{-3}$ by high-precision evaluation without interval arithmetic). The numerator amplitude estimate
 $(\star)$ (at every travel pole
 $q_m$, $|P_{12}(q_m)|\,w_m^3<2$) is Theorem~\ref{thm:star} (Appendix~\ref{app:star}):
 $|P_{12}|\le0.619\,\tau^{3/2}$ for $\tau\le5\cdot10^{-3}$ and $|P_{12}|w^3\le0.75$ at the six
@@ -3555,21 +3675,24 @@ Proposition~\ref{prop:P12second}.
 By Lemma~\ref{lem:mero} at $y=x^2$, $U$ is meromorphic on $|x|<1$, and the local forms below are
 those of this continuation. By \textup{(T)}, $U$ inherits the travel poles. By Proposition~\ref{prop:shape} at $y=q$, at each
 travel pole $U$ has the local form $\mathcal N_q(q-q_m)^{-\pi}+(\text{lower order})+H_m$ with
-$\mathcal N_q=(2x_m)^{-1}c_\star\Pi_q(q_m)^2$ and $c_\star\ne0$; the boundary vectors are holomorphic there
-because the gate \eqref{eq:gate} holds at \emph{every} travel pole. Indeed, on the uniform range
-$\tau\le5\cdot10^{-3}$, $|P_{12}|\le0.619\,\tau^{3/2}$ (Theorem~\ref{thm:star}) and
+$\mathcal N_q=(2x_m)^{-1}c_\star\Pi_q(q_m)^2$ and $c_\star\ne0$, wherever the boundary vectors are
+holomorphic, that is wherever $S_e\ne0$ and $1-\mathfrak g_Ut_1\ne0$. On the uniform range
+$\tau\le5\cdot10^{-3}$ both hold: $|S_e|\ge0.63\sqrt\tau$ and the gate \eqref{eq:gate}. Indeed,
+there $|P_{12}|\le0.619\,\tau^{3/2}$ (Theorem~\ref{thm:star}) and
 $|S_e|\ge0.63\sqrt\tau$ (Lemma~\ref{app:Se}) give
 $|s|=\tfrac{q}{1-q}\,|P_{12}|/|S_e|\le\tfrac{\tau}{e^\tau-1}\cdot\tfrac{0.619}{0.63}\le0.983<1$,
 and $b_0>0$ follows from the sign chain of the same lemmas through the closed form of
-Corollary~\ref{cor:dict}; the six exceptional poles are checked directly
-(Corollary~\ref{app:gate}). By Theorem~\ref{thm:RJ} the leading coefficient $\mathcal N_q$ is
-non-zero at every $q_m$, so $U$ has an uncancelled pole at each of them; these accumulate at
+Corollary~\ref{cor:dict}; the six exceptional poles are checked directly, by high-precision
+evaluation without interval arithmetic (Corollary~\ref{app:gate}). By Theorem~\ref{thm:RJ}\textup{(a)}
+the leading coefficient $\mathcal N_q$ is non-zero at every $q_m$ with $\tau_m\le5\cdot10^{-3}$, so $U$
+has an uncancelled pole at each of them; these are all but finitely many travel poles and accumulate at
 $q=1$ (Lemmas~\ref{lem:infpoles} and \ref{lem:polefinite}), so $U$ has infinitely many poles in
 the unit disc accumulating at its boundary and is transcendental over $\Q(x)$, as in
 Theorem~\ref{thm:V}. Transcendence does not consume the exceptional-pole enumeration of
-Theorem~\ref{thm:star}: the uniform range $\tau\le5\cdot10^{-3}$ alone carries infinitely many
-poles (Lemma~\ref{lem:infpoles} produces them at $\tau\downarrow0$); the enumeration only upgrades
-``at infinitely many travel poles'' to ``at every travel pole'' in the gate. For orientation: the
+Theorem~\ref{thm:star}, nor any evaluation at $\tau_m>5\cdot10^{-3}$: the uniform range
+$\tau\le5\cdot10^{-3}$ alone carries infinitely many poles (Lemma~\ref{lem:infpoles} produces them at
+$\tau\downarrow0$). At $q_1$ the pole is Corollary~\ref{cor:beta}; at $q_2,\dots,q_6$ it follows from
+Theorem~\ref{thm:RJ}\textup{(b)}, with the caveat recorded there. For orientation: the
 computed values over $m=5,\dots,71$ are $|P_{12}|/\tau^{3/2}\to1/(4\sqrt2)=0.1768$ and
 $s\to\tfrac14$, well inside every bound above.
 \end{proof}
@@ -3598,27 +3721,39 @@ $0.63$ is required.
 \end{remark}
 
 \begin{remark}[the standing of Theorem~\ref{thm:U}]\label{rem:Ustatus}
-The unconditional content of this section is the gate: at every travel pole,
+The unconditional content of this section is the half $|s|<1$ of the gate at every travel pole with
+$\tau\le5\cdot10^{-3}$, and, by the non-interval evaluation below, at the six others.
+For $\tau\le5\cdot10^{-3}$ it reads
 $|P_{12}|\le0.619\,\tau^{3/2}$ (Theorem~\ref{thm:star}), $|S_e|\ge0.63\sqrt\tau$
-(Lemma~\ref{app:Se}) and hence $|s|\le0.983<1$ (Corollary~\ref{app:gate}), together with the
+(Lemma~\ref{app:Se}) and hence $|s|\le0.983$ (Corollary~\ref{app:gate}); at the six poles with
+$\tau>5\cdot10^{-3}$ direct high-precision evaluation, without interval arithmetic, gives instead
+$|P_{12}|w^3\le0.745$, $|S_e|\ge0.58\sqrt\tau$ and $|s|\le0.296$, with the enumeration standing of
+Theorem~\ref{thm:star}. Two lower bounds for $|S_e|$
+occur and do not conflict: $|S_e|\ge0.35\sqrt\tau$ at every travel pole
+(Proposition~\ref{prop:selower}, proved for $\tau\le1.29\cdot10^{-4}$ and checked by high-precision
+evaluation, without interval arithmetic, at the forty poles above that threshold), used only for
+$S_e\ne0$ at $q_2,\dots,q_6$, hence only for statements ``at every travel pole''; and the sharper
+$|S_e|\ge0.63\sqrt\tau$ for $\tau\le5\cdot10^{-3}$, derived from $(\star)$, which gives $S_e\ne0$ on
+the uniform range and is the one the gate needs (Remark~\ref{rem:uassembly}). Also unconditional are the
 infinitude and accumulation of the travel poles (Lemma~\ref{lem:infpoles}) and the fact that these
 facts compose to non-algebraicity (Remark~\ref{rem:uassembly}).
 The factorisation \eqref{eq:mobius}, the reciprocity $t_0=b_1$, the dictionary \eqref{eq:dict} and
 the half $b_0>0$ of the gate are Theorem~\ref{thm:L}; the junction pairing is Theorem~\ref{thm:RJ}.
 
-\textup{(T)} is now proved. Proposition~\ref{prop:travelinv} follows from
-Corollary~\ref{cor:localzero}: a pure-travel element has no gap edge, so by
-Theorem~\ref{thm:nogap} some relaxed-optimal realisation is a single open walk, which bounds
-$\ell_T\le\ell_R$; the reverse inequality is immediate. The metric identity
-$\ell_T=\ell_R+2c$ is not used.
+\textup{(T)} is now proved. Proposition~\ref{prop:travelinv} follows from the closed-form cycle
+count: a pure-travel element has no gap edge in its corrected span and no boundary shield, so $c=0$
+and its word length is $\ell_R$ (Lean, \texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel});
+that $y$ does not enter the travel operator is Theorem~\ref{thm:M3prime}, a hand proof. The
+relaxed-minimum reading of $\ell_R$ is not used.
 
 \textup{(R-J)} is Theorem~\ref{thm:RJ}, and \textup{(M)} is Theorem~\ref{thm:model}. The standing of
 Theorem~\ref{thm:U} is therefore that of its inputs: the gate (Appendix~\ref{app:star}, which
 contains verified interval-arithmetic enclosures); the metric identity and the faithfulness of the
 model (Lean); the assembly \textup{(M3)} (a hand proof, Appendix~\ref{app:M3prime}, with two
 independent adversarial reviews and exact series agreement to $x^{26}$); and, for the statement at
-every travel pole rather than infinitely many, the interval certificate at the first twelve poles.
-The assembly is not formalised.
+every travel pole rather than infinitely many, the interval certificate at the first twelve poles
+and the high-precision evaluation, without interval arithmetic, of $S_e$ and the gate quantities at
+$q_2,\dots,q_6$. The assembly is not formalised.
 \end{remark}
 
 \begin{remark}[what the turning-point atom does and does not give]\label{rem:Ugap}
@@ -3679,8 +3814,11 @@ negative:
    \Pi_q\big|_{x=-x_m}=\frac{2q_mB_0(1-x_m)}{1+x_m}\Bigl(t_1\frac{1+x_m+q_m}{1+q_m}
    -\frac1{2x_m}\Bigr)<0,\qquad B_0=\frac1{1-\mathfrak g_Ut_1}.
 \]
-\textup{(}Standing: Theorems~\ref{thm:model} and~\ref{thm:RJ}; at the six poles with
-$\tau_m>5\cdot10^{-3}$, the enumeration standing of Theorem~\ref{thm:star}.\textup{)}
+\textup{(}Standing: Theorems~\ref{thm:model} and~\ref{thm:RJ}, at every travel pole with
+$\tau_m\le5\cdot10^{-3}$, hence at all but finitely many. At the six poles with
+$\tau_m>5\cdot10^{-3}$ the statement rests in addition on high-precision evaluation, without
+interval arithmetic, of $S_e$ and of the gate quantities, and on the enumeration of
+Theorem~\ref{thm:star}.\textup{)}
 \end{proposition}
 
 \begin{proof}
@@ -3689,8 +3827,9 @@ only through $q=x^2$; $x$ itself enters $\mathcal W(x,q)$ only through the monom
 \eqref{eq:app-mu}--\eqref{eq:app-E} and the prefactor $x^{-1}$. The proofs of
 Proposition~\ref{prop:shape} and of \eqref{eq:RJclosedq} use only $q=x^2$, never the sign of $x$
 (the reductions $x^{\max(2s+1,2b\pm1)}=x\,q^{\max(\cdot,\cdot)}$ and the final polynomial identities
-hold for either root). Near $x=-x_m$ one has $q-q_m=(x+x_m)(x-x_m)$ with the second factor
-non-zero, so $U=\mathcal N_q(-2x_m)^{-\pi}(x+x_m)^{-\pi}+(\text{lower order})$ with
+hold for either root). The boundary vectors are holomorphic at $q_m$ for $\tau_m\le5\cdot10^{-3}$
+by Lemma~\ref{app:Se} and the gate, as in the proof of Theorem~\ref{thm:U}. Near $x=-x_m$ one has
+$q-q_m=(x+x_m)(x-x_m)$ with the second factor non-zero, so $U=\mathcal N_q(-2x_m)^{-\pi}(x+x_m)^{-\pi}+(\text{lower order})$ with
 $\mathcal N_q=c_\star(-2x_m)^{-1}\Pi_q|_{x=-x_m}^2$, and \eqref{eq:RJclosedq} at $x=-x_m$ is the
 displayed formula. The prefactor is positive: $0<x_m<1$, and $1-\mathfrak g_Ut_1>0$ because
 $|\mathfrak g_Ut_1|<|\mathfrak g_Vt_1|=|s|<1$ (Corollary~\ref{app:gate}). For the bracket write
@@ -3700,14 +3839,14 @@ $t_1=s(1-q)/q$ and use $(1+x+q)/(1+q)=1+x/(1+x^2)\le\tfrac32$:
 \]
 For $\tau_m\le5\cdot10^{-3}$, $|s|\le0.983$ and $(1-q_m)/x_m\le\tau_me^{\tau_m/2}\le0.00502$, so the
 right side is below $0.015$. At the six poles with $\tau_m>5\cdot10^{-3}$, $|s|\le0.296$
-(Corollary~\ref{app:gate}) and $(1-q_m)/x_m\le(1-q_1)/x_1=0.8212$, since $q\mapsto(1-q)/\sqrt q$
+(Corollary~\ref{app:gate}, high-precision evaluation without interval arithmetic) and $(1-q_m)/x_m\le(1-q_1)/x_1=0.8212$, since $q\mapsto(1-q)/\sqrt q$
 decreases; the right side is at most $0.730$. In both cases $|t_1|(1+x_m+q_m)/(1+q_m)<1/(2x_m)$, the
 bracket is negative, $\mathcal N_q\ne0$, and $-x_m$ is a pole of order exactly $\pi$.
 \end{proof}
 
 \noindent At the dominant pole the bracket is $-0.2155$, and it tends to $-\tfrac12$ along the
 ladder. Only the uniform range is needed for infinitely many poles at $-x_m$; the six-pole list
-upgrades this to every travel pole.
+upgrades this to every travel pole, with the non-interval standing stated in the proposition.
 
 \begin{remark}[$V$ at $-x_m$: verified, not proved]\label{rem:Vminusx}
 For $V$ the same substitution in \eqref{eq:RJclosed1} gives
@@ -3755,9 +3894,9 @@ open unit disc $D$. The expression $\sum_ja_jf^{(j)}-b$ is then meromorphic on $
 $0$, so by the identity theorem it vanishes on $D$ off the poles of $f$. By
 Lemma~\ref{lem:odeposes} every pole of $f$ in $D$ is a zero of $a_r$. Since $a_r\not\equiv0$ is
 holomorphic on a neighbourhood of the compact closed disc, its zeros there are isolated and hence
-finite in number. But $f$ has infinitely many poles in $D$: $V$ at every $x_m$
-(Theorem~\ref{thm:V}), $U$ at every $\pm x_m$ (Theorem~\ref{thm:U} and
-Proposition~\ref{prop:minusx}), and $G^T_0$ at every $q_m$ in the variable $q$ and at every $\pm x_m$
+finite in number. But $f$ has infinitely many poles in $D$: for every travel pole with
+$\tau_m\le5\cdot10^{-3}$, that is for all but finitely many, $V$ at $x_m$ (Theorem~\ref{thm:V}) and
+$U$ at $\pm x_m$ (Theorem~\ref{thm:U} and Proposition~\ref{prop:minusx}); and $G^T_0$ at every $q_m$ in the variable $q$ and at every $\pm x_m$
 in the variable $x$ (Theorem~\ref{thm:travelres}). This is a contradiction. $D$-finiteness of a
 power series is equivalent to P-recursiveness of its coefficients \cite[\S6.4]{StanleyEC2}.
 \end{proof}
@@ -3831,9 +3970,10 @@ $\ell=\log(1/R)$,
 \]
 which grows like $\log(1/\ell)$ as $R\uparrow1$. On the other hand, by Lemma~\ref{lem:infpoles}
 there is a travel pole with $w\in(m\pi,(m+1)\pi)$ for every $m\ge4$, at
-$x=e^{-1/w^2}<e^{-1/((m+1)\pi)^2}$, equivalently $q=e^{-2/w^2}<e^{-2/((m+1)\pi)^2}$, and it lies in
-$P_+$ (Theorems~\ref{thm:V}, \ref{thm:U}, \ref{thm:travelres}). Distinct windows give distinct
-poles, so $P_+\cap(0,R]$ has at least $\lfloor c/(\pi\sqrt\ell)\rfloor-4$ points, with $c=1$ in the
+$x=e^{-1/w^2}<e^{-1/((m+1)\pi)^2}$, equivalently $q=e^{-2/w^2}<e^{-2/((m+1)\pi)^2}$. It lies in
+$P_+$ for $G^T_0$ (Theorem~\ref{thm:travelres}), and for $U$ and $V$ as soon as
+$\tau=2/w^2\le5\cdot10^{-3}$, which holds for $m\ge7$ (Theorems~\ref{thm:V}, \ref{thm:U}). Distinct windows give distinct
+poles, so $P_+\cap(0,R]$ has at least $\lfloor c/(\pi\sqrt\ell)\rfloor-7$ points, with $c=1$ in the
 variable $x$ and $c=\sqrt2$ in $q$. This grows like $\ell^{-1/2}$, faster than $\log(1/\ell)$, a
 contradiction for $R$ close to $1$.
 \end{proof}
@@ -3878,7 +4018,7 @@ $\zeta$ such that the function continues meromorphically to $D\cup B$, $D$ the o
 
 \begin{proof}
 Let $f$ be $G^T_0$ (in $q$), $U$ or $V$ (in $x$). In each case $f$ has integer coefficients (the
-travel-run counts, $u_n$, $v_n$), is meromorphic on $D$ (Lemma~\ref{lem:mero}), and is not rational,
+coefficients of $G^T_0$, $u_n$, $v_n$), is meromorphic on $D$ (Lemma~\ref{lem:mero}), and is not rational,
 having infinitely many poles in $D$ (Theorems~\ref{thm:travelres}, \ref{thm:V}, \ref{thm:U}).
 Suppose $f$ continues meromorphically to $D\cup B$ with $B$ the disc of radius $\delta>0$ about
 $\zeta$, $|\zeta|=1$. Shrinking $\delta$, we may assume $\delta<|\operatorname{Im}\zeta|$ when
@@ -3953,7 +4093,9 @@ $S_0$ are not both rational, which the pole route supplies. \textbf{The travel r
 $\Sigma_0/(1-\Sigma_1)$ is transcendental over $\Q(x)$, unconditionally}
 (Theorem~\ref{thm:travelres}), and it needs no growth hypothesis. Its non-cancellation inputs are
 two and are separate. The denominator input is Proposition~\ref{prop:selower},
-proved in Appendix~\ref{app:annulus} by an elementary chain with explicit numerical constants: an
+proved in Appendix~\ref{app:annulus} for $\tau_m\le1.29\cdot10^{-4}$, the finitely many poles above
+that threshold being checked by high-precision evaluation without interval arithmetic, by an
+elementary chain with explicit numerical constants: an
 annulus representation, an Euler bound, a Poisson theta envelope, and a $q$-Wronskian invariant. No
 asymptotic theorem is cited on that path. The numerator input is
 Proposition~\ref{prop:numnonvanish}, the identity $\Sigma_0(q_m)S_0(q_m)=2q_m/(1-q_m)$, which
@@ -3972,20 +4114,22 @@ M\"obius factorisation \eqref{eq:mobius}, and the shape of the local form at a t
 leading numerator is the square of the junction pairing $\langle\lambda,R\rangle$. It
 also refutes the product form of the numerator: the marker junction has rank at least $3$
 (Proposition~\ref{prop:junction}); at a travel pole the pairing nevertheless collapses to an exact
-closed form in $t_1$, positive at every pole (Theorem~\ref{thm:RJ}). \textbf{$V$ is transcendental
+closed form in $t_1$, positive at all but finitely many poles, and at every pole modulo a
+non-interval evaluation of $S_e$ at five of them (Theorem~\ref{thm:RJ}). \textbf{$V$ is transcendental
 over $\Q(x)$} (Theorem~\ref{thm:V}). The true series $U$ stands on the same
 \emph{analytic} footing: its further analytic inputs are proved in Appendix~\ref{app:star}: the gate block is the
 symmetric second difference of the $q$-cosine at its own zero (Proposition~\ref{prop:P12second}),
 the two-interval uniform certificate of Theorem~\ref{thm:star} gives
 $|P_{12}|\le0.619\,\tau^{3/2}<\tau^{3/2}/\sqrt2$ for $\tau\le5\cdot10^{-3}$ with the six poles
-above that threshold checked directly, and the exact identity $S_e=\tfrac{qZ}2\mathfrak s(Z)-P_{12}$ turns the
+above that threshold checked directly, without interval arithmetic, and the exact identity $S_e=\tfrac{qZ}2\mathfrak s(Z)-P_{12}$ turns the
 same certificate into the denominator bound that closes the gate
 ($|s|\le0.983$; Corollary~\ref{app:gate}), consistent with the phase-matched leading
 values $|P_{12}|/\tau^{3/2}\to1/(4\sqrt2)$ and $s\to\tfrac14$.
 \textbf{$U$ is transcendental over $\Q(x)$} (Theorem~\ref{thm:U}). The input
 \textup{(T)} that earlier versions of this theorem carried is gone: Proposition~\ref{prop:travelinv}
-is now proved (\S\ref{sec:inputT}), via Theorem~\ref{thm:nogap} and Corollary~\ref{cor:localzero},
-and does not depend on the metric identity. \textup{(R-J)} is
+is now proved (\S\ref{sec:inputT}), from the closed-form cycle count (Lean,
+\texttt{TravelInvCTrue}) and Theorem~\ref{thm:M3prime}, and does not use the reading of $\ell_R$ as
+a relaxed minimum. \textup{(R-J)} is
 Theorem~\ref{thm:RJ}, and the hypothesis \textup{(L)} of earlier versions is Theorem~\ref{thm:L}. Neither series is $D$-finite,
 and $|x|=1$ is a natural boundary of both (Theorems~\ref{thm:nonDfinite} and~\ref{thm:natboundary},
 by the P\'olya--Bertrandias theorem); for the travel resolvent the natural boundary $|q|=1$ is
@@ -3993,9 +4137,15 @@ unconditional. Two questions remain open: whether the poles are dense on the cir
 $U$ and $V$ are $D$-algebraic.
 Every statement in \S\ref{sec:assembly} beyond the operator algebra rests on the transfer model
 \textup{(M)}, now Theorem~\ref{thm:model}, whose assembly step is a hand proof not yet formalised.
-No input separates $U$ from $V$. Two finite ranges are computer-assisted: the six gate poles above
-$\tau=5\cdot10^{-3}$ and the positivity of the pairing at the first twelve poles; neither is
-needed for transcendence, only for the statements ``at every travel pole''. The series in question
+No input separates $U$ from $V$. The computer-assisted inputs are these. Needed for
+transcendence: the interval-arithmetic certificates behind the gate and the amplitude estimate
+$(\star)$ on $\tau\le5\cdot10^{-3}$ (Appendix~\ref{app:star}) and the verified bound on $T_2$
+(Lemma~\ref{lem:T2abs}). Needed only for statements ``at every travel pole'': the interval
+certificate of the positivity of the pairing at the first twelve poles, with the interval zero count
+that indexes them, and the high-precision evaluation, without interval arithmetic, of $S_e$ and of
+the gate quantities at the six poles above $\tau=5\cdot10^{-3}$, with the enumeration of those six.
+Needed for Corollary~\ref{cor:beta}: the exact-rational certificate locating $q_1$ and the interval
+certificate at $q_1$. The series in question
 is the growth series of the universal group $W_{\mathrm{univ}}$; for a particular rational triangle
 it agrees with that of $W_T$ only to the effective universality depth of \cite{Bonfioli2026a}.
 The turning-point amplitude atom on the $U$-side is the elementary rational bound
@@ -4005,6 +4155,11 @@ non-automaticity criterion can be found. Whether the \emph{number} $\beta_2$ is 
 untouched by all of this and remains open; Appendix~\ref{app:beta2} reduces it to a value statement
 for a Hahn--Exton $q$-Bessel function and shows the obstruction to be the arithmetic ratio
 $\rho=\tfrac12$.
+
+\noindent\textbf{Use of AI tools.} An AI system (Claude, by Anthropic) was used in obtaining
+the results, in drafting, in computation and in the Lean formalisation; the questions, prompts and
+research directions came from the author, who takes responsibility for the content. Not every
+proof has been checked independently by a human.
 
 \appendix
 \section{An explicit lower bound for $S_e$ at the travel poles}\label{app:annulus}
@@ -4020,7 +4175,9 @@ $\tau_m>1.29\cdot10^{-4}$ (the
 dominant pole $q_1=0.449453\ldots$ ($|S_e|/\sqrt{\tau_1}=0.581$;
 \texttt{star\_gate\_certificate.py}, Corollary~\ref{app:gate}) and the thirty-nine tabulated below
 it, $\tau_{41}=1.2354\cdot10^{-4}$ being the first below the threshold) satisfy the same bound
-by direct high-precision computation.
+by direct high-precision computation, without interval arithmetic. For the thirty-four of them with
+$\tau_m\le5\cdot10^{-3}$, $S_e(q_m)\ne0$ also follows from Lemma~\ref{app:Se}, and at $q_1$ from
+Lemma~\ref{lem:posseg}.
 \end{proposition}
 
 The proof occupies the rest of the appendix: an annulus representation turns all derivative bounds
@@ -4219,7 +4376,8 @@ $|P_{12}(q_m)|\,w_m^3<2$, $w_m=\sqrt{2/\tau_m}$; quantitatively
 $|P_{12}|\le\tfrac{3.5\sqrt2}8\,\tau^{3/2}<0.619\,\tau^{3/2}$ for $\tau\le5\cdot10^{-3}$, and
 $|P_{12}|w^3\le0.75$ at the six poles above that threshold) and then closes the full gate
 \eqref{eq:gate}: the same certificate yields the denominator bound $|S_e|\ge0.63\sqrt\tau$
-(Lemma~\ref{app:Se}), hence $s<1$ at every travel pole, and, granting the transfer model
+(Lemma~\ref{app:Se}), hence $s<1$ at every travel pole (at the six poles above the threshold by
+high-precision evaluation without interval arithmetic), and, granting the transfer model
 \textup{(M)} for the closed form of $b_0$ (Corollary~\ref{cor:dict}), also $b_0>0$ there
 (Corollary~\ref{app:gate}). Nothing in this appendix depends on \textup{(M)} except the statement
 just named as depending on it.
@@ -4427,7 +4585,8 @@ with $\tau>5\cdot10^{-3}$,
  \tau_4=1.656\cdot10^{-2},\quad \tau_5=1.001\cdot10^{-2},\quad \tau_6=6.701\cdot10^{-3},
 \]
 satisfy $|P_{12}|w^3=0.745,\,0.530,\,0.510,\,0.505,\,0.503,\,0.502$ by direct evaluation at
-$120$-digit precision with explicit truncation control (\texttt{star\_gate\_certificate.py}; the
+$120$-digit precision with explicit truncation control, in floating point without interval
+arithmetic (\texttt{star\_gate\_certificate.py}; the
 underlying identities are independently verified by \texttt{halfstep\_verify.py} at the $58$
 tabulated poles, $47$--$54$ digits on the five it shares with this list: the dominant pole is
 covered by \texttt{star\_gate\_certificate.py} alone). The first is the dominant pole $q_1=1/\beta_2^2$ of
@@ -4510,7 +4669,8 @@ $S_o=\tfrac{z_0}2\,\mathfrak s(z_0)$ (Lemma~\ref{lem:P12closed}), the pole invar
 $q^{3/2}\mathfrak s(z_0)\mathfrak s(Z)=1$ (Proposition~\ref{prop:P12second}'s proof) gives
 $\operatorname{sign}S_o=\operatorname{sign}\mathfrak s(Z)=\operatorname{sign}S_e$
 (Lemma~\ref{app:Se}), so $S_o/S_e>0$. At the six poles with $\tau>5\cdot10^{-3}$ the gate
-quantities are evaluated directly (\texttt{star\_gate\_certificate.py}):
+quantities are evaluated directly, in high-precision floating point without interval arithmetic
+(\texttt{star\_gate\_certificate.py}):
 $|s|=0.296,\,0.256,\,0.252,\,0.251,\,0.251,\,0.250$ and
 $b_0\tau=2.174,\,2.001,\,2.000,\,2.000,\,2.000,\,2.000$; moreover $|S_e|/\sqrt\tau\ge0.58$ at
 all six, so the bound $0.35\sqrt\tau$ of Proposition~\ref{prop:selower} holds at the dominant pole,

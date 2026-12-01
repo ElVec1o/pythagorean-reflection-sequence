@@ -90,7 +90,8 @@ thirteen shapes. Finally, the
 lamplighter transfer yields a $q$-difference functional equation for
 the relaxed generating function of A396406; a connectivity-invariance
 squeeze of the true count between its pure-travel subcount and the
-relaxed series pins the exact growth rate unconditionally:
+relaxed series determines the growth rate, on the inputs listed in
+Remark~\ref{rem:beta2-unconditional}:
 $\beta_2 = 1.4916177871\ldots$, the reciprocal square root of the
 smallest positive root of an explicit travel-block equation, which
 excludes the value $3/2$ suggested by finite-depth ratios. The eight
@@ -247,21 +248,21 @@ not apply and the solution is $q$-holonomic. Unfolding the equation
 telescopes the relaxed series into explicit rapidly-convergent
 $q$-series blocks, and the dominant singularity is the smallest positive
 root $q^*$ of the travel-block equation $\Sigma_1(q)=1$. We prove that
-this rate is also the \emph{true} rate, unconditionally: the travel
-block is connectivity-invariant (each pure-translation run is a single
-Euler trail and incurs no penalty), so the true series shares it
-verbatim; squeezing the true count between its pure-travel subcount and
-the relaxed series gives
+this rate is also the \emph{true} rate: the travel
+block is connectivity-invariant (the closed-form cycle count vanishes on
+every pure-travel element, a Lean theorem, so these incur no penalty);
+squeezing the true count between its pure-travel subcount, whose
+$\limsup$ rate is at least $1/\sqrt{q^*}$, and the relaxed series gives
 \[
   \beta_2 \;=\; 1/\sqrt{q^*}\;=\;1.4916177871143742268\ldots
 \]
-exactly (Proposition, asymptotic ratio), with no dependence on any
-analytic conjecture. In particular $\beta_2<3/2$, excluding the value
+exactly (Theorem~\ref{thm:beta2}; the limit of $u_d^{1/d}$ exists by Fekete's lemma). The inputs are listed in
+Remark~\ref{rem:beta2-unconditional}. In particular $\beta_2<3/2$, excluding the value
 that the finite-depth ratios, which converge at rate $O(1/d)$ with a
 period-$4$ oscillation, had suggested.
 
 \paragraph{What is conditional and what is open.}
-The growth rate $\beta_2=1.4916177871\ldots$ is determined unconditionally in Section~\ref{sec:beta2} as $1/\sqrt{q^\ast}$, where $q^\ast$ is the least positive root of $\Sigma_1(q)=1$; in particular $\beta_2\neq 3/2$. Transcendence questions are treated in the companion paper \cite{Bonfioli2026b}, where each
+The growth rate $\beta_2=1.4916177871\ldots$ is determined in Section~\ref{sec:beta2}, on the inputs of Remark~\ref{rem:beta2-unconditional}, as $1/\sqrt{q^\ast}$, where $q^\ast$ is the least positive root of $\Sigma_1(q)=1$; in particular $\beta_2\neq 3/2$. Transcendence questions are treated in the companion paper \cite{Bonfioli2026b}, where each
 catalytic building block is proved transcendental unconditionally, by a P\'olya--Carlson natural
 boundary; the growth series of A396406 and of its relaxed companion are transcendental over
 $\Q(x)$, with no hypothesis: that paper proves its transfer model \textup{(M)} and its junction
@@ -3269,7 +3270,8 @@ $qy/(1-qy)$, is not $c$, disagreeing already at $u_9$ ($142$, not $144$).
 The off-spine block/gap structure of an element is described as follows. On
 each side of the spine $I_k$ the off-spine blocks and the gap-runs alternate;
 off-spine blocks have even length by the parity constraint
-$m_j\equiv a_j\pmod2$. Every pure-travel element has $c=0$, and every element
+$m_j\equiv a_j\pmod2$. Every pure-travel element has $c=0$ (for the closed form
+\texttt{cTrue}, Proposition~\ref{prop:beta2-euler}), and every element
 with $c\ge1$ carries an off-spine deposit, the travel run being the forced
 single backbone of the open walk. Consequently every isolated cycle in a
 relaxed-optimal realization lies in the off-spine region and is supported on a
@@ -3625,11 +3627,9 @@ number of relaxed length $d$, with generating functions
 Throughout, $\beta_2:=\limsup_{d\to\infty}(u_d)^{1/d}$ denotes the exponential
 growth rate of the true sequence. The main result, Theorem~\ref{thm:beta2}, is
 that $\beta_2$ equals an explicit constant $1/\sqrt{q^\ast}$ defined as the root
-of a $q$-series equation, and in particular $\beta_2<3/2$. This determination is
-\emph{unconditional}: it depends only on the inequality $\ell_R\le\ell_T$ and on
-the cycle-freeness of pure-travel runs, not on the full metric equality
-$\ell_T=\ell_R+2c$ nor on the analytic cosine asymptotic used elsewhere in this
-paper (Remark~\ref{rem:beta2-unconditional}).
+of a $q$-series equation, and in particular $\beta_2<3/2$. Its inputs are listed in
+Remark~\ref{rem:beta2-unconditional}. It does not use the analytic cosine
+asymptotic used elsewhere in this paper.
 
 \subsection{The bridge and the travel block}
 
@@ -3692,55 +3692,69 @@ the isolated zeros of $1-\Sigma_1$ studied below.
 \subsection{Connectivity-invariance of the travel block}
 
 The decisive structural fact is that the travel block is identical in the true
-and relaxed gradings. This is an exact consequence of Euler's trail theorem.
+and relaxed gradings. It follows from the closed-form cycle count, which is
+checked in Lean, and from the assembly theorem of \cite{Bonfioli2026b}.
 
-\begin{proposition}[Pure-travel runs carry no connectivity penalty]
+\begin{proposition}[Pure-travel elements carry no connectivity penalty]
 \label{prop:beta2-euler}
-If $g$ is a pure-travel element with displacement $k$, then $c(g)=0$; that is,
-$\ell_T(g)=\ell_R(g)$.
+If $g$ is a pure-travel element, then $c(g)=0$ for the closed-form cycle count
+$c=\texttt{cTrue}$; that is, the word length of $g$ equals its closed-form
+relaxed length $\ell_R(g)=\texttt{lRTrue}(g)$.
 \end{proposition}
 
 \begin{proof}
-Realize $g$ by its multiset of traversed edges on the sites $0,1,\dots,k$
-(the case $k<0$ is symmetric). Because $g$ is pure travel, every deposited
-lamp lies inside $I_k$, and the slot-multiplicity of edge $j$ is
-$m_j=|a_j|\ge1$, an \emph{odd} integer for each $j$ in the support. Form the
-associated edge-multigraph on the vertices $0,\dots,k$. It is connected, since
-the displacement forces a $0\!\to\!k$ backbone, and the set of vertices of odd
-degree is exactly $\{0,k\}$: each interior vertex has even degree, being the
-sum of the two adjacent odd multiplicities, while the two endpoints inherit a
-single odd multiplicity. By Euler's theorem a connected multigraph with
-exactly two odd-degree vertices admits a single Eulerian trail from one to the
-other. Hence the entire run is realized as one connected trail, no isolated
-cycle is spliced, and $c(g)=0$.
+The closed form $c(g)$ counts the cut sites strictly inside the corrected
+span, the least interval of edges that contains every edge with $a_j\ne0$ or
+$f_j\ne0$ and has site $0$ among its sites, plus a boundary-shield term that
+requires $k=0$ \cite[Remark \textup{rem:boundaryterm}]{Bonfioli2026b}; here
+$a_j$ is the deposit on edge $j$ as in \S\ref{ssec:metric-notation}. A span edge with $a_j=f_j=0$
+is a gap edge. If $k\ne0$, the occupied edges
+of a pure-travel element are exactly $I_k$, so the span is $I_k$ (for $k<0$
+it is $[k,-1]$ and does not contain edge $0$), every span edge has
+$f_j=\pm1$, and none is a gap edge. Every cut site is adjacent to a gap edge
+(\texttt{GapRuns.cut\_adj\_gap}, which includes the marker sites by the
+junction-cut lemmas of \cite[Appendix \textup{app:M3prime}]{Bonfioli2026b}),
+and both edges at an interior site lie in the span. Hence there is no cut
+site, and the shield term vanishes. If $k=0$, pure travel forces $a\equiv0$;
+the span is then empty and the shield clause fails. So $c(g)=0$, and by
+\texttt{metricAll} the word length of $g$ is $\ell_R(g)$. This is checked in
+Lean with the standard axioms only
+(\texttt{TravelInvCTrue.cTrue\_eq\_zero\_of\_pureTravel},
+\texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel} in
+\texttt{lean/with\_mathlib/TravelInvCTrue.lean}).
 \end{proof}
 
 \begin{proposition}[Invariance of the travel block]
 \label{prop:beta2-travelinv}
 The true and relaxed gradings of $T$ coincide: the series $T(x)=\sum_n t_n x^n$
-is the same whether pure-travel elements are bucketed by $\ell_T$ or by
-$\ell_R$. Consequently the travel-section recursion, and hence the resolvent
-$G^{T}_0=\Sigma_0/(1-\Sigma_1)$, is identical in the true model $U$ and the
-relaxed model $V$; the cycle marker $y$ does not enter it.
+is the same whether pure-travel elements are bucketed by word length or by
+$\ell_R$. The cycle marker $y$ does not enter the travel resolvent
+$G^{T}_0=\Sigma_0/(1-\Sigma_1)$ in the assembly of $U$ and $V$.
 \end{proposition}
 
 \begin{proof}
-By Proposition~\ref{prop:beta2-euler} every pure-travel element has $c=0$, so
-$\ell_T=\ell_R$ termwise on this set and the two gradings of $T$ agree. The
-travel recursion is assembled solely from pure-travel runs, appending one
-$f=\pm1$ edge at a time, hence is computed inside the sector $c\equiv0$; in
-$W(x,y)$ the travel block carries the factor $y^0$ only and is therefore
-$y$-independent.
+The first statement is Proposition~\ref{prop:beta2-euler}. For the second, in
+the assembly of \cite[Theorem \textup{thm:model}]{Bonfioli2026b} the marker $y$
+enters only through the gap-bridge kernel and the junction slot $B_{0z}$, while
+the travel operator, whose Neumann series gives $1-\Sigma_1$
+\cite[Proposition \textup{prop:travelsum}]{Bonfioli2026b}, contains neither.
+This step rests on \cite[Theorem \textup{thm:M3prime}]{Bonfioli2026b}, a hand
+proof that is not formalised.
 \end{proof}
 
 \begin{remark}[Status]
 \label{rem:beta2-status}
-Proposition~\ref{prop:beta2-euler}, that a pure-travel element has $c=0$, is proved: a pure-travel
-element has no gap edge, and an element with no gap edge admits a relaxed-optimal realisation
-consisting of a single open walk. That realisation is admissible for $\ell_T$, so
-$\ell_T\le\ell_R$, and the reverse inequality is immediate, giving $\ell_T=\ell_R$ without appeal
-to the metric identity, whose lower bound remains open. The argument is in the companion paper on
-the relaxed series.
+Proposition~\ref{prop:beta2-euler} is proved and checked in Lean; it concerns the
+closed forms that grade $U$ and $V$, and uses neither the relaxed-minimum
+reading of $\ell_R$ (Remark~\ref{rem:metric-formula-status}) nor the
+optimisation of \cite[Definition \textup{def:pairing}]{Bonfioli2026b}. Earlier
+versions gave two proofs that do not hold up. The first realised a pure-travel
+element by an Euler trail; that ignores the site costs, so it does not show
+that a single trail attains the relaxed optimum. The second took a
+relaxed-optimal realisation with no isolated cycle and argued
+$\ell_T\ge\ell_R$ ``because the relaxed minimum ranges over a superset of the
+realisations'', which is the unproved half of
+Proposition~\ref{thm:metric-formula}. The statement is unchanged.
 \end{remark}
 
 \begin{remark}[Corroboration]
@@ -3818,14 +3832,84 @@ Setting
   \beta_2^{\mathrm{rel}}=\frac{1}{\sqrt{q^\ast}}\,,
 \]
 the singularity-analysis transfer of a unique dominant simple pole
-\cite[Thm.~VI.4]{FlajoletSedgewick} applies to $T(x)$ with $q=x^2$: a function
+\cite[Thm.~VI.4]{FlajoletSedgewick} applies to $G^T_0$: a function
 meromorphic on $|q|\le q^\ast$ whose only singularity on that disc is a simple
 pole at $q^\ast$, with $q^\ast$ the unique singularity on $|q|=q^\ast$, has
 coefficients $[q^n]G^{T}_0\sim C\,(q^\ast)^{-n}$ with
 $C=-\Sigma_0(q^\ast)/\Sigma_1'(q^\ast)\ne0$ by Lemma~\ref{lem:beta2-pole}.
-Transferring through $q=x^2$ gives $t_d\sim C'\,(\beta_2^{\mathrm{rel}})^{d}$;
-in particular $\lim_d t_d^{1/d}=\beta_2^{\mathrm{rel}}$, so the pure-travel
-subcounts grow at rate $\beta_2^{\mathrm{rel}}$.
+
+This does not transfer to $T(x)$ by the substitution $q=x^2$: $T(x)$ is not
+$G^T_0(x^2)$. The coefficients of $G^T_0$ are $2,6,10,26,54,\dots$, those of $T$
+are $1,3,5,8,12,\dots$, and $G^T_0(x^2)$ has only even powers. The pure-travel
+count is expressed instead through the chain sum
+\[
+  H(q)=\sum_{m\ge1}(2q)^m\sum_{b\in\mathbb Z_{\ge0}^m}
+   q^{\sum_{i=1}^m b_i+\sum_{s=0}^{m}\max(b_s,b_{s+1})},
+  \qquad b_0=b_{m+1}=0,
+\]
+with coefficients $h_n=[q^n]H\ge0$.
+
+\begin{lemma}\label{lem:beta2-ttravel}
+$T(x)=(1+x)^2+\dfrac{(1+x)^4}{2x}\,H(x^2)$. Hence $t_{2n-1}\ge h_n/2$ for
+$n\ge1$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Here $T$ counts pure-travel elements by the closed form $\ell_R$, which by
+Proposition~\ref{prop:beta2-euler} is their word length. Write
+$|a_j|=2b_j+1$ on the $|k|$ travel edges. On pure-travel elements the site
+costs reduce to $\max(|a_{s-1}|,|a_s|)$ at the interior sites and to the
+deposit size of the travel edge at the origin end. Summing over the signs of
+the deposits and over the marker data, each chain $(b_1,\dots,b_m)$
+contributes its term of $xH(x^2)$ times an end factor, $x^{-1}+2+x$ for $k>0$
+and $(x^{-1}+x)(x^{-1}+2+x)/2$ for $k<0$, the latter valid also at $|k|=1$;
+the two factors add to $(1+x)^4/(2x^2)$, and the four elements with $k=0$ give
+$(1+x)^2$. For
+the inequality, $H$ has non-negative coefficients, so
+$[x^{2n-1}]\,(1+x)^4H(x^2)/(2x)=\tfrac12(h_n+6h_{n-1}+h_{n-2})\ge h_n/2$, with
+$h_0=h_{-1}=0$. The identity is also checked against a direct enumeration of
+the pure-travel elements through $x^{34}$; that check is evidence, not part of
+the proof.
+\end{proof}
+
+\begin{proposition}[The pure-travel subcount]\label{prop:beta2-tlower}
+$\limsup_d t_d^{1/d}\ge\beta_2^{\mathrm{rel}}$.
+\end{proposition}
+
+\begin{proof}
+Let $G^T_1=\Sigma_1/(1-\Sigma_1)$, the case $k=1$ of
+\cite[Proposition \textup{prop:travelsum}]{Bonfioli2026b}. Its Neumann
+expansion is the chain sum over $m\ge1$ and $b\in\mathbb Z_{\ge0}^m$ with
+weight $(2q)^m q^{\,b_1+\sum_i b_i+\sum_{i<m}\max(b_i,b_{i+1})}$, so its
+coefficients are non-negative. For $0<q<1$, the terms with $m=1$ sum to
+$2q/(1-q^2)$; for $m\ge2$, using
+$q^{\max(b_{m-1},b_m)}\le q^{b_{m-1}}$ and summing over $b_m$ bounds the
+terms with $m$ chain sites by $2q/(1-q)$ times the terms of $H$ with $m-1$
+sites. Hence
+\[
+  G^T_1(q)\le\frac{2q}{1-q^2}+\frac{2q}{1-q}\,H(q)\qquad\text{in }[0,\infty].
+\]
+Let $\rho_H$ be the radius of convergence of $H$ and suppose
+$\rho_H>q^\ast$. Choose $q'\in(q^\ast,\min(\rho_H,1))$. Then
+$G^T_1(q')<\infty$, so, its coefficients being non-negative, $G^T_1$ is
+holomorphic on $|q|<q'$, and the formal identity
+$G^T_1(1-\Sigma_1)=\Sigma_1$ holds there. At $q^\ast$ it reads
+$0=\Sigma_1(q^\ast)=1$, a contradiction. Hence $\rho_H\le q^\ast$, that is
+$\limsup_nh_n^{1/n}\ge1/q^\ast$, and by Lemma~\ref{lem:beta2-ttravel}
+\[
+  \limsup_d t_d^{1/d}\ \ge\ \limsup_n t_{2n-1}^{1/(2n-1)}
+  \ \ge\ \limsup_n (h_n/2)^{1/(2n-1)}\ \ge\ (q^\ast)^{-1/2}.
+\qedhere
+\]
+\end{proof}
+
+The proof uses only the value $\Sigma_1(q^\ast)=1$, which is the certified
+sign change of Lemma~\ref{lem:beta2-pole}; simplicity, uniqueness and
+$\Sigma_0(q^\ast)\ne0$ are not needed for it. Only the $\limsup$ is claimed. An
+earlier version asserted $t_d\sim C'(\beta_2^{\mathrm{rel}})^d$ by the transfer
+through $q=x^2$; that is not correct as stated. Numerically
+$t_d/(\beta_2^{\mathrm{rel}})^d$ is near $2.1215$ for even $d$ and near
+$2.1280$ for odd $d$, which points to a second pole at $x=-\sqrt{q^\ast}$.
 
 The bulk block does not interfere with the relaxed assembly. This is
 certified by the same machinery as Lemma~\ref{lem:beta2-pole}
@@ -3838,9 +3922,12 @@ holomorphic on $|q|\le\tfrac12$; its singularity is real, with certified
 value $q_b=0.60956734426012\ldots>\tfrac12>q^\ast$; and on the certified
 bracket of $q^\ast$ the dressing satisfies
 $\Sigma_1^{\mathrm{bulk}}(q^\ast)=0.48044\ldots<1$. Hence
-$q^\ast$ remains the dominant singularity of the assembled relaxed series $V$,
-and the same singularity-analysis transfer gives
-$v_d\sim C''\,(\beta_2^{\mathrm{rel}})^{d}$. Numerically
+$q^\ast$ remains the dominant singularity of the assembled relaxed series $V$
+in the variable $q$. In the variable $x$ the point $x=-\sqrt{q^\ast}$ lies
+over the same zero of $1-\Sigma_1$, so no asymptotic $v_d\sim
+C''(\beta_2^{\mathrm{rel}})^d$ is claimed; what is used below is
+$\limsup_d v_d^{1/d}\le\beta_2^{\mathrm{rel}}$
+(Remark~\ref{rem:beta2-unconditional}). Numerically
 \[
   \beta_2^{\mathrm{rel}}=1.4916177871143742268\ldots .
 \]
@@ -3848,35 +3935,39 @@ $v_d\sim C''\,(\beta_2^{\mathrm{rel}})^{d}$. Numerically
 \subsection{The squeeze: \texorpdfstring{$\beta_2=\beta_2^{\mathrm{rel}}$}{beta2=beta2rel}}
 
 \begin{theorem}[Exact growth rate]\label{thm:beta2}
-The true orbit-growth rate of A396406 satisfies
+The limit $\lim_d u_d^{1/d}$ exists, and the true orbit-growth rate of A396406
+satisfies
 \[
-  \beta_2=\beta_2^{\mathrm{rel}}=\frac{1}{\sqrt{q^\ast}}
+  \beta_2=\lim_d u_d^{1/d}=\beta_2^{\mathrm{rel}}=\frac{1}{\sqrt{q^\ast}}
    =1.4916177871143742268\ldots,
 \]
 where $q^\ast$ is the smallest positive root of $\Sigma_1(q)=1$.
 \end{theorem}
 
 \begin{proof}
-By the singularity analysis of \S\ref{sec:beta2}.3, both flanking sequences
-have a pinned exponential rate: $t_d\sim C'(\beta_2^{\mathrm{rel}})^{d}$ and
-$v_d\sim C''(\beta_2^{\mathrm{rel}})^{d}$, the latter because $q^\ast$ is the
-dominant singularity of the assembled relaxed series $V$
-(Lemma~\ref{lem:beta2-pole} and the bulk non-interference above). It remains to
-trap $u_d$ between them.
+\emph{Existence of the limit.} The $u_d$ are the sphere sizes of a finitely
+generated group with respect to a finite generating set, and every element of
+word length $m+n$ is a product of an element of length $m$ and one of length
+$n$; so $u_{m+n}\le u_mu_n$, with $u_d\ge1$. By Fekete's lemma
+$\lim_du_d^{1/d}$ exists and equals $\inf_du_d^{1/d}$; in particular it equals
+$\beta_2=\limsup_du_d^{1/d}$.
 
-\emph{Lower flank.} Every pure-travel element is a group element, and by
-Proposition~\ref{prop:beta2-euler} its true and relaxed lengths coincide, so
-each pure-travel element of length $d$ contributes to $u_d$; hence $t_d\le u_d$.
+\emph{Lower flank.} Every pure-travel element is a group element, distinct
+pure-travel tuples are distinct elements, and by
+Proposition~\ref{prop:beta2-euler} the word length of a pure-travel element is
+$\ell_R$ (Lean, \texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel}).
+So each pure-travel element counted by $t_d$ contributes to $u_d$, and
+$t_d\le u_d$. By Proposition~\ref{prop:beta2-tlower},
+$\beta_2\ge\limsup_dt_d^{1/d}\ge\beta_2^{\mathrm{rel}}$.
 
-\emph{Upper flank.} For every $g$ one has $\ell_R(g)\le\ell_T(g)$, since
-$\ell_T=\ell_R+2c$ with $c\ge0$. Hence
+\emph{Upper flank.} For every $g$ one has $\ell_R(g)\le\ell_T(g)$, with $\ell_R$ the closed form, since the word length equals $\ell_R+2c$ with $c\ge0$ (Lean theorem \texttt{metricAll}). Hence
 $\{g:\ell_T(g)\le d\}\subseteq\{g:\ell_R(g)\le d\}$, so
-\[
-  \sum_{k\le d}u_k\ \le\ \sum_{k\le d}v_k
-   \ =\ O\bigl((\beta_2^{\mathrm{rel}})^{d}\bigr),
-\]
-the last equality because $v_k\sim C''(\beta_2^{\mathrm{rel}})^{k}$ with
-$\beta_2^{\mathrm{rel}}>1$. Since $u_d\le\sum_{k\le d}u_k$, this gives
+$\sum_{k\le d}u_k\le\sum_{k\le d}v_k$. By
+Remark~\ref{rem:beta2-unconditional}, $\limsup_dv_d^{1/d}\le\beta_2^{\mathrm{rel}}$,
+so for every $\varepsilon>0$ there is $C_\varepsilon$ with
+$v_k\le C_\varepsilon(\beta_2^{\mathrm{rel}}+\varepsilon)^k$, and
+$u_d\le\sum_{k\le d}v_k\le C_\varepsilon'(\beta_2^{\mathrm{rel}}+\varepsilon)^d$
+since $\beta_2^{\mathrm{rel}}>1$. Hence
 $\limsup_d u_d^{1/d}\le\beta_2^{\mathrm{rel}}$.
 
 The two gradings do not compare termwise by inclusion: an element of true
@@ -3884,20 +3975,19 @@ length $d$ with cycle number $c\ge1$ has relaxed length $d-2c<d$. The
 inequality $u_d\le v_d$ holds for every computed $d\le32$ (for instance
 $v_8=91$ against $u_8=89$), but is not used.
 
-Combining the flanks with $\lim_d t_d^{1/d}=\beta_2^{\mathrm{rel}}$,
+Combining the two flanks,
 \[
-  \beta_2^{\mathrm{rel}}=\lim_d t_d^{1/d}
-   \ \le\ \liminf_d u_d^{1/d}
+  \beta_2^{\mathrm{rel}}\ \le\ \limsup_d t_d^{1/d}
    \ \le\ \limsup_d u_d^{1/d}
    \ \le\ \beta_2^{\mathrm{rel}},
 \]
-so $\lim_d u_d^{1/d}=\beta_2^{\mathrm{rel}}$, i.e.\
-$\beta_2=\beta_2^{\mathrm{rel}}$.
+so $\beta_2=\beta_2^{\mathrm{rel}}$, and by the first step
+$\lim_d u_d^{1/d}=\beta_2^{\mathrm{rel}}$. No limit of $t_d^{1/d}$ or of
+$v_d^{1/d}$ is used.
 \end{proof}
 
 \begin{corollary}[Exclusion of $3/2$]\label{cor:beta2-no32}
-$\beta_2<\tfrac32$. In particular the orbit-growth rate of A396406 is not
-$3/2$.
+$\beta_2<\tfrac32$. In particular the orbit-growth rate of A396406 is not $3/2$.
 \end{corollary}
 
 \begin{proof}
@@ -3905,26 +3995,38 @@ By Theorem~\ref{thm:beta2}, $\beta_2=1.4916177871143742268\ldots<1.5$. The
 inequality is strict and quantitative: $\tfrac32-\beta_2=0.00838\ldots>0$.
 \end{proof}
 
-\begin{remark}[Unconditionality]
+\begin{remark}[Inputs of the growth rate]
 \label{rem:beta2-unconditional}
-Theorem~\ref{thm:beta2} and Corollary~\ref{cor:beta2-no32} do not use the metric
-theorem or Theorem~\ref{conj:lowerbound}; they use only the inequality
-$\ell_R\le\ell_T$ and the dominant-pole analysis. Their inputs should
-nonetheless be named exactly. Three enter: the travel resolvent
-$G^T_0=\Sigma_0/(1-\Sigma_1)$, whose telescoping is stated above but not derived
-in full here; the location of $q^\ast$, which is certified numerically; and the
-bulk non-interference, whose series $\Sigma_1^{\mathrm{bulk}}$ is defined only
-through the certificate script named above rather than in the text. The first
-and third are supplied by certificate rather than by a derivation printed in
-this paper, and a reader wanting a self-contained proof will have to
-reconstruct them.
-The squeeze uses only two inputs: the termwise inequality $\ell_R\le\ell_T$
-(immediate from $c\ge0$, requiring no metric lower bound) and the cycle-freeness
-$c=0$ of pure-travel runs (Proposition~\ref{prop:beta2-euler}, a direct
-application of Euler's trail theorem). It does \emph{not} invoke the full metric
-equality $\ell_T=\ell_R+2c$ with the covering verification, nor the analytic
-cosine asymptotic used in the transcendence results of this paper. The rate
-determination is therefore independent of those hypotheses.
+The lower bound uses the travel $k$-sum at $k=1$,
+$G^T_1=\Sigma_1/(1-\Sigma_1)$, of \cite[Proposition \textup{prop:travelsum}]{Bonfioli2026b},
+proved there and not derived here; the certified sign change giving
+$\Sigma_1(q^\ast)=1$ (Lemma~\ref{lem:beta2-pole}, exact rational arithmetic);
+the case computation of Lemma~\ref{lem:beta2-ttravel}; and the Lean theorem
+\texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel}, that the word
+length of a pure-travel element is the closed form $\ell_R$. It does not use the
+transfer model of \cite{Bonfioli2026b}, the assembly theorem behind it, the
+simplicity or uniqueness of the pole, or $\Sigma_0(q^\ast)\ne0$. The existence
+of $\lim_du_d^{1/d}$ is Fekete's lemma.
+
+The upper bound, and with it $\beta_2<\tfrac32$ and $\beta_2\ne\tfrac32$, uses
+in addition the inequality $\ell_R\le$ word length, where $\ell_R$ is the closed
+form (Lean theorem \texttt{metricAll}), and the transfer model of
+\cite{Bonfioli2026b}, which identifies $V$ with its assembly and includes a step
+proved by hand and not formalised. By that model $V$ is the Taylor series of a
+function meromorphic on $|x|<1$ whose poles lie over zeros of $1-\Sigma_1$, of
+$1-\Sigma_1^{\mathrm{bulk}}$, or of the gate factor $1-\mathfrak g_Vt_1$,
+$\mathfrak g_V=q/(1-q)$. Since the coefficients of $V$ are non-negative, the
+theorem of Pringsheim places a singularity at the point $x=R$, where $R$ is the
+radius of convergence, so only real $q=x^2$ need be examined. For $0<q<q^\ast$
+the first factor does not vanish by the definition of $q^\ast$. The other two do
+not vanish on $(0,0.45]$ by the positivity segment lemma of
+\cite{Bonfioli2026b}, which gives $1-\Sigma_1^{\mathrm{bulk}}=S_e\ge0.32$ and
+$|\mathfrak g_Vt_1|\le0.78$. Hence $R^2\ge q^\ast$, which gives the bound on
+$\limsup_d v_d^{1/d}$. These two non-vanishing statements and the bracket for
+$q^\ast$ are also certified in exact rational arithmetic
+(\texttt{code/beta2\_gate}).
+
+Neither bound uses the junction pairing \textup{(R-J)}.
 \end{remark}
 
 \begin{remark}[Finite-horizon ratio estimate]
@@ -3956,6 +4058,11 @@ analytic cosine asymptotic used there.
 \end{remark}
 
 % ======== Appendices ========
+\noindent\textbf{Use of AI tools.} An AI system (Claude, by Anthropic) was used in obtaining
+the results, in drafting, in computation and in the Lean formalisation; the questions, prompts and
+research directions came from the author, who takes responsibility for the content. Not every
+proof has been checked independently by a human.
+
 \appendix
 
 % ======== Finite-horizon structural exclusions (appendix) ========
@@ -4144,8 +4251,7 @@ from the $43$ available terms (Remark~\ref{rem:beta2-overshoot}) is a
 finite-depth overshoot of the true growth rate and must not be read as
 evidence for the value $3/2$. The growth rate is instead pinned exactly by
 the closed-form singularity analysis of the relaxed model,
-$\beta_2 = 1.49161778711\ldots$ (Proposition~\ref{thm:beta2}), which
-excludes $3/2$. The finite-horizon exclusions above and the exact
+$\beta_2 = 1.49161778711\ldots$ (Theorem~\ref{thm:beta2}), which excludes $3/2$. The finite-horizon exclusions above and the exact
 $\beta_2$ are complementary: the former rule out low-complexity structure
 on the data, the latter supplies the value the data cannot.
 \end{remark}
@@ -4538,7 +4644,7 @@ concrete determinant identities $\det Q_n=-\prod a_i^2$ for
 $n=2,\dots,10$, the direct orbit reconstruction through depth $17$, and
 the shape-uniform universality through depth $22$. Modular-plus-exact
 certified (tier~iii) is the sharp universality through depth $32$ and the
-generic layer data through depth $36$. The growth rate $\beta_2$ (Theorem~\ref{thm:beta2}) is unconditional: its proof uses only the inequality $\ell_R\le\ell_T$ and the dominant-pole analysis of $\Sigma_1$, with no analytic remainder input. The identification $c_{\mathrm{pred}}=c$ needed for the lower bound of the metric theorem (Theorem~\ref{conj:lowerbound}) is now proved. An earlier version left it conditional: the connectivity defect's closed form is computed by the explicit transducer of Definition~\ref{def:transducer}, which agrees with the true defect on the depth-$24$ enumeration ($275{,}823$ elements, held out at depths $19,21,23,24$) with $0$ exceptions, but that certificate only establishes that the transducer computes the closed form, not that the closed form is the true defect (Remark~\ref{rem:lowerbound-open}). The identification is instead proved by an induction on a corrected potential, formalized in Lean and independently axiom-checked (Remark~\ref{rem:lowerbound-closed}). With $\ell_R$ read as the closed form of Proposition~\ref{thm:metric-formula}, the metric theorem holds for every element (Lean theorem \texttt{metricAll}); only the relaxed-minimum reading, that the closed form is the minimum over relaxed realizations, remains verified and not proved (Remark~\ref{rem:metric-formula-status}).
+generic layer data through depth $36$. The inputs of the growth rate $\beta_2$ (Theorem~\ref{thm:beta2}) are listed in Remark~\ref{rem:beta2-unconditional}. The identification $c_{\mathrm{pred}}=c$ needed for the lower bound of the metric theorem (Theorem~\ref{conj:lowerbound}) is now proved. An earlier version left it conditional: the connectivity defect's closed form is computed by the explicit transducer of Definition~\ref{def:transducer}, which agrees with the true defect on the depth-$24$ enumeration ($275{,}823$ elements, held out at depths $19,21,23,24$) with $0$ exceptions, but that certificate only establishes that the transducer computes the closed form, not that the closed form is the true defect (Remark~\ref{rem:lowerbound-open}). The identification is instead proved by an induction on a corrected potential, formalized in Lean and independently axiom-checked (Remark~\ref{rem:lowerbound-closed}). With $\ell_R$ read as the closed form of Proposition~\ref{thm:metric-formula}, the metric theorem holds for every element (Lean theorem \texttt{metricAll}); only the relaxed-minimum reading, that the closed form is the minimum over relaxed realizations, remains verified and not proved (Remark~\ref{rem:metric-formula-status}).
 \end{remark}
 
 
@@ -4694,7 +4800,8 @@ Theorem~\ref{thm:beta2} this limit exists and equals
   \beta_2 \;=\; 1/\sqrt{q^\ast} \;=\; 1.4916177871143742268\ldots,
 \]
 where $q^\ast = 0.44945363055894\ldots$ is the least positive root of
-$\Sigma_1(q) = 1$; this is unconditional, and the singularity is a simple pole
+$\Sigma_1(q) = 1$; its inputs are listed in
+Remark~\ref{rem:beta2-unconditional}, and the singularity is a simple pole
 ($\Sigma_0(q^\ast) \neq 0$, Lemma~\ref{lem:beta2-pole}). The consecutive
 ratios $u_{d+1}/u_d$ are discussed in Remark~\ref{rem:beta2-overshoot}. Only
 the arithmetic nature of $\beta_2$ remains open.
