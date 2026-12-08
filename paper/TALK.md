@@ -53,8 +53,8 @@ the standing table, written in section 3 and filled in during sections 7 and 9.
   higher Heisenberg group $H_5$, and the 3-dimensional Heisenberg group is rational for every
   generating set (Duchin and Shapiro). For polynomial and intermediate growth, Pólya-Carlson gives
   rational or natural boundary.
-- $W_{\rm univ}$ is not a Coxeter group (Isola and Piergallini), and it is virtually the
-  lamplighter $\Z\wr\Z$. So neither Steinberg nor Parry applies, and the series has exponential
+- $W_{\rm univ}$ is virtually the lamplighter $\Z\wr\Z$, so it is not finitely presented and
+  not a Coxeter group. So neither Steinberg nor Parry applies, and the series has exponential
   growth with radius of convergence $1/\beta_2=0.6704\ldots<1$, so Pólya-Carlson does not apply
   either.
 
