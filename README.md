@@ -1,6 +1,12 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.1.1, 2026-12-08.
+Version 12.2.0, 2026-12-08.
+
+**New in 12.2.0.** `gamma`: the exact exponential growth rate `1/x_1 = 1.770913...`
+of the two-generator group and the asymptotic `u_n = C x_1^(-n) (1 + O(theta^n))`
+with `C > 0` (hand proof; not refereed). `paper2` and `hahn_exton_qcosine` are
+retired to `paper/retired/`; the abstract of `paper_orthoscheme` now says what the
+companion paper settles.
 
 **New in 12.1.0.** `paper/journal/lamplighter_q35`: a partial answer to Question 3.5
 of Bodart (arXiv:2507.13203): for the groups `G_I` with generators `{a, t, t^-1, z}`,
@@ -104,7 +110,7 @@ All the current papers are in `paper/journal/`, source and PDF. The transcendenc
 | `paper4` | 34 | The shortest relations of planar triangle reflection groups |
 | `paper_orthoscheme` | 32 | Universality for orthoscheme reflection groups: the right-angled Coxeter envelope and the collision depth |
 | `merged_novel_paper` | 37 | Growth, collisions and lamplighter structure of generic triangle and orthoscheme reflection groups |
-| `gamma` | 18 | A virtually Z wr Z group with a two-element generating set whose growth series is not D-finite |
+| `gamma` | 23 | A virtually Z wr Z group with a two-element generating set whose growth series is not D-finite |
 | `lamplighter_q35` | 7 | Rational growth of Bodart's central extensions for eventually periodic I |
 
 The set was consolidated from seven documents on 2026-08-10. The former
