@@ -94,18 +94,16 @@ code/reproduce/  standalone reproduction scripts
 
 ## The papers
 
-All the papers are in `paper/journal/`, source and PDF. Paper 2 is also split, into a short headline paper `paper2a` and a methods-and-certificates companion `paper2b`. `paper2` itself is kept as the full archival version.
+All the current papers are in `paper/journal/`, source and PDF. The transcendence paper is a short headline paper `paper2a` with a methods-and-certificates companion `paper2b`. The earlier single-document `paper2` and the note `hahn_exton_qcosine` are retired to `paper/retired/` and are no longer maintained.
 
 | File | Pages | Title |
 |---|---|---|
 | `paper1` | 70 | The Universal Right-Triangle Reflection Sequence: a word-length metric, effective universality, and the lamplighter structure of A396406 |
-| `paper2` | 107 | Transcendence of a planar reflection-group growth series and its relaxed companion (full archival version) |
 | `paper2a` | 57 | The growth series of the generic right-triangle reflection group is not D-finite |
 | `paper2b` | 94 | The growth series of the generic right-triangle reflection group: block assembly, analytic estimates and certificates |
 | `paper4` | 34 | The shortest relations of planar triangle reflection groups |
 | `paper_orthoscheme` | 32 | Universality for orthoscheme reflection groups: the right-angled Coxeter envelope and the collision depth |
 | `merged_novel_paper` | 37 | Growth, collisions and lamplighter structure of generic triangle and orthoscheme reflection groups |
-| `hahn_exton_qcosine` | 25 | Differential transcendence of the Hahn-Exton q-cosine and the arithmetic of its zeros |
 | `gamma` | 18 | A virtually Z wr Z group with a two-element generating set whose growth series is not D-finite |
 | `lamplighter_q35` | 7 | Rational growth of Bodart's central extensions for eventually periodic I |
 
@@ -354,7 +352,7 @@ sequitur and is withdrawn; see `rem:detQ-nonsequitur` in
 `paper_orthoscheme.tex`. Earlier releases of this README repeated the withdrawn
 claim.
 
-### Hahn-Exton q-cosine (hahn_exton_qcosine)
+### Hahn-Exton q-cosine (retired: paper/retired/hahn_exton_qcosine)
 
 For every `0 < q < 1` the difference Galois group over `C(z)` of the
 second-order q-difference equation satisfied by the Hahn-Exton q-cosine

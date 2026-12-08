@@ -23,7 +23,7 @@ For the statement-to-declaration tables, and for the list of what is deliberatel
 not formalised and why, see the Lean sections of the papers themselves:
 `paper1.tex` (`tab:lean-index`), `paper2.tex` (the site-cost index, the junction-pairing and model files of
 `sec:RJlean`, and the table of blocked analytic atoms), `paper4.tex`, `paper_orthoscheme.tex`,
-`merged_novel_paper.tex` and `hahn_exton_qcosine.tex`. Absence of a statement from those tables means there is
+`merged_novel_paper.tex` and `hahn_exton_qcosine.tex` (`paper2` and `hahn_exton_qcosine` are now under `paper/retired/`). Absence of a statement from those tables means there is
 no certificate for it. `README_triangle.md` in this directory tabulates the files
 backing paper 4 and the rotation-relation chain.
 
