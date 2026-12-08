@@ -3005,6 +3005,73 @@ standing and computer-assisted. The natural boundary does not depend on
 any of this.
 \end{remark}
 
+\section{A second generating set with rational growth}\label{sec:rationalgenset}
+
+Rationality of the growth series of $W_{\mathrm{univ}}$ depends on the generators. Put
+$a=R_2R_0$ and $b=R_0R_1R_2R_1$, where $R_0,R_1$ are the reflections in the legs and $R_2$ the
+reflection in the hypotenuse, and let $S=\{R_0,R_1,R_0R_1,a^{\pm1},b^{\pm1}\}$.
+
+\begin{proposition}\label{prop:rationalgenset}
+$S$ generates $W_{\mathrm{univ}}$, and the growth series with respect to $S$ is
+\[
+ \frac{(1+3z)(1-z^2)^4(1+2z-z^2)}{(1-4z^2+z^4)^2\,(1-2z-z^2)} .
+\]
+It is rational, and the exponential growth rate for $S$ is $1+\sqrt2$.
+\end{proposition}
+
+\begin{proof}
+Identify the plane with $\C$, with the right angle at $0$, the legs on the axes and the leg along
+the real axis of length $1$, and let $t$ be the square of the unit direction of the hypotenuse.
+Then $R_0z=\bar z$, $R_1z=-\bar z$, $R_2z=t\bar z+1-t$; every element is
+$z\mapsto\pm t^kz+P$ or $z\mapsto\pm t^k\bar z+P$ with $P\in\Z[t^{\pm1}]$, conjugation acting on
+$\Z[t^{\pm1}]$ by $t\mapsto t^{-1}$, and $t$ is transcendental. Hence $a$ and $b$ are the rotations
+$z\mapsto tz+(1-t)$ and $z\mapsto tz-(1-t)$, and $R_2=aR_0$.
+
+\emph{Splitting.} Let $H$ be the set of elements of the form $z\mapsto t^kz+P$ and
+$F=\{1,R_0,R_1,R_0R_1\}$. Conjugation by $R_0$ inverts $a$ and $b$, and conjugation by the half
+turn $R_0R_1$ exchanges them, so $F$ permutes $S_0=\{a^{\pm1},b^{\pm1}\}$. Therefore
+$W_{\mathrm{univ}}=\langle S_0\rangle F$ with $\langle S_0\rangle\le H$, and $H\cap F=1$. It follows
+that $H=\langle S_0\rangle$ and $W_{\mathrm{univ}}=H\rtimes F$.
+
+\emph{Length.} In a word over $S$ each letter of $F$ can be moved to the right, replacing every
+letter of $S_0$ that it passes by another letter of $S_0$. Hence for $n\in H$, $f\in F$ one has
+$|nf|_S=|n|_{S_0}+[f\ne1]$, and the series of $(W_{\mathrm{univ}},S)$ is $(1+3z)$ times that of
+$(H,S_0)$.
+
+\emph{The metric on $H$.} Set $e_j=t^j-t^{j+1}$. Each $P$ with $P(1)=0$ is uniquely
+$\sum_jx_je_j$. Right multiplication by $a^{\pm1}$ or $b^{\pm1}$ moves the exponent $k$ to $k\pm1$
+and changes the coordinate $x_j$ of the edge $j=[j,j+1]$ so crossed by $\pm1$, the sign being
+chosen freely by the choice between $a$ and $b$. So a word is a walk on $\Z$ from $0$ to $k$, and if
+$m_j$ is the number of crossings of edge $j$ then $|x_j|\le m_j$ and $x_j\equiv m_j\pmod2$. In
+particular $x_j$ is odd exactly on the edges between $0$ and $k$. Let the \emph{hull} be the
+smallest interval of edges, adjacent to the vertex $0$ or empty, that contains the edges between
+$0$ and $k$ and all $j$ with $x_j\ne0$, and put $w(x)=|x|$ for $x\ne0$ and $w(0)=2$. Then
+\[
+ |(k,x)|_{S_0}=\sum_{j\in\text{hull}}w(x_j).
+\]
+The walk crosses every edge of the hull, so $m_j\ge w(x_j)$ there by parity. Conversely, take
+$m_j=w(x_j)$ on the hull. The resulting multigraph on a segment is connected with odd vertices
+exactly $0$ and $k$ (none if $k=0$), so it has an Euler trail from $0$ to $k$, and along it the
+letters can be chosen to produce $x$.
+
+\emph{Counting.} An edge between $0$ and $k$ contributes $O=2z/(1-z^2)$. A further edge inside the
+hull contributes $E=z^2+2z^2/(1-z^2)$, and the outermost such edge on a side must carry a non-zero
+coordinate, contributing $E'=2z^2/(1-z^2)$. Each side therefore contributes
+$\Lambda=1+E'/(1-E)=(1-z^2)^2/(1-4z^2+z^4)$, and summing over $k\in\Z$ gives
+$\Lambda^2(1+O)/(1-O)$. The smallest positive pole of the resulting function is $\sqrt2-1$.
+\end{proof}
+
+The counts $1,7,24,72,208,576,1552,\ldots$ were also checked by exhaustive enumeration through
+radius $14$ (\texttt{code/genset\_check}).
+
+\begin{remark}\label{rem:contrast}
+Consequently, granting Theorems~\ref{thm:model} and~\ref{thm:RJ}, the same group has a growth series
+with a natural boundary for the three reflections (Theorem~\ref{thm:natboundary}) and a rational
+one for $S$. The existence of such a pair of generating sets for some group is not new, since it can
+be obtained from Stoll's example~\cite{Stoll1996} by taking a direct product; here both sets are
+geometric generators of one reflection group. The proposition uses neither theorem.
+\end{remark}
+
 \section{Open questions}\label{sec:conclusion}
 
 The travel resolvent $\Sigma_0/(1-\Sigma_1)$ is transcendental, not $D$-finite, and has $|q|=1$ as a

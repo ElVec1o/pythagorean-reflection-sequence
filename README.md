@@ -1,6 +1,6 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 11.0.1, 2026-12-01.
+Version 11.0.2, 2026-12-08.
 
 [![DOI](https://zenodo.org/badge/1235839920.svg)](https://doi.org/10.5281/zenodo.20370090)
 [![OEIS A396406](https://img.shields.io/badge/OEIS-A396406-blue)](https://oeis.org/A396406)
@@ -87,7 +87,7 @@ All the papers are in `paper/journal/`, source and PDF. Paper 2 is also split, i
 |---|---|---|
 | `paper1` | 70 | The Universal Right-Triangle Reflection Sequence: a word-length metric, effective universality, and the lamplighter structure of A396406 |
 | `paper2` | 107 | Transcendence of a planar reflection-group growth series and its relaxed companion (full archival version) |
-| `paper2a` | 50 | The growth series of the generic right-triangle reflection group is not D-finite |
+| `paper2a` | 51 | The growth series of the generic right-triangle reflection group is not D-finite |
 | `paper2b` | 94 | The growth series of the generic right-triangle reflection group: block assembly, analytic estimates and certificates |
 | `paper4` | 34 | The shortest relations of planar triangle reflection groups |
 | `paper_orthoscheme` | 32 | Universality for orthoscheme reflection groups: the right-angled Coxeter envelope and the collision depth |
@@ -125,8 +125,9 @@ papers state the same fact at different strengths, the weaker is used here.
 
 - The common sequence is the orbit growth of the generic right triangle,
   realised by transcendental leg ratios.
-- The subgroup of `W` on which the linear part is a rotation is `Z wr Z` of
-  index 4, so the generic group is virtually the lamplighter group. The
+- The generic group `W_gen` is a proper quotient of the Coxeter group
+  `W = <R0,R1,R2 | Ri^2, (R0R1)^2>`. Its subgroup on which the linear part is a
+  rotation is `Z wr Z` of index 4, so `W_gen` is virtually the lamplighter group. The
   translation lattice is computed exactly as `T = 2(t-1) Z[t^{+-1}]` by a
   Mayer-Vietoris/Crowell identification with a cyclic `Z[Q]`-ideal.
 - The word metric: `l_T = l_R + 2c`, a relaxed length plus twice an explicit
@@ -150,6 +151,12 @@ papers state the same fact at different strengths, the weaker is used here.
   `(0, 0.45]`; `code/beta2_gate` certifies this and the bracket for `q*` in exact
   rational arithmetic. Neither bound uses (R-J). The termwise inequality
   `u_n <= v_n` is not proved and is not used.
+
+- With respect to `{R0, R1, R0R1, a, a^-1, b, b^-1}`, `a = R2R0`,
+  `b = R0R1R2R1`, the same group has **rational** growth series
+  `(1+3z)(1-z^2)^4(1+2z-z^2) / ((1-4z^2+z^4)^2 (1-2z-z^2))`, growth rate
+  `1+sqrt(2)` (paper2a `prop:rationalgenset`; hand proof, counts checked to
+  radius 14 by `code/genset_check`, not formalised).
 
 ### The rational triangle groups `W_T` (paper 1, Section 8)
 
