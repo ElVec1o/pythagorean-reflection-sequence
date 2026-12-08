@@ -1,0 +1,44 @@
+file data/cone150_exact.txt p 2305843009213693951 terms 0..150 margin 10
+[rational] Berlekamp-Massey linear complexity L = 74 from 151 terms (a rational series of linear complexity <= 75 would have been found)
+[algebraic] deg_F <=  1, deg_x <=  69: unknowns  140, equations  151, rank  140 -> EXCLUDED
+[algebraic] deg_F <=  2, deg_x <=  46: unknowns  141, equations  151, rank  141 -> EXCLUDED
+[algebraic] deg_F <=  3, deg_x <=  34: unknowns  140, equations  151, rank  140 -> EXCLUDED
+[algebraic] deg_F <=  4, deg_x <=  27: unknowns  140, equations  151, rank  140 -> EXCLUDED
+[algebraic] deg_F <=  5, deg_x <=  22: unknowns  138, equations  151, rank  138 -> EXCLUDED
+[algebraic] deg_F <=  6, deg_x <=  19: unknowns  140, equations  151, rank  140 -> EXCLUDED
+[algebraic] deg_F <=  7, deg_x <=  16: unknowns  136, equations  151, rank  136 -> EXCLUDED
+[algebraic] deg_F <=  8, deg_x <=  14: unknowns  135, equations  151, rank  135 -> EXCLUDED
+[algebraic] deg_F <=  9, deg_x <=  13: unknowns  140, equations  151, rank  140 -> EXCLUDED
+[algebraic] deg_F <= 10, deg_x <=  11: unknowns  132, equations  151, rank  132 -> EXCLUDED
+[algebraic] deg_F <= 11, deg_x <=  10: unknowns  132, equations  151, rank  132 -> EXCLUDED
+[algebraic] deg_F <= 12, deg_x <=   9: unknowns  130, equations  151, rank  130 -> EXCLUDED
+[D-finite ODE] order <=  0, poly degree <= 140: unknowns  141, equations  151, rank  141 -> EXCLUDED
+[D-finite ODE] order <=  1, poly degree <=  69: unknowns  140, equations  150, rank  140 -> EXCLUDED
+[D-finite ODE] order <=  2, poly degree <=  45: unknowns  138, equations  149, rank  138 -> EXCLUDED
+[D-finite ODE] order <=  3, poly degree <=  33: unknowns  136, equations  148, rank  136 -> EXCLUDED
+[D-finite ODE] order <=  4, poly degree <=  26: unknowns  135, equations  147, rank  135 -> EXCLUDED
+[D-finite ODE] order <=  5, poly degree <=  21: unknowns  132, equations  146, rank  132 -> EXCLUDED
+[D-finite ODE] order <=  6, poly degree <=  18: unknowns  133, equations  145, rank  133 -> EXCLUDED
+[D-finite ODE] order <=  7, poly degree <=  15: unknowns  128, equations  144, rank  128 -> EXCLUDED
+[D-finite ODE] order <=  8, poly degree <=  13: unknowns  126, equations  143, rank  126 -> EXCLUDED
+[D-finite ODE] order <=  9, poly degree <=  12: unknowns  130, equations  142, rank  130 -> EXCLUDED
+[D-finite ODE] order <= 10, poly degree <=  10: unknowns  121, equations  141, rank  121 -> EXCLUDED
+[P-recursive] order <=  1, degree <=  69: unknowns  140, equations  150, rank  140 -> EXCLUDED
+[P-recursive] order <=  2, degree <=  45: unknowns  138, equations  149, rank  138 -> EXCLUDED
+[P-recursive] order <=  3, degree <=  33: unknowns  136, equations  148, rank  136 -> EXCLUDED
+[P-recursive] order <=  4, degree <=  26: unknowns  135, equations  147, rank  135 -> EXCLUDED
+[P-recursive] order <=  5, degree <=  21: unknowns  132, equations  146, rank  132 -> EXCLUDED
+[P-recursive] order <=  6, degree <=  18: unknowns  133, equations  145, rank  133 -> EXCLUDED
+[P-recursive] order <=  7, degree <=  15: unknowns  128, equations  144, rank  128 -> EXCLUDED
+[P-recursive] order <=  8, degree <=  13: unknowns  126, equations  143, rank  126 -> EXCLUDED
+[P-recursive] order <=  9, degree <=  12: unknowns  130, equations  142, rank  130 -> EXCLUDED
+[P-recursive] order <= 10, degree <=  10: unknowns  121, equations  141, rank  121 -> EXCLUDED
+[P-recursive] order <= 11, degree <=   9: unknowns  120, equations  140, rank  120 -> EXCLUDED
+[P-recursive] order <= 12, degree <=   8: unknowns  117, equations  139, rank  117 -> EXCLUDED
+[P-recursive] order <= 16, degree <=   6: unknowns  119, equations  135, rank  119 -> EXCLUDED
+[P-recursive] order <= 20, degree <=   4: unknowns  105, equations  131, rank  105 -> EXCLUDED
+[P-recursive] order <= 24, degree <=   3: unknowns  100, equations  127, rank  100 -> EXCLUDED
+[P-recursive] order <= 28, degree <=   2: unknowns   87, equations  123, rank   87 -> EXCLUDED
+[P-recursive] order <= 32, degree <=   2: unknowns   99, equations  119, rank   99 -> EXCLUDED
+[P-recursive] order <= 36, degree <=   1: unknowns   74, equations  115, rank   74 -> EXCLUDED
+[P-recursive] order <= 40, degree <=   1: unknowns   82, equations  111, rank   82 -> EXCLUDED

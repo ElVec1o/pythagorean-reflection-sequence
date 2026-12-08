@@ -1,0 +1,36 @@
+file data/u150_exact.txt p 2305843009213693951 terms 0..27 margin 4
+[rational] Berlekamp-Massey linear complexity L = 14 from 28 terms (a rational series of linear complexity <= 14 would have been found)
+[algebraic] deg_F <=  1, deg_x <=  11: unknowns   24, equations   28, rank   24 -> EXCLUDED
+[algebraic] deg_F <=  2, deg_x <=   7: unknowns   24, equations   28, rank   24 -> EXCLUDED
+[algebraic] deg_F <=  3, deg_x <=   5: unknowns   24, equations   28, rank   24 -> EXCLUDED
+[algebraic] deg_F <=  4, deg_x <=   3: unknowns   20, equations   28, rank   20 -> EXCLUDED
+[algebraic] deg_F <=  5, deg_x <=   3: unknowns   24, equations   28, rank   24 -> EXCLUDED
+[algebraic] deg_F <=  6, deg_x <=   2: unknowns   21, equations   28, rank   21 -> EXCLUDED
+[algebraic] deg_F <=  7, deg_x <=   2: unknowns   24, equations   28, rank   24 -> EXCLUDED
+[algebraic] deg_F <=  8, deg_x <=   1: unknowns   18, equations   28, rank   18 -> EXCLUDED
+[algebraic] deg_F <=  9, deg_x <=   1: unknowns   20, equations   28, rank   20 -> EXCLUDED
+[algebraic] deg_F <= 10, deg_x <=   1: unknowns   22, equations   28, rank   22 -> EXCLUDED
+[algebraic] deg_F <= 11, deg_x <=   1: unknowns   24, equations   28, rank   24 -> EXCLUDED
+[algebraic] deg_F <= 12, deg_x <=   0: unknowns   13, equations   28, rank   13 -> EXCLUDED
+[D-finite ODE] order <=  0, poly degree <=  23: unknowns   24, equations   28, rank   24 -> EXCLUDED
+[D-finite ODE] order <=  1, poly degree <=  10: unknowns   22, equations   27, rank   22 -> EXCLUDED
+[D-finite ODE] order <=  2, poly degree <=   6: unknowns   21, equations   26, rank   21 -> EXCLUDED
+[D-finite ODE] order <=  3, poly degree <=   4: unknowns   20, equations   25, rank   20 -> EXCLUDED
+[D-finite ODE] order <=  4, poly degree <=   3: unknowns   20, equations   24, rank   20 -> EXCLUDED
+[D-finite ODE] order <=  5, poly degree <=   2: unknowns   18, equations   23, rank   18 -> EXCLUDED
+[D-finite ODE] order <=  6, poly degree <=   1: unknowns   14, equations   22, rank   14 -> EXCLUDED
+[D-finite ODE] order <=  7, poly degree <=   1: unknowns   16, equations   21, rank   16 -> EXCLUDED
+[D-finite ODE] order <=  8, poly degree <=   0: unknowns    9, equations   20, rank    9 -> EXCLUDED
+[D-finite ODE] order <=  9, poly degree <=   0: unknowns   10, equations   19, rank   10 -> EXCLUDED
+[D-finite ODE] order <= 10, poly degree <=   0: unknowns   11, equations   18, rank   11 -> EXCLUDED
+[P-recursive] order <=  1, degree <=  10: unknowns   22, equations   27, rank   22 -> EXCLUDED
+[P-recursive] order <=  2, degree <=   6: unknowns   21, equations   26, rank   21 -> EXCLUDED
+[P-recursive] order <=  3, degree <=   4: unknowns   20, equations   25, rank   20 -> EXCLUDED
+[P-recursive] order <=  4, degree <=   3: unknowns   20, equations   24, rank   20 -> EXCLUDED
+[P-recursive] order <=  5, degree <=   2: unknowns   18, equations   23, rank   18 -> EXCLUDED
+[P-recursive] order <=  6, degree <=   1: unknowns   14, equations   22, rank   14 -> EXCLUDED
+[P-recursive] order <=  7, degree <=   1: unknowns   16, equations   21, rank   16 -> EXCLUDED
+[P-recursive] order <=  8, degree <=   0: unknowns    9, equations   20, rank    9 -> EXCLUDED
+[P-recursive] order <=  9, degree <=   0: unknowns   10, equations   19, rank   10 -> EXCLUDED
+[P-recursive] order <= 10, degree <=   0: unknowns   11, equations   18, rank   11 -> EXCLUDED
+[P-recursive] order <= 11, degree <=   0: unknowns   12, equations   17, rank   12 -> EXCLUDED

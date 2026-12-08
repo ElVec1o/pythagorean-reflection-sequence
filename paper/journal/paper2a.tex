@@ -62,20 +62,23 @@ this step is computer-assisted through the certificates of that arc, and its ful
 only in a repository note and sketched here. The poles lie over the zeros of the Hahn--Exton $q$-Bessel function
 $J^{(3)}_{-1/2}(Z(q);q^2)$, $Z=\sqrt{2(1-q)/q}$, $q=x^2$, which up to a positive factor is the
 Fredholm determinant of the travel transfer operator; that there are infinitely many of them
-follows from a spectral argument with no asymptotic estimate. They survive in $U$ and $V$ because
-the leading Laurent coefficient at each of them is the square of a junction pairing, which has an
-exact closed form in one bulk quantity and is positive at all but finitely many travel poles,
-which is what the argument uses (at every travel pole if one also accepts a high-precision
-evaluation, without interval arithmetic, of a bulk denominator at five of them). For the travel
-resolvent $\Sigma_0/(1-\Sigma_1)$ all of this is unconditional, and its poles moreover accumulate at
-every point of the arc $\arg q\in[0.286\pi,1.714\pi]$, by a computer-assisted proof given in full only
-in repository notes; with the standing of the other statements about $U$ and $V$, and in addition
-computer-assisted and proved in full only in repository notes, their poles accumulate at every point of
-$\arg x\in[\pi/6,5\pi/6]\cup[7\pi/6,11\pi/6]$. For $U$ and $V$ it rests on the
-transfer model, a theorem whose assembly step is a hand proof, and on the junction-pairing
-theorem, whose positivity uses an analytic gate estimate proved partly by verified interval
-arithmetic. The long proofs are given in a companion paper; the arc statements and the case $Q=-1$
-are only sketched here, their full proofs being in repository notes.
+follows from a spectral argument with no asymptotic estimate. Every one of them survives: if
+$q_m\in(0,1)$ is such a zero, then $x=\sqrt{q_m}$ is a pole of $U$ and of $V$. The leading Laurent
+coefficient there is the square of a junction pairing, after the removal of a bulk denominator.
+The pairing reduces exactly to $aA-bB$ with explicit $a,b>0$, where $A$ and $B$ are the values of
+the $q$-cosine half a $q$-step below and above its zero, and the separation of consecutive zeros
+of the $q$-cosine, proved by a monotonicity argument, gives $AB<0$. This step is a hand proof with
+no numerical input. For the
+travel resolvent $\Sigma_0/(1-\Sigma_1)$ all of this is unconditional, and its poles moreover
+accumulate at every point of the arc $\arg q\in[0.286\pi,1.714\pi]$, by a computer-assisted proof
+given in full only in repository notes. For $U$ and $V$ the statements on poles, algebraicity,
+$D$-finiteness and the natural boundary rest on the transfer model alone, a theorem whose assembly
+step is a hand proof. With the transfer model, an exact closed form
+of the junction pairing and an analytic gate estimate proved partly by verified interval
+arithmetic, and in addition computer-assisted and proved in full only in repository notes, the
+poles of $U$ and $V$ accumulate at every point of $\arg x\in[\pi/6,5\pi/6]\cup[7\pi/6,11\pi/6]$.
+The long proofs are given in a companion paper; the arc statements and the case $Q=-1$ are only
+sketched here, their full proofs being in repository notes.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -133,8 +136,9 @@ general, and it is not used.
 \begin{maintheorem}
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=0.1em,topsep=0.2em]
 \item $U$ and $V$ continue to single-valued meromorphic functions on the disc $|x|<1$, and each has
-infinitely many poles there, accumulating at the unit circle
-\textup{(}Lemma~\ref{lem:mero}, Theorems~\ref{thm:V} and~\ref{thm:U}\textup{)}.
+a pole at $x=\sqrt{q_m}$ for every zero $q_m\in(0,1)$ of $q\mapsto J^{(3)}_{-1/2}(Z(q);q^2)$; these
+are infinitely many poles, accumulating at the unit circle
+\textup{(}Lemma~\ref{lem:mero}, Theorems~\ref{thm:realpoles}, \ref{thm:V} and~\ref{thm:U}\textup{)}.
 \item Consequently $U$ and $V$ are transcendental over $\Q(x)$ and not $D$-finite, so $(u_n)$ and
 $(v_n)$ are not P-recursive \textup{(}Theorem~\ref{thm:nonDfinite}\textup{)}; neither satisfies a
 linear $q$-difference equation $\sum_ia_i(x)f(Q^ix)=b(x)$ with $Q$ not a root of unity, nor a Mahler
@@ -150,11 +154,13 @@ $\beta_2^{-2}$ is the smallest zero in $(0,1)$ of $q\mapsto J^{(3)}_{-1/2}(Z(q);
 \textup{(}Corollary~\ref{cor:beta}\textup{)}.
 \end{enumerate}
 \textup{(}Standing: \textup{(iii)} is unconditional. \textup{(i)} and \textup{(ii)} rest on
-Theorems~\ref{thm:model} and~\ref{thm:RJ}, as stated there; the case $Q=-1$ of \textup{(ii)}
-(Corollary~\ref{cor:Qminusone}) moreover uses the computer-assisted certificates behind
-Corollary~\ref{cor:arcUV}, and its full proof is given in a repository note. \textup{(iv)} rests on
-Theorem~\ref{thm:model}, on an exact-rational certificate locating $q_1$, and on the interval
-certificate of Corollary~\ref{prop:RJdominant}.\textup{)}
+Theorem~\ref{thm:model}, through Theorem~\ref{thm:realpoles}, and use no numerical computation,
+with two exceptions in \textup{(ii)}: the Mahler part uses, as it does for $G^T_0$, the window
+statement of the companion paper, which rests on a verified interval bound; and the case $Q=-1$
+(Corollary~\ref{cor:Qminusone}) rests in addition on Theorem~\ref{thm:RJ} and on the
+computer-assisted certificates behind Corollary~\ref{cor:arcUV}, and its full proof is given in a
+repository note. \textup{(iv)} rests on Theorem~\ref{thm:model}, on an exact-rational certificate
+locating $q_1$, and on a hand-proved positivity segment of the companion paper.\textup{)}
 \end{maintheorem}
 
 \paragraph{Outline of the proof.} The argument has five steps.
@@ -168,29 +174,37 @@ Theorem~\ref{thm:fredholm}, Corollary~\ref{cor:qbessel}, Lemma~\ref{lem:polefini
 equation is a $q$-cosine and a Fredholm determinant, with infinitely many real zeros accumulating
 only at $q=1$.
 \item \emph{Numerators and local form.} Lemmas~\ref{lem:qsinenum}, \ref{lem:halfstep},
-Propositions~\ref{prop:numnonvanish}, \ref{prop:shape}, Theorem~\ref{thm:travelres}: the
-numerators do not vanish at the travel poles, and the leading Laurent coefficient of $\mathcal W$
-there is the square of the junction pairing $\Pi_y$.
-\item \emph{The junction pairing.} Theorem~\ref{thm:RJ}: a closed form for $\Pi_y$ in the bulk
-quantity $t_1$, positive once the gate holds; Corollary~\ref{prop:RJdominant}.
+\ref{lem:forward}, Propositions~\ref{prop:numnonvanish}, \ref{prop:shape},
+Theorem~\ref{thm:travelres}: the numerators do not vanish at the travel poles; the bulk vector
+becomes holomorphic once multiplied by $S_e$, so that $\mathcal W(\cdot,y)$ has the single bulk
+denominator $D_y^2$, $D_y=S_e-\mathfrak g(q,y)P_{12}$; and the leading Laurent coefficient of
+$\mathcal W$ at a travel pole is a non-zero multiple of the square of the reduced junction pairing
+$\widetilde\Pi_y$.
+\item \emph{The pairing does not vanish.} Lemma~\ref{lem:P12sum}, Proposition~\ref{prop:Pitilde},
+Lemmas~\ref{lem:mono}, \ref{lem:Ezeros} and Theorem~\ref{thm:realpoles}: two shift identities
+reduce $\widetilde\Pi_y$ to $aA-bB$ with $a,b>0$, where $A$ and $B$ are the values of the
+$q$-cosine half a $q$-step below and above its zero, and the separation of the zeros of the
+$q$-cosine gives $AB<0$.
 \item \emph{Consequences.} Theorems~\ref{thm:V}, \ref{thm:U}, \ref{thm:nonDfinite},
 \ref{thm:natboundary}, Proposition~\ref{prop:noqdiff}, Corollaries~\ref{cor:beta},
 \ref{cor:Qminusone}; the poles off the real axis, Propositions~\ref{prop:minusx},
 \ref{prop:Vminusx}, \ref{prop:minusone}, \ref{prop:qi}, Theorem~\ref{thm:arc} and
 Corollaries~\ref{cor:Uminusone}, \ref{cor:Ui}, \ref{cor:arcUV}.
 \end{enumerate}
-Steps 2 and 3, the closed form in step 4, and the deductions in step 5 other than
-Theorem~\ref{thm:arc} and Corollaries~\ref{cor:arcUV} and~\ref{cor:Qminusone} are hand proofs
-given here;
-the exponent bookkeeping of the $q$-series identities is also checked in Lean~4. In step 1 the
-metric identity and the faithfulness of the model are Lean-checked, and the assembly step is a
-hand proof cited from the companion paper \cite{Bonfioli2026bB}. The positivity in step 4 uses the
-gate, proved in \cite{Bonfioli2026bB} with interval-arithmetic certificates, and an interval
-certificate at the first twelve poles; at five of those poles the non-vanishing of $S_e$, needed
-to define the pairing, rests on high-precision evaluation without interval arithmetic. In step 5 the accumulation statements off the real axis are
-computer-assisted (interval and Arb certificates), the arc statements and the case $Q=-1$ are proved
-in full only in repository notes, and Corollary~\ref{cor:beta} uses an exact-rational certificate for
-$q_1$.
+Steps 2, 3 and 4, and the deductions in step 5 other than Theorem~\ref{thm:arc} and
+Corollaries~\ref{cor:arcUV} and~\ref{cor:Qminusone} are hand proofs given here; the exponent
+bookkeeping of the $q$-series identities is also checked in Lean~4. In step 1 the metric identity
+and the faithfulness of the model are Lean-checked, and the assembly step is a hand proof cited
+from the companion paper \cite{Bonfioli2026bB}. Steps 1 to 4, and the deductions of (i) and (ii)
+of the Main Theorem other than the Mahler part and the case $Q=-1$, use no floating-point or
+interval computation. Section~\ref{sec:RJ} gives, as an additional
+result not used for the Main Theorem, a closed form for the junction pairing $\Pi_y$ in the bulk
+quantity $t_1$ and its positivity, which uses the gate, proved in \cite{Bonfioli2026bB} with
+interval-arithmetic certificates, and an interval certificate at the first twelve poles; it is
+used for the poles at $x=-x_m$ and off the real axis. In step 5 the accumulation statements off
+the real axis are computer-assisted (interval and Arb certificates), the arc statements and the
+case $Q=-1$ are proved in full only in repository notes, and Corollary~\ref{cor:beta} uses an
+exact-rational certificate for $q_1$.
 
 \paragraph{The mechanism.} The proof does not go through the coefficients. It locates infinitely
 many poles of $U$ and $V$ inside the disc $|x|<1$ of meromorphy, beyond the radius of convergence
@@ -225,22 +239,28 @@ $1$, and distinct branches cross at distinct points: there are infinitely many t
 (Proposition~\ref{prop:infpolesalt}), locally finite in $(0,1)$ (Lemma~\ref{lem:polefinite}), hence
 accumulating at $q=1$. This step uses no asymptotic estimate of a $q$-series.
 
-\emph{(3) The residue.} At a travel pole $q_m$ the leading Laurent coefficient of
-$\mathcal W(\cdot,y)$ is $c_\star\Pi_y(q_m)^2/(2x_m)$, where $\Pi_y=\langle\lambda^{(y)},R\rangle$
-pairs the junction vector with the null vector $R$ of $I-\mathcal T(q_m)$
-(Proposition~\ref{prop:shape}). The junction is not of rank one, so the numerator does not factor
-through the total bulk sum; nevertheless two shift identities for $R$ collapse the pairing to an
-exact closed form in the single bulk quantity $t_1$ (Theorem~\ref{thm:RJ}; $\lambda^{(y)}$, $t_1$
-and $\mathfrak g_V=q/(1-q)$ are defined in \S\ref{sec:notation}), for instance
+\emph{(3) The residue.} The bulk enters through the resolvent of the bulk operator, whose
+denominator is $S_e=\cos(\sqrt q\,Z;q^2)$, and through a rank-one gap correction with denominator
+$1-\mathfrak g t_1$, $t_1=P_{12}/S_e$. Multiplied by $S_e$, the bulk vector becomes holomorphic on
+the whole disc (Lemma~\ref{lem:forward}), so $\mathcal W(\cdot,y)=N_y/D_y^2$ with
+$D_y=S_e-\mathfrak g(q,y)P_{12}$ and $N_y$ holomorphic away from the travel poles. At a travel pole
+$q_m$ the leading Laurent coefficient of $N_y$ is $c_\star\widetilde\Pi_y(q_m)^2/(2x_m)$, where
+$\widetilde\Pi_y=\langle\widetilde\lambda^{(y)},R\rangle$ pairs the reduced junction vector with the
+null vector $R$ of $I-\mathcal T(q_m)$ and $c_\star\ne0$ (Proposition~\ref{prop:shape}). The
+junction is not of rank one, so the numerator does not factor through the total bulk sum;
+nevertheless two shift identities for $R$, together with the identity
+$P_{12}=-\tfrac12\bigl(\cos(xZ;q^2)+\cos(Z/x;q^2)\bigr)$, collapse the pairing to
 \[
-   (1-\mathfrak g_Vt_1)\,\Pi_1(q_m)=\frac{2q(1+x)}{1-q}\Bigl(t_1+\frac{1+x}{2x}\Bigr),
+   \widetilde\Pi_1(q_m)=\frac{x(1+x)}{1-q}\,(A-xB),\qquad A=\cos(xZ;q^2),\quad B=\cos(Z/x;q^2),
 \]
-and this is positive at every travel pole with $\tau_m\le5\cdot10^{-3}$, that is at all but six,
-analytically once the \emph{gate} $|\mathfrak g_Vt_1|<1$ holds; at the first twelve poles an interval
-certificate gives positivity as well. This covers every travel pole except that at $q_2,\dots,q_6$
-the non-vanishing of the bulk denominator $S_e$, needed to define $t_1$, rests on high-precision
-evaluation without interval arithmetic.
-For the travel resolvent the corresponding non-vanishing is an exact identity,
+and to a similar expression for $y=q$ (Proposition~\ref{prop:Pitilde}). The points $xZ$ and $Z/x$
+lie half a $q$-step below and above the zero $Z$ of $\cos(\cdot;q^2)$, and the zeros of the
+$q$-cosine are separated by more than a full $q$-step (Lemma~\ref{lem:Ezeros}, a monotonicity
+argument in the zero theory of Koelink and Swarttouw), so $AB<0$ and $\widetilde\Pi_y(q_m)\ne0$.
+Hence $x_m$ is a pole of $V$ and of $U$, of order $\pi+2s_y\ge1$, where $\pi$ is the pole order of
+the travel resolvent and $s_y$ the vanishing order of $D_y$ at $q_m$
+(Theorem~\ref{thm:realpoles}). For the travel resolvent the corresponding non-vanishing is an
+exact identity,
 $\Sigma_0(q_m)S_0(q_m)=2q_m/(1-q_m)$ (Proposition~\ref{prop:numnonvanish}), a consequence of the
 $q$-Pythagorean identity at a zero of the $q$-cosine.
 
@@ -260,34 +280,44 @@ of the poles of $U$ and $V$ at $\pm\sqrt\zeta,\pm\sqrt{\bar\zeta}$ for $\zeta=e^
 (Remark~\ref{rem:arcobstruction}).
 
 \paragraph{Standing, and what is cited from the companion paper.} The statements about the travel
-resolvent are unconditional. The statements about $U$ and $V$ rest on two theorems. The transfer
-model \textup{(M)}, Theorem~\ref{thm:model}: its metric identity and the faithfulness of the model
-are formalised in Lean~4, and its block decomposition \textup{(M3$'$)} is a hand proof, given in the
-companion paper \cite{Bonfioli2026bB}, checked against exact enumeration to $x^{26}$ and not
-formalised. The junction pairing \textup{(R-J)}, Theorem~\ref{thm:RJ}: its closed form is proved
-here, at every travel pole where $S_e\ne0$ and $1-\mathfrak gt_1\ne0$; its positivity is analytic
-for $\tau_m\le5\cdot10^{-3}$, given the gate, and rests on an interval-arithmetic certificate at the
-first twelve poles; only the analytic range, which contains all but finitely many travel poles, is
-needed for (i)--(ii) of the Main Theorem. At $q_2,\dots,q_6$ the hypothesis $S_e\ne0$ rests on
-high-precision evaluation without interval arithmetic, so every statement ``at every travel pole''
-about $U$ and $V$ carries that caveat. The gate itself,
-the amplitude estimate $(\star)$ and the lower bound on the bulk denominator at the travel poles,
-is proved in \cite{Bonfioli2026bB}, with constants produced by committed certificates and
-re-certified in directed-rounding interval arithmetic on the range stated there.
-Theorem~\ref{thm:arc} (for the travel resolvent), Corollary~\ref{cor:arcUV} and
-Corollary~\ref{cor:Qminusone} are proved in full only in repository notes; this paper gives proof
-sketches and lists the certificates they use.
+resolvent are unconditional. The main statements about $U$ and $V$, namely the poles at every
+$x_m$ (Theorem~\ref{thm:realpoles}), transcendence, non-$D$-finiteness, the exclusion of linear
+$q$-difference equations with $Q$ not a root of unity and the natural boundary, rest on one
+theorem, the transfer model \textup{(M)}, Theorem~\ref{thm:model}: its metric identity and the
+faithfulness of the model are formalised in Lean~4, and its block decomposition
+\textup{(M3$'$)} is a hand proof, given in the companion paper \cite{Bonfioli2026bB}, checked
+against exact enumeration to $x^{26}$ and not formalised. Given \textup{(M)}, the chain is a hand
+proof; the only machine-checked steps in it are Lean proofs, and it uses no floating-point or
+interval computation. It does not use the junction-pairing theorem, Theorem~\ref{thm:RJ}, the gate
+or any lower bound for $S_e$ at the travel poles.
 
-This paper states and proves the spectral and $q$-trigonometric steps, the local form, the closed
-form of the junction pairing and every consequence above except Theorem~\ref{thm:arc} and
-Corollaries~\ref{cor:arcUV} and~\ref{cor:Qminusone}, which are only sketched, and it states the
-transfer model with an outline of its proof. The long technical proofs are in \cite{Bonfioli2026bB} and are cited by
+The following statements have a different standing, which is stated with each of them: the sign
+of the junction pairing and the exact pole order (Theorem~\ref{thm:RJ}, whose positivity is analytic
+for $\tau_m\le5\cdot10^{-3}$ given the gate, and rests on an interval-arithmetic certificate at the
+first twelve poles); the poles at $x=-x_m$ (Propositions~\ref{prop:minusx}
+and~\ref{prop:Vminusx}), which use Theorem~\ref{thm:RJ} and the gate, and at six poles a
+high-precision evaluation without interval arithmetic; the accumulation at $x=\pm i$,
+$\pm e^{\pm i\pi/4}$ and on the arcs, and the case $Q=-1$; and the growth rate,
+Corollary~\ref{cor:beta}, which uses an exact-rational certificate locating $q_1$ and a positivity
+segment of \cite{Bonfioli2026bB}. The gate itself, the amplitude estimate $(\star)$ and the lower
+bound on the bulk denominator at the travel poles, is proved in \cite{Bonfioli2026bB}, with
+constants produced by committed certificates and re-certified in directed-rounding interval
+arithmetic on the range stated there. Theorem~\ref{thm:arc} (for the travel resolvent),
+Corollary~\ref{cor:arcUV} and Corollary~\ref{cor:Qminusone} are proved in full only in repository
+notes; this paper gives proof sketches and lists the certificates they use.
+
+This paper states and proves the spectral and $q$-trigonometric steps, the local form, the
+non-vanishing of the junction pairing at the real travel poles, its closed form and every
+consequence above except Theorem~\ref{thm:arc} and Corollaries~\ref{cor:arcUV}
+and~\ref{cor:Qminusone}, which are only sketched, and it states the transfer model with an outline
+of its proof. The long technical proofs are in \cite{Bonfioli2026bB} and are cited by
 theorem label: the block assembly (the section identity, the telescoping of the travel and bulk
 sums, the reciprocity and the M\"obius factorisation of the gap-marked bulk resolvent), the site
 cost of the crossing optimisation and its Lean formalisation, the gap-free theorem for that
 optimisation, the proof of \textup{(M3$'$)} \textup{(}on which the last step of
-Proposition~\ref{prop:travelinv} rests\textup{)}, the gate with its certificates, the
-explicit lower bound for $S_e$ at the travel poles, an absolute bound on an auxiliary contour
+Proposition~\ref{prop:travelinv} rests\textup{)}, the cocycle description of the bulk system,
+the gate with its certificates and the explicit lower bound for $S_e$ at the travel poles
+\textup{(}both used only for the additional results\textup{)}, an absolute bound on an auxiliary contour
 integral $T_2$ which gives a second proof of the infinitude of the travel poles and localises them
 in windows of $w$ \textup{(}the window statement is used only in the Mahler part of
 Proposition~\ref{prop:noqdiff}\textup{)}, the
@@ -306,9 +336,11 @@ finite depth. Whether $U$ and $V$ are $D$-algebraic is open.
 poles. Section~\ref{sec:travelpoles} identifies the pole equation with the $q$-cosine and with the
 Fredholm determinant of the travel operator, proves that the travel poles are infinite and
 accumulate only at $q=1$, and proves that the numerators do not vanish there.
-Section~\ref{sec:modelassembly} states the transfer model, continues $\mathcal W$ meromorphically
-and computes the shape of its local form at a travel pole; Section~\ref{sec:RJ} evaluates the
-junction pairing. Section~\ref{sec:V} proves transcendence, and Section~\ref{sec:beyond} the
+Section~\ref{sec:modelassembly} states the transfer model, continues $\mathcal W$ meromorphically,
+removes the bulk denominator and computes the shape of its local form at a travel pole;
+Section~\ref{sec:sep} proves that the junction pairing does not vanish at the real travel poles;
+Section~\ref{sec:RJ} evaluates the junction pairing itself, as an additional result.
+Section~\ref{sec:V} proves transcendence, and Section~\ref{sec:beyond} the
 statements beyond algebraicity. Section~\ref{sec:conclusion} lists open questions.
 
 \section{The catalytic equation and its building blocks}\label{sec:setup}
@@ -979,7 +1011,9 @@ whose enumeration has the standing stated in
 \cite[Theorem ``the amplitude estimate $(\star)$'', \textup{thm:star}]{Bonfioli2026bB}
 \textup{(}see \cite[Corollary ``the gate closes'', \textup{app:gate}]{Bonfioli2026bB}\textup{)}. The half $|s|<1$
 holds unconditionally, and the half $b_0>0$ through the closed form of $b_0$, which rests on the
-transfer model.
+transfer model. The gate is used only for the additional results of Section~\ref{sec:RJ} and for
+the statements that depend on them; Theorems~\ref{thm:realpoles}, \ref{thm:V} and~\ref{thm:U} do
+not use it.
 
 \subsection{The model \textup{(M)}}
 
@@ -1054,17 +1088,19 @@ earlier versions, and which of its weak links the proof removes, is recorded in
 $V=\mathcal W(x,1)$ and $U=\mathcal W(x,q)$ ({\cite[\S\,\textup{sec:bridge}]{Bonfioli2026bB}}), the two evaluations differing
 only through $\mathfrak g_V=\tfrac q{1-q}$, $\mathfrak g_U=\tfrac q{1-q^2}$ and the slot $B_{0z}$;
 and $\lambda^{(y)},\mu^{(y)},\mathcal W_0$ are holomorphic at a travel pole $q_m$, by
-{\cite[\textup{(eq:smresolvent)}]{Bonfioli2026bB}}, as soon as $S_e(q_m)\ne0$ and $1-\mathfrak gt_1\ne0$ there. For
-$\tau_m\le5\cdot10^{-3}$ both hold: $|S_e|\ge0.63\sqrt{\tau_m}$ by
+{\cite[\textup{(eq:smresolvent)}]{Bonfioli2026bB}}, as soon as $S_e(q_m)\ne0$ and $1-\mathfrak gt_1\ne0$ there.
+The main results do not need either condition: Lemma~\ref{lem:forward} below removes both
+denominators at once. For the additional results of Section~\ref{sec:RJ} we record where they
+hold. $S_e(q_m)\ne0$ at every travel pole (Theorem~\ref{thm:realpoles}). For
+$\tau_m\le5\cdot10^{-3}$, $|S_e|\ge0.63\sqrt{\tau_m}$ by
 {\cite[Lemma ``the denominator at the pole'', \textup{app:Se}]{Bonfioli2026bB}}, and $|\mathfrak g_Vt_1|\le0.983$,
 $|\mathfrak g_Ut_1|<|\mathfrak g_Vt_1|$ by {\cite[Corollary ``the gate closes'', \textup{app:gate}]{Bonfioli2026bB}}. At
-$q_1$ both hold by \cite[Lemma ``a positivity segment'', \textup{lem:posseg}]{Bonfioli2026bB}. At
+$q_1$ both conditions hold by \cite[Lemma ``a positivity segment'', \textup{lem:posseg}]{Bonfioli2026bB}. At
 $q_2,\dots,q_6$, $1-\mathfrak gt_1>0$ is enclosed by the interval certificate in the proof of
-Theorem~\ref{thm:RJ}, while $S_e\ne0$ rests on high-precision evaluation without interval arithmetic
-({\cite[Proposition \textup{prop:selower}]{Bonfioli2026bB}}, {\cite[Corollary \textup{app:gate}]{Bonfioli2026bB}}). In particular $\mathcal W_0$ has no travel pole: by
-{\cite[Remark ``the regrouping of $\mathcal W_0$'', \textup{M3:rem:W0regroup}]{Bonfioli2026bB}} it is a polynomial in $B_0$ with coefficients built from the bulk
+Theorem~\ref{thm:RJ}. By
+{\cite[Remark ``the regrouping of $\mathcal W_0$'', \textup{M3:rem:W0regroup}]{Bonfioli2026bB}}, $\mathcal W_0$ is a polynomial in $B_0$ with coefficients built from the bulk
 vector $P$ and monomials, so its only possible singularities are at $S_e=0$ and at
-$1-\mathfrak gt_1=0$. Below, $S:=\sum_{b\ge1}q^bP_b$ denotes the bulk sum, so that
+$1-\mathfrak gt_1=0$; by Lemma~\ref{lem:forward} they lie in the zero set of $D_y$. Below, $S:=\sum_{b\ge1}q^bP_b$ denotes the bulk sum, so that
 $B_0=1+\mathfrak gS$ and $B_{0z}=1+y\,\mathfrak gS$.
 
 The growth series are defined as power series, with radius of convergence
@@ -1145,62 +1181,450 @@ with a function meromorphic on the disc is continued by it, uniquely. For $G^T_0
 $1-\Sigma_1\not\equiv0$ are holomorphic on $|q|<1$ ({\cite[Theorem \textup{thm:blocks}]{Bonfioli2026bB}}, first clause).
 \end{proof}
 
-\begin{proposition}[the shape of the local form]\label{prop:shape}
-Let $q_m$ be a travel pole, let $p\ge1$ be the order of the zero of $1-\Sigma_1$ there
-\textup{(}finite, Lemma~\ref{lem:polefinite}\textup{)}, and let $\pi$ be the order of the pole of
-$(I-\mathcal T)^{-1}$ there \textup{(}finite, {\cite[Lemma ``compactness and meromorphy'', \textup{lem:fred}]{Bonfioli2026bB}}\textup{)}. Then $\pi\ge p\ge1$
-and, for each $y$ such that $S_e(q_m)\ne0$ and $1-\mathfrak g(q_m,y)\,t_1(q_m)\ne0$ \textup{(}so that
-$\lambda^{(y)}$, $\mu^{(y)}$ and $\mathcal W_0$ are holomorphic at $q_m$; this holds for $y\in\{1,q\}$ at
-every travel pole with $\tau_m\le5\cdot10^{-3}$ and at $q_1$, see the discussion before
-Lemma~\ref{lem:mero}\textup{)},
+The local form at a travel pole involves two bulk denominators: $S_e$, through the resolvent $R_0$,
+and $1-\mathfrak gt_1$, through the gap correction. The next lemma removes both at once. It uses
+the description of the bulk system as a first-order cocycle,
+\cite[Corollary ``the cocycle is the same object'', \textup{cor:cocycle}]{Bonfioli2026bB}: with
 \[
-   \mathcal W(x,y)=\frac{\mathcal N_y}{(q-q_m)^{\pi}}+\bigl(\text{poles of order}<\pi\bigr)+H_m ,
-   \qquad H_m\ \text{holomorphic at }q_m,
+  \mathcal M_b=\begin{pmatrix}1+2q^{2b}&-2q^{b}\\ 2q^{3b}&1-2q^{2b}\end{pmatrix},
 \]
-with the leading numerator a non-zero constant times the square of the junction pairing
+let $(\ell_b,r_{b+1})_{b\ge0}$ and $(\ell'_b,r'_{b+1})_{b\ge0}$ be the solutions of
+$(\ell_b,r_{b+1})^{\!\top}=\mathcal M_b(\ell_{b-1},r_b)^{\!\top}$ with data $(\ell_0,r_1)=(1,0)$ and
+$(\ell'_0,r'_1)=(0,1)$. By that corollary, $P_{12}=\lim_br_{b+1}=T_1$ and $S_e=\lim_br'_{b+1}$
+identically in $q$, where $T_1=\sum_{j\ge0}\alpha_{2j+2}\prod_{i<j}\gamma_{2i+1}$ is the third
+ladder \cite[\textup{(eq:Tladder)}]{Bonfioli2026bB} at $k=1$, holomorphic on $|q|<1$; and
+$t_1=P_{12}/S_e$.
+
+\begin{lemma}[the bulk vector without its denominator]\label{lem:forward}
+Put $\alpha_0=1$, $\beta_0=0$, $\alpha_b=\ell_b-\ell_{b-1}$ and $\beta_b=\ell'_b-\ell'_{b-1}$ for
+$b\ge1$, and
+\[
+   \widetilde\psi:=S_e\,\alpha-P_{12}\,\beta,\qquad\text{that is}\qquad
+   \widetilde\psi_0=S_e,\quad \widetilde\psi_b=S_e\alpha_b-P_{12}\beta_b\ (b\ge1).
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=0.1em,topsep=0.2em]
+\item The $\alpha_b,\beta_b$ are polynomials in $q$, and $\alpha$, $\beta$ and $\widetilde\psi$ are
+holomorphic maps of $|q|<1$ into $\ell^1(\Z_{\ge0})$. With $\Psi=R_0u$ and $\Psi_0:=1$, one has
+$\widetilde\psi_b=S_e\Psi_b$ for all $b\ge0$ wherever $\Psi$ is holomorphic.
+\item Identically on $|q|<1$,
+\[
+   \widetilde\psi_b=2q^b\sum_{a\ge0}q^{\max(a,b)}\,\widetilde\psi_a\quad(b\ge1),\qquad
+   \sum_{b\ge1}q^b\,\widetilde\psi_b=P_{12}.
+\]
+\item Let $y$ be a complex constant with $|y|\le1$, or $y=q$, and put
+\[
+   D_y:=S_e-\mathfrak g(q,y)\,P_{12}.
+\]
+Then $D_y$ is holomorphic on $|q|<1$, $D_y(0)=1$, and $D_y=S_e(1-\mathfrak gt_1)$ wherever
+$S_e\ne0$. Let $\widetilde\mu^{(y)}$ and $\widetilde E^{(y)}$ be the vectors
+\eqref{eq:junctionsym} and \eqref{eq:farjunction} with $B_0$ replaced by $S_e$, the slot
+$B_0^{[0]}=B_{0z}$ by $D_y+y\,\mathfrak gP_{12}$, and $P_b$ by $\widetilde\psi_b$; put
+$\widetilde\lambda^{(y)}=\widetilde E^{(y)}+2\widetilde\mu^{(y)}$; and let
+$\widetilde{\mathcal W}_0$ be the double sum \cite[\textup{(eq:app-W0)}]{Bonfioli2026bB} with the
+weights $1$, $\mathfrak gS$, $\tfrac12P_b$ replaced by $D_y$, $\mathfrak gP_{12}$,
+$\tfrac12\widetilde\psi_b$ \textup{(}and $y\mathfrak gS$ by $y\mathfrak gP_{12}$\textup{)}. Then
+the entries of $\widetilde\lambda^{(y)}$ are holomorphic on $|x|<1$ and bounded uniformly in $s$,
+locally uniformly in $x$; $\widetilde{\mathcal W}_0$ is holomorphic on $|x|<1$; and, as
+meromorphic functions on $|x|<1$,
+\[
+   \lambda^{(y)}=\frac{\widetilde\lambda^{(y)}}{D_y},\qquad
+   \mathcal W_0=\frac{\widetilde{\mathcal W}_0}{D_y^2},\qquad
+   \mathcal W(x,y)=\frac1{D_y^2}\Bigl(\frac1{2x}\bigl\langle\widetilde\lambda^{(y)},
+   (I-\mathcal T)^{-1}D_e\widetilde\lambda^{(y)}\bigr\rangle+\widetilde{\mathcal W}_0\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The entries of $\mathcal M_b$ are polynomials in $q$, so the $\ell_b,r_b,\ell'_b,r'_b$ and the
+$\alpha_b,\beta_b$ are. Fix $\rho<1$. On $|q|\le\rho$ the row sums of $|\mathcal M_b|$ are at most
+$1+4\rho^b$, so $|\ell_b|,|r_{b+1}|,|\ell'_b|,|r'_{b+1}|\le C_\rho:=\prod_{j\ge1}(1+4\rho^j)$. The
+first line of the recursion gives $\alpha_b=2q^{2b}\ell_{b-1}-2q^br_b$, and likewise for $\beta_b$,
+so $|\alpha_b|,|\beta_b|\le4C_\rho\rho^b$. Hence $\alpha$ and $\beta$ are locally uniform limits in
+$\ell^1$ of polynomial maps, so holomorphic, and so is $\widetilde\psi$, since $S_e$ and
+$P_{12}=T_1$ are holomorphic on $|q|<1$. For $|q|<\tfrac13$, the proof of
+\cite[Corollary \textup{cor:cocycle}]{Bonfioli2026bB} with the source $c_b=q^b$, whose solution is
+$\Psi=R_0u$, shows that $L'_b:=\sum_{1\le a\le b}\Psi_a$ satisfies
+$(L'_b+1,\mathcal E'_{b+1})=(\ell_b,r_{b+1})-t_1(\ell'_b,r'_{b+1})$. Taking differences in $b$,
+$\Psi_b=\alpha_b-t_1\beta_b$ for $b\ge1$, and with $t_1S_e=P_{12}$ this is
+$S_e\Psi_b=\widetilde\psi_b$. Both sides are meromorphic on $|q|<1$ (Lemma~\ref{lem:mero}), so
+the identity holds wherever $\Psi_b$ is holomorphic. For $b=0$ it is the definition.
+
+(b) For $|q|<\tfrac13$, $\Psi$ solves the bulk section identity
+$\Psi_b=2q^b\bigl(q^b+\sum_{a\ge1}q^{\max(a,b)}\Psi_a\bigr)$, $b\ge1$, and
+$\sum_{b\ge1}q^b\Psi_b=t_1$ \cite[Proposition \textup{prop:bulkdress}]{Bonfioli2026bB}. Multiplying
+by $S_e$ and using (a) gives both identities there, the term $a=0$ of the first being
+$q^bS_e=q^b\widetilde\psi_0$. Both sides are holomorphic on $|q|<1$: the sums converge locally
+uniformly, since $\widetilde\psi$ is $\ell^1$-holomorphic and $|q^{\max(a,b)}|\le1$. So they hold
+identically.
+
+(c) $\mathfrak g(q,y)$ is holomorphic on $|q|<1$ in both cases, $S_e(0)=1$ and $P_{12}=T_1=O(q^3)$,
+so $D_y$ is holomorphic with $D_y(0)=1$; and $D_y=S_e(1-\mathfrak gt_1)$ where $S_e\ne0$ because
+$t_1=P_{12}/S_e$. Off the discrete set where $S_e$ or $D_y$ vanishes or $\Psi$ has a pole, (a) and
+the Sherman--Morrison formulas of \S\ref{sec:notation} give
+\[
+ \begin{gathered}
+   B_0=\frac1{1-\mathfrak gt_1}=\frac{S_e}{D_y},\qquad
+   P_b=B_0\Psi_b=\frac{\widetilde\psi_b}{D_y},\\
+   \mathfrak gS=B_0-1=\frac{\mathfrak gP_{12}}{D_y},\qquad
+   B_{0z}=1+y(B_0-1)=\frac{D_y+y\,\mathfrak gP_{12}}{D_y}.
+ \end{gathered}
+\]
+So each weight in \eqref{eq:junctionsym}, \eqref{eq:farjunction} and
+\cite[\textup{(eq:app-W0)}]{Bonfioli2026bB} is the corresponding weight of the reduced objects
+divided by $D_y$. The junction vectors are linear in their weights, and each term of
+\cite[\textup{(eq:app-W0)}]{Bonfioli2026bB} is a monomial times a product of two weights; this gives
+the first two identities off a discrete set, hence as meromorphic functions, and the third follows
+from \eqref{eq:assembly}. As in the proof of Lemma~\ref{lem:mero}, every entry of
+$\widetilde\lambda^{(y)}$ is a combination of $S_e$, $D_y+y\mathfrak gP_{12}$ and sums
+$\sum_b\widetilde\psi_bx^{m_b}$ with $m_b\ge0$, so it is bounded by a constant times
+$|S_e|+|D_y+y\mathfrak gP_{12}|+\|\widetilde\psi\|_{\ell^1}$, uniformly in $s$; and
+$\widetilde{\mathcal W}_0$ is dominated, since $|x^jy^\chi|\le1$, by a constant times
+$(|D_y|+|\mathfrak gP_{12}|+\|\widetilde\psi\|_{\ell^1})^2$. The series converge locally uniformly
+on $|x|<1$, which gives holomorphy.
+\end{proof}
+
+\noindent Lemma~\ref{lem:forward} was checked numerically at $q=0.37,\,0.71,\,0.93$: the
+residual of the first identity in (b) and the difference in the second are below $10^{-48}$ at
+$50$-digit working precision.
+
+\begin{proposition}[the shape of the local form]\label{prop:shape}
+Let $q_m$ be a travel pole, $x_m=\sqrt{q_m}$, let $p\ge1$ be the order of the zero of $1-\Sigma_1$
+there \textup{(}finite, Lemma~\ref{lem:polefinite}\textup{)}, and let $\pi$ be the order of the pole
+of $(I-\mathcal T)^{-1}$ there \textup{(}finite, {\cite[Lemma ``compactness and meromorphy'', \textup{lem:fred}]{Bonfioli2026bB}}\textup{)}.
+Then $\pi\ge p\ge1$. Let $y$ be a complex constant with $|y|\le1$, or $y=q$; let $D_y$ and
+$\widetilde\lambda^{(y)}$ be as in Lemma~\ref{lem:forward}, let $s_y\ge0$ be the order of the zero of
+$D_y$ at $q_m$ \textup{(}finite, since $D_y(0)=1$\textup{)}, and write
+$D_y=d_y(q-q_m)^{s_y}\bigl(1+O(q-q_m)\bigr)$ with $d_y\ne0$. Then, near $x=x_m$ and with $q=x^2$,
+\[
+   \mathcal W(x,y)=\frac{\mathcal N_y}{(q-q_m)^{\pi+2s_y}}
+   +\bigl(\text{poles of order}<\pi+2s_y\bigr)+H_m ,
+   \qquad H_m\ \text{holomorphic at }x_m,
+\]
+with the leading numerator a non-zero constant times the square of the reduced junction pairing,
 \begin{equation}\label{eq:junctionpairing}
-   \mathcal N_y=\frac{c_\star}{2x_m}\,\Pi_y(q_m)^2,\qquad
-   \Pi_y(q_m):=\langle\lambda^{(y)},R\rangle ,\qquad c_\star\ne0,\ x_m=\sqrt{q_m},
+   \mathcal N_y=\frac{c_\star}{2x_m\,d_y^2}\,\widetilde\Pi_y(q_m)^2,\qquad
+   \widetilde\Pi_y(q_m):=\bigl\langle\widetilde\lambda^{(y)},R\bigr\rangle ,\qquad c_\star\ne0,
 \end{equation}
-where $R$ spans $\ker(I-\mathcal T(q_m))$, normalised by its sections,
+where $\widetilde\lambda^{(y)}$ is evaluated at $x_m$, and $R$ spans
+$\ker(I-\mathcal T(q_m))$, normalised by its sections,
 \[
    \sum_{s\ge0}q^{ks}R_s=\Sigma_k(q_m)\quad(k\ge0),\qquad\text{in particular }
    \sum_sR_s=\Sigma_0(q_m),\quad\sum_sq^sR_s=\Sigma_1(q_m)=1 ,
 \]
 and $L$ spans $\ker(I-\mathcal T(q_m)^{\!\top})$, explicitly $L_s=R_s/e_s$. There are no cross
-terms between the sectors. In particular $\Pi_y(q_m)\ne0$ implies that $q_m$ is a pole of $\mathcal W(\,\cdot\,,y)$, of order exactly
-$\pi$.
+terms between the sectors. In particular, if $\widetilde\Pi_y(q_m)\ne0$, then $x_m$ is a pole of
+$\mathcal W(\,\cdot\,,y)$ of order exactly $\pi+2s_y$.
+
+If $D_y(q_m)\ne0$, which is the case when $S_e(q_m)\ne0$ and $1-\mathfrak g(q_m,y)\,t_1(q_m)\ne0$,
+then $s_y=0$, the vectors $\lambda^{(y)}$, $\mu^{(y)}$ and $\mathcal W_0$ are holomorphic at
+$q_m$, and $\mathcal N_y=c_\star\Pi_y(q_m)^2/(2x_m)$ with the junction pairing
+$\Pi_y(q_m):=\langle\lambda^{(y)},R\rangle=\widetilde\Pi_y(q_m)/D_y(q_m)$. All of this holds near
+$x=-x_m$ as well, with $x_m$ replaced by $-x_m$ throughout.
 \end{proposition}
 
 \begin{proof}
-Write $\mathcal R(q)=(I-\mathcal T(q))^{-1}=\sum_{j=1}^{\pi}A_j(q-q_m)^{-j}+\text{hol}$, with
+Near $x_m\ne0$ the map $x\mapsto q=x^2$ is biholomorphic, so functions of $x$ there may be expanded
+in powers of $q-q_m$; nothing below uses the sign of $x_m$. Write
+$\mathcal R(q)=(I-\mathcal T(q))^{-1}=\sum_{j=1}^{\pi}A_j(q-q_m)^{-j}+\text{hol}$, with
 $A_\pi\ne0$. Multiplying $(I-\mathcal T(q))\mathcal R(q)=I$ by $(q-q_m)^{\pi}$ and letting
 $q\to q_m$ gives $(I-\mathcal T(q_m))A_{\pi}=0$, so
 $\operatorname{ran}A_{\pi}\subseteq\ker(I-\mathcal T(q_m))$, which is one-dimensional by
 {\cite[Lemma ``the null space is at most one-dimensional'', \textup{lem:nullspace}]{Bonfioli2026bB}}; the same step on $\mathcal R(q)(I-\mathcal T(q))=I$ gives
-$A_{\pi}(I-\mathcal T(q_m))=0$. Hence $A_\pi x=c_\star\langle L,x\rangle R$ with $c_\star\ne0$,
+$A_{\pi}(I-\mathcal T(q_m))=0$. Hence $A_\pi z=c_\star\langle L,z\rangle R$ with $c_\star\ne0$,
 $R$ spanning the kernel and $L$ the cokernel. The normalisation of $R$ is
 {\cite[Lemma ``the null space is at most one-dimensional'', \textup{lem:nullspace}]{Bonfioli2026bB}}: with the sections $G^R_k=\sum_sq^{ks}R_s$, one has $G^R_k=G^R_1\Sigma_k$ and $\Sigma_1(q_m)=1$, so $G^R_1=1$ gives
 $G^R_k=\Sigma_k(q_m)$. That $L_s=R_s/e_s$ spans the cokernel follows from
 $\mathcal T=D_eK$ with $D_e=\operatorname{diag}(e_s)$ and $K$ symmetric: from $D_eKR=R$ one gets
 $KD_e(D_e^{-1}R)=KR=D_e^{-1}R$, that is $\mathcal T^{\!\top}L=L$, and $L\in\ell^\infty$ because
-$|R_s|\le|e_s|\,\|R\|_{\ell^1}$; the cokernel is one-dimensional by Fredholm. Substituting the
-Laurent expansion into $\mathcal W_++\mathcal W_-$ of \eqref{eq:assembly}, and using that
-$\lambda^{(y)},\mathcal W_0$ are holomorphic at $q_m$, the leading coefficient is
-$(2x_m)^{-1}\langle\lambda,A_\pi D_e\lambda\rangle=(2x_m)^{-1}c_\star\langle L,D_e\lambda\rangle
-\langle\lambda,R\rangle=(2x_m)^{-1}c_\star\langle\lambda,R\rangle^2$, since $D_eL=R$. It is
-non-zero exactly when $\Pi_y(q_m)\ne0$, and then $q_m$ is a pole of order $\pi$. Finally
+$|R_s|\le|e_s|\,\|R\|_{\ell^1}$; the cokernel is one-dimensional by Fredholm.
+
+By Lemma~\ref{lem:forward}\textup{(c)},
+$D_y^2\,\mathcal W=(2x)^{-1}\langle\widetilde\lambda^{(y)},\mathcal RD_e\widetilde\lambda^{(y)}\rangle
++\widetilde{\mathcal W}_0$ near $x_m$, with $\widetilde\lambda^{(y)}$ and $\widetilde{\mathcal W}_0$
+holomorphic there and $D_e\widetilde\lambda^{(y)}$ holomorphic with values in $\ell^1$. Substituting
+the Laurent expansion of $\mathcal R$, the right side has a pole of order at most $\pi$ at $q_m$,
+with coefficient of $(q-q_m)^{-\pi}$ equal to
+$(2x_m)^{-1}\langle\widetilde\lambda,A_\pi D_e\widetilde\lambda\rangle
+=(2x_m)^{-1}c_\star\langle L,D_e\widetilde\lambda\rangle\langle\widetilde\lambda,R\rangle
+=(2x_m)^{-1}c_\star\widetilde\Pi_y(q_m)^2$, since $D_eL=R$; here $\widetilde\lambda$ is evaluated at
+$x_m$. The term $\widetilde{\mathcal W}_0$ contributes no pole, and no product of different sectors
+occurs. Dividing by $D_y^2=d_y^2(q-q_m)^{2s_y}(1+O(q-q_m))$ gives the stated form, and the leading
+coefficient is non-zero exactly when $\widetilde\Pi_y(q_m)\ne0$.
+
+If $D_y(q_m)\ne0$, then $s_y=0$, $d_y=D_y(q_m)$, and $\lambda^{(y)}=\widetilde\lambda^{(y)}/D_y$,
+$\mu^{(y)}$ and $\mathcal W_0=\widetilde{\mathcal W}_0/D_y^2$ are holomorphic at $q_m$ by
+Lemma~\ref{lem:forward}; the formula for $\mathcal N_y$ is then the one displayed. Finally
 $\langle\mathbf 1,\mathcal RE\rangle=\Sigma_0/(1-\Sigma_1)$ ({\cite[Proposition ``the travel $k$-sum telescopes'', \textup{prop:travelsum}]{Bonfioli2026bB}}) has
 a pole of order exactly $p$ at $q_m$, since $\Sigma_0(q_m)\ne0$
 (Proposition~\ref{prop:numnonvanish}), while a matrix element of $\mathcal R$ has pole order at
 most $\pi$; hence $\pi\ge p$.
 \end{proof}
 
-\subsection{The junction pairing \textup{(R-J)}}\label{sec:RJ}
+\section{The junction pairing does not vanish at the real travel poles}\label{sec:sep}
 
-\textup{(R-J)} is the statement that $\Pi_y(q_m)=\langle\lambda^{(y)},R\rangle\ne0$ at infinitely
-many travel poles, for $y=1$ and $y=q$. Earlier versions carried it as a hypothesis. It is now a
-theorem.
+This section proves that every travel pole $q_m$ gives a pole of $V$ and of $U$ at $x=x_m$. Given
+Theorem~\ref{thm:model}, it uses only Lemma~\ref{lem:forward}, Proposition~\ref{prop:shape}, the
+half-step rule of Lemma~\ref{lem:halfstep}\textup{(i)} and the zeros of the $q$-cosine. It uses no
+gate, no estimate of $S_e$ or $t_1$ at the travel poles, and no numerical input. Throughout,
+$0<q<1$, $x=\sqrt q$, $c(u)=\cos(u;q^2)$, $Z=\sqrt{2(1-q)/q}$ and $z_0=xZ=\sqrt{2(1-q)}$, so that
+$S_e=c(xZ)$ and $1-\Sigma_1=c(Z)$ (Proposition~\ref{prop:qtrig}).
+
+\begin{lemma}[$P_{12}$ as a sum of two $q$-cosines]\label{lem:P12sum}
+Identically in $0<q<1$,
+\[
+   P_{12}=T_1=-\tfrac12\bigl(c(xZ)+c(Z/x)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+From $\gamma_k=-2(1-q)q^{k+1}/[(1-q^{k+1})(1-q^{k+2})]$, $\sum_{i<j}(2i+2)=j^2+j$ and
+$\prod_{i<j}(1-q^{2i+2})(1-q^{2i+3})=(q;q)_{2j+1}/(1-q)$, the odd ladder collapses termwise:
+\[
+   \prod_{i<j}\gamma_{2i+1}=\frac{(-1)^j[2(1-q)]^j\,q^{j^2+j}\,(1-q)}{(q;q)_{2j+1}},\qquad
+   T_1=\sum_{k\ge1}(-1)^{k-1}\frac{[2(1-q)]^k\,q^{k^2+k+1}\,(1-q^{2k})}{(q;q)_{2k+1}},
+\]
+the second after multiplying the $j$-th term $\alpha_{2j+2}\prod_{i<j}\gamma_{2i+1}$, with
+$\alpha_{2j+2}=2q^{2j+3}/(1-q^{2j+3})$, by $(1-q^{2j+2})/(1-q^{2j+2})$ and putting $k=j+1$. This is
+\cite[\textup{(eq:p12banked)}]{Bonfioli2026bB}. Since $z_0^2=2(1-q)$, the $j$-th terms of
+$\tfrac{z_0}2\sin(z_0;q^2)$ and of $c(z_0)$ are $(-1)^j[2(1-q)]^jq^{j^2+j}$ times
+$(1-q)/(q;q)_{2j+1}$ and $(1-q^{2j+1})/(q;q)_{2j+1}$; their difference carries the factor
+$q^{2j+1}-q=-q(1-q^{2j})$, vanishes for $j=0$, and is the $k=j$ term of $T_1$ for $j\ge1$. So
+$T_1=\tfrac{z_0}2\sin(z_0;q^2)-c(z_0)$. Lemma~\ref{lem:halfstep}\textup{(i)} reads
+$c(qu)-c(u)=qu\sin(qu;q^2)$; at $u=z_0/q$ it gives $c(z_0)-c(z_0/q)=z_0\sin(z_0;q^2)$. Hence
+$T_1=\tfrac12\bigl(c(z_0)-c(z_0/q)\bigr)-c(z_0)=-\tfrac12\bigl(c(z_0)+c(z_0/q)\bigr)$, and
+$z_0=xZ$, $z_0/q=Z/x$. Finally $P_{12}=T_1$ by
+\cite[Corollary \textup{cor:cocycle}]{Bonfioli2026bB}.
+\end{proof}
+
+\noindent At a travel pole this is the second-difference identity of
+\cite[Proposition \textup{prop:P12second}]{Bonfioli2026bB}; the proof above shows that it holds for
+every $q$ and does not use the gate block of that paper. The identity was checked at
+$q=0.37,\,0.71,\,0.93$ against the ladder $T_1$ and against the limit of the cocycle, to
+$10^{-48}$.
+
+\begin{proposition}[the reduced pairing in closed form]\label{prop:Pitilde}
+Let $q_m$ be a travel pole, $x=x_m$, $R$ normalised as in Proposition~\ref{prop:shape}, and
+\[
+   A=c(xZ)=S_e(q_m),\qquad B=c(Z/x).
+\]
+Then
+\begin{align*}
+   \widetilde\Pi_1(q_m)&=\frac{1+x}{1-q}\bigl(x(1+x)S_e+2qP_{12}\bigr)
+   =\frac{x(1+x)}{1-q}\,\bigl(A-xB\bigr),\\
+   \widetilde\Pi_q(q_m)&=\widetilde\Pi_1(q_m)-\frac{2q^2}{1+q}\,P_{12}
+   =\frac{x(1+x)}{(1-x)(1+q)}\Bigl((1-x+2x^2-x^3)\,A-x(1-x+x^2)\,B\Bigr).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Throughout $q=q_m$, and $\widetilde\psi$ is evaluated at $q_m$. From $\mathcal TR=R$,
+$R_s=2q^{s+1}(KR)_s$ for every $s\ge0$; the normalisation $\sum_sq^sR_s=1$ says $(KR)_0=1$, and in
+particular $R_0=2q$ (the entry $s=0$ of $R$). Put $F_t=\sum_{b\ge0}q^{\max(b,t)}\widetilde\psi_b$. By
+Lemma~\ref{lem:forward}\textup{(b)}, $\widetilde\psi_t=2q^tF_t$ for $t\ge1$ and
+$F_0=\sum_{b\ge0}q^b\widetilde\psi_b=S_e+P_{12}$.
+
+\emph{The reduced junction vectors.} With $q=x^2$,
+$x^{\max(2s,2b)}=q^{\max(s,b)}$, $x^{\max(2s+2,2b)}=q\,q^{\max(s,b-1)}$,
+$x^{\max(2s+1,2b-1)}=x\,q^{\max(s,b-1)}$ and $x^{\max(2s+1,2b+1)}=x\,q^{\max(s,b)}$, with
+$\max(s,-1)=s$. At $y=1$ the slot $D_1+\mathfrak g_VP_{12}$ equals $S_e=\widetilde\psi_0$, and
+the definitions in Lemma~\ref{lem:forward}\textup{(c)} combine into
+\[
+   \widetilde\lambda^{(1)}_s=\sum_{b\ge0}\widetilde\psi_b\Bigl((1+x)\,q^{\max(s,b)}
+   +(q+x)\,q^{\max(s,b-1)}\Bigr),
+\]
+the term $b=0$ collecting $S_e(x^{2s}+x^{2s+2}+2x^{2s+1})=S_e(1+q+2x)q^s$. At $y=q$ only the slot
+$s=0$ changes, by $(D_q+q\mathfrak g_UP_{12})-S_e=-(1-q)\mathfrak g_UP_{12}=-qP_{12}/(1+q)$. Hence
+\[
+   \widetilde\Pi_1=(1+x)X+(q+x)Y,\qquad \widetilde\Pi_q=\widetilde\Pi_1-\frac{qP_{12}}{1+q}\,R_0,
+   \qquad X=\sum_{b\ge0}\widetilde\psi_b(KR)_b,\quad Y=\sum_{b\ge0}\widetilde\psi_bG_b,
+\]
+with $G_b=\sum_{s\ge0}q^{\max(s,b-1)}R_s$, so that $G_0=1$ and $G_b=(KR)_{b-1}$ for $b\ge1$. All
+double sums converge absolutely, since $\widetilde\psi,R\in\ell^1$, and may be summed in either
+order.
+
+\emph{The $X$ shift identity.} Splitting off $b=0$, $X=S_e+X'$ with
+$X'=\sum_{b\ge1}\widetilde\psi_b(KR)_b$. Summing first over $b$ instead, $X=\sum_tR_tF_t$; the term
+$t=0$ is $2q(S_e+P_{12})$, and for $t\ge1$,
+$R_tF_t=2q^{t+1}(KR)_t\,\widetilde\psi_t/(2q^t)=q\,\widetilde\psi_t(KR)_t$. So
+$X=2q(S_e+P_{12})+q(X-S_e)$, that is
+\[
+   X=\frac{q\,(S_e+2P_{12})}{1-q}.
+\]
+
+\emph{The $Y$ shift identity.} Splitting off $b=0$ and using $(KR)_{b-1}=R_{b-1}/(2q^b)$,
+$Y=S_e+\sum_{s\ge0}\widetilde\psi_{s+1}R_s/(2q^{s+1})$. Summing first over $b$ instead, and using
+$q^{\max(s,b-1)}=q^{-1}q^{\max(s+1,b)}$, $Y=q^{-1}\sum_sR_sF_{s+1}
+=\sum_sR_s\widetilde\psi_{s+1}/(2q^{s+2})$. The two expressions give $Y=S_e+qY$, that is
+\[
+   Y=\frac{S_e}{1-q}.
+\]
+
+\emph{The closed forms.} Since $(1+x)q+q+x=x(1+x)^2$,
+$(1+x)X+(q+x)Y=(1+x)\bigl(x(1+x)S_e+2qP_{12}\bigr)/(1-q)$, which is the first expression for
+$\widetilde\Pi_1$; with $R_0=2q$ the first expression for $\widetilde\Pi_q$ follows. Now substitute
+$S_e=A$ (Proposition~\ref{prop:qtrig}) and $P_{12}=-\tfrac12(A+B)$ (Lemma~\ref{lem:P12sum}). Since
+$q=x^2$, $x(1+x)A-q(A+B)=x(A-xB)$, which gives $\widetilde\Pi_1$. For $\widetilde\Pi_q$, over the
+denominator $(1-q)(1+q)$ and with $q^2(1-q)=x^4(1-x)(1+x)$,
+\[
+   \widetilde\Pi_q=\frac{x(1+x)\bigl[(1+q)(A-xB)+x^3(1-x)(A+B)\bigr]}{(1-q)(1+q)},
+\]
+and $(1+q)+x^3(1-x)=(1+x)(1-x+2x^2-x^3)$, $-x(1+q)+x^3(1-x)=-x(1+x)(1-x+x^2)$, with
+$(1+x)/(1-q)=1/(1-x)$.
+\end{proof}
+
+\noindent Where $D_y(q_m)\ne0$, dividing by $D_y(q_m)$ recovers the closed forms of
+Theorem~\ref{thm:RJ} below, since $D_y=S_e(1-\mathfrak gt_1)$ and $t_1=P_{12}/S_e$. At
+$q_1,\dots,q_6$ (located at $50$ digits), $\langle\widetilde\lambda^{(y)},R\rangle$ computed from
+the junction vectors and a null vector obtained by forward recursion agrees with both closed forms,
+for $y\in\{1,q\}$, to relative error below $3\cdot10^{-43}$.
+
+\medskip
+
+It remains to show that $A$ and $B$ have opposite signs. This is a statement about the zeros of
+the $q$-cosine. Put
+\[
+   E(u)=u^{-1/2}c(u)=u^{-1/2}\cos(u;q^2)=c_q\,J^{(3)}_{-1/2}(u;q^2)\qquad(u>0),
+\]
+in the normalisation following Proposition~\ref{prop:qtrig}, so that the zeros of $E$ in
+$(0,\infty)$ are those of $c$. Comparing coefficients of $u^{2j}$ with
+$c_j=(-1)^jq^{j^2+j}/(q;q)_{2j}$, the identity $c(qu)+q\,c(u/q)=(1+q-qu^2)c(u)$ amounts to
+$q^{1-2j}(1-q^{2j-1})(1-q^{2j})c_j=-qc_{j-1}$ for $j\ge1$, which holds since
+$(q;q)_{2j}=(q;q)_{2j-2}(1-q^{2j-1})(1-q^{2j})$. Dividing by $(qu)^{1/2}$,
+\begin{equation}\label{eq:Erec}
+   x\bigl(E(u/q)+E(qu)\bigr)=(1+q-qu^2)\,E(u)\qquad(u>0).
+\end{equation}
+Put $\phi(u)=E(u/q)/E(u)=x\,c(u/q)/c(u)$ where $E(u)\ne0$. The zero theory of the Hahn--Exton
+$q$-Bessel function is that of Koelink and Swarttouw \cite{KoelinkSwarttouw1994}, whose results
+on reality and simplicity of the zeros are used in Theorem~\ref{thm:fredholm}. The separation
+property in Lemma~\ref{lem:Ezeros} belongs to the same circle of ideas, and we do not claim that
+it is new; we include a short proof in the form needed here.
+
+\begin{lemma}[monotonicity]\label{lem:mono}
+Where $E(u)\ne0$,
+\[
+   \frac{d\phi}{d(u^2)}=-\frac qx\sum_{n\ge0}q^{2n}\,\frac{E(uq^n)^2}{E(u)^2}\;\le\;-x<0,
+\]
+and $\phi(u)\to x$ as $u\to0^+$.
+\end{lemma}
+
+\begin{proof}
+For $\lambda>0$ and $n\ge-1$ put $u_n(\lambda)=E(\lambda q^n)$. By \eqref{eq:Erec} at
+$u=\lambda q^n$,
+\[
+   x\bigl(u_{n+1}(\lambda)+u_{n-1}(\lambda)\bigr)=\bigl(1+q-q\lambda^2q^{2n}\bigr)u_n(\lambda)
+   \qquad(n\ge0).
+\]
+For $\lambda,\lambda'>0$ let $W_n=u_n(\lambda)u_{n+1}(\lambda')-u_{n+1}(\lambda)u_n(\lambda')$.
+Multiplying the equation for $\lambda$ by $u_n(\lambda')$ and subtracting the equation for
+$\lambda'$ multiplied by $u_n(\lambda)$ gives
+$x(W_{n-1}-W_n)=-q^{2n+1}(\lambda^2-\lambda'^2)\,u_n(\lambda)u_n(\lambda')$. Since
+$u_n(\lambda)u_{n+1}(\lambda')=(\lambda\lambda')^{-1/2}q^{-n-1/2}c(\lambda q^n)c(\lambda'q^{n+1})$,
+\[
+   W_N=(\lambda\lambda')^{-1/2}q^{-N-1/2}\bigl[c(\lambda q^N)c(\lambda'q^{N+1})
+   -c(\lambda q^{N+1})c(\lambda'q^N)\bigr],
+\]
+and $c(v)=1+O(v^2)$ uniformly for $v$ in bounded sets, the bracket is $O(q^{2N})$ and
+$W_N=O(q^N)\to0$, locally uniformly in $\lambda,\lambda'>0$. Likewise $u_n(\lambda)=O(q^{-n/2})$,
+so $q^{2n}u_n(\lambda)u_n(\lambda')=O(q^n)$ and the series below converges locally uniformly.
+Summing over $0\le n\le N$ and letting $N\to\infty$,
+\[
+   x\bigl[u_{-1}(\lambda)u_0(\lambda')-u_0(\lambda)u_{-1}(\lambda')\bigr]
+   =-q(\lambda^2-\lambda'^2)\sum_{n\ge0}q^{2n}u_n(\lambda)u_n(\lambda').
+\]
+If $E(\lambda)E(\lambda')\ne0$, dividing by $u_0(\lambda)u_0(\lambda')$ gives
+$\bigl(\phi(\lambda)-\phi(\lambda')\bigr)/(\lambda^2-\lambda'^2)=-\frac qx\sum_{n\ge0}q^{2n}
+\frac{u_n(\lambda)u_n(\lambda')}{u_0(\lambda)u_0(\lambda')}$, and letting $\lambda'\to\lambda$
+gives the formula; its $n=0$ term is $1$, and $q/x=x$. Finally $\phi(u)=x\,c(u/q)/c(u)\to x$, as
+$c(0)=1$.
+\end{proof}
+
+\noindent The formula for $d\phi/d(u^2)$ was checked against a numerical derivative at
+$q\in\{0.5,0.9\}$, $u\in\{0.7,3.1,7.3\}$, to $12$ digits.
+
+\begin{lemma}[zeros of $E$]\label{lem:Ezeros}
+\textup{(a)} $E(\zeta)=E(\zeta/q)=0$ for no $\zeta>0$.
+\textup{(b)} $E$ changes sign at each of its zeros in $(0,\infty)$.
+\textup{(c)} If $\zeta<\zeta'$ are consecutive zeros of $E$ in $(0,\infty)$, then $\zeta'>\zeta/q$.
+Consequently, if $\zeta>0$ is a zero of $E$, it is the only zero of $E$ in the closed interval
+$[q\zeta,\zeta/q]$.
+\end{lemma}
+
+\begin{proof}
+(a) Otherwise $u_{-1}(\zeta)=u_0(\zeta)=0$ in the notation of the previous proof, and the recursion
+there gives $u_n(\zeta)=0$ for all $n\ge0$, whereas $(\zeta q^n)^{1/2}u_n(\zeta)=c(\zeta q^n)\to1$.
+
+(b) Let $E(\zeta)=0$. By (a), $E(u/q)$ has a constant non-zero sign near $u=\zeta$, so
+$|\phi(u)|\to\infty$ as $u\to\zeta$. On each side of $\zeta$, $\phi$ is strictly decreasing
+(Lemma~\ref{lem:mono}). A decreasing function with $|\phi|\to\infty$ at the right end of an
+interval tends to $-\infty$ there, and at the left end to $+\infty$. So $\phi\to-\infty$ as
+$u\uparrow\zeta$ and $\phi\to+\infty$ as $u\downarrow\zeta$, and $E(u)=E(u/q)/\phi(u)$ changes
+sign at $\zeta$.
+
+(c) The zeros of $E$ in $(0,\infty)$ are isolated, and none lies near $0$ since $c(0)=1$; list them
+as $\zeta_1<\zeta_2<\cdots$ (finitely or infinitely many) and put $\zeta_0=0$. Fix $k\ge0$ such that
+$\zeta_{k+1}$ exists. On $(\zeta_k,\zeta_{k+1})$, $\phi$ is continuous and strictly decreasing, it
+tends to $-\infty$ at $\zeta_{k+1}$ by (b), and at $\zeta_k$ it tends to $+\infty$ if $k\ge1$, by
+(b), and to $x>0$ if $k=0$, by Lemma~\ref{lem:mono}. So $\phi$ has exactly one zero in
+$(\zeta_k,\zeta_{k+1})$. A zero of $\phi$ at $u$ is a zero of $E$ at $u/q$; and by (a) neither
+$\zeta_{k+1}/q$ nor, for $k\ge1$, $\zeta_k/q$ is a zero of $E$. This is the interlacing count:
+\[
+   \#\bigl\{\text{zeros of }E\text{ in }[\zeta_k/q,\ \zeta_{k+1}/q]\bigr\}=1\qquad(k\ge1),
+\]
+and $E$ has exactly one zero in $(0,\zeta_1/q)$ and none at $\zeta_1/q$. We show
+$\zeta_{k+1}>\zeta_k/q$ by induction on $k$. For $k=0$ it is $\zeta_1>0$. If
+$\zeta_{k+1}>\zeta_k/q$, then $\zeta_{k+1}$ lies in $(\zeta_k/q,\zeta_{k+1}/q)$ (in $(0,\zeta_1/q)$
+if $k=0$), so it is the only zero of $E$ in $(\zeta_k/q,\zeta_{k+1}/q]$, and $E$ has no zero in
+$(\zeta_{k+1},\zeta_{k+1}/q]$; hence $\zeta_{k+2}>\zeta_{k+1}/q$ if $\zeta_{k+2}$ exists. For the
+consequence: the zero preceding $\zeta$, if any, is $<q\zeta$, and the next one, if any, is
+$>\zeta/q$.
+\end{proof}
+
+\begin{theorem}[the real travel poles are poles of $V$ and $U$]\label{thm:realpoles}
+Let $q_m$ be a travel pole, $x_m=\sqrt{q_m}$ and $y\in\{1,q\}$. Then $\widetilde\Pi_y(q_m)\ne0$, and
+$x=x_m$ is a pole of $V$ \textup{(}$y=1$\textup{)} and of $U$ \textup{(}$y=q$\textup{)} of order
+$\pi+2s_y\ge1$, where $\pi\ge1$ is the order of the pole of $(I-\mathcal T)^{-1}$ at $q_m$ and
+$s_y\ge0$ the order of the zero of $D_y$ there. Moreover $S_e(q_m)\ne0$ and
+$\cos(xZ;q^2)\cos(Z/x;q^2)<0$ at $q=q_m$.
+\textup{(}Standing: Theorem~\ref{thm:model}. Given it, the proof is a hand proof with no
+numerical input; it uses neither Theorem~\ref{thm:RJ} nor the gate.\textup{)}
+\end{theorem}
+
+\begin{proof}
+At $q=q_m$, $c(Z)=0$ (Proposition~\ref{prop:qtrig}), so $Z$ is a zero of $E$. Since
+$qZ<xZ<Z<Z/x<Z/q$, Lemma~\ref{lem:Ezeros}\textup{(c)} shows that $E$ has no zero in
+$[xZ,Z)\cup(Z,Z/x]$, and by Lemma~\ref{lem:Ezeros}\textup{(b)} it changes sign at $Z$. Hence
+$E(xZ)$ and $E(Z/x)$ are non-zero and of opposite signs, and so are $A=c(xZ)$ and $B=c(Z/x)$. In
+particular $S_e(q_m)=A\ne0$. Then $A$ and $-xB$ are non-zero of the same sign, and so are
+$(1-x+2x^2-x^3)A$ and $-x(1-x+x^2)B$, because $1-x+2x^2-x^3=(1-x)+x^2(2-x)>0$ and
+$1-x+x^2>0$ for $0<x<1$. By Proposition~\ref{prop:Pitilde}, $\widetilde\Pi_1(q_m)\ne0$ and
+$\widetilde\Pi_q(q_m)\ne0$. By Proposition~\ref{prop:shape}, $x_m$ is a pole of
+$\mathcal W(\cdot,y)$ of order exactly $\pi+2s_y$, and $\pi\ge1$. By Lemma~\ref{lem:mero} and
+Theorem~\ref{thm:model}, $\mathcal W(\cdot,1)=V$ and $\mathcal W(\cdot,q)=U$ as meromorphic
+functions on $|x|<1$.
+\end{proof}
+
+\begin{remark}[what Theorem~\ref{thm:realpoles} does not give]\label{rem:realpoles}
+\emph{The exact order.} $s_y=0$ exactly when $1-\mathfrak g(q_m,y)t_1(q_m)\ne0$, since
+$S_e(q_m)\ne0$; then the order is $\pi$. This is known at every travel pole with
+$\tau_m\le5\cdot10^{-3}$, from the gate, and at $q_1,\dots,q_{12}$, from the certificates in the
+proof of Theorem~\ref{thm:RJ}, with the standing stated there. \emph{The sign.} The sign of
+$\Pi_y=\widetilde\Pi_y/D_y$ is part of Theorem~\ref{thm:RJ}; Theorem~\ref{thm:realpoles} decides
+only that it is not zero. \emph{The negative axis.} At $x=-x_m$ the same computation gives
+$\widetilde\Pi_1=-x_m(1-x_m)(A+x_mB)/(1-q_m)$, in which $A$ and $x_mB$ have opposite signs; the
+separation of zeros does not decide whether it vanishes, and the poles at $-x_m$
+(Propositions~\ref{prop:minusx} and~\ref{prop:Vminusx}) keep their own standing.
+\end{remark}
+
+\section{The junction pairing in closed form}\label{sec:RJ}
+
+This section is not used for the Main Theorem: the non-vanishing it needs is
+Theorem~\ref{thm:realpoles}. It evaluates the junction pairing $\Pi_y=\langle\lambda^{(y)},R\rangle$
+itself, at the travel poles where $D_y(q_m)\ne0$, in closed form in $t_1$, and proves that it is
+positive there. That is used for the exact pole order (Remark~\ref{rem:realpoles}), for the poles
+at $x=-x_m$, for the case $Q=-1$ and for the accumulation statements off the real axis. The
+statement \textup{(R-J)} that $\Pi_y(q_m)\ne0$ at infinitely many travel poles, for $y=1$ and
+$y=q$, was carried as a hypothesis in earlier versions.
 
 \begin{theorem}[closed form of the junction pairing]\label{thm:RJ}
 Let $q_m$ be a travel pole with $S_e(q_m)\ne0$, $1-\mathfrak g_Vt_1(q_m)\ne0$ and
@@ -1218,16 +1642,16 @@ Consequently:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=0.1em,topsep=0.2em]
 \item at every travel pole with $\tau_m\le5\cdot10^{-3}$, that is at all but six travel poles, the
 hypotheses hold and $\Pi_1(q_m)>0$, $\Pi_q(q_m)>0$;
-\item at $q_1,\dots,q_{12}$, wherever $S_e(q_m)\ne0$, the other two hypotheses hold and
-$\Pi_1(q_m)>0$, $\Pi_q(q_m)>0$, by an interval certificate. $S_e(q_m)\ne0$ holds at $q_1$
-\textup{(}\cite[Lemma \textup{lem:posseg}]{Bonfioli2026bB}\textup{)} and at $q_7,\dots,q_{12}$
-\textup{(}by \textup{(a)}\textup{)}; at $q_2,\dots,q_6$ it rests on high-precision evaluation without
-interval arithmetic \textup{(}\cite[Proposition \textup{prop:selower}]{Bonfioli2026bB}\textup{)}.
+\item at $q_1,\dots,q_{12}$ the other two hypotheses hold and $\Pi_1(q_m)>0$, $\Pi_q(q_m)>0$, by an
+interval certificate.
 \end{enumerate}
-So $\Pi_1(q_m)>0$ and $\Pi_q(q_m)>0$ at every travel pole, with that caveat at $q_2,\dots,q_6$.
+The hypothesis $S_e(q_m)\ne0$ holds at every travel pole (Theorem~\ref{thm:realpoles}); earlier
+versions rested it at $q_2,\dots,q_6$ on high-precision evaluation without interval arithmetic
+\textup{(}\cite[Proposition \textup{prop:selower}]{Bonfioli2026bB}\textup{)}. So $\Pi_1(q_m)>0$ and
+$\Pi_q(q_m)>0$ at every travel pole.
 \textup{(}Standing: the closed forms are proved here; \textup{(a)} uses the gate, proved in
 \cite{Bonfioli2026bB} partly with interval-arithmetic certificates; \textup{(b)} is
-computer-assisted.\textup{)}
+computer-assisted. The theorem is not used for the Main Theorem.\textup{)}
 \end{theorem}
 
 \begin{proof}
@@ -1307,28 +1731,31 @@ of $1-\Sigma_1$ which isolates exactly $13$ zeros on $[0,0.9988]$ \textup{(}the 
 taken as its binary64 value\textup{)}, each in its own cell, the cells tiling the interval without
 gaps (an earlier version of the code left gaps of order $10^{-77}$ between cells; the current code
 closes them). The trusted base is MPFR and the tool's own code. The certificate computes $t_1$
-from the bulk system by shooting; it is not used here to establish $S_e(q_m)\ne0$, which is the
-separate input listed in \textup{(b)}.
+from the bulk system by shooting; it is not used here to establish $S_e(q_m)\ne0$, which is
+Theorem~\ref{thm:realpoles}.
 \end{proof}
 
-\noindent Only infinitely many poles are needed for Theorems~\ref{thm:V} and~\ref{thm:U}, and the
-analytic part \textup{(a)} supplies them; the certificate \textup{(b)}, and the non-interval
-evaluation of $S_e$ at $q_2,\dots,q_6$, are needed only for the statement ``at every travel
-pole''. The algebraic core is formalised in Lean~4
+\noindent Theorems~\ref{thm:V} and~\ref{thm:U} do not use Theorem~\ref{thm:RJ}; they rest on
+Theorem~\ref{thm:realpoles}. Theorem~\ref{thm:RJ} is used for the exact pole order, for the poles
+at $x=-x_m$, for the case $Q=-1$ and for the accumulation statements off the real axis, and there
+the analytic part \textup{(a)} suffices wherever infinitely many poles are needed; the certificate
+\textup{(b)} is needed only for statements ``at every travel pole''. The algebraic core is
+formalised in Lean~4
 ({\cite[\S\,\textup{sec:RJlean}]{Bonfioli2026bB}}); the eigen-relations of $R$, the gate and the analytic estimates behind it enter
 the formal statements as hypotheses and are not formalised.
 
 \begin{corollary}[\textup{(R-J)} at the dominant pole]\label{prop:RJdominant}
 $\Pi_1(q_1)>0$ and $\Pi_q(q_1)>0$; this is the case $m=1$ of Theorem~\ref{thm:RJ}\textup{(b)}, where
-$S_e(q_1)\ge0.32$ by \cite[Lemma \textup{lem:posseg}]{Bonfioli2026bB}, a hand proof.
+$S_e(q_1)\ge0.32$ by \cite[Lemma \textup{lem:posseg}]{Bonfioli2026bB}, a hand proof. Corollary~\ref{cor:beta}
+no longer uses it: the poles at $x_1$ follow from Theorem~\ref{thm:realpoles}.
 \end{corollary}
 
 \section{Transcendence of the travel resolvent, of \texorpdfstring{$V$}{V} and of
 \texorpdfstring{$U$}{U}}\label{sec:V}
 
 The relaxed series is the travel resolvent dressed by the bulk. The resolvent itself is settled
-unconditionally; passing from it to $V$ uses the transfer model (Theorem~\ref{thm:model}) and the
-junction pairing (Theorem~\ref{thm:RJ}).
+unconditionally; passing from it to $V$ and $U$ uses the transfer model (Theorem~\ref{thm:model}),
+through Theorem~\ref{thm:realpoles}.
 
 \begin{theorem}[the travel resolvent]\label{thm:travelres}
 The travel resolvent $G^T_0=\Sigma_0/(1-\Sigma_1)$ is transcendental over $\Q(x)$. This is
@@ -1358,35 +1785,19 @@ leading coefficient.
 \end{proof}
 
 \begin{theorem}\label{thm:V}
-The relaxed growth series $V$ is transcendental over $\Q(x)$.
-\textup{(}Standing: Theorems~\ref{thm:model} and~\ref{thm:RJ}.\textup{)}
+The relaxed growth series $V$ is meromorphic on $|x|<1$, has a pole at $x_m=\sqrt{q_m}$ for every
+travel pole $q_m$, and is transcendental over $\Q(x)$.
+\textup{(}Standing: Theorem~\ref{thm:model}.\textup{)}
 \end{theorem}
 
 \begin{proof}
-By Lemma~\ref{lem:mero}, $V$ is meromorphic on $|x|<1$, and the local forms below are those of
-this continuation. By Proposition~\ref{prop:shape}, at a travel pole $q_m$ the relaxed series has the local form
-$V=\mathcal N_1(q-q_m)^{-\pi}+(\text{poles of order}<\pi)+H_m$ with $H_m$ holomorphic, $\pi\ge1$,
-and $\mathcal N_1=(2x_m)^{-1}c_\star\Pi_1(q_m)^2$ with $c_\star\ne0$, at every travel pole where
-$S_e(q_m)\ne0$ and $1-\mathfrak g_Vt_1(q_m)\ne0$. We use the travel poles with $\tau_m\le5\cdot10^{-3}$.
-The argument consumes three non-vanishing statements there, and they are separate: $S_e(q_m)\ne0$,
-in the quantitative form $|S_e(q_m)|\ge0.63\sqrt{\tau_m}$ of {\cite[Lemma ``the denominator at the pole'', \textup{app:Se}]{Bonfioli2026bB}},
-which with the gate makes the bulk boundary vectors $\lambda^{(1)},\mu^{(1)}$ holomorphic at $q_m$ and
-says nothing about vanishing of the residue; $\Sigma_0(q_m)\ne0$, from
-Proposition~\ref{prop:numnonvanish}, which pins the pole order $\pi\ge p\ge1$; and
-$\Pi_1(q_m)\ne0$, by Theorem~\ref{thm:RJ}\textup{(a)}.
-
-So the leading Laurent coefficient is non-zero at every travel pole with $\tau_m\le5\cdot10^{-3}$,
-and $V$ has a pole at each of them; by Theorem~\ref{thm:RJ}\textup{(b)} the same holds at $q_1$, and
-at $q_2,\dots,q_6$ subject to the non-interval evaluation of $S_e$ recorded there. Only finitely
-many travel poles have $\tau_m>5\cdot10^{-3}$, since they are locally finite in $(0,1)$
-(Lemma~\ref{lem:polefinite}). The travel poles are infinite in number and accumulate at $q=1$, that is at $|x|=1$
-(Proposition~\ref{prop:infpolesalt} and Lemma~\ref{lem:polefinite}); this is the boundary of the disc $|x|<1$ of meromorphy, not of the disc
-of convergence $|x|<x_1$, which only the dominant pole bounds. They are locally finite in $(0,1)$
-(Lemma~\ref{lem:polefinite}), so an infinite subset of them accumulates at $q=1$ and nowhere else.
-Hence $V$ has infinitely many poles in $|q|<1$ accumulating at $|q|=1$; under $q=x^2$ these are
-infinitely many poles in $|x|<1$ accumulating at $|x|=1$. An algebraic function over $\Q(x)$ has
-only finitely many poles in $|x|<1$, so an infinite pole set accumulating at the boundary is
-impossible for one; hence $V$ is transcendental.
+By Lemma~\ref{lem:mero}, $V$ is meromorphic on $|x|<1$. By Theorem~\ref{thm:realpoles} at $y=1$,
+every $x_m$ is a pole of $V$. The travel poles are infinite in number, locally finite in $(0,1)$,
+and accumulate only at $q=1$ (Proposition~\ref{prop:infpolesalt} and
+Lemma~\ref{lem:polefinite}). So the $x_m$ are infinitely many poles of $V$ in $|x|<1$,
+accumulating at $x=1$; this is the boundary of the disc $|x|<1$ of meromorphy, not of the disc of
+convergence $|x|<x_1$, which only the dominant pole bounds. An algebraic function over $\Q(x)$ has
+only finitely many poles in $|x|<1$, so $V$ is transcendental.
 \end{proof}
 
 \begin{corollary}\label{cor:beta}
@@ -1398,8 +1809,9 @@ so
 \]
 in particular the value $\tfrac32$ is excluded as a growth rate. \textup{(}Standing:
 Theorem~\ref{thm:model}; the exact-rational certificate locating $q_1$
-\cite[Lemma \textup{lem:beta2-pole}]{Bonfioli2026a}; and, for the poles at $x_1$,
-Corollary~\ref{prop:RJdominant}, an interval certificate.\textup{)} It does not use
+\cite[Lemma \textup{lem:beta2-pole}]{Bonfioli2026a}; and the positivity segment
+\cite[Lemma \textup{lem:posseg}]{Bonfioli2026bB}, a hand proof. The poles at $x_1$ are
+Theorem~\ref{thm:realpoles}.\textup{)} It does not use
 {\cite[Remark ``the sharp size of $T_2$; \textup{\textsc{heuristic}}'', \textup{lem:cos}]{Bonfioli2026bB}},
 {\cite[Appendix \textup{app:annulus}]{Bonfioli2026bB}} or {\cite[Appendix \textup{app:star}]{Bonfioli2026bB}}.
 \end{corollary}
@@ -1423,13 +1835,9 @@ $r<x_1$ there is $C_r$ with $v_k\le C_rr^{-k}$, so $u_n\le\sum_{k\le n}v_k\le C_
 $\limsup_nu_n^{1/n}\le1/r$; letting $r\uparrow x_1$ gives $\limsup_nu_n^{1/n}\le\beta_2$. The
 termwise inequality $u_n\le v_n$ is not proved and is not used.
 
-\emph{Lower bounds.} By the same lemma, $S_e(q_1)\ge0.32$ and $|\mathfrak g_Vt_1(q_1)|\le0.78$, and
-$|\mathfrak g_Ut_1|=|\mathfrak g_Vt_1|/(1+q_1)$; so $\lambda^{(y)},\mu^{(y)}$ and $\mathcal W_0$ are
-holomorphic at $q_1$ for $y=1$ and $y=q$, and Proposition~\ref{prop:shape} applies there. By
-Corollary~\ref{prop:RJdominant}, $\Pi_1(q_1)>0$ and $\Pi_q(q_1)>0$, so $x=x_1$ is a pole of $V$ and of
+\emph{Lower bounds.} By Theorem~\ref{thm:realpoles} at $m=1$, $x=x_1$ is a pole of $V$ and of
 $U$. Hence both radii are at most $x_1$, and with the upper bounds both equal $x_1$. For $u_n$ the
-lower bound $\limsup_nu_n^{1/n}\ge\beta_2$ has a second proof, which uses neither \textup{(M)}
-nor Corollary~\ref{prop:RJdominant}: on pure-travel elements the word length is $\ell_R$ (Lean,
+lower bound $\limsup_nu_n^{1/n}\ge\beta_2$ has a second proof, which does not use \textup{(M)}: on pure-travel elements the word length is $\ell_R$ (Lean,
 \texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel}), so their count $t_n$ by $\ell_R$
 satisfies $t_n\le u_n$, and $\limsup_nt_n^{1/n}\ge\beta_2$ by
 \cite[Proposition \textup{prop:beta2-tlower}]{Bonfioli2026a}, from the travel $k$-sum at $k=1$
@@ -1489,99 +1897,66 @@ is available; irrationality and transcendence of $\beta_2$ remain open.
 \subsection{The true series \texorpdfstring{$U$}{U}}\label{sec:U}
 
 \begin{theorem}\label{thm:U}
-The growth series $U$ of $W_{\mathrm{univ}}$ is transcendental over $\Q(x)$.
-\textup{(}Standing: Theorems~\ref{thm:model} and~\ref{thm:RJ}.\textup{)}
+The growth series $U$ of $W_{\mathrm{univ}}$ is meromorphic on $|x|<1$, has a pole at
+$x_m=\sqrt{q_m}$ for every travel pole $q_m$, and is transcendental over $\Q(x)$.
+\textup{(}Standing: Theorem~\ref{thm:model}.\textup{)}
 \end{theorem}
 
-\begin{remark}[the inputs of Theorem~\ref{thm:U}]\label{rem:Uinputs}
-The travel poles pass from $V$ to $U$ by Proposition~\ref{prop:travelinv}, whose proof uses the
-closed-form cycle count and \texttt{metricAll}, not the reading of $\ell_R$ as a relaxed minimum. The factorisation {\cite[\textup{(eq:mobius)}]{Bonfioli2026bB}} with the dictionary {\cite[\textup{(eq:dict)}]{Bonfioli2026bB}} and
-the reciprocity $t_0=b_1$ is {\cite[Theorem ``the bulk dictionary at the travel poles'', \textup{thm:L}]{Bonfioli2026bB}}. The residue is the square of $\Pi_q(q_m)$, which
-is Theorem~\ref{thm:RJ}. The history of the former inputs \textup{(T)} and \textup{(L)} is
-recorded in \cite[\S\S\,\textup{sec:inputT}--\textup{sec:inputL}]{Bonfioli2026bB}.
-
-Independently of \textup{(M)}, \textup{(T)} and \textup{(R-J)}, the half
-$|s|<1$ of the gate \eqref{eq:gate} holds at every travel pole. The numerator amplitude estimate
-$(\star)$ (at every travel pole
-$q_m$, $|P_{12}(q_m)|\,w_m^3<2$) is {\cite[Theorem ``the amplitude estimate $(\star)$'', \textup{thm:star}]{Bonfioli2026bB}} ({\cite[Appendix \textup{app:star}]{Bonfioli2026bB}}):
-$|P_{12}|\le0.619\,\tau^{3/2}$ for $\tau\le5\cdot10^{-3}$ and $|P_{12}|w^3\le0.75$ at the six
-poles above that threshold, the latter by high-precision evaluation without interval arithmetic. The passage to $|s|<1$ is
-{\cite[Corollary ``the gate closes'', \textup{app:gate}]{Bonfioli2026bB}}: $|s|\le0.983$ on the uniform range and $|s|\le0.296$ at the six
-exceptional poles, with the denominator lower bound $|S_e|\ge0.63\sqrt\tau$ supplied by
-{\cite[Lemma ``the denominator at the pole'', \textup{app:Se}]{Bonfioli2026bB}}. The remaining half $b_0>0$ is proved in the same corollary from a sign chain
-through the closed form for $b_0$, which is {\cite[Corollary ``the dictionary'', \textup{cor:dict}]{Bonfioli2026bB}}. The
-leading-order picture of {\cite[Remark ``derivation of the $U$-numerator amplitude'', \textup{rem:elemY3}]{Bonfioli2026bB}} (the phase-matched zero giving
-$|P_{12}|/\tau^{3/2}\to1/(4\sqrt2)$, a fourfold margin below the threshold $1/\sqrt2$) is
-consistent with, and explained by, the second-difference identity of
-{\cite[Proposition \textup{prop:P12second}]{Bonfioli2026bB}}.
-\end{remark}
-
 \begin{proof}
-By Lemma~\ref{lem:mero} at $y=x^2$, $U$ is meromorphic on $|x|<1$, and the local forms below are
-those of this continuation. By Proposition~\ref{prop:travelinv} (the former input \textup{(T)}), $U$ inherits the travel poles. By Proposition~\ref{prop:shape} at $y=q$, at each
-travel pole $U$ has the local form $\mathcal N_q(q-q_m)^{-\pi}+(\text{lower order})+H_m$ with
-$\mathcal N_q=(2x_m)^{-1}c_\star\Pi_q(q_m)^2$ and $c_\star\ne0$, wherever the boundary vectors are
-holomorphic, that is wherever $S_e\ne0$ and $1-\mathfrak g_Ut_1\ne0$. On the uniform range
-$\tau\le5\cdot10^{-3}$ both hold: $|S_e|\ge0.63\sqrt\tau$ and the gate \eqref{eq:gate}. Indeed,
-there $|P_{12}|\le0.619\,\tau^{3/2}$ ({\cite[Theorem ``the amplitude estimate $(\star)$'', \textup{thm:star}]{Bonfioli2026bB}}) and
-$|S_e|\ge0.63\sqrt\tau$ ({\cite[Lemma ``the denominator at the pole'', \textup{app:Se}]{Bonfioli2026bB}}) give
-$|s|=\tfrac{q}{1-q}\,|P_{12}|/|S_e|\le\tfrac{\tau}{e^\tau-1}\cdot\tfrac{0.619}{0.63}\le0.983<1$,
-and $b_0>0$ follows from the sign chain of the same lemmas through the closed form of
-{\cite[Corollary ``the dictionary'', \textup{cor:dict}]{Bonfioli2026bB}}; the six exceptional poles are checked directly,
-by high-precision evaluation without interval arithmetic
-({\cite[Corollary ``the gate closes'', \textup{app:gate}]{Bonfioli2026bB}}). By Theorem~\ref{thm:RJ}\textup{(a)} the leading coefficient $\mathcal N_q$ is
-non-zero at every $q_m$ with $\tau_m\le5\cdot10^{-3}$, so $U$ has an uncancelled pole at each of
-them; these are all but finitely many travel poles and accumulate at
-$q=1$ (Proposition~\ref{prop:infpolesalt} and Lemma~\ref{lem:polefinite}), so $U$ has infinitely many poles in
-the unit disc accumulating at its boundary and is transcendental over $\Q(x)$, as in
-Theorem~\ref{thm:V}. Transcendence does not consume the exceptional-pole enumeration of
-{\cite[Theorem ``the amplitude estimate $(\star)$'', \textup{thm:star}]{Bonfioli2026bB}}, nor any evaluation at
-$\tau_m>5\cdot10^{-3}$: the uniform range $\tau\le5\cdot10^{-3}$ alone carries infinitely many
-poles (by Proposition~\ref{prop:infpolesalt} and Lemma~\ref{lem:polefinite}, only
-finitely many travel poles lie outside it). At $q_1$ the pole is Corollary~\ref{cor:beta}; at
-$q_2,\dots,q_6$ it follows from Theorem~\ref{thm:RJ}\textup{(b)}, with the caveat recorded there. For orientation: the
-computed values over $m=5,\dots,71$ are $|P_{12}|/\tau^{3/2}\to1/(4\sqrt2)=0.1768$ and
-$s\to\tfrac14$, well inside every bound above.
+By Lemma~\ref{lem:mero} at $y=x^2$, $U$ is meromorphic on $|x|<1$. By Theorem~\ref{thm:realpoles}
+at $y=q$, every $x_m$ is a pole of $U$. As in the proof of Theorem~\ref{thm:V}, these are infinitely
+many poles in $|x|<1$ accumulating at $x=1$, which no algebraic function has.
 \end{proof}
 
-\begin{remark}[the standing of Theorem~\ref{thm:U}]\label{rem:Ustatus}
-The unconditional content of this section is the half $|s|<1$ of the gate at every travel pole with
-$\tau\le5\cdot10^{-3}$, and, by the non-interval evaluation below, at the six others.
-For $\tau\le5\cdot10^{-3}$ it reads
-$|P_{12}|\le0.619\,\tau^{3/2}$ ({\cite[Theorem ``the amplitude estimate $(\star)$'', \textup{thm:star}]{Bonfioli2026bB}}), $|S_e|\ge0.63\sqrt\tau$
-({\cite[Lemma ``the denominator at the pole'', \textup{app:Se}]{Bonfioli2026bB}}) and hence $|s|\le0.983$
-({\cite[Corollary ``the gate closes'', \textup{app:gate}]{Bonfioli2026bB}}); at the six poles with
-$\tau>5\cdot10^{-3}$ direct high-precision evaluation, without interval arithmetic, gives instead
-$|P_{12}|w^3\le0.745$, $|S_e|\ge0.58\sqrt\tau$ and $|s|\le0.296$, with the enumeration standing of
-{\cite[Theorem ``the amplitude estimate $(\star)$'', \textup{thm:star}]{Bonfioli2026bB}}. Two lower
-bounds for $|S_e|$ occur in this paper and do not conflict: $|S_e|\ge0.35\sqrt\tau$ at every travel
-pole ({\cite[Proposition \textup{prop:selower}]{Bonfioli2026bB}}, proved for $\tau\le1.29\cdot10^{-4}$
-and checked by high-precision evaluation, without interval arithmetic, at the forty poles above that
-threshold), used only for $S_e\ne0$ at $q_2,\dots,q_6$, hence only for statements ``at every travel
-pole''; and the sharper $|S_e|\ge0.63\sqrt\tau$ for $\tau\le5\cdot10^{-3}$, which is derived from
-$(\star)$, gives $S_e\ne0$ on the uniform range, and is the one the gate needs, since $0.619/0.35>1$. Also unconditional
-are the
-infinitude and accumulation of the travel poles (Proposition~\ref{prop:infpolesalt},
-Lemma~\ref{lem:polefinite}) and the fact that these
-facts compose to non-algebraicity ({\cite[Remark ``the assembly is machine-checked'', \textup{rem:uassembly}]{Bonfioli2026bB}}).
-The factorisation {\cite[\textup{(eq:mobius)}]{Bonfioli2026bB}}, the reciprocity $t_0=b_1$, the dictionary {\cite[\textup{(eq:dict)}]{Bonfioli2026bB}} and
-the half $b_0>0$ of the gate are {\cite[Theorem ``the bulk dictionary at the travel poles'', \textup{thm:L}]{Bonfioli2026bB}}; the junction pairing is Theorem~\ref{thm:RJ}.
+\begin{remark}[the inputs of Theorem~\ref{thm:U}]\label{rem:Uinputs}
+Given Theorem~\ref{thm:model}, the proof uses Lemmas~\ref{lem:mero} and~\ref{lem:forward},
+Proposition~\ref{prop:shape}, Theorem~\ref{thm:realpoles}, and the infinitude and local finiteness
+of the travel poles. That $U$ and $V$ share the travel denominator $1-\Sigma_1$
+(Proposition~\ref{prop:travelinv}, the former input \textup{(T)}) is visible in
+\eqref{eq:assembly}, where $y$ does not enter the travel operator. The proof does not use
+Theorem~\ref{thm:RJ}, the factorisation {\cite[\textup{(eq:mobius)}]{Bonfioli2026bB}} with the
+dictionary {\cite[\textup{(eq:dict)}]{Bonfioli2026bB}} and the reciprocity $t_0=b_1$
+({\cite[Theorem ``the bulk dictionary at the travel poles'', \textup{thm:L}]{Bonfioli2026bB}}), or
+the gate. The history of the former inputs \textup{(T)} and \textup{(L)} is recorded in
+\cite[\S\S\,\textup{sec:inputT}--\textup{sec:inputL}]{Bonfioli2026bB}.
 
-\textup{(T)} is now proved. Proposition~\ref{prop:travelinv} follows from the closed-form cycle
+\emph{The gate, an additional result.} Independently of \textup{(M)}, the half $|s|<1$ of the gate
+\eqref{eq:gate} holds at every travel pole. The numerator amplitude estimate $(\star)$ (at every
+travel pole $q_m$, $|P_{12}(q_m)|\,w_m^3<2$) is {\cite[Theorem ``the amplitude estimate $(\star)$'', \textup{thm:star}]{Bonfioli2026bB}}
+({\cite[Appendix \textup{app:star}]{Bonfioli2026bB}}): $|P_{12}|\le0.619\,\tau^{3/2}$ for
+$\tau\le5\cdot10^{-3}$ and $|P_{12}|w^3\le0.75$ at the six poles above that threshold, the latter
+by high-precision evaluation without interval arithmetic. The passage to $|s|<1$ is
+{\cite[Corollary ``the gate closes'', \textup{app:gate}]{Bonfioli2026bB}}: $|s|\le0.983$ on the
+uniform range and $|s|\le0.296$ at the six exceptional poles, with the denominator lower bound
+$|S_e|\ge0.63\sqrt\tau$ supplied by
+{\cite[Lemma ``the denominator at the pole'', \textup{app:Se}]{Bonfioli2026bB}}. The remaining half
+$b_0>0$ is proved in the same corollary from a sign chain through the closed form for $b_0$, which
+is {\cite[Corollary ``the dictionary'', \textup{cor:dict}]{Bonfioli2026bB}}. The leading-order
+picture of {\cite[Remark ``derivation of the $U$-numerator amplitude'', \textup{rem:elemY3}]{Bonfioli2026bB}}
+(the phase-matched zero giving $|P_{12}|/\tau^{3/2}\to1/(4\sqrt2)$, a fourfold margin below the
+threshold $1/\sqrt2$) is consistent with, and explained by, Lemma~\ref{lem:P12sum}. The gate
+enters Theorem~\ref{thm:RJ}\textup{(a)}, hence the exact pole order of Remark~\ref{rem:realpoles}
+and the statements of Section~\ref{sec:beyond} that use Theorem~\ref{thm:RJ}; it is not needed for
+Theorems~\ref{thm:realpoles}, \ref{thm:V} and~\ref{thm:U}.
+\end{remark}
+
+\begin{remark}[the standing of Theorem~\ref{thm:U}]\label{rem:Ustatus}
+The standing of Theorems~\ref{thm:V} and~\ref{thm:U} is that of Theorem~\ref{thm:model}: the metric
+identity and the faithfulness of the model (Lean); and the assembly \textup{(M3)}, a hand proof
+({\cite[Appendix \textup{app:M3prime}]{Bonfioli2026bB}}), checked by exact series agreement to
+$x^{26}$ and not formalised. Given \textup{(M)}, the chain from Lemma~\ref{lem:mero} through
+Theorem~\ref{thm:realpoles} is a hand proof; the only machine-checked steps in it are Lean proofs
+of exponent bookkeeping (Proposition~\ref{prop:qtrig}, Lemma~\ref{lem:halfstep}), and it uses no
+floating-point or interval computation. Theorem~\ref{thm:RJ}, the gate, the amplitude estimate
+$(\star)$ and the lower bounds for $|S_e|$ at the travel poles
+({\cite[Lemma \textup{app:Se}]{Bonfioli2026bB}},
+{\cite[Proposition \textup{prop:selower}]{Bonfioli2026bB}}) are not used.
+
+\textup{(T)} is proved. Proposition~\ref{prop:travelinv} follows from the closed-form cycle
 count: a pure-travel element has no gap edge in its span and no boundary shield, so $c=0$ and its
 word length is $\ell_R$ (Lean, \texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel}); that
 $y$ does not enter the travel operator is {\cite[Theorem \textup{thm:M3prime}]{Bonfioli2026bB}}, a hand
 proof. The relaxed-minimum reading of $\ell_R$ is not used.
-
-\textup{(R-J)} is Theorem~\ref{thm:RJ}, and \textup{(M)} is Theorem~\ref{thm:model}. The standing of
-Theorem~\ref{thm:U} is therefore that of its inputs: the gate ({\cite[Appendix \textup{app:star}]{Bonfioli2026bB}}, which
-contains verified interval-arithmetic enclosures); the metric identity and the faithfulness of the
-model (Lean); the assembly \textup{(M3)} (a hand proof, {\cite[Appendix \textup{app:M3prime}]{Bonfioli2026bB}}, checked by
-exact series agreement to $x^{26}$); and, for the statement at
-every travel pole rather than infinitely many, the interval certificate at the first twelve poles
-and the high-precision evaluation, without interval arithmetic, of $S_e$ and the gate quantities at
-$q_2,\dots,q_6$.
-The assembly is not formalised.
 \end{remark}
 
 \section{Beyond algebraicity: \texorpdfstring{$D$}{D}-finiteness, functional equations and the
@@ -1590,9 +1965,14 @@ natural boundary}\label{sec:beyond}
 Theorems~\ref{thm:V} and~\ref{thm:U} exclude algebraic equations. The pole set that proves them
 excludes much more, because it is infinite and lies inside the disc $|x|<1$ on which $U$ and $V$ are
 meromorphic (Lemma~\ref{lem:mero}), well beyond their radius of convergence $x_1=0.6704\ldots$. This
-section records what it excludes. Every statement below about $U$ or $V$ has the standing of
-Theorems~\ref{thm:V} and~\ref{thm:U} (Theorems~\ref{thm:model} and~\ref{thm:RJ}); every statement
-about the travel resolvent $G^T_0$ alone is unconditional, as Theorem~\ref{thm:travelres} is.
+section records what it excludes. Theorems~\ref{thm:nonDfinite} and~\ref{thm:natboundary},
+Corollary~\ref{cor:Wnotdfinite} and Proposition~\ref{prop:noqdiff}\textup{(i)} use only the poles
+at the $x_m$, and have the standing of Theorems~\ref{thm:V} and~\ref{thm:U}, that is of
+Theorem~\ref{thm:model}; the Mahler part, Proposition~\ref{prop:noqdiff}\textup{(ii)}, uses in
+addition a window statement of the companion paper. The poles at $x=-x_m$, the case $Q=-1$ and the
+accumulation statements of \S\S\ref{sec:qi}--\ref{sec:arc} and Corollary~\ref{cor:Uminusone} use
+Theorem~\ref{thm:RJ} as well, with the standing stated in each. Every statement about the travel
+resolvent $G^T_0$ alone is unconditional, as Theorem~\ref{thm:travelres} is.
 
 \subsection{Poles of \texorpdfstring{$U$}{U} and \texorpdfstring{$V$}{V} on the negative axis}
 
@@ -1607,7 +1987,7 @@ negative:
 \textup{(}Standing: Theorems~\ref{thm:model} and~\ref{thm:RJ}, at every travel pole with
 $\tau_m\le5\cdot10^{-3}$, hence at all but finitely many. At the six poles with
 $\tau_m>5\cdot10^{-3}$ the statement rests in addition on high-precision evaluation, without
-interval arithmetic, of $S_e$ and of the gate quantities, and on the enumeration of
+interval arithmetic, of the gate quantities, and on the enumeration of
 {\cite[Theorem ``the amplitude estimate $(\star)$'', \textup{thm:star}]{Bonfioli2026bB}}.\textup{)}
 \end{proposition}
 
@@ -1657,7 +2037,7 @@ interval arithmetic, gives $\beta_m=0.1168,\ 1.119\cdot10^{-3},\ 1.362\cdot10^{-
 \textup{(}Standing: Theorems~\ref{thm:model} and~\ref{thm:RJ}, at every travel pole with
 $\tau_m\le5\cdot10^{-3}$, hence at all but finitely many. At the six poles with
 $\tau_m>5\cdot10^{-3}$ the statement rests in addition on high-precision evaluation, without
-interval arithmetic, of $S_e$ and of the gate quantities, and on the enumeration of
+interval arithmetic, of the gate quantities, and on the enumeration of
 {\cite[Theorem ``the amplitude estimate $(\star)$'', \textup{thm:star}]{Bonfioli2026bB}}.\textup{)}
 \end{proposition}
 
@@ -1816,7 +2196,7 @@ with polynomial coefficients and $a_r\not\equiv0$, nor even one
 whose coefficients $a_j$ and $b$ are holomorphic on a neighbourhood of the closed disc $|x|\le1$.
 Equivalently, $(u_n)$ and $(v_n)$ are not P-recursive. The same holds for the travel resolvent
 $G^T_0$, as a series in $q$ and as a series in $x$, and for $G^T_0$ it is unconditional.
-\textup{(}Standing for $U$ and $V$: Theorems~\ref{thm:model} and~\ref{thm:RJ}.\textup{)}
+\textup{(}Standing for $U$ and $V$: Theorem~\ref{thm:model}.\textup{)}
 \end{theorem}
 
 \begin{proof}
@@ -1826,11 +2206,9 @@ open unit disc $D$. The expression $\sum_ja_jf^{(j)}-b$ is then meromorphic on $
 $0$, so by the identity theorem it vanishes on $D$ off the poles of $f$. By
 Lemma~\ref{lem:odeposes} every pole of $f$ in $D$ is a zero of $a_r$. Since $a_r\not\equiv0$ is
 holomorphic on a neighbourhood of the compact closed disc, its zeros there are isolated and hence
-finite in number. But $f$ has infinitely many poles in $D$: for every travel pole with
-$\tau_m\le5\cdot10^{-3}$, that is for all but finitely many, $V$ at $x_m$
-(Theorem~\ref{thm:V}) and at $-x_m$ (Proposition~\ref{prop:Vminusx}), and $U$ at $\pm x_m$ (Theorem~\ref{thm:U} and
-Proposition~\ref{prop:minusx}); and $G^T_0$ at every $q_m$ in the variable $q$ and at every $\pm x_m$
-in the variable $x$ (Theorem~\ref{thm:travelres}). This is a contradiction. $D$-finiteness of a
+finite in number. But $f$ has infinitely many poles in $D$: $V$ and $U$ at every $x_m$
+(Theorems~\ref{thm:V} and~\ref{thm:U}), and $G^T_0$ at every $q_m$ in the variable $q$ and at
+every $\pm x_m$ in the variable $x$ (Theorem~\ref{thm:travelres}). This is a contradiction. $D$-finiteness of a
 power series is equivalent to P-recursiveness of its coefficients \cite[\S6.4]{StanleyEC2}.
 \end{proof}
 
@@ -1865,7 +2243,7 @@ Section~\ref{sec:conclusion} restates this.
 
 \begin{corollary}\label{cor:Wnotdfinite}
 The bivariate series $\mathcal W(x,y)\in\Z[y][[x]]\subset\Z[[x,y]]$ is not $D$-finite in $(x,y)$.
-\textup{(}Standing: Theorems~\ref{thm:model} and~\ref{thm:RJ}.\textup{)}
+\textup{(}Standing: Theorem~\ref{thm:model}.\textup{)}
 \end{corollary}
 
 \begin{proof}
@@ -1888,8 +2266,9 @@ zero, then $A_0(q)f(q)+A_1(q)f(-q)\ne b(q)$.
 \end{enumerate}
 For $G^T_0$ all three statements are unconditional \textup{(}\textup{(ii)} uses the window statement of
 \cite[Lemma \textup{lem:infpoles}]{Bonfioli2026bB}, hence the verified bound of
-\cite[Lemma \textup{lem:T2abs}]{Bonfioli2026bB}\textup{)}; for $U$ and $V$ the standing is that of
-Theorems~\ref{thm:V} and~\ref{thm:U}. For $U$ and $V$ the argument below gives nothing at $Q=-1$,
+\cite[Lemma \textup{lem:T2abs}]{Bonfioli2026bB}\textup{)}; for $U$ and $V$ the standing of \textup{(i)}
+is that of Theorems~\ref{thm:V} and~\ref{thm:U}, that is of Theorem~\ref{thm:model}, and
+\textup{(ii)} uses in addition the same window statement. For $U$ and $V$ the argument below gives nothing at $Q=-1$,
 since their pole sets are invariant under $x\mapsto-x$
 \textup{(}Propositions~\ref{prop:minusx} and~\ref{prop:Vminusx}\textup{)}; that case is settled by a
 different, arithmetic argument in Corollary~\ref{cor:Qminusone}, which is computer-assisted with the
@@ -1936,9 +2315,9 @@ $\ell=\log(1/R)$,
 which grows like $\log(1/\ell)$ as $R\uparrow1$. On the other hand, by {\cite[Lemma ``infinitude and accumulation of the travel poles'', \textup{lem:infpoles}]{Bonfioli2026bB}}
 there is a travel pole with $w\in(m\pi,(m+1)\pi)$ for every $m\ge4$, at
 $x=e^{-1/w^2}<e^{-1/((m+1)\pi)^2}$, equivalently $q=e^{-2/w^2}<e^{-2/((m+1)\pi)^2}$. It lies in
-$P_+$ for $G^T_0$ (Theorem~\ref{thm:travelres}), and for $U$ and $V$ as soon as
-$\tau=2/w^2\le5\cdot10^{-3}$, which holds for $m\ge7$ (Theorems~\ref{thm:V}, \ref{thm:U}). Distinct windows give distinct
-poles, so $P_+\cap(0,R]$ has at least $\lfloor c/(\pi\sqrt\ell)\rfloor-7$ points, with $c=1$ in the
+$P_+$ for $G^T_0$ (Theorem~\ref{thm:travelres}), and for $U$ and $V$ (Theorems~\ref{thm:V}
+and~\ref{thm:U}). Distinct windows give distinct poles, so $P_+\cap(0,R]$ has at least
+$\lfloor c/(\pi\sqrt\ell)\rfloor-4$ points, with $c=1$ in the
 variable $x$ and $c=\sqrt2$ in $q$. This grows like $\ell^{-1/2}$, faster than $\log(1/\ell)$, a
 contradiction for $R$ close to $1$.
 
@@ -2086,8 +2465,8 @@ $\sum_nx^{2^n}$ is not rational.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=0.1em,topsep=0.2em]
 \item The travel resolvent $G^T_0=\Sigma_0/(1-\Sigma_1)\in\Z[[q]]$ has $|q|=1$ as a natural
 boundary. This is unconditional.
-\item $U$ and $V$ have $|x|=1$ as a natural boundary. \textup{(}Standing: Theorems~\ref{thm:model}
-and~\ref{thm:RJ}.\textup{)}
+\item $U$ and $V$ have $|x|=1$ as a natural boundary. \textup{(}Standing:
+Theorem~\ref{thm:model}.\textup{)}
 \end{enumerate}
 More precisely, in each case there is no point $\zeta$ of the unit circle and no disc $B$ about
 $\zeta$ such that the function continues meromorphically to $D\cup B$, $D$ the open unit disc.
@@ -2301,14 +2680,11 @@ $t_1(q^\ast_j)=\phi+O(1/j)$.
 \begin{proof}
 \emph{Step 0: $t_1$ as a ratio of two $q$-cosines.} Write $c(u)=\cos(u;q^2)$, so that
 $S_e=c(z_0)$ (Proposition~\ref{prop:qtrig}) and, from the series, $S_-=c(z_0/q)$. By
-\cite[Lemma ``the gate block in closed form'', \textup{lem:P12closed}]{Bonfioli2026bB},
-$P_{12}=\tfrac{qZ}2\mathfrak s(Z)-c(z_0)$, and Lemma~\ref{lem:halfstep}\textup{(i)} at $u=z_0/q$ gives
-$c(z_0)-c(z_0/q)=qZ\,\mathfrak s(Z)$. Hence
+Lemma~\ref{lem:P12sum},
 \[
    P_{12}=-\tfrac12\bigl(S_e+S_-\bigr)
 \]
-on $(0,1)$. This is the identity of \cite[Proposition \textup{prop:P12second}]{Bonfioli2026bB}; it
-is stated there at the travel poles, but these two steps do not use $c(Z)=0$. Every term is
+on $(0,1)$, and its proof gives $P_{12}=\tfrac{qZ}2\mathfrak s(Z)-c(z_0)$ there. Every term is
 holomorphic on $|q|<1$: $qZ\mathfrak s(Z)=2(1-q)\sum_j(-1)^jq^{j^2+j}(2(1-q))^j/(q;q)_{2j+1}$
 involves only $Z^2$. So the identity holds on $|q|<1$. Since $t_1=P_{12}/S_e$ as meromorphic
 functions (\cite[Corollary \textup{cor:cocycle}]{Bonfioli2026bB} and continuation),
@@ -3067,32 +3443,38 @@ The counts $1,7,24,72,208,576,1552,\ldots$ were also checked by exhaustive enume
 radius $14$ (\texttt{code/genset\_check}).
 
 \begin{remark}\label{rem:contrast}
-Consequently, granting Theorems~\ref{thm:model} and~\ref{thm:RJ}, the same group has a growth series
+Consequently, granting Theorem~\ref{thm:model}, the same group has a growth series
 with a natural boundary for the three reflections (Theorem~\ref{thm:natboundary}) and a rational
 one for $S$. Pairs of generating sets with a rational and a non-rational series are known: Stoll's
 $H_5$~\cite{Stoll1996}, and Bodart's central extensions of $(\Z/2)\wr\Z$~\cite{Bodart2025}, which
 have a rational series for one generating set and, for another, a series that is computable only if
 the defining set of integers is recursive, so that his rational versus non-computable examples have
 unsolvable word problem. Here the group has solvable word problem and both generating sets are
-geometric generators of one reflection group. The proposition uses neither theorem.
+geometric generators of one reflection group. The proposition does not use it.
 \end{remark}
 
 \section{Open questions}\label{sec:conclusion}
 
 The travel resolvent $\Sigma_0/(1-\Sigma_1)$ is transcendental, not $D$-finite, and has $|q|=1$ as a
 natural boundary, unconditionally. The growth series $U$ of $W_{\mathrm{univ}}$ and its relaxed
-companion $V$ have the same properties in $x$, on the transfer model (Theorem~\ref{thm:model}) and
-the junction pairing (Theorem~\ref{thm:RJ}). The computer-assisted inputs are these.
-Needed for transcendence: the interval-arithmetic certificates behind the gate and the amplitude
-estimate $(\star)$ on the uniform range $\tau\le5\cdot10^{-3}$ \cite{Bonfioli2026bB}. Needed only for
-statements ``at every travel pole'': the interval certificate of the positivity of the pairing at
-the first twelve poles, with the interval zero count that indexes them, and the high-precision
-evaluation, without interval arithmetic, of $S_e$ and of the gate quantities at the six poles above
-$\tau=5\cdot10^{-3}$, with the enumeration of those six. Needed for Corollary~\ref{cor:beta}: the
-exact-rational certificate locating $q_1$ and the interval certificate at $q_1$. Needed for the
-Mahler part of Proposition~\ref{prop:noqdiff}: the verified bound on $T_2$. Needed for the
-accumulation statements off the real axis and for Corollary~\ref{cor:Qminusone}: the interval and
-Arb certificates of Propositions~\ref{prop:minusone}, \ref{prop:t1minusone}, \ref{prop:qi},
+companion $V$ have the same properties in $x$, on the transfer model (Theorem~\ref{thm:model})
+alone, through Theorem~\ref{thm:realpoles}: every real travel pole $q_m$ gives a pole of $U$ and of
+$V$ at $x=\sqrt{q_m}$. In that chain the computer-checked items are Lean proofs only (the metric
+identity and the faithfulness of the model, and the exponent bookkeeping of the $q$-series
+identities); the assembly \textup{(M3$'$)}, {\cite[Theorem \textup{thm:M3prime}]{Bonfioli2026bB}},
+remains a hand proof and is not formalised; and no floating-point or interval computation enters
+it. The computer-assisted inputs elsewhere are these. Needed for the sign of the junction pairing
+and the exact pole order (Theorem~\ref{thm:RJ}, Remark~\ref{rem:realpoles}): the
+interval-arithmetic certificates behind the gate and the amplitude estimate $(\star)$ on the
+uniform range $\tau\le5\cdot10^{-3}$ \cite{Bonfioli2026bB}, and, for statements ``at every travel
+pole'', the interval certificate of the positivity of the pairing at the first twelve poles, with
+the interval zero count that indexes them. Needed for the poles at $x=-x_m$ at the six poles above
+$\tau=5\cdot10^{-3}$: the high-precision evaluation, without interval arithmetic, of the gate
+quantities there, with the enumeration of those six. Needed for Corollary~\ref{cor:beta}: the
+exact-rational certificate locating $q_1$. Needed for the Mahler part of
+Proposition~\ref{prop:noqdiff}: the verified bound on $T_2$. Needed for the accumulation statements
+off the real axis and for Corollary~\ref{cor:Qminusone}: the interval and Arb certificates of
+Propositions~\ref{prop:minusone}, \ref{prop:t1minusone}, \ref{prop:qi},
 Corollaries~\ref{cor:Uminusone}, \ref{cor:Ui}, and of the repository notes cited in \S\ref{sec:arc}, in
 which Theorem~\ref{thm:arc} and Corollaries~\ref{cor:arcUV} and~\ref{cor:Qminusone} are proved in
 full. The negative-axis bounds of Proposition~\ref{prop:Vminusx} use an interval evaluation of

@@ -102,7 +102,8 @@ Standing table (start it now):
 | Statement | Standing |
 |---|---|
 | (iii), travel resolvent | unconditional |
-| (i), (ii), (iv) for $U$, $V$ | rest on Theorem (M) [thm:model] and Theorem (R-J) [thm:RJ] |
+| (i), (ii) for $U$, $V$ | rest on Theorem (M) [thm:model], through [thm:realpoles]; no numerical input (the Mahler part also uses a verified window bound; $Q=-1$ also uses [thm:RJ] and certificates) |
+| (iv) | Theorem (M), an exact-rational certificate for $q_1$, and a hand-proved positivity segment |
 
 **Say.** $V$ is the relaxed companion: word length is realised by strand walks in a finite
 transition system; allowing free isolated cycles gives a relaxed length $\ell_R$, with
@@ -270,11 +271,12 @@ The proof does not depend on it.
 - Theorem (M) [thm:model]: $\mathcal W=\mathcal W_++\mathcal W_-+\mathcal W_0$,
   $\mathcal W_++\mathcal W_-=\frac1{2x}\langle\lambda^{(y)},(I-\mathcal T)^{-1}D_e\lambda^{(y)}\rangle$,
   $\mathcal W_0$ contains no travel resolvent.
-- Local form [prop:shape]: leading coefficient at $q_m$ is $\frac{c_\star}{2x_m}\Pi_y(q_m)^2$,
-  $\Pi_y=\langle\lambda^{(y)},R\rangle$, $R$ spanning $\ker(I-\mathcal T(q_m))$, normalised by
-  $\sum_sq^sR_s=1$.
-- Closed form [thm:RJ]:
-  $(1-\mathfrak g_Vt_1)\,\Pi_1(q_m)=\frac{2q(1+x)}{1-q}\bigl(t_1+\frac{1+x}{2x}\bigr)$.
+- Bulk denominator cleared [lem:forward]: $\mathcal W(\cdot,y)=N_y/D_y^2$, $D_y=S_e-\mathfrak gP_{12}$.
+- Local form [prop:shape]: leading coefficient of $N_y$ at $q_m$ is
+  $\frac{c_\star}{2x_m}\widetilde\Pi_y(q_m)^2$, $\widetilde\Pi_y=\langle\widetilde\lambda^{(y)},R\rangle$,
+  $R$ spanning $\ker(I-\mathcal T(q_m))$, normalised by $\sum_sq^sR_s=1$.
+- Reduced pairing [prop:Pitilde]: $\widetilde\Pi_1(q_m)=\frac{x(1+x)}{1-q}(A-xB)$,
+  $A=\cos(xZ;q^2)$, $B=\cos(Z/x;q^2)$; zero separation [lem:Ezeros] gives $AB<0$.
 
 **Say.**
 
@@ -287,16 +289,17 @@ The proof does not depend on it.
   identities for $R$ collapse it anyway. Sketch, one minute each: with $X=\sum_b\Psi_b(KR)_b$,
   summing in the two orders and using $R_s=2q^{s+1}(KR)_s$ gives $X=q(1+2t_1)/(1-q)$; a second sum
   $Y$ gives $Y=1+qY$. The closed form is then the algebra $(1+x)q+q+x=x(1+x)^2$.
-- Positivity: here $t_1$ is an explicit bulk quantity. For $\tau_m\le5\cdot10^{-3}$, given the gate
-  $|\mathfrak g_Vt_1|\le0.983$, both brackets are positive. That range contains all but finitely
-  many travel poles, which is all transcendence needs. At the first twelve poles positivity is an
-  MPFR interval-arithmetic certificate; at five of them ($q_2,\dots,q_6$) the hypothesis
-  $S_e\ne0$ that defines the pairing rests on high-precision evaluation without interval arithmetic.
-- The bulk vectors are holomorphic at $q_m$ once $S_e(q_m)\ne0$ and $1-\mathfrak g t_1\ne0$; these
-  come from the companion (a lower bound for $S_e$ and the gate).
-- Conclusion [thm:V], [thm:U]: $V$ and $U$ have a pole at every travel pole with
-  $\tau_m\le5\cdot10^{-3}$, that is at all but finitely many. Hence transcendental. At every travel
-  pole, modulo the non-interval evaluation of $S_e$ at $q_2,\dots,q_6$.
+- Non-vanishing: $P_{12}=-\frac12(A+B)$ identically (ladder collapse plus a half-step rule), so
+  $X$ and $Y$ give $\widetilde\Pi_y$ as $aA-bB$ with $a,b>0$. The points $xZ$, $Z/x$ sit half a
+  $q$-step either side of the zero $Z$; a Casoratian monotonicity argument shows consecutive zeros
+  of the $q$-cosine are more than a full $q$-step apart (zero theory of Koelink-Swarttouw; not new),
+  so $A$ and $B$ have opposite signs.
+- Conclusion [thm:realpoles], [thm:V], [thm:U]: $V$ and $U$ have a pole at every $x_m$, of order
+  $\pi+2s_y\ge1$. Hence transcendental. No gate, no lower bound for $S_e$, no numerical input.
+- Additional result [thm:RJ]: the closed form
+  $(1-\mathfrak g_Vt_1)\,\Pi_1(q_m)=\frac{2q(1+x)}{1-q}\bigl(t_1+\frac{1+x}{2x}\bigr)$ and its
+  positivity, from the gate for $\tau_m\le5\cdot10^{-3}$ and an MPFR certificate at the first
+  twelve poles; used for the exact pole order and the poles at $-x_m$, not for the main theorem.
 - Also: poles at $-x_m$ [prop:minusx], [prop:Vminusx]. For $V$ the two leading terms cancel and the
   sign is decided at order $\tau^2$: $0.073\tau^2\le\beta_m\le0.187\tau^2$, with derivative bounds
   from an interval-arithmetic evaluation.
@@ -328,10 +331,11 @@ in the project repository, not in the paper.
 | $q$-trigonometric collapses [prop:qtrig], [lem:qsinenum] | Exponent bookkeeping machine-checked in Lean 4 |
 | Metric identity $\ell_T=\ell_R+2c$, faithfulness of the model | Formalised in Lean 4 |
 | Block decomposition (M3') of Theorem (M) | Hand proof in the companion; two independent reviews; checked against exact enumeration to $x^{26}$; not formalised |
-| Closed form of the junction pairing | Hand proof in the paper; algebraic core in Lean 4 with eigen-relations, gate and analytic estimates as hypotheses |
-| Positivity of the pairing, $\tau_m\le5\cdot10^{-3}$ | Analytic, given the gate |
-| Gate, amplitude estimate, $S_e$ lower bound | In the companion, partly by verified interval arithmetic |
-| Positivity at the first twelve poles | MPFR interval certificate; $S_e\ne0$ at $q_2,\dots,q_6$ by high-precision evaluation without interval arithmetic |
+| Poles of $U$, $V$ at every $x_m$ [thm:realpoles] | Hand proof in the paper given (M); no numerical input |
+| Closed form of the junction pairing (additional) | Hand proof in the paper; algebraic core in Lean 4 with eigen-relations, gate and analytic estimates as hypotheses |
+| Positivity of the pairing, $\tau_m\le5\cdot10^{-3}$ (additional) | Analytic, given the gate |
+| Gate, amplitude estimate, $S_e$ lower bound (additional) | In the companion, partly by verified interval arithmetic |
+| Positivity at the first twelve poles (additional) | MPFR interval certificate |
 | Mahler part of [prop:noqdiff] | Uses a window statement from the companion, which rests on a verified interval bound |
 | Accumulation at $q=-1$, $q=\pm i$ | Proof in the paper plus interval-arithmetic landscape certificates |
 | Arcs [thm:arc], [cor:arcUV], and $Q=-1$ for $U,V$ [cor:Qminusone] | Proof sketches in the paper; full proofs and Arb certificates in repository notes |
@@ -339,7 +343,8 @@ in the project repository, not in the paper.
 **Say, plainly.**
 
 - The paper is unrefereed.
-- Everything about $U$ and $V$ rests on Theorems (M) and (R-J). The weakest link is (M3'): a long
+- The main theorem for $U$ and $V$ rests on Theorem (M) alone; the sign of the pairing, the poles
+  at $-x_m$ and the accumulation off the real axis also use (R-J). The weakest link is (M3'): a long
   hand proof, reviewed, checked against enumeration to order 26, not formalised.
 - The long proofs are in the companion, which I am not presenting today.
 - Prior work used as black boxes: Koornwinder-Swarttouw (q-cosine, q-Pythagorean identity),
@@ -380,12 +385,13 @@ generating sets. Stoll's $H_5$ example shows the dependence can be real.
 **Q. What exactly is unconditional?**
 Everything about the travel resolvent $\Sigma_0/(1-\Sigma_1)$: transcendence, non-D-finiteness,
 natural boundary, $q$-difference and Mahler exclusions (the Mahler part via a verified bound from
-the companion). Statements about $U$ and $V$ rest on Theorems (M) and (R-J).
+the companion). The main statements about $U$ and $V$ rest on Theorem (M) alone; the poles at
+$-x_m$ and the accumulation off the real axis also use (R-J).
 
 **Q. Could the residue cancel between sectors, or against $\mathcal W_0$?**
-$\mathcal W_0$ is a polynomial in $B_0$ with bulk coefficients and has no travel resolvent, so it is
-holomorphic at $q_m$ once $S_e(q_m)\ne0$ and the gate holds. There are no cross terms between
-sectors. The leading coefficient is a constant times $\Pi_y^2$.
+After clearing $D_y^2$, $D_y^2\mathcal W_0$ is holomorphic on the whole disc and has no travel
+resolvent. There are no cross terms between sectors. The leading coefficient is a non-zero
+constant times $\widetilde\Pi_y^2$.
 
 **Q. Do you need each eigenvalue branch to cross 1 only once?**
 No. Each branch crosses at least once by continuity, and two branches cannot equal 1 at the same
@@ -396,7 +402,7 @@ They are reciprocals of squared zeros (rescaled) of $J^{(3)}_{-1/2}(\cdot;q^2)$,
 Koelink-Swarttouw for $\nu>-1$.
 
 **Q. Are the poles simple?**
-Not needed for transcendence. The local form allows pole order $\pi\ge1$. The $Q=-1$ discussion uses
+Not needed for transcendence. The local form gives pole order $\pi+2s_y\ge1$. The $Q=-1$ discussion uses
 $\pi=1$, cited from the companion.
 
 **Q. What is the role of $V$?**
@@ -404,9 +410,10 @@ It is the relaxed count, graded by $\ell_R$; $U$ and $V$ are two evaluations of 
 series. The travel block is the same in both [prop:travelinv].
 
 **Q. How much is computer-assisted?**
-For transcendence of $U$ and $V$: the gate constants in the companion (verified interval arithmetic).
-For "at every travel pole": an interval certificate at the first twelve poles, and a high-precision
-evaluation without interval arithmetic of $S_e$ and the gate quantities at the six poles above
+For transcendence, non-D-finiteness and the natural boundary of $U$ and $V$: nothing beyond Lean
+proofs. For the sign of the pairing and the poles at $-x_m$: the gate constants in the companion
+(verified interval arithmetic), an interval certificate at the first twelve poles, and a
+high-precision evaluation without interval arithmetic of the gate quantities at the six poles above
 $\tau=5\cdot10^{-3}$. For accumulation on
 arcs and at $\pm1,\pm i$-type points: landscape and Arb certificates. Transcendence of $G^T_0$ uses
 none.

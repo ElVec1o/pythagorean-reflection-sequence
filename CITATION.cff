@@ -58,13 +58,16 @@ abstract: >
   are not P-recursive) and |x| = 1 is a natural boundary of both; for the
   travel resolvent both statements are unconditional. The travel pole
   equation is a Fredholm determinant equal to the Hahn-Exton q-cosine, so
-  the travel poles are its zeros. The transcendence proof uses a gate
-  estimate proved partly with interval-arithmetic certificates; the
-  junction pairing is positive at all but finitely many travel poles, and
-  statements at every travel pole also rest on MPFR interval certificates
-  at the first twelve poles and on high-precision evaluation, without
-  interval arithmetic, at five of them. The assembly step of (M) is a hand
-  proof that is not formalised. Pole accumulation on arcs of the circle
+  the travel poles are its zeros. Every real travel pole q_m gives a pole
+  of U and of V at x = sqrt(q_m): the junction pairing reduces to a
+  positive combination of the q-cosine half a q-step below its zero and
+  minus its value half a q-step above, and the separation of the zeros of
+  the q-cosine shows these have opposite signs. Given (M) this is a hand
+  proof with no floating-point or interval computation; the gate estimate
+  and the MPFR interval certificates are needed only for the sign of the
+  pairing, the exact pole order, the poles at -x_m and the accumulation
+  off the real axis. The assembly step of (M) is a hand proof that is not
+  formalised. Pole accumulation on arcs of the circle
   and the case Q = -1 are computer-assisted and proved in full only in
   repository notes. The growth rate beta_2 = 1.4916177871..., which excludes
   3/2.
@@ -86,7 +89,7 @@ license: CC-BY-4.0
 license-url: "https://creativecommons.org/licenses/by/4.0/"
 repository-code: "https://github.com/ElVec1o/pythagorean-reflection-sequence"
 date-released: 2026-12-08
-version: 11.0.3
+version: 12.0.0
 doi: 10.5281/zenodo.20370090
 identifiers:
   - type: doi

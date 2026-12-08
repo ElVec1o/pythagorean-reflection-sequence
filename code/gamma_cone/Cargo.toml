@@ -1,0 +1,11 @@
+[package]
+name = "gamma_cone"
+version = "0.2.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
