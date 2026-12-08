@@ -4,7 +4,7 @@ Two Lean 4 projects sit here.
 
 | Directory | Toolchain | Targets | Mathlib |
 |---|---|---|---|
-| `lean/` (this one) | `leanprover/lean4:v4.13.0` | 8 | no |
+| `lean/` (this one) | `leanprover/lean4:v4.13.0` | 9 | no |
 | `lean/with_mathlib/` | `leanprover/lean4:v4.30.0` | 173 default (177 libraries) | yes |
 
 No default target contains a `sorry`. `with_mathlib/GraphCoprime.lean` keeps four

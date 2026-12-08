@@ -1,6 +1,6 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.1.0, 2026-12-08.
+Version 12.1.1, 2026-12-08.
 
 **New in 12.1.0.** `paper/journal/lamplighter_q35`: a partial answer to Question 3.5
 of Bodart (arXiv:2507.13203): for the groups `G_I` with generators `{a, t, t^-1, z}`,
@@ -74,7 +74,7 @@ the four recovered terms.
 paper/
   journal/    the six release papers, .tex and .pdf
   OEIS/       b-files and the published-sequence index
-lean/         Lean 4, Mathlib-free project (8 targets)
+lean/         Lean 4, Mathlib-free project (9 targets)
   with_mathlib/   Lean 4, Mathlib project (174 default targets)
 code/
   data/       u_terms_43.txt
@@ -107,7 +107,7 @@ All the papers are in `paper/journal/`, source and PDF. Paper 2 is also split, i
 | `merged_novel_paper` | 37 | Growth, collisions and lamplighter structure of generic triangle and orthoscheme reflection groups |
 | `hahn_exton_qcosine` | 25 | Differential transcendence of the Hahn-Exton q-cosine and the arithmetic of its zeros |
 | `gamma` | 18 | A virtually Z wr Z group with a two-element generating set whose growth series is not D-finite |
-| `lamplighter_q35` | 6 | Rational growth of Bodart's central extensions for eventually periodic I |
+| `lamplighter_q35` | 7 | Rational growth of Bodart's central extensions for eventually periodic I |
 
 The set was consolidated from seven documents on 2026-08-10. The former
 supplement `paper_extra` is now Appendices C to K of `paper1`; the former
@@ -374,7 +374,7 @@ Two projects. No default target contains a `sorry`. The superseded `GraphCoprime
 
 | | Toolchain | Targets | Contents |
 |---|---|---|---|
-| `lean/` | `v4.13.0` | 8 | Mathlib-free. The word-length formula of the paper `gamma` for the two-generator group (`GammaMetric`: both bounds, for every element, with the identification with composition of the affine maps `a`, `nu`; the series and analytic results of that paper are not formalised). The eight length-10 affine relations on `(3,4,5)`, the Coxeter relations, a first-principles BFS of A396406 to depth 17, the Fibonacci coincidence, the Schur-complement determinant identity on concrete leg sequences, Euler's theorem for finite directed multigraphs, the combinatorial core of the metric bounds, the rotation-relation classification, and the finite content of paper 1's appendices; the translation-metric lower bound in graph-and-walk form without a connectivity hypothesis (`TriangleConnectors`; the identification of word length and translations with walk flows is not formalised). |
+| `lean/` | `v4.13.0` | 9 | Mathlib-free. For the note `lamplighter_q35` (`BodartQ35`): the exact word length in Bodart's groups and the finite automaton for the rigidity condition (not the rationality of the series). The word-length formula of the paper `gamma` for the two-generator group (`GammaMetric`: both bounds, for every element, with the identification with composition of the affine maps `a`, `nu`; the series and analytic results of that paper are not formalised). The eight length-10 affine relations on `(3,4,5)`, the Coxeter relations, a first-principles BFS of A396406 to depth 17, the Fibonacci coincidence, the Schur-complement determinant identity on concrete leg sequences, Euler's theorem for finite directed multigraphs, the combinatorial core of the metric bounds, the rotation-relation classification, and the finite content of paper 1's appendices; the translation-metric lower bound in graph-and-walk form without a connectivity hypothesis (`TriangleConnectors`; the identification of word length and translations with walk flows is not formalised). |
 | `lean/with_mathlib/` | `v4.30.0` | 174 default (178 libraries) | Requires Mathlib. Symbolic universality over `Q(a,b)` through `u_22`; the site-cost chain of paper 2's model; Mobius/Riccati factorisation at `l^1`; the Polya-Carlson coefficient bound; the mod-3 kernel censuses; the orthoscheme normals, rank-two exclusion and length-6 triple; the orthoscheme Gram continuant locus (`OrthoschemeGram`); the Fredholm minors of the travel kernel (`FredholmMinor`); the pole lemma for linear ODEs and the non-D-finiteness argument (`ODEPoles`, `NonDFinite`); the round stable norm (`RoundNorm`); the gap-run count of `cTrue` (`GapRuns`); `prop:travelinv`'s cycle count, `cTrue = 0` and word length `= lRTrue` on every pure-travel element (`TravelInvCTrue`); the honeycomb distance and its graph realisation; the census identities and stratum censuses of paper 4; the Hahn-Exton exponent, ledger, exclusion and zero-series files; the corrected metric identity (`CorrectedSpan`, `PhiLipschitz`); and paper 2's junction pairing and model (`RJ*`, `Tstar*`, `RoomB34`, see below). |
 
 Four libraries of the second project are not default targets (`GraphCoprime`,

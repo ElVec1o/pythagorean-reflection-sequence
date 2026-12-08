@@ -105,6 +105,15 @@ $\{\ell,\ell\}$ if $(A,p)$ is not rigid and $\{\ell,\ell+1\}$ if it is rigid,
 where $\ell=\ell(A,p)$.
 \end{theorem}
 
+\begin{remark}[formalisation]
+Theorem~\ref{thm:A} is checked in Lean~4 without Mathlib (\texttt{lean/BodartQ35.lean} in the
+repository, \texttt{theoremA\_paper}; standard axioms only), by a different argument (analysis of the
+last letter of a geodesic word), together with the recognition of the rigidity condition by a finite
+automaton for eventually periodic $I$ (\texttt{rigid\_automaton}). The model of $G_I$ used there
+satisfies its defining relations; that it is faithful (\cite{B}) is not formalised, nor are the series,
+the rationality statement or the results after it.
+\end{remark}
+
 \begin{proof}
 \emph{Step 1: bit of a word.} A word over $\{a,t^{\pm}\}$ which toggles,
 in this order, the positions $i_1,\dots,i_k$ and ends at $p$ represents
