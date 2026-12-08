@@ -77,6 +77,9 @@ step is a hand proof. With the transfer model, an exact closed form
 of the junction pairing and an analytic gate estimate proved partly by verified interval
 arithmetic, and in addition computer-assisted and proved in full only in repository notes, the
 poles of $U$ and $V$ accumulate at every point of $\arg x\in[\pi/6,5\pi/6]\cup[7\pi/6,11\pi/6]$.
+On the transfer model, $u_n=(C_++(-1)^nC_-)\beta_2^n+O(r^n)$ with $C_+>0>C_-$, $\beta_2=1.4916\ldots$ the
+inverse of the smallest pole, and $r=1.361$; the poles at $\pm1/\beta_2$ are the only singularities of $U$
+in $|x|<0.735$, by an argument-principle certificate in ball arithmetic.
 The long proofs are given in a companion paper; the arc statements and the case $Q=-1$ are only
 sketched here, their full proofs being in repository notes.
 \end{abstract}
@@ -151,7 +154,9 @@ the variable $q$, with natural boundary $|q|=1$ \textup{(}Theorems~\ref{thm:trav
 \item The exponential growth rates $\limsup_nu_n^{1/n}$ and $\limsup_nv_n^{1/n}$ both equal
 $\beta_2=1.4916177871\ldots$, where
 $\beta_2^{-2}$ is the smallest zero in $(0,1)$ of $q\mapsto J^{(3)}_{-1/2}(Z(q);q^2)$
-\textup{(}Corollary~\ref{cor:beta}\textup{)}.
+\textup{(}Corollary~\ref{cor:beta}\textup{)}. Moreover
+$u_n=(C_++(-1)^nC_-)\beta_2^n+O(r^n)$ for every $r>1.3602$, with $C_+>0>C_-$
+\textup{(}Theorem~\ref{thm:Gasym}; the explicit $r$ uses an interval certificate\textup{)}.
 \end{enumerate}
 \textup{(}Standing: \textup{(iii)} is unconditional. \textup{(i)} and \textup{(ii)} rest on
 Theorem~\ref{thm:model}, through Theorem~\ref{thm:realpoles}, and use no numerical computation,
@@ -299,7 +304,8 @@ and~\ref{prop:Vminusx}), which use Theorem~\ref{thm:RJ} and the gate, and at six
 high-precision evaluation without interval arithmetic; the accumulation at $x=\pm i$,
 $\pm e^{\pm i\pi/4}$ and on the arcs, and the case $Q=-1$; and the growth rate,
 Corollary~\ref{cor:beta}, which uses an exact-rational certificate locating $q_1$ and a positivity
-segment of \cite{Bonfioli2026bB}. The gate itself, the amplitude estimate $(\star)$ and the lower
+segment of \cite{Bonfioli2026bB}; and the asymptotics of $u_n$, Theorem~\ref{thm:Gasym}, whose
+explicit remainder radius rests on a ball-arithmetic argument-principle certificate. The gate itself, the amplitude estimate $(\star)$ and the lower
 bound on the bulk denominator at the travel poles, is proved in \cite{Bonfioli2026bB}, with
 constants produced by committed certificates and re-certified in directed-rounding interval
 arithmetic on the range stated there. Theorem~\ref{thm:arc} (for the travel resolvent),
@@ -1849,10 +1855,12 @@ gives $\beta_2=1.4916177871\ldots<\tfrac32$.
 \emph{What is not proved.} The statement is about $\limsup$. $V$ and $U$ also have a pole at
 $x=-x_1$ (Propositions~\ref{prop:Vminusx} and~\ref{prop:minusx} at $m=1$), the residues at $\pm x_1$
 are not compared here, and singularities on $|x|=x_1$ off the real axis are not excluded; so the
-existence of $\lim_nv_n^{1/n}$, and an asymptotic $v_n\sim C\beta_2^n$, are not established here.
+existence of $\lim_nv_n^{1/n}$, and an asymptotic $v_n\sim C\beta_2^n$, are not established by
+this argument; they are settled in \S\ref{sec:Gasym}.
 For $u_n$ the limit exists for a different reason: sphere sizes of a finitely generated group are
 submultiplicative, $u_{m+n}\le u_mu_n$, so $\lim_nu_n^{1/n}$ exists by Fekete's lemma and equals
-$\beta_2$ \cite[Theorem \textup{thm:beta2}]{Bonfioli2026a}. No asymptotic for $u_n$ is claimed.
+$\beta_2$ \cite[Theorem \textup{thm:beta2}]{Bonfioli2026a}. The asymptotics of $u_n$ and of $v_n$
+are Theorem~\ref{thm:Gasym} and Remark~\ref{rem:Gasym}.
 \end{proof}
 
 Whether the \emph{number} $\beta_2$ is transcendental is a separate question, open, and with a
@@ -1957,6 +1965,283 @@ count: a pure-travel element has no gap edge in its span and no boundary shield,
 word length is $\ell_R$ (Lean, \texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel}); that
 $y$ does not enter the travel operator is {\cite[Theorem \textup{thm:M3prime}]{Bonfioli2026bB}}, a hand
 proof. The relaxed-minimum reading of $\ell_R$ is not used.
+\end{remark}
+
+\subsection{Asymptotics of the sphere sizes}\label{sec:Gasym}
+
+Corollary~\ref{cor:beta} identifies the radius of convergence of $U$. The local form of
+Proposition~\ref{prop:shape} and a positivity argument for the travel and bulk operators give the
+asymptotics of $u_n$ itself. Throughout, $q_1$, $x_1=\sqrt{q_1}$ and $\beta_2=1/x_1$ are as in
+Corollary~\ref{cor:beta}, $\mathbf S(r)=D_e^{1/2}KD_e^{1/2}$ at $q=r\in(0,1)$ is the operator of
+Theorem~\ref{thm:fredholm}, and $\nu_1(r)=\|\mathbf S(r)\|=1/\lambda_1(r)$. For
+$\mathfrak g\in\{\mathfrak g_U,\mathfrak g_V\}$ let
+\[
+  M_{\mathfrak g}(q)[b,a]=2q^b\bigl(q^{\max(a,b)}+\mathfrak g(q)\,q^{a+b}\bigr)\quad(a,b\ge1),
+  \qquad M_{\mathfrak g}=M_0+\mathfrak g\,uv^{\!\top},
+\]
+the gap-marked bulk operator of \eqref{eq:gapkernel}, and, for $0<r<1$,
+$\mathbf S_{\mathfrak g}(r)=D_B^{1/2}(K_1+\mathfrak g(r)vv^{\!\top})D_B^{1/2}$ with
+$D_B=\operatorname{diag}(2r^b)_{b\ge1}$, $K_1=[r^{\max(a,b)}]_{a,b\ge1}$, $v_a=r^a$. Write
+$A=S_e(q_1)=\cos(x_1Z;q_1^2)$ and $B=\cos(Z/x_1;q_1^2)$ as in Proposition~\ref{prop:Pitilde}, and
+$P(x)=1-x+2x^2-x^3$, $Q(x)=1-x+x^2$.
+
+\begin{theorem}[asymptotics of $u_n$]\label{thm:Gasym}
+\textup{(Standing: Theorem~\ref{thm:model}. Part \textup{(ii)} is computer-assisted, see
+Remark~\ref{rem:Gasym}.)}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=0.1em,topsep=0.2em]
+\item $U$ is holomorphic on $\{|x|\le x_1\}\setminus\{x_1,-x_1\}$.
+\item $U$ has no other singularity in the disc $|x|<\rho_U$, $\rho_U:=\sqrt{0.5405}=0.73518\ldots$
+\item Near $\pm x_1$, $U(x)=a_+/(x_1-x)+a_-/(x_1+x)+(\text{holomorphic})$ with
+\[
+  a_\pm=\pm\frac{\widetilde\Pi_q(\pm x_1)^2}{4q_1\,D_q(q_1)^2\,N\,\mu'(q_1)},\qquad
+  N=\sum_{s\ge0}\frac{R_s^2}{e_s}>0,\quad \mu'(q_1)>0,
+\]
+where $\widetilde\Pi_q(\pm x_1)$ is the reduced junction pairing of Proposition~\ref{prop:Pitilde}
+evaluated at $x=\pm x_1$, $R$ is the travel null vector normalised as in
+Proposition~\ref{prop:shape}, $D_q(q_1)>0$, and $\mu$ is the eigenvalue branch of $\mathcal T(q)$
+with $\mu(q_1)=1$. Moreover $a_+>0$ and $a_-<0$, so $\pm x_1$ are simple poles.
+\item Consequently, with $C_\pm=a_\pm/x_1$, for every $r>1/\rho_U=1.36020\ldots$,
+\[
+  u_n=\bigl(C_++(-1)^nC_-\bigr)\,\beta_2^{\,n}+O(r^n),\qquad C_+>0>C_-,\qquad
+  \frac{C_-}{C_+}=-\Bigl(\frac{1-x_1}{1+x_1}\Bigr)^{4}
+  \Bigl(\frac{P(-x_1)A+x_1Q(-x_1)B}{P(x_1)A-x_1Q(x_1)B}\Bigr)^{2}.
+\]
+In particular $u_{n+1}/u_n\to\beta_2$, and $u_n\sim C_+\beta_2^n$.
+\end{enumerate}
+\end{theorem}
+
+\noindent Numerically \textup{(}double precision, not certified\textup{)}: $A=0.5195500315$,
+$B=-0.8962961086$, $D_q(q_1)=0.4134524690$, $N=1.012762261$, $\mu'(q_1)=3.002002384$,
+$\widetilde\Pi_q(x_1)=2.226578154$, $\widetilde\Pi_q(-x_1)=-0.01986175859$, so
+\[
+  C_+=7.914415286,\qquad C_-=-6.29765\cdot10^{-4},\qquad C_-/C_+=-7.957\cdot10^{-5}.
+\]
+The alternating term is small mainly through the factor $((1-x_1)/(1+x_1))^4=1.52\cdot10^{-3}$; the
+second factor in the ratio is $0.2291^2=0.0525$.
+
+\begin{lemma}[domination]\label{lem:Gdom}
+Let $0<|q|=r<1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=0.1em,topsep=0.2em]
+\item If $\mathcal T(q)R=R$ with $0\ne R\in\ell^1(\Z_{\ge0})$, then $\nu_1(r)\ge1$; if moreover
+$\nu_1(r)=1$, then $q=r$.
+\item If $M_{\mathfrak g}(q)P=P$ with $0\ne P\in\ell^1(\Z_{\ge1})$, then
+$\|\mathbf S_{\mathfrak g}(r)\|\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use: \emph{if $\mathbf S$ is bounded, self-adjoint, positive, with strictly positive entries,
+$y\ge0$, $y\ne0$, and $\langle y,\mathbf Sy\rangle\ge\|\mathbf S\|\,\|y\|^2$, then $\mathbf Sy=\|\mathbf
+S\|y$ and $y>0$ entrywise.} Indeed $\|\mathbf S\|-\mathbf S\ge0$ has
+$\langle y,(\|\mathbf S\|-\mathbf S)y\rangle\le0$, so $(\|\mathbf S\|-\mathbf S)^{1/2}y=0$; and
+$y_i=\|\mathbf S\|^{-1}\sum_j\mathbf S_{ij}y_j>0$.
+
+(a) Put $w=KR$, bounded by $\|R\|_{\ell^1}$, so $R_s=2q^{1+s}w_s$. Taking absolute values in
+$R_s=\sum_{s'}2q^{1+s+\max(s,s')}R_{s'}$ and dividing by $2r^{1+s}$ gives
+$|w_s|\le\sum_{s'}r^{\max(s,s')}\,2r^{1+s'}|w_{s'}|$. With $e_s(r)=2r^{1+s}$ and
+$y=e(r)^{1/2}|w|\in\ell^2$, $y\ne0$, this is $y\le\mathbf S(r)y$ entrywise, so
+$\|y\|^2\le\langle y,\mathbf S(r)y\rangle\le\nu_1(r)\|y\|^2$ and $\nu_1(r)\ge1$. If $\nu_1(r)=1$, the
+fact above gives $\mathbf S(r)y=y$ and $y>0$; hence every $R_{s'}\ne0$ and every row is an equality
+$|\sum_{s'}a_{s'}|=\sum_{s'}|a_{s'}|$, $a_{s'}=\mathcal T(q)_{ss'}R_{s'}$, which forces all $a_{s'}$ in a
+row to have the same argument. Write $q=re^{i\vartheta}$, $R_s=|R_s|e^{i\alpha_s}$. Row $0$ has the
+terms $2qR_0$, $2q^2R_1$, so $\vartheta+\alpha_0\equiv2\vartheta+\alpha_1$; row $1$ has $2q^3R_0$,
+$2q^3R_1$, so $\alpha_0\equiv\alpha_1$ $\pmod{2\pi}$. Hence $\vartheta\equiv0$ and $q=r$.
+
+(b) $\mathfrak g_U=\sum_{L\ge1}q^{2L-1}$ and $\mathfrak g_V=\sum_{L\ge1}q^L$ have non-negative Taylor
+coefficients, so $|\mathfrak g(q)|\le\mathfrak g(r)$, and $|M_{\mathfrak g}(q)[b,a]|\le
+M_{\mathfrak g}(r)[b,a]$. With $w=(K_1+\mathfrak g vv^{\!\top})P$ at $q$, $P_b=2q^bw_b$, the argument of
+(a) gives $y\le\mathbf S_{\mathfrak g}(r)y$ for $y=D_B^{1/2}|w|\ne0$; $\mathbf S_{\mathfrak g}(r)$ is
+positive, since $K_1$ is \textup{(}proof of Theorem~\ref{thm:fredholm}\textup{(i)}\textup{)} and
+$\mathfrak g(r)vv^{\!\top}\ge0$. So $\|\mathbf S_{\mathfrak g}(r)\|\ge1$.
+\end{proof}
+
+\begin{lemma}[the real segment]\label{lem:Gseg}
+\textup{(a)} $\nu_1<1$ on $(0,q_1)$ and $\nu_1(q_1)=1$. The eigenvalue $1$ of $\mathcal T(q_1)$ on
+$\ell^1$ is algebraically simple, with eigenvector $R$ and left eigenvector $L=R/e$; the
+holomorphic eigenvalue branch $\mu$ of $\mathcal T(q)$ with $\mu(q_1)=1$ equals $\nu_1$ for real $q$
+near $q_1$, and $\mu'(q_1)\ge2\varphi_0^2/\|\varphi\|^2>0$, where $\varphi=D_e^{-1/2}R$ is entrywise
+positive after a choice of sign.
+\textup{(b)} $\|\mathbf S_{\mathfrak g}(r)\|<1$ for $0<r\le q_1$ and $\mathfrak g\in\{\mathfrak g_U,\mathfrak g_V\}$.
+\end{lemma}
+
+\begin{proof}
+(a) By Theorem~\ref{thm:fredholm}\textup{(iv)} and Proposition~\ref{prop:infpolesalt}, $\lambda_1$ is
+continuous, $\lambda_1>1$ on $(0,\sqrt2-1]$, and $\lambda_1(r)=1$ makes $r$ a travel pole, so
+$\lambda_1>1$ on $(0,q_1)$; at $q_1$ some $\lambda_k=1$, so $\lambda_1(q_1)=1$ by continuity. So $1$
+is the top eigenvalue of $\mathbf S(q_1)$, simple by Theorem~\ref{thm:fredholm}\textup{(iv)}. Let
+$\varphi$ be a real eigenvector; $\langle|\varphi|,\mathbf S|\varphi|\rangle\ge\langle\varphi,\mathbf
+S\varphi\rangle=\|\varphi\|^2$, so by the fact in the proof of Lemma~\ref{lem:Gdom}, $|\varphi|$ is an
+eigenvector and $|\varphi|>0$; by simplicity $\varphi=\pm|\varphi|$, and we take $\varphi>0$. By
+Theorem~\ref{thm:fredholm}\textup{(ii)}, $R=D_e^{1/2}\varphi\in\ell^1$ spans
+$\ker(I-\mathcal T(q_1))$ \textup{(}Corollary~\ref{cor:qbessel}\textup{)}, and $L=R/e$ spans the
+cokernel (proof of Proposition~\ref{prop:shape}). The eigenvalue is algebraically simple on $\ell^1$:
+$(I-\mathcal T)R'=R$ would give $0=\langle(I-\mathcal T^{\!\top})L,R'\rangle=\langle L,R\rangle=N>0$.
+Hence $\mathcal T(q)$ has, for $q$ near $q_1$ in $\C$, a simple eigenvalue $\mu(q)$ near $1$,
+holomorphic in $q$. For real $q$ near $q_1$, $\mu(q)$ is a non-zero eigenvalue of $\mathcal T(q)$,
+hence of $\mathbf S(q)$ by Theorem~\ref{thm:fredholm}\textup{(ii)}; the eigenvalues of
+$\mathbf S(q_1)$ other than $1$ are at most $1/\lambda_2(q_1)<1$, and the ordered eigenvalues are
+continuous, so $\mu(q)=\nu_1(q)$ there. As $\mathbf S(r)$ is real-analytic in operator norm near
+$q_1$, first-order perturbation gives $\mu'(q_1)=\nu_1'(q_1)=\langle\varphi,\mathbf
+S'(q_1)\varphi\rangle/\|\varphi\|^2$. Every entry of $\mathbf S'(q_1)$ is $\ge0$, the $(0,0)$ entry
+is $\frac{d}{dr}2r=2$, and $\varphi>0$.
+
+(b) $\|\mathbf S_{\mathfrak g}(r)\|\le\operatorname{tr}\mathbf S_{\mathfrak g}(r)
+=\sum_{b\ge1}2r^b(r^b+\mathfrak g(r)r^{2b})\to0$ as $r\to0$, and $r\mapsto\mathbf S_{\mathfrak g}(r)$ is
+continuous in trace norm. If the claim fails there is $r^\ast\in(0,q_1]$ with
+$\|\mathbf S_{\mathfrak g}(r^\ast)\|=1$. This norm is an eigenvalue of the compact positive operator,
+with a real eigenvector $\varphi$; as in (a), $|\varphi|$ is an eigenvector too and $|\varphi|>0$.
+Then $P=D_B^{1/2}|\varphi|\in\ell^1$ satisfies $M_{\mathfrak g}(r^\ast)P=P$, as in
+Theorem~\ref{thm:fredholm}\textup{(ii)}. Since $r^\ast\le q_1<1/\sqrt3$, $S_e(r^\ast)\ne0$
+(the last paragraph of the proof of Proposition~\ref{prop:infpolesalt}), so $R_0=(I-M_0)^{-1}$
+exists at $r^\ast$, and $(I-M_0)P=\mathfrak g\,u\,(v^{\!\top}P)$ with $v^{\!\top}P>0$ gives
+$P=\mathfrak g(v^{\!\top}P)R_0u$, hence $1=\mathfrak g\,v^{\!\top}R_0u=\mathfrak gt_1$ and
+$S_e(1-\mathfrak gt_1)=0$ at $r^\ast$. This contradicts
+\cite[Lemma ``a positivity segment'', \textup{lem:posseg}]{Bonfioli2026bB}: on $(0,0.45]$,
+$S_e\ge0.32$ and $|\mathfrak g_Ut_1|<|\mathfrak g_Vt_1|\le0.78$.
+\end{proof}
+
+\begin{lemma}[the pairing at $-x_1$]\label{lem:Gminus}
+$P(-x_1)A+x_1Q(-x_1)B>0$; hence
+\[
+  \widetilde\Pi_q(-x_1)=-\frac{x_1(1-x_1)}{(1+x_1)(1+q_1)}\bigl(P(-x_1)A+x_1Q(-x_1)B\bigr)<0 .
+\]
+\textup{(}Hand proof; its finite rational arithmetic is checked in Lean, see below.\textup{)}
+\end{lemma}
+
+\begin{proof}
+The displayed formula is Proposition~\ref{prop:Pitilde} at $x=-x_1$; its proof uses only $q=x^2$,
+as noted in Proposition~\ref{prop:minusx}. By Corollary~\ref{cor:beta},
+$x_1=1/1.4916177871\ldots\in[x_l,x_h]$ with $x_l=\frac{67}{100}$, $x_h=\frac{671}{1000}$; put
+$q_l=x_l^2$, $q_h=x_h^2$. By \eqref{eq:blocks} and the series of $\cos(\cdot;q^2)$, with
+$(Z/x)^2=2(1-q)/q^2$,
+\[
+  A=\sum_{j\ge0}(-1)^jt_j(q),\quad t_j=\frac{2^j(1-q)^jq^{j^2+j}}{(q;q)_{2j}},\qquad
+  B=\sum_{j\ge0}(-1)^jt'_j(q),\quad t'_j=\frac{2^j(1-q)^jq^{j^2-j}}{(q;q)_{2j}} .
+\]
+For $q\in[q_l,q_h]$ each factor $(1-q)^j$, $q^e$, $1/(1-q^i)$ is monotone, so a term
+$2^j(1-q)^jq^e/(q;q)_{2j}$ lies between $L_{j,e}=2^j(1-q_h)^jq_l^e/(q_l;q_l)_{2j}$ and
+$U_{j,e}=2^j(1-q_l)^jq_h^e/(q_h;q_h)_{2j}$. For $j\ge4$ the ratio of consecutive terms is at most
+$2q^{2j}/(1-q^{2j+1})^2\le2q_h^8/(1-q_h^9)^2\le\frac12$, by \textup{(c1)} below, so the tail
+$j\ge4$ of either series is at most twice its $j=4$ term. Hence
+\[
+  A\ge A_l:=1-U_{1,2}+L_{2,6}-U_{3,12}-2U_{4,20},\qquad
+  B\ge B_l:=1-U_{1,0}+L_{2,2}-U_{3,6}-2U_{4,12}.
+\]
+Exact rational arithmetic gives \textup{(c1)} $4q_h^8<(1-q_h^9)^2$, \textup{(c2)} $A_l>0$
+\textup{(}$A_l=0.5157\ldots$\textup{)}, \textup{(c3)} $B_l<0$ \textup{(}$B_l=-0.9108\ldots$\textup{)},
+and \textup{(c4)} $P_l\,A_l+m_h\,B_l>0$ \textup{(}$=0.1831\ldots$\textup{)}, where
+$P_l=1+x_l+2x_l^2+x_l^3\le P(-x_1)$ and $m_h=x_h+x_h^2+x_h^3\ge x_1Q(-x_1)$. Since $A\ge A_l>0$,
+$P(-x_1)A\ge P_lA_l$; and $x_1Q(-x_1)B\ge m_hB_l$, because $B_l<0$ (if $B<0$, then
+$x_1Q(-x_1)B\ge m_hB\ge m_hB_l$; if $B\ge0$, the left side is $\ge0$). So
+$P(-x_1)A+x_1Q(-x_1)B\ge P_lA_l+m_hB_l>0$. Equivalently $-B/A\le-B_l/A_l=1.766<2.015$.
+\end{proof}
+
+\noindent The Lean file \texttt{lean/GAsymBracket.lean} \textup{(}standalone, no Mathlib, kernel
+\texttt{decide}, no \texttt{native\_decide}, no \texttt{sorry}; \texttt{\#print axioms} reports no
+axioms\textup{)} checks exactly the four rational inequalities \textup{(c1)--(c4)}, with
+$U_{j,e}$, $L_{j,e}$, $A_l$, $B_l$, $P_l$, $m_h$ defined as above, and the two identities in
+$\Z[x]$ behind the closed form of Proposition~\ref{prop:Pitilde},
+$(1+x)(1+x^2)(x(1+x)-x^2)+x^4(1-x^2)=x(1+x)^2P(x)$ and
+$-(1+x)(1+x^2)x^2+x^4(1-x^2)=-x^2(1+x)^2Q(x)$, together with $P(-x)=1+x+2x^2+x^3$ and
+$(-x)Q(-x)=-(x+x^2+x^3)$, which give the ratio in Theorem~\ref{thm:Gasym}\textup{(iv)}. It does not
+check the monotonicity and tail argument, the location of $x_1$, or any analytic statement. The
+same sign is asserted, at every travel pole, by Proposition~\ref{prop:minusx}, whose proof at $q_1$
+uses a high-precision evaluation without interval arithmetic; Lemma~\ref{lem:Gminus} replaces that
+input at $m=1$. A hand proof of the sign at every pole remains open.
+
+\begin{proof}[Proof of Theorem~\ref{thm:Gasym}]
+\emph{Where $U$ can be singular.} By Lemma~\ref{lem:forward}\textup{(c)} at $y=q$,
+\[
+   U=\frac1{D_q^2}\Bigl(\frac1{2x}\bigl\langle\widetilde\lambda^{(q)},(I-\mathcal T(q))^{-1}
+   D_e\widetilde\lambda^{(q)}\bigr\rangle+\widetilde{\mathcal W}_0\Bigr),
+\]
+with $\widetilde\lambda^{(q)}$ and $\widetilde{\mathcal W}_0$ holomorphic on $|x|<1$, and $U$
+holomorphic at $0$ (Lemma~\ref{lem:mero}). $\mathcal T$, $D_e$ and $D_q$ depend on $x$ only through
+$q=x^2$. So a singular point $x\ne0$ of $U$ lies over a point $q=x^2$ where $D_q(q)=0$ or $1$ is an
+eigenvalue of the compact operator $\mathcal T(q)$ on $\ell^1$.
+
+\emph{(i).} Let $0<|q|\le q_1$. If $\mathcal T(q)$ has the eigenvalue $1$, then
+$\nu_1(|q|)\ge1$ by Lemma~\ref{lem:Gdom}\textup{(a)}, so $|q|=q_1$ by Lemma~\ref{lem:Gseg}\textup{(a)},
+and then $q=q_1$. If $D_q(q)=0$, put $\widetilde\psi'=(\widetilde\psi_b)_{b\ge1}\in\ell^1$
+(Lemma~\ref{lem:forward}\textup{(a)}). Lemma~\ref{lem:forward}\textup{(b)} gives, for $b\ge1$,
+$(M_{\mathfrak g_U}\widetilde\psi')_b=\widetilde\psi_b-2q^{2b}S_e+2q^{2b}\mathfrak g_UP_{12}
+=\widetilde\psi_b-u_bD_q$, so $M_{\mathfrak g_U}(q)\widetilde\psi'=\widetilde\psi'$. And
+$\widetilde\psi'\ne0$: otherwise $P_{12}=\sum_bq^b\widetilde\psi_b=0$ and $S_e=D_q=0$, so by
+Lemma~\ref{lem:P12sum} \textup{(}an identity of holomorphic functions on $|q|<1$\textup{)}
+$c(z_0)=c(z_0/q)=0$, and the three-term relation $c(qu)+q\,c(u/q)=(1+q-qu^2)c(u)$, a coefficient
+identity valid for all complex $u,q$, gives $c(q^nz_0)=0$ for all $n\ge0$, against $c(q^nz_0)\to
+c(0)=1$. Lemma~\ref{lem:Gdom}\textup{(b)} now contradicts Lemma~\ref{lem:Gseg}\textup{(b)}. So on
+$0<|x|\le x_1$ the only possible singularities of $U$ are $x^2=q_1$, that is $x=\pm x_1$; and
+$D_q(q_1)>0$ by \cite[\textup{lem:posseg}]{Bonfioli2026bB}.
+
+\emph{(iii).} By Lemma~\ref{lem:Gseg}\textup{(a)}, near $q_1$,
+$(I-\mathcal T(q))^{-1}=\mathcal P(q)/(1-\mu(q))+(\text{holomorphic})$, with $\mathcal P(q)$ the
+rank-one Riesz projection of $\mathcal T(q)$ for $\mu(q)$, $\mathcal P(q_1)=RL^{\!\top}/N$, and
+$1-\mu(q)=\mu'(q_1)(q_1-q)(1+O(q-q_1))$; in particular $\pi=1$ in Proposition~\ref{prop:shape}. Since
+$L^{\!\top}D_e=R^{\!\top}$, the polar part of $U$ at a point $x_\ast\in\{\pm x_1\}$ is
+\[
+  \frac{\widetilde\Pi_q(x_\ast)^2}{2x_\ast\,D_q(q_1)^2\,N\,\mu'(q_1)\,(q_1-x^2)},\qquad
+  \widetilde\Pi_q(x_\ast)=\langle\widetilde\lambda^{(q)}(x_\ast),R\rangle ,
+\]
+and $q_1-x^2=(x_1-x)(x_1+x)$. At $x_\ast=x_1$ this is $a_+/(x_1-x)$, at $x_\ast=-x_1$ it is
+$a_-/(x_1+x)$, with $a_\pm$ as stated. $\widetilde\Pi_q(x_1)\ne0$ by Theorem~\ref{thm:realpoles},
+so $a_+>0$, and $\widetilde\Pi_q(-x_1)\ne0$ by Lemma~\ref{lem:Gminus}, so $a_-<0$. Dividing the two
+closed forms of Proposition~\ref{prop:Pitilde} gives the ratio $C_-/C_+=a_-/a_+$.
+
+\emph{(ii).} By the certificate (C2) of Remark~\ref{rem:Gasym}, $1-\Sigma_1$ has exactly one zero in
+$|q|<0.5405$, counted with multiplicity, which is $q_1$, and $D_q$ has none. Since
+$(I-\mathcal T(q))^{-1}$ is meromorphic on $|q|<1$ with poles only at zeros of $1-\Sigma_1$
+\cite[Corollary ``singularities of the two gapless resolvents'', \textup{cor:sing}]{Bonfioli2026bB},
+the first paragraph shows that $U$ has no singularity in $|x|<\rho_U$ other than $\pm x_1$.
+
+\emph{(iv).} $H(x)=U(x)-a_+/(x_1-x)-a_-/(x_1+x)$ is holomorphic on $|x|<\rho_U$. For $r>1/\rho_U$,
+Cauchy's estimate on $|x|=1/r$ gives $[x^n]H=O(r^n)$, and
+$[x^n]\bigl(a_+/(x_1-x)+a_-/(x_1+x)\bigr)=(a_++(-1)^na_-)x_1^{-n-1}$.
+\end{proof}
+
+\begin{remark}[standing and computations]\label{rem:Gasym}
+\emph{Inputs.} Parts \textup{(i)}, \textup{(iii)} and the signs of $C_\pm$ are a hand proof given
+Theorem~\ref{thm:model}, Lemma~\ref{lem:forward}, Theorem~\ref{thm:fredholm},
+Proposition~\ref{prop:infpolesalt}, Theorem~\ref{thm:realpoles}, the value of $\beta_2$ in
+Corollary~\ref{cor:beta}, and \cite[\textup{lem:posseg}, \textup{cor:sing}]{Bonfioli2026bB}, with the
+finite arithmetic of Lemma~\ref{lem:Gminus} checked in Lean; they use no gate and no floating-point
+input. Part \textup{(ii)}, which fixes $r$, is computer-assisted: the program \texttt{cert} in
+\texttt{code/g\_asym\_cert} (Rust, complex ball arithmetic in IEEE double precision with a priori
+rounding bounds; no external interval library) checks
+(C1)~$1-\Sigma_1(0.449453630558)>0>1-\Sigma_1(0.449453630560)$;
+(C2)~on $|q|=0.5405$, covered by arcs each enclosed in a ball whose image under $1-\Sigma_1$, resp.\
+$D_q$, has radius below half its distance from $0$ ($2048$, resp.\ $2068$ arcs after adaptive
+bisection), the winding numbers are $1$, resp.\ $0$ \textup{(}the series are summed to $24$ terms
+with an explicit tail bound\textup{)}; (C3)~on the bracket of (C1),
+$\widetilde\Pi_q(-x_1)\in-0.0198617586\pm5\cdot10^{-12}$, $\widetilde\Pi_q(x_1)>0$ and $D_q(q_1)>0$,
+an independent check of Lemma~\ref{lem:Gminus}.
+
+\emph{The size of $r$.} $D_q$ has a real zero in $(0.5409,0.5411)$ (certified sign change), so
+$0.5405$ is close to the largest radius in $q$ that (C2) can use; numerically $D_q(0.54097)=0$,
+giving candidate poles of order $2$ of $U$ at $x=\pm0.73551$, and the remainder in
+Theorem~\ref{thm:Gasym}\textup{(iv)} is numerically of size $n\,(1/0.73551)^n$. That these are
+poles of $U$ (non-vanishing numerator) is not checked.
+
+\emph{Comparison with the exact terms.} For $u_0,\dots,u_{38}$ (the b-file of A396406),
+$u_nx_1^n$ increases from $1$ to $7.3868$ at $n=38$, where
+$u_n\beta_2^{-n}/(C_++(-1)^nC_-)-1=-0.067$; this relative error divided by $(x_1/0.73551)^n$ grows
+roughly linearly in $n$, as a double pole at $0.73551$ predicts. Least-squares fits of $u_nx_1^n$
+over $n\ge n_0$, $n_0\in\{12,16,20,24\}$, give $C=7.921$--$7.927$ for the four-parameter model
+$C+C'(-1)^n+(a+bn)\theta^n$, $\theta=x_1/0.73551$, and $7.924$--$7.939$ when the
+terms $(c+dn)(-\theta)^n$ are added; these are consistent with $C_+=7.9144$ but are not a sharp
+test, since the data carry further oscillating components at $n\le38$. The alternating constant
+$C_-$, of relative size $8\cdot10^{-5}$, is far below the remainder there and is not tested by
+these data.
+
+\emph{The relaxed series.} The same proof with $y=1$ \textup{(}$\mathfrak g_V$, $D_1$,
+$\widetilde\Pi_1$\textup{)} gives $v_n=(C^V_++(-1)^nC^V_-)\beta_2^n+O(r^n)$ for every
+$r>1/\sqrt{0.52}=1.38675\ldots$, with $C^V_\pm=\pm\widetilde\Pi_1(\pm x_1)^2/(4q_1^{3/2}D_1(q_1)^2N\mu'(q_1))$,
+provided $\widetilde\Pi_1(-x_1)\ne0$. Here (C2) is run on $|q|=0.52$ ($2048$ and $2062$ arcs;
+$D_1$ has a real zero in $(0.5204,0.5206)$), and (C3) gives
+$\widetilde\Pi_1(-x_1)\in0.0326449\pm10^{-8}$; for $V$ this non-vanishing is computer-assisted only
+\textup{(}Proposition~\ref{prop:Vminusx} gives it with the standing stated there\textup{)}.
+Numerically $C^V_+=10.59515$, $C^V_-=-2.17378\cdot10^{-3}$; this has not been compared with exact
+values of $v_n$.
 \end{remark}
 
 \section{Beyond algebraicity: \texorpdfstring{$D$}{D}-finiteness, functional equations and the
@@ -3471,7 +3756,8 @@ pole'', the interval certificate of the positivity of the pairing at the first t
 the interval zero count that indexes them. Needed for the poles at $x=-x_m$ at the six poles above
 $\tau=5\cdot10^{-3}$: the high-precision evaluation, without interval arithmetic, of the gate
 quantities there, with the enumeration of those six. Needed for Corollary~\ref{cor:beta}: the
-exact-rational certificate locating $q_1$. Needed for the Mahler part of
+exact-rational certificate locating $q_1$. Needed for the remainder radius in
+Theorem~\ref{thm:Gasym}: the ball-arithmetic winding certificate (C2). Needed for the Mahler part of
 Proposition~\ref{prop:noqdiff}: the verified bound on $T_2$. Needed for the accumulation statements
 off the real axis and for Corollary~\ref{cor:Qminusone}: the interval and Arb certificates of
 Propositions~\ref{prop:minusone}, \ref{prop:t1minusone}, \ref{prop:qi},

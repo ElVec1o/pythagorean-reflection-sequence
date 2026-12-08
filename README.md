@@ -1,6 +1,11 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.2.1, 2026-12-08.
+Version 12.3.0, 2026-12-08.
+
+**New in 12.3.0.** `paper2a`: asymptotic for the full group, `u_n = (C_+ + (-1)^n C_-) beta_2^n + O(r^n)`
+for every `r > 1.3602`, assuming the model (M), with `C_+ > 0 > C_-`. The absence of other poles inside that
+radius is a computer certificate (`code/g_asym_cert/`). New small Lean files: `GAsymBracket` (the rational
+inequalities behind `C_- < 0`) and `AdmissiblePoints` (one lemma of the orthoscheme embedding theorem).
 
 **New in 12.2.1.** Restores `paper/journal/paper1b.pdf` (linked from OEIS) as a short note, and corrects those entries: the orthoscheme growth is proved for generic edge lengths, not for all distinct ones (`lean/ClassCCounterexample.lean`).
 
