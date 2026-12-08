@@ -1,6 +1,8 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.2.0, 2026-12-08.
+Version 12.2.1, 2026-12-08.
+
+**New in 12.2.1.** Restores `paper/journal/paper1b.pdf` (linked from OEIS) as a short note, and corrects those entries: the orthoscheme growth is proved for generic edge lengths, not for all distinct ones (`lean/ClassCCounterexample.lean`).
 
 **New in 12.2.0.** `gamma`: the exact exponential growth rate `1/x_1 = 1.770913...`
 of the two-generator group and the asymptotic `u_n = C x_1^(-n) (1 + O(theta^n))`
@@ -485,11 +487,11 @@ standalone scripts that do not depend on it.
 | Sequence | What it counts | Status |
 |---|---|---|
 | [A396406](https://oeis.org/A396406) | 2D right triangle, unequal legs | Published |
-| [A397439](https://oeis.org/A397439) | 3D orthoscheme, pairwise distinct legs | Published |
-| [A397437](https://oeis.org/A397437) | 4D orthoscheme, pairwise distinct legs | Published |
-| [A396927](https://oeis.org/A396927) | 5D orthoscheme, pairwise distinct legs | Published |
-| [A397438](https://oeis.org/A397438) | 6D orthoscheme, pairwise distinct legs | Published |
-| [A396953](https://oeis.org/A396953) | 7D orthoscheme, pairwise distinct legs | Published |
+| [A397439](https://oeis.org/A397439) | 3D orthoscheme, generic legs (see paper1b.pdf) | Published |
+| [A397437](https://oeis.org/A397437) | 4D orthoscheme, generic legs (see paper1b.pdf) | Published |
+| [A396927](https://oeis.org/A396927) | 5D orthoscheme, generic legs (see paper1b.pdf) | Published |
+| [A397438](https://oeis.org/A397438) | 6D orthoscheme, generic legs (see paper1b.pdf) | Published |
+| [A396953](https://oeis.org/A396953) | 7D orthoscheme, generic legs (see paper1b.pdf) | Published |
 
 Each of the orthoscheme entries is the
 coefficient sequence of the rational function `W_n(t)` with dominant pole

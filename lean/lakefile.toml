@@ -1,5 +1,5 @@
 name = "RightTriangleReflection"
-defaultTargets = ["RightTriangleReflection", "EulerCircuit", "RotationRelations", "TriangleFlowMetric", "PaperExtraMod2", "PaperExtraCounts", "TriangleConnectors", "GammaMetric", "BodartQ35"]
+defaultTargets = ["RightTriangleReflection", "EulerCircuit", "RotationRelations", "TriangleFlowMetric", "PaperExtraMod2", "PaperExtraCounts", "TriangleConnectors", "GammaMetric", "BodartQ35", "ClassCCounterexample"]
 
 [[lean_lib]]
 name = "RightTriangleReflection"
@@ -27,3 +27,6 @@ name = "GammaMetric"
 
 [[lean_lib]]
 name = "BodartQ35"
+
+[[lean_lib]]
+name = "ClassCCounterexample"
