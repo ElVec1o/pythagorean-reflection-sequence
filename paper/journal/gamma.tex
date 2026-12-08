@@ -49,7 +49,7 @@ Hahn--Exton $q$-Bessel values shows that no residue vanishes.
 \end{abstract}
 
 \paragraph{Status.} This preprint has not been refereed and has not been read by an outside expert. The proofs
-are written in full and have been checked only by AI-assisted review. Nothing here is formalised. The numerical
+are written in full and have been checked only by AI-assisted review. Theorem~\ref{thm:metric} is formalised in Lean~4 (see the remark following it); nothing else here is. The numerical
 checks are exact integer computations except where marked ``double precision''. Literature statements (properties
 of Hahn--Exton and Bessel functions, a rationality theorem for integer power series, Hurwitz's theorem) are used as stated in the cited sources or as standard facts, not
 re-proved.
@@ -278,6 +278,14 @@ Outside $\hull(g)$ every vertex term vanishes.
 Every triple $(s,k,\varphi)$ with $\varphi:\Z\to\Z$ finitely supported is an element of $\Gamma$, and its word length
 with respect to $\{a,a^{-1},\nu\}$ is $|g|=\ell(g)$.
 \end{theorem}
+
+\begin{remark}[formalisation]
+Theorem~\ref{thm:metric} is checked in Lean~4 without Mathlib (\texttt{lean/GammaMetric.lean} in the
+repository; theorems \texttt{wordLength\_eq\_ell} and \texttt{metric\_affine}, standard axioms only). The
+identification of the coordinates with composition of the affine maps $a$ and $\nu$ on Laurent
+coefficients is included. Not formalised: that $t$ may be taken transcendental on the unit circle, the
+reflections $R_i$ and Lemma~\ref{lem:index}, and everything after this theorem.
+\end{remark}
 
 \noindent\emph{Idea.} In mode $+1$ the marker writes: a straight run from $u$ to $w$ adds the signed indicator of
 the edges between $u$ and $w$ to $\varphi$. In mode $-1$ it moves without writing. So $\varphi$ is a sum of signed
