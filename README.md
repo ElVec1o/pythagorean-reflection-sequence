@@ -1,6 +1,11 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.4.0, 2026-12-08.
+Version 12.5.0, 2026-12-09.
+
+**New in 12.5.0.** `lamplighter_q35`: partial results toward the converse of Bodart's Question 3.5, which stays
+open: a necessary condition for rational growth (the rigid sets must grow at an algebraic-integer rate), and the
+converse for the series refined by letter type. Small Lean file `BodartTwoVar` (the two-element rigidity
+criterion and finite coefficient checks).
 
 **New in 12.4.0.** The orthoscheme results are now two papers: `orthoscheme_embedding` (for generic edge
 lengths the reflection group is the right-angled Coxeter group, n >= 3) and `orthoscheme_collision`

@@ -31,7 +31,9 @@ characterisation, remains open. The proof rests on an exact formula for the
 word length in $(G_I,S')$, which gives
 $\beta_{G_I,S'}(n)=2\beta_{C_2\wr\Z}(n)-r_I(n)$ with $r_I(n)$ the number of
 ``rigid'' lamplighter elements of length $n$. We also prove an approximation
-obstruction which yields explicit recursive $I$ with irrational growth series.
+obstruction which yields explicit recursive $I$ with irrational growth series,
+and a necessary condition for rationality: the rigid sets must have an algebraic
+integer as growth rate.
 \end{abstract}
 
 \paragraph{Status.} Not refereed; checked only by AI-assisted review.
@@ -365,6 +367,229 @@ would give $I=J$, which is finite, a contradiction. Conclude by
 Corollary~\ref{cor:ball}.
 \end{proof}
 
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\F}{\mathbb{F}}
+\providecommand{\cle}{\preccurlyeq}
+\providecommand{\rs}{\rho_*}
+\providecommand{\E}{\mathbb{E}}
+
+\section{Towards the converse}\label{sec:conv}
+Write $w(B)=|B|+2\max(B\cup\{0\})$, $T=T_I=\sum_{B\ \mathrm{rigid}}x^{w(B)}$
+(rigid $B\subset\Z_{\ge0}$, including $\emptyset$), $t_n=[x^n]T$ and
+$\rho_T$ for the radius of convergence of $T$. Singletons are rigid, so
+$\rho_0\le\rho_T\le1$ with $\rho_0=0.7548\ldots$ the root of $x^2+x^3=1$.
+
+\subsection{The letter-refined series}
+By Theorem~\ref{thm:A} every geodesic word for $(A,p,\varepsilon)$ contains
+$|A|$ letters $a$, $\ell(A,p)-|A|$ letters $t^{\pm1}$ and at most one $z$
+(relators of $C_2\wr\Z$ have even length, so the $\{a,t^{\pm}\}$-length of a
+word for $(A,p)$ has the parity of $\ell(A,p)$). Hence the refined series
+$\Sigma_{G_I}(x_a,x_t,x_z)=\sum_g x_a^{\#a}x_t^{\#t}x_z^{\#z}$ (letter counts of
+any geodesic for $g$) is well defined and
+\[
+\Sigma_{G_I}=2\Sigma_{C_2\wr\Z}(x_a,x_t)-(1-x_z)R_I(x_t,x_a),\qquad
+R_I(u,y)=\sum_{(A,p)\ \mathrm{rigid}}y^{|A|}u^{\ell(A,p)-|A|},
+\]
+with $\Sigma_{C_2\wr\Z}$ rational and $R_I(x,x)=R_I(x)$.
+
+\begin{proposition}\label{prop:twovar}
+$\Sigma_{G_I}(x_a,x_t,x_z)$ is rational if and only if $I$ is eventually
+periodic. More precisely, with $X(v)=\sum_{d\ge1}\chi(d)v^d$,
+\[
+[y^2]R_I(u,y)=f_2(u)-\Bigl(\frac{1+u^2}{1-u^2}+\frac{4u}{(1-u)(1-u^2)}\Bigr)X(u^2)-u^2X'(u^2),
+\]
+where $f_2=[y^2]R_\emptyset(u,y)$ is rational.
+\end{proposition}
+\begin{proof}
+For $A=\{i<j\}$, $d=j-i$, one has $c_L(i)=c_R(j)=0$ and
+$c_L(j)=c_R(i)=e(A)=\chi(d)$, so $(A,p)$ is not rigid iff $\chi(d)=1$ and
+($j\le\min(0,p)$ or $i\ge\max(0,p)$ or $p=0$). Summing
+$u^{2(R'-L')-|p|}$ over these: for $p=0$ the ranges $i\ge0$, $j\le0$, $i<0<j$
+give $u^{2d}(2/(1-u^2)+d-1)$; for $p>0$ the ranges $j\le0$ and $i\ge p$ give
+$2u^{2d+1}/((1-u)(1-u^2))$, and $p<0$ the same. This is the formula. If
+$R_I(u,y)=P/D$ with $D(0,0)\ne0$, then $[y^2]R_I$ is rational in $u$ (with
+denominator $D(u,0)^3$), hence so is its odd part, which is
+$\mathrm{odd}(f_2)-4uX(u^2)/(1-u^2)^2$. So $X$ is rational, and a $0/1$
+sequence with rational generating function is eventually periodic. Conversely
+the automata of Theorem~\ref{thm:B} carry the weight $u^2$ per step and $y$ per
+element, so $T(u,y)$ and $Q(u,y)$, hence $R_I(u,y)=2uT(u,y)^2/(1-u(1+y))+Q(u,y)$
+(the proof of Proposition~\ref{prop:dec} verbatim), are rational.
+\end{proof}
+
+\begin{remark}
+This is the generating-function form of the observation behind
+Proposition~\ref{prop:lang}: two-element sets read off $\chi$ directly. It
+does not answer Question~3.5, which concerns the diagonal $y=u$, where the
+$y^2$-slice is mixed with all others. The two-element rigidity criterion and
+the coefficients of the displayed formula for $I=\{\pm d\}$, $d\le4$, up to
+$t$-length $12$, are checked in Lean (\texttt{lean/BodartTwoVar.lean}).
+\end{remark}
+
+\subsection{A recursion and the mean field}
+For $K\ge0$ let
+\[
+V_K(y)=\sum_{\substack{B\ \mathrm{rigid}\\ \max B=K}}y^{|B|},\qquad
+S_K(y)=\sum_{\substack{B\ \mathrm{rigid}\\ \max B=K}}y^{|B|}(-1)^{\#\{j\in B:\ j<K,\ j+1\in I\}},
+\]
+so $T-1=\sum_Kx^{2K}V_K(x)$, both depend only on $I\cap[1,K]$, and
+$|S_K(y)|\le V_K(y)$ for $y\ge0$. Put $\theta(d)=(-1)^{\chi(d)}$.
+
+\begin{lemma}\label{lem:recur}
+$V_0=y$ and $V_{K+1}=(1+\tfrac y2)V_K+\theta(K+1)\tfrac y2S_K$.
+\end{lemma}
+\begin{proof}
+If $\max B=K+1$ put $C=(B\setminus\{0\})-1$. Then $B$ is rigid iff $C$ is
+rigid and, when $0\in B$, $\lambda(C)=\#\{c\in C:c+1\in I\}$ is even; and
+$(-1)^{\lambda(C)}=\theta(K+1)(-1)^{\#\{c\in C:\,c<K,\ c+1\in I\}}$ because
+$K\in C$. So $V_{K+1}=\sum_Cy^{|C|}(1+y\frac{1+(-1)^{\lambda(C)}}2)$.
+\end{proof}
+
+Let $\rs=0.8392867552\ldots$ be the positive root of $x^3+2x^2=2$, so
+$\rs^2(1+\rs/2)=1$ and $1-\rs^3/2=\rs^2$. Then $1/\rs$ is a root of the
+primitive irreducible polynomial $2y^3-2y-1$, so \emph{$1/\rs$ is not an
+algebraic integer}. Put
+\[
+v_K=\rs^{2K}V_K(\rs),\qquad \eta_K=\tfrac{\rs^3}{2}\rs^{2K}S_K(\rs),\qquad
+\Lambda(I)=\limsup_K v_K^{1/K}.
+\]
+Lemma~\ref{lem:recur} gives $v_{K+1}=v_K+\theta(K+1)\eta_K$ with
+$|\eta_K|\le\frac{\rs^3}{2}v_K$.
+
+\begin{lemma}\label{lem:meanfield}
+If $\chi(1),\chi(2),\dots$ are independent fair bits, then
+$\Pr(B\ \mathrm{rigid})=2^{1-|B|}$ for every finite $B\ne\emptyset$,
+$\E\,T_I=1+x/(1-x^2-x^3/2)$, and $(v_K)$ is a positive martingale; hence
+$\Lambda(I)\le1$ almost surely.
+\end{lemma}
+\begin{proof}
+For $B=\{b_1<\dots<b_k\}$ rigidity is the vanishing of the $k-1$ forms
+$\sum_{m'>m}\chi(b_{m'}-b_m)$, $m<k$. The $m$-th form contains $\chi(b_k-b_m)$,
+which occurs in no form with larger index, so the forms are linearly
+independent. Hence $\E V_K(y)=y(1+y/2)^K$. In $v_{K+1}=v_K+\theta(K+1)\eta_K$
+the sign $\theta(K+1)$ is independent of $\eta_K$, and a positive martingale
+converges a.s.
+\end{proof}
+
+\subsection{A necessary condition for rationality}
+\begin{theorem}\label{thm:rhoT}
+For every $I$, $\rho_T$ is a singular point of the continuation of $R_I$ to
+$|x|<\rho_T$. If $R_I$ is rational, then $T(x)\to\infty$ as $x\uparrow\rho_T$,
+$\rho_T$ is a pole of $R_I$, $R_I\asymp-T^2$ on $(0.7,\rho_T)$, and
+$1/\rho_T=\limsup t_n^{1/n}$ is an algebraic integer of degree at most
+$\deg R_I$.
+\end{theorem}
+\begin{proof}
+Write $\rho=\rho_T$ and $\cle$ for coefficientwise inequality. Rigid sets
+without (with) $0$ have series $T_0=1+x^2(T-1)$ ($T_1=(1-x^2)(T-1)$). Dropping
+the condition $\kappa=0$ in Proposition~\ref{prop:dec},
+\[
+0\cle Q\cle M:=T_0^2+T_1^2/x=m_2T^2+m_1T+m_0,
+\]
+with $m_2=x^4+(1-x^2)^2/x$, $m_1=2x^2(1-x^2)-2(1-x^2)^2/x$,
+$m_0=(1-x^2)^2(1+1/x)$. So $Q$ and $N:=M-Q\succcurlyeq0$ converge in
+$|x|<\rho$ and $R_I=cT^2+Q$, $c=2x/(1-x-x^2)$, is meromorphic there. On
+$[0.7,1]$: $c\le-2$, $m_2\le1$, $m_1\le\frac12$ and $g:=x^2+x-1\ge0.19$, so
+$b:=c+m_2\le-1$.
+
+\emph{Case 1: $T$ unbounded on $[0,\rho)$.} On $(0.7,\rho)$,
+$cT^2\le R_I\le bT^2+m_1T+m_0\to-\infty$. So $\rho$ is singular, a pole if
+$R_I$ is rational, and $R_I\asymp-T^2$.
+
+\emph{Case 2: $T$ bounded on $[0,\rho)$.} Then $R_I$ is bounded on
+$(0.7,\rho)$, so it suffices to show that $\rho$ is singular. Suppose
+$\Xi:=gR_I=-2xT^2+gQ$ extends analytically to $\bar D(\rho,2\delta)$,
+$\delta\le0.05$, and let $S=\max|\Xi|$ there. With $k=-gb\ge g$, $g_1=gm_1$,
+$g_0=gm_0$,
+\[
+\Xi=-kT^2+g_1T+g_0-gN .
+\]
+Let $D_j=\frac1{j!}\frac{d^j}{dx^j}$, $A_j=D_j(T^2)\ge0$, and fix
+$x\in[\rho-\delta,\rho)$, $j\ge1$. (i) $D_j(gN)=gD_jN+(2x+1)D_{j-1}N+D_{j-2}N\ge0$.
+(ii) $k,g_1,g_0$ are Laurent polynomials analytic on $D(x,\frac12)$, so their
+$D_i$ are bounded by $C_02^i$. (iii) $T\cle T^2$ gives $D_iT\le A_i$, and
+$A_j\ge2TD_jT$ with $T\ge1$ gives $D_jT\le A_j/2$. By Leibniz and Cauchy on
+$D(x,\delta)$,
+\[
+-S\delta^{-j}\le D_j\Xi(x)\le-\kappa_0A_j(x)+2C_0\sum_{i=1}^j2^iA_{j-i}(x)+C_02^j,
+\qquad \kappa_0:=\min(k-\tfrac12g_1^+)\ge0.07 .
+\]
+Choose $H\ge\max(2,1/\delta)$ with $2C_0\frac{2/H}{1-2/H}\le\kappa_0/2$ and
+$G=\max(T(\rho^-)^2,2(S+C_0)/\kappa_0)$; induction on $j$ gives
+$A_j(x)\le GH^j$ uniformly on $[\rho-\delta,\rho)$. Writing $T^2=\sum s_nx^n$
+and letting $x\uparrow\rho$, $\sum_n\binom njs_n\rho^{n-j}\le GH^j$, so for
+$0<h<1/H$, by Tonelli, $\sum_ns_n(\rho+h)^n\le G/(1-Hh)$: $T^2$, hence $T$,
+converges beyond $\rho$, a contradiction.
+
+\emph{Integrality.} $R_I\in\Z[[x]]$; by Fatou's lemma a rational $R_I$ is
+$U/V$ with $U,V\in\Z[x]$ coprime and $V(0)=1$, and $V(\rho)=0$ makes $1/\rho$ a
+root of the monic polynomial $y^{\deg V}V(1/y)$.
+\end{proof}
+
+\begin{corollary}\label{cor:Lambda}
+$\rho_T<\rs$, $=\rs$, $>\rs$ according as $\Lambda(I)>1$, $=1$, $<1$. If
+$\Lambda(I)=1$ then $\Gamma_{G_I,S'}$ is irrational. If $I$ is eventually
+periodic then $\Lambda(I)\ne1$.
+\end{corollary}
+\begin{proof}
+$V_K$ has nonnegative coefficients in degrees $1,\dots,K+1$, so
+$(x/\rs)^{3K+1}v_K\le x^{2K}V_K(x)\le(x/\rs)^{2K}v_K$ for $0<x\le\rs$, with the
+reverse inequalities for $x\ge\rs$; this gives the trichotomy. If $\Lambda=1$,
+$1/\rho_T=1/\rs$ is not an algebraic integer, so $R_I$, hence $\Gamma$, is
+irrational by Theorem~\ref{thm:rhoT} and Corollary~\ref{cor:ball}. If $I$ is
+eventually periodic, $T_I$ is rational with nonnegative integer coefficients
+(Theorem~\ref{thm:B}), so $\rho_T$ is a pole (Pringsheim) and $1/\rho_T$ is
+an algebraic integer (Fatou); thus $\rho_T\ne\rs$.
+\end{proof}
+
+Since $|\log(v_{K+1}/v_K)|\le0.42\,|S_K(\rs)|/V_K(\rs)$, the hypothesis
+$\Lambda=1$ holds as soon as the bias $|S_K(\rs)|/V_K(\rs)$ tends to $0$ in
+Ces\`aro mean.
+
+\begin{theorem}\label{thm:steered}
+Fix any $\chi(1),\dots,\chi(k_0)$ and, for $K\ge k_0$, choose
+$\theta(K+1)=-\operatorname{sgn}\eta_K$ if $v_K\ge1$ and
+$\theta(K+1)=+\operatorname{sgn}\eta_K$ if $v_K<1$ ($\operatorname{sgn}0:=1$).
+Then $\min(v_{k_0},\rs^2)\le v_K\le\max(v_{k_0},1+\rs^3/2)$ for all $K\ge k_0$,
+so $\Lambda=1$ and $\Gamma_{G_I,S'}$ is irrational. The resulting $I$ is
+recursive, so $G_I$ has decidable word problem.
+\end{theorem}
+\begin{proof}
+If $v_K\ge1$ then $v_{K+1}=v_K-|\eta_K|\in[\rs^2,v_K]$; if $v_K<1$ then
+$v_{K+1}=v_K+|\eta_K|\in[v_K,1+\rs^3/2]$. Apply Corollary~\ref{cor:Lambda}.
+The tests $v_K\ge1$ and $\operatorname{sgn}\eta_K$ concern explicit elements
+of $\mathbb{Q}(\rs)$ and are decidable.
+\end{proof}
+
+\begin{remark}\label{ins:prefix}
+The proof works for every prefix, so the existence statement does not depend on
+any computation. With empty prefix the first terms are
+\[
+I\cap[1,45]=\{2,5,8,9,10,11,16,19,23,24,25,30,31,33,34,36,38,39,41,42,43\};
+\]
+this was certified by computing the counts of $V_K,S_K$ exactly ($K\le44$,
+up to $6.6\cdot10^7$ sets) and evaluating at an interval of width $2^{-40}$
+containing $\rs$ with outward rounding; every comparison was decided, the
+closest being $v_{44}\in[1.00000772,1.00000773]$.
+\end{remark}
+
+\begin{remark}
+(a) Since $I\mapsto R_I$ is injective (Lemma~\ref{lem:local}), all but
+countably many $I$ have irrational growth series; the content of
+Theorem~\ref{thm:steered} is the mechanism, a non-integral growth rate of the
+rigid sets, not the existence of examples. Nor is density new: replacing $I$
+in Corollary~\ref{cor:sparse} by its symmetric difference with a fixed periodic
+set gives non-sparse recursive examples by the same argument. (b) It is not
+known whether the steered sets are badly approximable by eventually periodic
+sets, i.e.\ whether Theorem~\ref{thm:C} alone would already detect them.
+(c) The converse of Question~3.5 would follow from $\Lambda(I)=1$ for every
+$I$ that is not eventually periodic and not covered by Theorem~\ref{thm:C}.
+This is open; numerically the bias decays for every non-periodic set tested,
+but $\Lambda(I)$ need not be $1$ for sets that agree with an eventually
+periodic $J$ on long initial segments (e.g.\ $\Lambda(\{\pm1\})=1.087$,
+$\Lambda(\{\pm1,\pm2\})=0.9986$, $\Lambda(m\Z)=\rs^2$ since rigid sets for $m\Z$
+have at most one element in each residue class).
+\end{remark}
+
 \section{Machine checks}
 All by exact enumeration in Rust (\texttt{code/q35} in the repository; the
 commands are listed in its \texttt{README.md}).
@@ -398,14 +623,14 @@ prove, irrationality.
 Question~3.5 of \cite{B} asks for necessary and sufficient conditions.
 Sufficiency of eventual periodicity is Theorem~\ref{thm:B}. We do \emph{not}
 know whether rationality of $\Gamma_{G_I,S'}$ implies that $I$ is eventually
-periodic; Theorem~\ref{thm:C} and Proposition~\ref{prop:lang} are the only
-evidence proved here. A rational $R_I$ has coefficients eventually periodic
+periodic. Section~\ref{sec:conv} gives a necessary condition, and proves the
+converse for the series refined by letter type. A rational $R_I$ has coefficients eventually periodic
 modulo every integer; modulo $2$, Proposition~\ref{prop:dec} and the swap
 $(B_1,B_2)\mapsto(B_2,B_1)$ reduce $r_I(n)$ to the number of rigid
 $B\subset\Z_{\ge0}$ with $\#\{i\in B: i\ge1,\ 2i\in I\}$ even and
 $2w(B)-[0\in B]=n$, which we could not evaluate in general.
 
-\paragraph{Use of AI tools.} An AI system (Claude, by Anthropic) was used in obtaining the results, in drafting and in computation; the questions, prompts and research directions came from the author, who takes responsibility for the content. Not every proof has been checked independently by a human.
+\paragraph{Use of AI tools.} An AI system (Claude, by Anthropic) was used in obtaining the results, in drafting, in computation and in the Lean formalisation; the questions, prompts and research directions came from the author, who takes responsibility for the content. Not every proof has been checked independently by a human.
 
 \begin{thebibliography}{9}
 \bibitem{B} C.~Bodart, \emph{On finite extensions of lamplighter groups},
