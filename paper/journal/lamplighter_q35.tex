@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\one}{\mathbf{1}}
+\title{Rational growth of $(G_I,\{a,t^{\pm},z\})$ for eventually periodic $I$:\\
+a partial answer to Question~3.5 of Bodart}
+\author{Vico Bonfioli\\ \texttt{vicobonfioli@gmail.com}}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $I=-I\subset\Z\setminus\{0\}$ let $G_I$ be the central extension of
+$C_2\wr\Z$ by $\langle z\rangle\simeq C_2$ studied by Bodart, with generating
+set $S'=\{a,t^{\pm},z\}$. Question~3.5 of Bodart (arXiv:2507.13203v2) asks for
+necessary and sufficient conditions on $I$ for the growth series
+$\Gamma_{G_I,S'}$ to be rational, and whether it is rational as soon as $I$ is
+eventually periodic. We answer the second part positively: if $I$ is
+eventually periodic then $\Gamma_{G_I,S'}$ is rational. The first part, the
+characterisation, remains open. The proof rests on an exact formula for the
+word length in $(G_I,S')$, which gives
+$\beta_{G_I,S'}(n)=2\beta_{C_2\wr\Z}(n)-r_I(n)$ with $r_I(n)$ the number of
+``rigid'' lamplighter elements of length $n$. We also prove an approximation
+obstruction which yields explicit recursive $I$ with irrational growth series.
+\end{abstract}
+
+\paragraph{Status.} Not refereed; checked only by AI-assisted review.
+Repository: \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}
+(code in \texttt{code/q35}); concept DOI
+\href{https://doi.org/10.5281/zenodo.20370090}{\nolinkurl{10.5281/zenodo.20370090}}.
+
+\section{Introduction}
+Bodart \cite{B} studies the groups $G_I$ below and shows that
+$\Gamma_{G_I,S'}$ is computable if and only if $I$ is recursive
+\cite[Prop.~3.4]{B}. He asks \cite[Question~3.5]{B} for necessary and
+sufficient conditions on $I$ ensuring that $\Gamma_{G_I,S'}$ is rational, and
+whether this holds as soon as $I$ is eventually periodic.
+
+This note answers the second part of Question~3.5: $\Gamma_{G_I,S'}$ is
+rational whenever $I$ is eventually periodic (Theorem~\ref{thm:B}). It does
+not answer the first part: we do not know whether rationality forces $I$ to be
+eventually periodic. What we prove in that direction is an obstruction
+(Theorem~\ref{thm:C}) showing that a set $I$ with long gaps relative to a
+computable bound has irrational growth series (Corollary~\ref{cor:sparse}),
+and that the automaton method of Theorem~\ref{thm:B} reaches exactly the
+eventually periodic $I$ (Proposition~\ref{prop:lang}).
+
+The tool is an exact formula for word length (Theorem~\ref{thm:A}): each
+lamplighter element has two lifts, and they have the same length except for
+the ``rigid'' elements of Definition~\ref{def:rigid}, where they differ by one.
+
+\section{Setting}
+Throughout $I\subset\Z\setminus\{0\}$ with $I=-I$, and $\chi=\one_I$.
+Following \cite{B},
+\[
+G_I=\bigl\langle a,t,z \bigm| a^2=z^2=[a,z]=[t,z]=1,\ [a,t^hat^{-h}]=z^{\chi(h)}\ (h\ne0)\bigr\rangle ,
+\qquad S'=\{a,t,t^{-1},z\}.
+\]
+Write $a_i=t^iat^{-i}$, so $a_ia_j=a_ja_iz^{\chi(i-j)}$. By
+\cite[Prop.~1.1]{B} the subgroup $\langle z\rangle$ is central of order $2$ and
+$G_I/\langle z\rangle=C_2\wr\Z$. Hence every element is uniquely
+\[
+(A,p,\varepsilon):=\Bigl(\prod_{i\in A}^{\nearrow}a_i\Bigr)z^{\varepsilon}t^{p},
+\qquad A\subset\Z\ \text{finite},\ p\in\Z,\ \varepsilon\in\F_2 ,
+\]
+the product taken in increasing order of $i$. The lamplighter element $(A,p)$
+has length, with respect to $\{a,t^{\pm}\}$,
+\begin{equation}\label{eq:ell}
+\ell(A,p)=|A|+2(R'-L')-|p|,\qquad L'=\min(A\cup\{0,p\}),\ R'=\max(A\cup\{0,p\}).
+\end{equation}
+For $i\in A$ put
+\[
+c_L(i)=\#\{j\in A: j<i,\ i-j\in I\},\qquad
+c_R(i)=\#\{j\in A: j>i,\ j-i\in I\},
+\]
+\[
+e(A)=\#\{\{i,j\}\subset A: i-j\in I\},
+\]
+all read modulo $2$.
+
+\begin{definition}\label{def:rigid}
+$(A,p)$ is \emph{rigid} (for $I$) if, with $\lambda=\min(0,p)$ and $\rho=\max(0,p)$,
+\begin{enumerate}
+\item $c_L(i)=0$ for all $i\in A$ with $i\le\lambda$;
+\item $c_R(i)=0$ for all $i\in A$ with $i\ge\rho$;
+\item if $p=0$: $e(A)=0$.
+\end{enumerate}
+\end{definition}
+
+\section{The word length}
+
+\begin{theorem}\label{thm:A}
+For every $I$ and every $(A,p)$, the two lifts $(A,p,0),(A,p,1)$ have lengths
+$\{\ell,\ell\}$ if $(A,p)$ is not rigid and $\{\ell,\ell+1\}$ if it is rigid,
+where $\ell=\ell(A,p)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: bit of a word.} A word over $\{a,t^{\pm}\}$ which toggles,
+in this order, the positions $i_1,\dots,i_k$ and ends at $p$ represents
+$a_{i_1}\cdots a_{i_k}t^p$. If the $i_s$ are distinct, insertion sort swaps
+each inverted pair exactly once, so the word represents $(A,p,\varepsilon)$ with
+$A=\{i_1,\dots,i_k\}$ and
+\begin{equation}\label{eq:inv}
+\varepsilon=\#\{s<s': i_s>i_{s'},\ i_s-i_{s'}\in I\}\bmod 2 .
+\end{equation}
+
+\emph{Step 2: lengths are $\ell$ or $\ell+1$.} Any word for a lift of $(A,p)$
+projects to a word for $(A,p)$, so both lifts have length $\ge\ell$; a geodesic
+word of $C_2\wr\Z$ read in $G_I$ gives one lift of length $\ell$, and appending
+$z$ gives the other in length $\ell+1$. A word of length $\ell$ for a lift
+contains no $z$. So the second lift has length $\ell$ iff the set of bits
+\eqref{eq:inv} realised by geodesic words of $(A,p)$ is $\{0,1\}$.
+
+\emph{Step 3: geodesic words.} A word for $(A,p)$ has at least $|A|$ letters
+$a$ and its $t$-letters trace a walk from $0$ to $p$ visiting $L'$ and $R'$.
+A walk reaching $L'$ before $R'$ has length $\ge|L'|+(R'-L')+(R'-p)$, with
+equality iff it is the monotone walk $0\searrow L'\nearrow R'\searrow p$
+(``left-first''); symmetrically for ``right-first''
+$0\nearrow R'\searrow L'\nearrow p$. The two bounds are
+$2(R'-L')\mp p$. Hence a word is geodesic iff every lamp of $A$ is toggled
+exactly once, no other toggle occurs, and the walk is left-first if $p>0$,
+right-first if $p<0$, either if $p=0$.
+
+\emph{Step 4: $p\ge0$, left-first walks.} The toggles form a decreasing run
+$D_1\subset A\cap[L',0]$, then an increasing run $U$, then a decreasing run
+$D_3\subset A\cap[p,R']$, with $A=D_1\sqcup U\sqcup D_3$, and every such
+partition occurs. The two single-toggle sets $D_1$ and $D_3$ cannot overlap
+when $p>0$: their positions are $\le0$ and $\ge p>0$ respectively (for $p=0$
+the lamp at $0$, if lit, is toggled once and so lies in exactly one run).
+Inspecting the six kinds of pairs, a pair $j<i$ of $A$ is
+inverted iff $i\in D_1$ or $j\in D_3$ (these are exclusive because
+$D_1\le0\le p\le D_3$ and $j<i$). Since $i\in D_1$ forces all $j<i$ to lie in
+$D_1\cup U$ and $j\in D_3$ forces all $i>j$ to lie in $U\cup D_3$,
+\eqref{eq:inv} gives
+\[
+\varepsilon=\sum_{i\in D_1}c_L(i)+\sum_{j\in D_3}c_R(j).
+\]
+So the realised bits are $\{0\}$ if $c_L$ vanishes on $A\cap(-\infty,0]$ and
+$c_R$ vanishes on $A\cap[p,\infty)$, and $\{0,1\}$ otherwise. This proves the
+theorem for $p>0$; $p<0$ follows from the automorphism $t\mapsto t^{-1}$ of
+$G_I$ (which fixes $S'$ and maps $(A,p)\mapsto(-A,-p)$, exchanging $c_L,c_R$).
+
+\emph{Step 5: $p=0$.} Left-first walks give the bits of Step 4. For a
+right-first walk the toggles are an increasing run $U_1\subset A\cap[0,R']$,
+a decreasing run $D$, an increasing run $U_3\subset A\cap[L',0]$; the same
+inspection shows that a pair $j<i$ is \emph{not} inverted iff $j\in U_1$ or
+$i\in U_3$, so $\varepsilon=e(A)+\sum_{j\in U_1}c_R(j)+\sum_{i\in U_3}c_L(i)$.
+The union of realised bits is $\{0\}$ iff conditions (1)--(3) hold.
+\end{proof}
+
+Let $\sigma(n)$, $\beta_L(n)$ be the sphere and ball sizes of
+$(C_2\wr\Z,\{a,t^\pm\})$ and
+\[
+r_I(n)=\#\{(A,p)\ \text{rigid}:\ \ell(A,p)=n\},\qquad R_I(x)=\sum_n r_I(n)x^n .
+\]
+
+\begin{corollary}\label{cor:ball}
+$\beta_{G_I,S'}(n)=2\beta_L(n)-r_I(n)$ for all $n$, i.e.
+$\Gamma_{G_I,S'}(x)=2\Gamma_{C_2\wr\Z}(x)-R_I(x)$. In particular
+$\Gamma_{G_I,S'}$ is rational iff $R_I$ is.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:A} the ball of radius $n$ contains both lifts of $(A,p)$
+when $\ell\le n-1$ or ($\ell=n$ and $(A,p)$ not rigid), and exactly one lift when
+$\ell=n$ and $(A,p)$ is rigid: $2\beta_L(n-1)+2\sigma(n)-r_I(n)$.
+The lamplighter series is rational \cite{J}.
+\end{proof}
+
+\section{\texorpdfstring{A decomposition of $R_I$}{A decomposition of R\_I}}
+
+\begin{definition}
+A finite $B\subset\Z$ is \emph{rigid} if $\#\{j\in B:j>i,\ j-i\in I\}$ is even
+for every $i\in B$. For $B\subset\Z_{\ge0}$ put $w(B)=|B|+2\max(B\cup\{0\})$,
+and for $B_1,B_2\subset\Z_{\ge0}$
+\[
+\kappa(B_1,B_2)=\#\{(i,j)\in B_1\times B_2:\ i,j\ge1,\ i+j\in I\}\bmod2 .
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:dec}
+Let $T(x)=\sum_{B}x^{w(B)}$ over rigid $B\subset\Z_{\ge0}$, and
+$Q(x)=\sum x^{w(B_1)+w(B_2)-[0\in B_1]}$ over pairs of rigid
+$B_1,B_2\subset\Z_{\ge0}$ with $0\in B_1\Leftrightarrow0\in B_2$ and
+$\kappa(B_1,B_2)=0$. Then
+\[
+R_I(x)=\frac{2x\,T(x)^2}{1-x-x^2}+Q(x).
+\]
+\end{proposition}
+\begin{proof}
+Let $p>0$. Put $B_1=-(A\cap(-\infty,0])$, $M=A\cap(0,p)$, $B_2=(A\cap[p,\infty))-p$.
+Conditions (1), (2) of Definition~\ref{def:rigid} say exactly that $B_1$ and
+$B_2$ are rigid (for (1) use $I=-I$), and $M$ is free. By \eqref{eq:ell},
+$\ell=w(B_1)+w(B_2)+|M|+p$, and $\sum_{p\ge1}x^p(1+x)^{p-1}=x/(1-x-x^2)$.
+The case $p<0$ contributes the same by symmetry. For $p=0$ put
+$B_1=-(A\cap(-\infty,0])$, $B_2=A\cap[0,\infty)$; then
+$\ell=w(B_1)+w(B_2)-[0\in A]$. If $B_1,B_2$ are rigid, the pairs of $A$ inside
+$(-\infty,0]$ contribute $\sum_{i\le0}c_L(i)=0$ to $e(A)$, those inside
+$[0,\infty)$ contribute $\sum_{i\ge0}c_R(i)=0$, and the remaining pairs
+($i<0<j$) contribute $\kappa(B_1,B_2)$. So (3) reads $\kappa(B_1,B_2)=0$.
+\end{proof}
+
+\section{\texorpdfstring{Eventually periodic $I$: rationality}{Eventually periodic I: rationality}}
+
+\begin{theorem}\label{thm:B}
+If $I$ is eventually periodic, then $\Gamma_{G_I,S'}(x)$ is rational.
+\end{theorem}
+\begin{proof}
+Fix $K\ge0$, $P\ge1$ with $\chi(d+P)=\chi(d)$ for $d>K$, and let
+$\chi_\infty:\Z/P\to\F_2$ be the periodic part ($\chi(d)=\chi_\infty(d\bmod P)$
+for $d>K$). Encode a nonempty $B\subset\Z_{\ge0}$ with maximum $m$ by the word
+$b_0\cdots b_m\in\{0,1\}^{*}$, $b_m=1$; then $x^{w(B)}=x^{-2}\prod_i x^{2+b_i}$
+is a product of letter weights. For a regular language $\mathcal L$ the series
+$\sum_{u\in\mathcal L}\prod_i x^{2+u_i}$ is rational (it equals
+$\alpha^{\top}(1-x^2M_0-x^3M_1)^{-1}\omega$ for the transition matrices $M_0,M_1$
+of a deterministic automaton).
+
+\emph{(i) The language of rigid sets is regular.} Read the word from $b_m$
+down to $b_0$. Before reading $b_i$ keep the state
+$(u,v)\in\F_2^K\times\F_2^{P}$, $u_d=b_{i+d}$ ($1\le d\le K$, zero beyond $m$),
+$v_r=\sum\{b_j: j>i+K,\ j-i\equiv r\ (P)\}$. Then
+$\#\{j\in B:j>i,\ j-i\in I\}\equiv\sum_{d\le K}u_d\chi(d)+\sum_rv_r\chi_\infty(r)$,
+so rigidity at $i$ is read off the state, and the state at $i-1$ is a function
+of the state at $i$ and $b_i$. This is a finite deterministic automaton for
+the reversed language.
+
+\emph{(ii) Signatures.} Let
+$\mathrm{sig}(B)=(B\cap[0,K],(n_r)_{r\in\Z/P})$,
+$n_r=\#\{i\in B:i>K,\ i\equiv r\}\bmod2$; it takes finitely many values and is
+computed by a finite automaton reading $b_0,b_1,\dots$. Hence for each value
+$s$ the series $T_s(x)=\sum\{x^{w(B)}: B\ \text{rigid},\ \mathrm{sig}(B)=s\}$ is
+rational (add the term $1$ for $B=\emptyset$ to its signature class).
+
+\emph{(iii) $\kappa$ factors through signatures.} In
+$\kappa(B_1,B_2)=\sum_{i\in B_1,j\in B_2,\,i,j\ge1}\chi(i+j)$ the terms with
+$i,j\le K$ depend only on $B_1\cap[0,K]$, $B_2\cap[0,K]$; in all other terms
+$i+j>K$, so $\chi(i+j)=\chi_\infty(i+j)$ and their sum is
+$\sum_{r,s}n_r(B_1)n_s(B_2)\chi_\infty(r+s)
++\sum_{j\in B_2\cap[1,K]}\sum_rn_r(B_1)\chi_\infty(r+j)
++\sum_{i\in B_1\cap[1,K]}\sum_sn_s(B_2)\chi_\infty(i+s)$.
+
+Therefore $T=\sum_sT_s$ and
+$Q=\sum_{(s,s')}x^{-[0\in s]}T_sT_{s'}$, the sum over the finitely many pairs of
+signatures which agree on $0$ and have $\kappa=0$, are rational. Conclude by
+Proposition~\ref{prop:dec} and Corollary~\ref{cor:ball}.
+\end{proof}
+
+\begin{remark}[Examples]\label{rem:ex}
+For $I=\emptyset$ every $(A,p)$ is rigid, $T=1+x/(1-x^2-x^3)$ and
+$R_\emptyset=\frac{(1-x^2)^2(1+x)(1+x+x^2)}{(1-x^2-x^3)^2(1-x-x^2)}
+=\sum_n\sigma(n)x^n$, the lamplighter sphere series. This is the rational
+function displayed in the proof of \cite[Prop.~3.2]{B} (written there as
+$(1+x)^3(1-x)^2(1+x+x^2)/((1-x^2-x^3)^2(1-x-x^2))$), so the explicit series
+given there is the sphere series, while $\Gamma$ is defined in \cite{B} as the
+ball series; the ball series is obtained by dividing by $1-x$, and the
+rationality statement of \cite[Prop.~3.2]{B} is unaffected.
+For $I=\Z\setminus\{0\}$ a rigid set has at most one
+element, $T=\frac{1+x-x^2}{1-x^2}$, and
+\[
+R_{\Z\setminus\{0\}}(x)=\frac{2x(1+x-x^2)^2}{(1-x^2)^2(1-x-x^2)}+\frac{1+x-x^2+x^3}{1-x^2}.
+\]
+\end{remark}
+
+\begin{proposition}\label{prop:lang}
+The language of rigid subsets of $\Z_{\ge0}$ (encoded as above) is regular if
+and only if $I$ is eventually periodic.
+\end{proposition}
+\begin{proof}
+``If'' is step (i). Conversely $\{0,d\}$ is rigid iff $d\notin I$, so the
+intersection with $10^*1$ is $\{10^{d-1}1:d\notin I\}$; if it is regular,
+$\{d\ge1:d\notin I\}$ is eventually periodic.
+\end{proof}
+Thus the automaton argument of Theorem~\ref{thm:B} cannot reach any other $I$;
+this does not by itself prove that the series is irrational.
+
+\section{An obstruction to rationality}
+
+\begin{lemma}\label{lem:local}
+Let $d\ge1$ and $I\cap[1,d-1]=J\cap[1,d-1]$. Then $r_I(n)=r_J(n)$ for
+$n\le2d+1$ and
+\[
+r_I(2d+2)-r_J(2d+2)=-(d+1)\bigl(\chi_I(d)-\chi_J(d)\bigr).
+\]
+In particular $I\mapsto R_I$ is injective.
+\end{lemma}
+\begin{proof}
+Definition~\ref{def:rigid} involves $\chi(j-i)$ only for pairs $i<j$ of $A$
+with $j\le\lambda$, or $i\ge\rho$, or $p=0$. If $p\ne0$ such a pair with
+$j-i\ge d$ forces $R'-L'\ge|p|+d$, so $\ell\ge2+2d+|p|>2d+2$. If $p=0$ it
+forces $\ell\ge2+2d$, with equality iff $A=\{-k,d-k\}$, $0\le k\le d$. For these
+$d+1$ elements (1), (2) reduce to (3) and $e(A)=\chi(d)$, so they are rigid iff
+$d\notin I$. All other $(A,p)$ with $\ell\le2d+2$ have the same rigidity status
+for $I$ and $J$.
+\end{proof}
+The first statement, with Corollary~\ref{cor:ball}, recovers the equality of
+ball sizes up to radius $2r+3$ in \cite[Lemma~3.3]{B} (take $d=r+1$).
+
+\begin{remark}[On the proof of {\cite[Prop.~3.4]{B}}]\label{rem:sign}
+With Corollary~\ref{cor:ball}, Lemma~\ref{lem:local} for $d=r+1$ gives
+\[
+\beta_{G_{I_r\cup\{\pm(r+1)\}},S'}(2r+4)=\beta_{G_{I_r},S'}(2r+4)+r+2 .
+\]
+In the proof of \cite[Prop.~3.4]{B} the case $r+1\in I$ of the displayed
+formula reads $\beta_{G_{I_r},S'}(2r+4)-r-2$; the correct value is
+$\beta_{G_{I_r},S'}(2r+4)+r+2$. Correspondingly, the words
+$t^{-j}at^iat^{j-i}$ and $t^{i-j}at^{-i}at^j$ ($i=r+1$, $0\le j\le r+1$) are
+described there as words that ``represent distinct elements in $G_{I_r}$ and
+the same element in $G_{I_r\cup\{r+1\}}$''. In fact they are equal in
+$G_{I_r}$ and differ by $z$ in $G_{I_r\cup\{\pm(r+1)\}}$ (they toggle
+$-j$ and $r+1-j$ in opposite orders); also $\{r+1\}$ should read
+$\{\pm(r+1)\}$, since $I=-I$. The argument only uses that the two values
+differ by $r+2$, so \cite[Prop.~3.4]{B} itself is unaffected. Exact enumeration
+confirms the sign for $r=0$: $\beta_{G_\emptyset,S'}(4)=66$ and
+$\beta_{G_{\{\pm1\}},S'}(4)=68$.
+\end{remark}
+
+For a rational power series $f=U/V$ in lowest terms write
+$\deg f=\max(\deg U,\deg V)$. Two rational series $f,g$ which agree modulo
+$x^{N}$ with $N>\deg f+\deg g$ are equal.
+
+\begin{theorem}\label{thm:C}
+Suppose $R_I$ is rational. Let $J$ be eventually periodic with
+$I\cap[1,N]=J\cap[1,N]$ and $2N+4>\deg R_I+\deg R_J$. Then $I=J$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:local} (applied with $d=N+1$), $R_I\equiv R_J\bmod x^{2N+4}$.
+$R_J$ is rational by Theorem~\ref{thm:B}, so $R_I=R_J$, and $I=J$ by
+injectivity.
+\end{proof}
+
+\begin{corollary}\label{cor:sparse}
+Let $F(k)=\max\{\deg R_J: J=-J\subset[-k,k]\setminus\{0\}\}$ (finite by
+Theorem~\ref{thm:B}), and let $\Phi:\Z_{\ge1}\to\Z_{\ge0}$ be any computable
+function with $\Phi\ge F$; the proof of Theorem~\ref{thm:B} gives one, since it
+bounds the size of the automata, but any computable upper bound for $F$
+suffices. Let $I=\{\pm d_1,\pm d_2,\dots\}$ be infinite, $1\le d_1<d_2<\cdots$,
+with $\limsup_k\bigl(2d_{k+1}-\Phi(d_k)\bigr)=\infty$. Then $\Gamma_{G_I,S'}$ is
+not rational. For instance $d_1=1$, $d_{k+1}=\Phi(d_k)+d_k+k$ gives a recursive
+$I$, so $G_I$ has decidable word problem \cite[Thm.~1.4]{B} and computable
+growth series \cite[Prop.~3.4]{B}, with irrational growth series.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:C} with $J=I\cap[-d_k,d_k]$, $N=d_{k+1}-1$: if $R_I$ were
+rational, then $2d_{k+1}+2>\deg R_I+\Phi(d_k)\ge\deg R_I+\deg R_J$ for some $k$
+would give $I=J$, which is finite, a contradiction. Conclude by
+Corollary~\ref{cor:ball}.
+\end{proof}
+
+\section{Machine checks}
+All by exact enumeration in Rust (\texttt{code/q35} in the repository; the
+commands are listed in its \texttt{README.md}).
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:A}.} Breadth-first search of
+$\mathrm{Cay}(G_I,S')$ to radius $20$ ($229\,735$ pairs $(A,p)$, both lifts),
+compared element by element with $\ell$ and Definition~\ref{def:rigid} for the
+$140\,534$ pairs with $\ell\le19$: zero mismatches for each of $18$ sets $I$
+(the four periodic sets $2\Z$, $2\Z+1$, $3\Z$, $\Z\setminus3\Z$; the finite
+sets $\pm\{2\},\pm\{1,3\},\pm\{2,5\},\pm\{3,4,7\}$; powers of $2$; squares;
+Thue--Morse; four pseudo-random sets; three eventually periodic non-periodic
+sets), and to radius $16$ for $\emptyset$, $\Z\setminus\{0\}$, $\{\pm1\}$.
+(Radius $20$ only involves $I\cap[1,9]$.)
+\item \textbf{Proposition~\ref{prop:dec}.} The series computed from $T,Q$
+agrees with the BFS values of $r_I(n)$; the two closed forms of
+Remark~\ref{rem:ex} agree with the decomposition to degree $46$, and for
+$I=\emptyset$ the BFS gives $r_\emptyset(n)=\sigma(n)$ for $n<16$.
+\item \textbf{Theorem~\ref{thm:B}.} Berlekamp--Massey (mod $2^{61}-1$) finds an
+overdetermined linear recurrence for $r_I(n)$ of order $8$ ($\emptyset$),
+$8$ ($\Z\setminus\{0\}$), $13$ ($\{\pm1\}$), $21$ ($\{\pm2\}$),
+$17$ ($\{\pm1,\pm2\}$), $18$ (odd), $16$ (even), $22$ ($\not\equiv0$ mod $3$),
+$32$ ($3\Z$), $19$ ($|d|\ge2$).
+\item \textbf{Lemma~\ref{lem:local}.} For $J=\emptyset$ and $I=\{\pm d\}$ the
+first nonzero value of $r_J-r_I$ is $d+1$, at $n=2d+2$, for $d=3,5,8$.
+\item For $I$ = powers of $2$, squares, Thue--Morse, no recurrence of order
+$\le40$ fits the first $81$ coefficients. This is consistent with, and does not
+prove, irrationality.
+\end{itemize}
+
+\section{What remains open}
+Question~3.5 of \cite{B} asks for necessary and sufficient conditions.
+Sufficiency of eventual periodicity is Theorem~\ref{thm:B}. We do \emph{not}
+know whether rationality of $\Gamma_{G_I,S'}$ implies that $I$ is eventually
+periodic; Theorem~\ref{thm:C} and Proposition~\ref{prop:lang} are the only
+evidence proved here. A rational $R_I$ has coefficients eventually periodic
+modulo every integer; modulo $2$, Proposition~\ref{prop:dec} and the swap
+$(B_1,B_2)\mapsto(B_2,B_1)$ reduce $r_I(n)$ to the number of rigid
+$B\subset\Z_{\ge0}$ with $\#\{i\in B: i\ge1,\ 2i\in I\}$ even and
+$2w(B)-[0\in B]=n$, which we could not evaluate in general.
+
+\paragraph{Use of AI tools.} An AI system (Claude, by Anthropic) was used in obtaining the results, in drafting and in computation; the questions, prompts and research directions came from the author, who takes responsibility for the content. Not every proof has been checked independently by a human.
+
+\begin{thebibliography}{9}
+\bibitem{B} C.~Bodart, \emph{On finite extensions of lamplighter groups},
+arXiv:2507.13203v2 (2025).
+\bibitem{J} D.~L.~Johnson, \emph{Rational growth of wreath products}, in:
+Groups St Andrews 1989, Vol.~2, London Math. Soc. Lecture Note Ser.,
+Cambridge Univ. Press, 1991, pp.~309--315.
+\end{thebibliography}
+\end{document}
