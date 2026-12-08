@@ -1,5 +1,5 @@
 name = "RightTriangleReflection"
-defaultTargets = ["RightTriangleReflection", "EulerCircuit", "RotationRelations", "TriangleFlowMetric", "PaperExtraMod2", "PaperExtraCounts", "TriangleConnectors", "GammaMetric", "BodartQ35", "ClassCCounterexample", "AdmissiblePoints", "GAsymBracket"]
+defaultTargets = ["RightTriangleReflection", "EulerCircuit", "RotationRelations", "TriangleFlowMetric", "PaperExtraMod2", "PaperExtraCounts", "TriangleConnectors", "GammaMetric", "BodartQ35", "ClassCCounterexample", "AdmissiblePoints", "GAsymBracket", "OrthoschemePingPong"]
 
 [[lean_lib]]
 name = "RightTriangleReflection"
@@ -36,3 +36,6 @@ name = "AdmissiblePoints"
 
 [[lean_lib]]
 name = "GAsymBracket"
+
+[[lean_lib]]
+name = "OrthoschemePingPong"

@@ -1,6 +1,12 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.3.0, 2026-12-08.
+Version 12.4.0, 2026-12-08.
+
+**New in 12.4.0.** The orthoscheme results are now two papers: `orthoscheme_embedding` (for generic edge
+lengths the reflection group is the right-angled Coxeter group, n >= 3) and `orthoscheme_collision`
+(collision depth and non-generic shapes). They supersede the orthoscheme parts of `merged_novel_paper` and
+`paper_orthoscheme`, which stay at their old addresses. Distinct edge lengths fail to suffice in every
+dimension 3 to 7. New small Lean file `OrthoschemePingPong`.
 
 **New in 12.3.0.** `paper2a`: asymptotic for the full group, `u_n = (C_+ + (-1)^n C_-) beta_2^n + O(r^n)`
 for every `r > 1.3602`, assuming the model (M), with `C_+ > 0 > C_-`. The absence of other poles inside that

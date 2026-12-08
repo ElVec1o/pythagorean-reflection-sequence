@@ -28,8 +28,8 @@ growth rate $1+2\cos\bigl(2\pi/(n+3)\bigr)$.
 \end{theorem}
 
 \noindent
-Proof: \href{https://github.com/ElVec1o/pythagorean-reflection-sequence/blob/main/paper/journal/merged_novel_paper.pdf}{\texttt{merged\_novel\_paper.pdf}},
-Theorem 7.2. The growth series of $W_n$ is also derived in
+Proof: \href{https://github.com/ElVec1o/pythagorean-reflection-sequence/blob/main/paper/journal/orthoscheme_embedding.pdf}{\texttt{orthoscheme\_embedding.pdf}},
+Theorem 1.1. The growth series of $W_n$ is also derived in
 \href{https://github.com/ElVec1o/pythagorean-reflection-sequence/blob/main/paper/journal/paper_orthoscheme.pdf}{\texttt{paper\_orthoscheme.pdf}}.
 The terms listed in the five OEIS entries are the coefficients of these series.
 
@@ -37,15 +37,15 @@ The terms listed in the five OEIS entries are the coefficients of these series.
 The entries say that the count agrees for any distinct (rational) edge lengths. That is false.
 For the pairwise distinct legs $(3,1,5)$ and $(1,2,3,4)$ the map $W_n\to W(a)$ is not injective,
 so the sphere sizes of $W(a)$ are eventually strictly smaller than those of $W_n$. The terms are
-those of a \emph{generic} orthoscheme, in the sense of the theorem. For dimensions $5$, $6$, $7$
-this note does not decide whether some pairwise distinct tuple fails; it is only that the claim
-for all of them has no proof.
+those of a \emph{generic} orthoscheme, in the sense of the theorem. In dimensions $5$, $6$, $7$, and in every dimension $n\ge4$, the map is also not injective
+whenever $a_1a_3=a_2a_4$, which has solutions with pairwise distinct legs such as $(1,2,6,3,7)$
+(\texttt{orthoscheme\_collision.pdf}).
 
 The two counterexamples are checked by the Lean kernel, using integer arithmetic only and no
 axioms, in
 \href{https://github.com/ElVec1o/pythagorean-reflection-sequence/blob/main/lean/ClassCCounterexample.lean}{\texttt{lean/ClassCCounterexample.lean}}:
 an explicit word acts as the identity isometry and is nontrivial in $W_n$. The construction is
-Theorem 4.2 of \texttt{merged\_novel\_paper.pdf}: two different elements of $W_n$ with the same
+in \texttt{orthoscheme\_collision.pdf}: two different elements of $W_n$ with the same
 linear part give $u\ne1$ acting as a translation, and then $[u,R_1uR_1]$ acts trivially.
 
 \medskip\noindent
