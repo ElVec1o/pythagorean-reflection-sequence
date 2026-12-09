@@ -101,9 +101,11 @@ series that are not even $D$-finite. For groups of polynomial growth, and for gr
 intermediate growth such as Grigorchuk's \cite{Grigorchuk1984}, the growth series has radius of
 convergence $1$ and integer coefficients, so by P\'olya--Carlson \cite{Carlson1921} it is rational
 or has $|x|=1$ as a natural boundary; in the second case, which includes Stoll's series for $H_5$
-and every group of intermediate growth, it is not $D$-finite. And a finitely presented group with
-unsolvable word problem has a non-computable growth function, while a $D$-finite series with
-rational coefficients has computable coefficients, so its growth series is not $D$-finite either.
+and every group of intermediate growth, it is not $D$-finite. And, by an observation of Thurston (see \cite{GrigorchukHarpe1997}; a proof is written out in
+\cite[Prop.~3.1]{Bodart2025}), a recursively presented group with unsolvable word problem has a
+non-computable growth function for every finite generating set, while a $D$-finite series with
+rational coefficients has computable coefficients, so its growth series is not $D$-finite either;
+some such groups have exponential growth.
 
 \paragraph{The group.} A right triangle $T$ has three sides; the reflections across them generate a
 group $W_T=\langle R_0,R_1,R_2\rangle\le\mathrm{Aff}(\R^2)$. For a right triangle whose angle
@@ -3730,12 +3732,21 @@ radius $14$ (\texttt{code/genset\_check}).
 \begin{remark}\label{rem:contrast}
 Consequently, granting Theorem~\ref{thm:model}, the same group has a growth series
 with a natural boundary for the three reflections (Theorem~\ref{thm:natboundary}) and a rational
-one for $S$. Pairs of generating sets with a rational and a non-rational series are known: Stoll's
-$H_5$~\cite{Stoll1996}, and Bodart's central extensions of $(\Z/2)\wr\Z$~\cite{Bodart2025}, which
-have a rational series for one generating set and, for another, a series that is computable only if
-the defining set of integers is recursive, so that his rational versus non-computable examples have
-unsolvable word problem. Here the group has solvable word problem and both generating sets are
-geometric generators of one reflection group. The proposition does not use it.
+one for $S$. Pairs of generating sets with a rational and a non-rational series are not new.
+Stoll's $H_5$~\cite{Stoll1996} has polynomial growth, so by P\'olya--Carlson its transcendental
+series is not $D$-finite and has the unit circle as natural boundary (see
+\cite[\S B.1]{Bartholdi2015}). Bodart's central extensions $G_I$ of $(\Z/2)\wr\Z$~\cite{Bodart2025}
+have exponential growth, a rational series for one generating set \cite[Prop.~3.2]{Bodart2025} and,
+for another, a series that is computable only if the defining set $I$ of integers is recursive
+\cite[Prop.~3.4]{Bodart2025}; for non-recursive $I$ it is non-computable, hence not $D$-finite, and
+these groups are not recursively presented and have unsolvable word problem. Pak and Soukup
+\cite[\S1.2]{PakSoukup2022} attribute to Shapiro \cite{Shapiro1994} a rational and a non-algebraic
+series for two generating sets of a $\Z$-extension of a hyperbolic group; Duchin and Shapiro
+\cite{DuchinShapiro2019} describe Stoll's example as the only known one, and we have not compared
+Shapiro's example with the present one. Here the group is linear, of exponential growth and with
+solvable word problem, both generating sets are geometric generators of one reflection group, and
+the radius of convergence of $U$ is $<1$, so that P\'olya--Carlson does not apply to it. The
+proposition does not use it.
 
 A pair that does not depend on Theorem~\ref{thm:model} comes from another generating set. Put $\nu=R_0R_1$, so
 that $b=\nu a\nu$. With respect to $\{a^{\pm1},\nu,R_0\}$ the growth series of $W_{\mathrm{univ}}$ is $(1+z)$
@@ -3873,8 +3884,9 @@ Differenzengleichung}, Z. Angew.\ Math.\ Mech.\ \textbf{33} (1953), 270--272.
 Studies in Advanced Mathematics~29, Cambridge Univ.\ Press, 1990; \S5.12 (Poincar\'e series of a
 Coxeter group).
 
-\bibitem{IsolaPiergallini} S.~Isola and R.~Piergallini, \emph{On the generic triangle group},
-arXiv:1405.1881 [math.MG], 2014.
+\bibitem{IsolaPiergallini} S.~Isola and R.~Piergallini, \emph{On the generic triangle group and the
+free metabelian group of rank 2}, Bull.\ Belg.\ Math.\ Soc.\ Simon Stevin \textbf{25} (2018), no.~5,
+653--676; arXiv:1405.1881.
 
 \bibitem{KoelinkSwarttouw1994} H.~T.~Koelink and R.~F.~Swarttouw, \emph{On the zeros of the
 Hahn--Exton $q$-Bessel function and associated $q$-Lommel polynomials}, J. Math. Anal. Appl.
@@ -3926,6 +3938,19 @@ Heisenberg groups}, Invent.\ Math.\ \textbf{126} (1996), 85--109.
 Delft University of Technology, 1992; eq.~(4.3.8) (the closed-form $q$-Wronskian).
 
 \bibitem{Bodart2025} C.~Bodart, \emph{On finite extensions of lamplighter groups}, arXiv:2507.13203, 2025.
+
+\bibitem{Bartholdi2015} L.~Bartholdi, \emph{Growth of groups and wreath products}, arXiv:1512.07044, 2015;
+in: \emph{Groups, Graphs and Random Walks}, Cambridge Univ.\ Press, 2017, 1--76 (we cite the arXiv
+numbering).
+
+\bibitem{GrigorchukHarpe1997} R.~Grigorchuk and P.~de la Harpe, \emph{On problems related to growth,
+entropy, and spectrum in group theory}, J.\ Dynam.\ Control Systems \textbf{3} (1997), 51--89.
+
+\bibitem{PakSoukup2022} I.~Pak and D.~Soukup, \emph{Algebraic and arithmetic properties of the cogrowth
+sequence of nilpotent groups}, arXiv:2210.09419, 2022.
+
+\bibitem{Shapiro1994} M.~Shapiro, \emph{Growth of a $\mathrm{PSL}_2\mathbb{R}$ manifold group}, Math.\
+Nachr.\ \textbf{167} (1994), 279--312.
 \end{thebibliography}
 
 \end{document}

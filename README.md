@@ -329,10 +329,14 @@ The results:
 
 ### Shortest relations (paper 4)
 
-- For every Euclidean triangle there are exactly 33 shortest relations, each
-  equating two reduced words of length 11, and for all shapes outside a proper
+- There are exactly 33 shortest relations common to all Euclidean triangles,
+  each equating two reduced words of length 11, and for all shapes outside a proper
   Zariski-closed set they are the only coincidences in the ball of radius 11.
-  The associated growth sequence begins `1,3,6,12,24,48,96,192,384,768,1536,3039,6012`.
+  For such a generic (non-special, in particular non-right) triangle the growth
+  sequence begins `1,3,6,12,24,48,96,192,384,768,1536,3039,6012`. This is not the
+  right-triangle sequence: right triangles have the length-4 relation from the
+  right angle, and their sequence is A396406 (`1,3,5,8,13,...`). The group is not
+  a free product `C_2*C_2*C_2`; the first relations have length 22.
 - The translation subgroup is identified with the finitely supported integer
   flows on the honeycomb Cayley graph of the point group `Z^2 x| C_2`, and outside countably many
   proper subvarieties the word length equals the `l^1` norm of the flow plus
