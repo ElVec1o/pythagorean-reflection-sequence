@@ -1,0 +1,17 @@
+generator identities OK
+H(S0) n=1 sphere=4
+H(S0) n=2 sphere=12
+H(S0) n=3 sphere=36
+H(S0) n=4 sphere=100
+H(S0) n=5 sphere=276
+H(S0) n=6 sphere=724
+H(S0) n=7 sphere=1908
+H(S0) n=8 sphere=4856
+H(S0) n=9 sphere=12436
+H(S0) n=10 sphere=31084
+H(S0) n=11 sphere=78132
+H(S0) n=12 sphere=193068
+H(S0) n=13 sphere=479236
+H(S0) n=14 sphere=1175348
+H(S0): hull/length formula checked on 1977220 elements
+runcap: peak RSS 188 MB / cap 1200 MB, 2s / 600s, reason=ok

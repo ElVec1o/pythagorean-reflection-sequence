@@ -2120,13 +2120,18 @@ Corollary~\ref{cor:deviation-consequences}(a).
 \label{rem:deviation-lean}
 The files \texttt{lean/Dev*.lean} (Lean~4, no Mathlib, standard axioms only)
 check in full the translation length theorem, with the group and word length
-as defined, and the arithmetic lemma. The general and quadratic depth theorems
-are checked only \emph{conditionally} on a named hypothesis
-(\texttt{KerHyp}): that two elements of the generic group have the same image
-in $W_T$ exactly when they differ by a translation by twice a multiple of
-$\mu_T$. The algebraic facts behind it are not formalised, nor is the passage
-from collisions to the sphere counts $u_d^T$, nor the derivation of $(c,e)$
-from the shape. The arithmetic of the corollaries is checked.
+as defined, and the arithmetic lemma. For the quadratic law they also prove,
+with no further hypothesis, that in a concrete model of $W_T$ (the group
+$L\ltimes\Lambda/M$ built from the ideal $M$ of multiples of $\mu_T$, including
+Gauss's lemma over $\mathbb Z$ for $\mu_T$) the sphere counts agree with those
+of the generic group below radius $\lambda/2$ and are strictly smaller at
+$\lambda/2$; in particular $u^T_d=u_d$ for $d\le32$ and $u^T_{33}<u_{33}$ for
+the $(1,2)$ triangle. Not formalised: that this model is the reflection group
+$W_T$ (injectivity of $t\mapsto\zeta_T$ on $\mathbb Q[t^{\pm1}]/(\mu_T)$ and
+$\zeta_T$ not a root of unity, which need complex numbers), the derivation of
+$(c,e)$ from the legs, and the general-shape theorem for an arbitrary $\mu_T$,
+which is checked only under a named hypothesis on $M$. The arithmetic of the
+corollaries is checked.
 \end{remark}
 
 \begin{remark}[The depth-$38$ run]

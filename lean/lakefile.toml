@@ -1,5 +1,5 @@
 name = "RightTriangleReflection"
-defaultTargets = ["RightTriangleReflection", "EulerCircuit", "RotationRelations", "TriangleFlowMetric", "PaperExtraMod2", "PaperExtraCounts", "TriangleConnectors", "GammaMetric", "BodartQ35", "ClassCCounterexample", "AdmissiblePoints", "GAsymBracket", "OrthoschemePingPong", "BodartTwoVar", "BodartFaithful", "BodartLamplighterLength", "BodartRegular", "BodartBox", "BodartLocal", "BodartBall", "BodartBallValues", "BodartExamples", "BodartRecur", "BodartRationalSeries", "BodartThmC", "BodartRatAlg", "BodartAutoSeries", "BodartListUtil", "BodartSigState", "BodartKappa", "BodartTSeries", "BodartDecAsm", "BodartDecZero", "BodartConvSum", "BodartDec", "BodartThmB", "BodartThmCU", "DevSums", "DevPhi", "DevArithBase", "DevArithRun", "DevArithEnds", "DevArith", "DevArithK0", "DevArithPos", "DevGroup", "DevWalk", "DevCount", "DevLower", "DevSweep", "DevConstruct", "DevLength", "DevGeneral", "DevQuad", "DevCor"]
+defaultTargets = ["RightTriangleReflection", "EulerCircuit", "RotationRelations", "TriangleFlowMetric", "PaperExtraMod2", "PaperExtraCounts", "TriangleConnectors", "GammaMetric", "BodartQ35", "ClassCCounterexample", "AdmissiblePoints", "GAsymBracket", "OrthoschemePingPong", "BodartTwoVar", "BodartFaithful", "BodartLamplighterLength", "BodartRegular", "BodartBox", "BodartLocal", "BodartBall", "BodartBallValues", "BodartExamples", "BodartRecur", "BodartRationalSeries", "BodartThmC", "BodartRatAlg", "BodartAutoSeries", "BodartListUtil", "BodartSigState", "BodartKappa", "BodartTSeries", "BodartDecAsm", "BodartDecZero", "BodartConvSum", "BodartDec", "BodartThmB", "BodartThmCU", "DevSums", "DevPhi", "DevArithBase", "DevArithRun", "DevArithEnds", "DevArith", "DevArithK0", "DevArithPos", "DevGroup", "DevWalk", "DevCount", "DevLower", "DevSweep", "DevConstruct", "DevLength", "DevGeneral", "DevQuad", "DevCor", "DevKer", "DevKerQuad", "DevSphere", "DevUncond", "DevGauss", "GamModel", "GamLengthH", "GamLengthSb", "GamSeries", "GamEnum", "GamCode", "GamCount", "GamPairG"]
 
 [[lean_lib]]
 name = "RightTriangleReflection"
@@ -165,3 +165,42 @@ name = "DevQuad"
 
 [[lean_lib]]
 name = "DevCor"
+
+[[lean_lib]]
+name = "DevKer"
+
+[[lean_lib]]
+name = "DevKerQuad"
+
+[[lean_lib]]
+name = "DevSphere"
+
+[[lean_lib]]
+name = "DevUncond"
+
+[[lean_lib]]
+name = "DevGauss"
+
+[[lean_lib]]
+name = "GamModel"
+
+[[lean_lib]]
+name = "GamLengthH"
+
+[[lean_lib]]
+name = "GamLengthSb"
+
+[[lean_lib]]
+name = "GamSeries"
+
+[[lean_lib]]
+name = "GamEnum"
+
+[[lean_lib]]
+name = "GamCode"
+
+[[lean_lib]]
+name = "GamCount"
+
+[[lean_lib]]
+name = "GamPairG"

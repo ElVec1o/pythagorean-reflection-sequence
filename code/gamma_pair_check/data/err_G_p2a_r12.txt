@@ -1,0 +1,14 @@
+generator identities OK
+G(paper2a) n=1 sphere=7
+G(paper2a) n=2 sphere=24
+G(paper2a) n=3 sphere=72
+G(paper2a) n=4 sphere=208
+G(paper2a) n=5 sphere=576
+G(paper2a) n=6 sphere=1552
+G(paper2a) n=7 sphere=4080
+G(paper2a) n=8 sphere=10580
+G(paper2a) n=9 sphere=27004
+G(paper2a) n=10 sphere=68392
+G(paper2a) n=11 sphere=171384
+G(paper2a) n=12 sphere=427464
+runcap: peak RSS 52 MB / cap 1200 MB, 0s / 600s, reason=ok

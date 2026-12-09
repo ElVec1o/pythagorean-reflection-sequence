@@ -128,7 +128,7 @@ All the current papers are in `paper/journal/`, source and PDF. The transcendenc
 | `paper4` | 34 | The shortest relations of planar triangle reflection groups |
 | `paper_orthoscheme` | 32 | Universality for orthoscheme reflection groups: the right-angled Coxeter envelope and the collision depth |
 | `merged_novel_paper` | 37 | Growth, collisions and lamplighter structure of generic triangle and orthoscheme reflection groups |
-| `gamma` | 23 | A virtually Z wr Z group with a two-element generating set whose growth series is not D-finite |
+| `gamma` | 25 | A virtually Z wr Z group with a two-element generating set whose growth series is not D-finite |
 | `lamplighter_q35` | 7 | Rational growth of Bodart's central extensions for eventually periodic I |
 
 The set was consolidated from seven documents on 2026-08-10. The former

@@ -1,0 +1,14 @@
+generator identities OK
+G(a,b,nu,R0) n=1 sphere=6
+G(a,b,nu,R0) n=2 sphere=21
+G(a,b,nu,R0) n=3 sphere=64
+G(a,b,nu,R0) n=4 sphere=184
+G(a,b,nu,R0) n=5 sphere=512
+G(a,b,nu,R0) n=6 sphere=1376
+G(a,b,nu,R0) n=7 sphere=3632
+G(a,b,nu,R0) n=8 sphere=9396
+G(a,b,nu,R0) n=9 sphere=24056
+G(a,b,nu,R0) n=10 sphere=60812
+G(a,b,nu,R0) n=11 sphere=152736
+G(a,b,nu,R0) n=12 sphere=380416
+runcap: peak RSS 51 MB / cap 1200 MB, 0s / 600s, reason=ok

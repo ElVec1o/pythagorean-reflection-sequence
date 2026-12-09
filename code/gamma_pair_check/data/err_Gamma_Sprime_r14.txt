@@ -1,0 +1,35 @@
+generator identities OK
+Gamma(S') n=1 sphere=5
+Gamma(S') n=2 sphere=16
+Gamma(S') n=3 sphere=48
+Gamma(S') n=4 sphere=136
+Gamma(S') n=5 sphere=376
+Gamma(S') n=6 sphere=1000
+Gamma(S') n=7 sphere=2632
+Gamma(S') n=8 sphere=6764
+Gamma(S') n=9 sphere=17292
+Gamma(S') n=10 sphere=43520
+Gamma(S') n=11 sphere=109216
+Gamma(S') n=12 sphere=271200
+Gamma(S') n=13 sphere=672304
+Gamma(S') n=14 sphere=1654584
+Gamma(S'): hull/length formula checked on 2779093 elements
+runcap: peak RSS 215 MB / cap 1200 MB, 3s / 600s, reason=ok
+        3.87 real         3.91 user         0.49 sys
+           226328576  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               73400  page reclaims
+                 127  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  68  signals received
+                 219  voluntary context switches
+                3560  involuntary context switches
+           142386903  instructions retired
+           120622411  cycles elapsed
+             1393048  peak memory footprint
