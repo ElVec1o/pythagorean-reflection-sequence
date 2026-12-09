@@ -1,5 +1,5 @@
 name = "RightTriangleReflection"
-defaultTargets = ["RightTriangleReflection", "EulerCircuit", "RotationRelations", "TriangleFlowMetric", "PaperExtraMod2", "PaperExtraCounts", "TriangleConnectors", "GammaMetric", "BodartQ35", "ClassCCounterexample", "AdmissiblePoints", "GAsymBracket", "OrthoschemePingPong", "BodartTwoVar"]
+defaultTargets = ["RightTriangleReflection", "EulerCircuit", "RotationRelations", "TriangleFlowMetric", "PaperExtraMod2", "PaperExtraCounts", "TriangleConnectors", "GammaMetric", "BodartQ35", "ClassCCounterexample", "AdmissiblePoints", "GAsymBracket", "OrthoschemePingPong", "BodartTwoVar", "BodartFaithful", "BodartLamplighterLength", "BodartRegular", "BodartBox", "BodartLocal", "BodartBall", "BodartBallValues", "BodartExamples", "BodartRecur", "BodartRationalSeries", "BodartThmC", "BodartRatAlg", "BodartAutoSeries", "BodartListUtil", "BodartSigState", "BodartKappa", "BodartTSeries", "BodartDecAsm", "BodartDecZero", "BodartConvSum", "BodartDec", "BodartThmB", "BodartThmCU", "DevSums", "DevPhi", "DevArithBase", "DevArithRun", "DevArithEnds", "DevArith", "DevArithK0", "DevArithPos", "DevGroup", "DevWalk", "DevCount", "DevLower", "DevSweep", "DevConstruct", "DevLength", "DevGeneral", "DevQuad", "DevCor"]
 
 [[lean_lib]]
 name = "RightTriangleReflection"
@@ -42,3 +42,126 @@ name = "OrthoschemePingPong"
 
 [[lean_lib]]
 name = "BodartTwoVar"
+
+[[lean_lib]]
+name = "BodartFaithful"
+
+[[lean_lib]]
+name = "BodartLamplighterLength"
+
+[[lean_lib]]
+name = "BodartRegular"
+
+[[lean_lib]]
+name = "BodartBox"
+
+[[lean_lib]]
+name = "BodartLocal"
+
+[[lean_lib]]
+name = "BodartBall"
+
+[[lean_lib]]
+name = "BodartBallValues"
+
+[[lean_lib]]
+name = "BodartExamples"
+
+[[lean_lib]]
+name = "BodartRecur"
+
+[[lean_lib]]
+name = "BodartRationalSeries"
+
+[[lean_lib]]
+name = "BodartThmC"
+
+[[lean_lib]]
+name = "BodartRatAlg"
+
+[[lean_lib]]
+name = "BodartAutoSeries"
+
+[[lean_lib]]
+name = "BodartListUtil"
+
+[[lean_lib]]
+name = "BodartSigState"
+
+[[lean_lib]]
+name = "BodartKappa"
+
+[[lean_lib]]
+name = "BodartTSeries"
+
+[[lean_lib]]
+name = "BodartDecAsm"
+
+[[lean_lib]]
+name = "BodartDecZero"
+
+[[lean_lib]]
+name = "BodartConvSum"
+
+[[lean_lib]]
+name = "BodartDec"
+
+[[lean_lib]]
+name = "BodartThmB"
+
+[[lean_lib]]
+name = "BodartThmCU"
+
+[[lean_lib]]
+name = "DevSums"
+
+[[lean_lib]]
+name = "DevPhi"
+
+[[lean_lib]]
+name = "DevArithBase"
+
+[[lean_lib]]
+name = "DevArithRun"
+
+[[lean_lib]]
+name = "DevArithEnds"
+
+[[lean_lib]]
+name = "DevArith"
+
+[[lean_lib]]
+name = "DevArithK0"
+
+[[lean_lib]]
+name = "DevArithPos"
+
+[[lean_lib]]
+name = "DevGroup"
+
+[[lean_lib]]
+name = "DevWalk"
+
+[[lean_lib]]
+name = "DevCount"
+
+[[lean_lib]]
+name = "DevLower"
+
+[[lean_lib]]
+name = "DevSweep"
+
+[[lean_lib]]
+name = "DevConstruct"
+
+[[lean_lib]]
+name = "DevLength"
+
+[[lean_lib]]
+name = "DevGeneral"
+
+[[lean_lib]]
+name = "DevQuad"
+
+[[lean_lib]]
+name = "DevCor"

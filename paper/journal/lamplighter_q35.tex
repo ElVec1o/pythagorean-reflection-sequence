@@ -111,9 +111,14 @@ where $\ell=\ell(A,p)$.
 Theorem~\ref{thm:A} is checked in Lean~4 without Mathlib (\texttt{lean/BodartQ35.lean} in the
 repository, \texttt{theoremA\_paper}; standard axioms only), by a different argument (analysis of the
 last letter of a geodesic word), together with the recognition of the rigidity condition by a finite
-automaton for eventually periodic $I$ (\texttt{rigid\_automaton}). The model of $G_I$ used there
-satisfies its defining relations; that it is faithful (\cite{B}) is not formalised, nor are the series,
-the rationality statement or the results after it.
+automaton for eventually periodic $I$ (\texttt{rigid\_automaton}). The files \texttt{lean/Bodart*.lean}
+further check, again without Mathlib and with standard axioms only: that the model is the presented group
+$G_I$; that $R_I$ and the growth series of $G_I$ are rational for eventually periodic $I$; rationality
+of the lamplighter ball series; the decomposition of $R_I$; the injectivity, comparison and sparse-set
+statements, including an explicit example of irrational growth; and several lemmas. Not formalised:
+the two-variable converse beyond its two-element rigidity criterion and a finite check, the closed
+forms of the examples, and the analytic results (the necessary condition, the mean-field lemma and the
+steered family).
 \end{remark}
 
 \begin{proof}

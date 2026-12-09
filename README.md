@@ -148,15 +148,24 @@ papers state the same fact at different strengths, the weaker is used here.
   the `(1,2)` triangle deviates at depth 33.
 - The natural conjecture that universality holds at all depths is **false**.
   For every algebraic shape an explicit element of `ker rho_T` is exhibited, a
-  product of conjugated glide-reflection squares, so each shape deviates at a
-  first depth `n_T` with `max(33, c_T) <= n_T <= 24 c_T + 8`, linear in the
-  arithmetic complexity `c_T`.
-- `n_T` equals half the length of a shortest kernel element, a shortest-vector
-  problem in the ideal `2(t-1) mu_T Z[t^{+-1}]` under the lamplighter metric.
-  The closed-form three-regime law `n_T = 6c_T + e_T`, `9c_T - 3e_T` or
-  `3(c_T + e_T)` is a theorem at `(1,2)` only; for the other twelve searched
-  shapes it is an exhaustive-within-window verification against multipliers of
-  bounded degree, and its exactness for all shapes is **conjectural**.
+  product of conjugated glide-reflection squares, so each such shape deviates
+  at a finite first depth `n_T`.
+- The word length of every translation of the generic group is an explicit
+  profile functional `Psi` of its edge polynomial (proved by hand, a length
+  formula of the known wreath-product / free-solvable type). Hence, for every
+  shape whose rotation number `zeta_T` is algebraic and not a root of unity,
+  `n_T = (1/2) min_{m != 0} Psi(mu_T m)`; for degree >= 4 this is only a
+  variational formula.
+- For `beta^2` rational (and `zeta_T` not a root of unity, i.e. `beta^2` not
+  in `{1, 3, 1/3}`) the minimum is at `m = 1` or `m = 1 + t`, and
+  `n_T = 6c + min(e, 3(c - e))` for `e < c`, `n_T = 3(c + e)` for `e > c`
+  (**theorem**, all such shapes). For rational legs `6c_T < n_T < 9c_T`,
+  `n_T = 33` only for `(1,2)`, `n_(1,3) = 39`, all others `>= 87`; the
+  depth-32 universality follows without computation, the modular certificate
+  remaining an independent check. Over all shapes with `zeta_T` not a root of
+  unity, `n_T >= 11`, with equality for one similarity class
+  (`beta^2 = (7 + 2 sqrt 13)/3`). Earlier versions had only the sandwich
+  `max(33, c_T) <= n_T <= 24 c_T + 8` and a law checked on thirteen shapes.
 
 ### Structure of the generic group (paper 1)
 
@@ -460,6 +469,9 @@ python3 code/zeta_probe/certify.py 30
 
 # Depth-38 certificate (Rust)
 cd code/zeta_probe/certify38_rust && cargo run --release
+
+# Checks of the exact deviation depth (not used in the proofs)
+cd code/zeta_probe/tools/devlaw && cargo run --release -- min 400
 
 # Orbit BFS (Rust, disk-streaming frontier; see its README for depth budgets)
 cd code/rust_bfs && cargo build --release && ./target/release/bonfioli_bfs 32 4 1
