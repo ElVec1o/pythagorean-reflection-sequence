@@ -81,8 +81,9 @@ and a finite modular certificate closes the gap to depth $32$. The
 natural conjecture that universality holds at all depths is refuted:
 for every algebraic shape we exhibit an explicit word in $\ker\rho_T$
 (a product of conjugated glide-reflection squares). Adapting the
-flow-plus-minimal-forest length formula of Droms--Lewin--Servatius and
-Myasnikov--Roman'kov--Ushakov--Vershik to the reflection generators, we
+flow-plus-minimal-forest length formula of Droms--Lewin--Servatius (their
+Theorem~2), in the form given by Myasnikov--Roman'kov--Ushakov--Vershik, to the
+reflection generators, we
 obtain the word length of a translation, and deduce that for every
 shape whose rotation number is algebraic and not a root of unity the first
 deviation depth $n_T$ is half the length of a shortest kernel element,
@@ -233,8 +234,8 @@ witness $w_T$ (Corollary, kernel classification). The first deviation
 depth is determined exactly. The word length of every translation
 $\tau_A$ of the generic group, with edge polynomial $A=2b$, is given by
 the flow-plus-minimal-forest formula of Droms--Lewin--Servatius
-\cite{DLS} and Myasnikov--Roman'kov--Ushakov--Vershik
-\cite[Thm.~2.10]{MRUV}, adapted here to involutive generators by a count
+\cite[Thm.~2]{DLS}, in the form of Myasnikov--Roman'kov--Ushakov--Vershik
+\cite[Thm.~2.10]{MRUV} (Remark~\ref{rem:priorart}), adapted here to involutive generators by a count
 on the Cayley graph of the point group; for these groups it evaluates to
 an explicit profile functional $\Psi(b)$ of the coefficients (Theorem,
 translation length; the formula is not new, its evaluation for $W_T$ is),
@@ -335,7 +336,7 @@ program of quantifying group approximations, with the exact deviation
 depth giving the explicit girth of convergence in the space of marked groups.
 The translation-length formula is not new: it is the
 Droms--Lewin--Servatius / Myasnikov--Roman'kov--Ushakov--Vershik formula
-(\cite{DLS}, \cite[Thm.~2.10]{MRUV}: $\ell^1$-norm of the flow plus twice a
+(\cite[Thm.~2]{DLS}; in the form used here \cite[Thm.~2.10]{MRUV}: $\ell^1$-norm of the flow plus twice a
 minimal connecting forest), of the same type as the lamplighter formulas of
 \cite{Parry1992,CleTab2005}, adapted to reflection generators. What is new is
 its application to these groups: the evaluation $\Psi$, the deviation-depth
@@ -1810,7 +1811,7 @@ so $\Psi(A'/2)=\Psi(A/2)$ on a conjugacy class of translations.
 \subsubsection*{The length of a translation}
 
 The next theorem is the flow-plus-minimal-forest length formula of
-Droms--Lewin--Servatius \cite{DLS} and
+Droms--Lewin--Servatius \cite[Thm.~2]{DLS}, in the form of
 Myasnikov--Roman'kov--Ushakov--Vershik \cite[Thm.~2.10]{MRUV}, adapted to
 the involutive generators $x,y,h$; see
 Remark~\ref{rem:translation-length-context}. We do not present it as a new
@@ -1921,8 +1922,9 @@ wreath products $G\wr\Z$ the word length is the total lamp length plus the
 length of a shortest tour of the cursor (Parry \cite{Parry1992};
 Cleary--Taback \cite[Props.~3.2, 3.8]{CleTab2005}), and in free solvable
 groups it is the $\ell^1$-norm of a flow plus a connecting term
-(Droms--Lewin--Servatius \cite{DLS}; Myasnikov--Roman'kov--Ushakov--Vershik
-\cite[Thm.~2.10]{MRUV}). The proof above is written out because the
+(Droms--Lewin--Servatius \cite[Thm.~2]{DLS}; see also
+Myasnikov--Roman'kov--Ushakov--Vershik \cite[Thm.~2.10]{MRUV} and
+Remark~\ref{rem:priorart}). The proof above is written out because the
 generators here are involutions acting on a ladder rather than on a line, and
 the bounce/pass count has to be done for that graph. We claim novelty only for
 the statements about the right-triangle groups $W_T$: the evaluation $\Psi$,
@@ -3507,8 +3509,16 @@ plus twice a connectivity correction) is the known one for the groups
 $F/N'$, with $F$ free and $N\vartriangleleft F$ arbitrary: there the word length
 of an element is the $\ell^1$-norm of its induced flow on the Cayley graph of
 $F/N$ plus twice the number of edges in a minimal connecting forest
-\cite[Thm.~2]{DLS}, reproved as \cite[Thm.~2.10]{MRUV} and restated as
-\cite[Lem.~3.2]{Sale}; the ambient group is the image of the Magnus embedding
+\cite[Thm.~2.10]{MRUV}, restated as \cite[Lem.~3.2]{Sale}. The formula goes back
+to \cite[Thm.~2]{DLS}, where the connecting term is the weight of a minimal
+spanning tree on the components of the support together with the base vertex,
+an edge between two components being weighted by their distance in the Cayley
+graph of $F/N$. That weight can exceed the number of edges of a minimal
+connecting forest, because a forest may branch at vertices outside the support:
+for $F/N=\Z^2$ and closed flows around the unit squares with lower left
+corners $(10,0)$ and $(5,5)$, the spanning-tree weight is $18$ and a connecting
+forest with $15$ edges exists (through $(6,1)$). We use the minimal-forest form of
+\cite[Thm.~2.10]{MRUV}; the ambient group is the image of the Magnus embedding
 \cite{Magnus}, whose metric behaviour is studied in \cite{Sale,Vassileva}, and
 presenting such a group as an extension of $F/N$ by the first integer homology
 of its Cayley graph, with a distinguished cocycle, goes back to \cite{VD}. By
@@ -4089,7 +4099,8 @@ enters only through the gap-bridge kernel and the junction slot $B_{0z}$, while
 the travel operator, whose Neumann series gives $1-\Sigma_1$
 \cite[Proposition \textup{prop:travelsum}]{Bonfioli2026b}, contains neither.
 This step rests on \cite[Theorem \textup{thm:M3prime}]{Bonfioli2026b}, a hand
-proof that is not formalised.
+proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally
+linked to the Mathlib development), review pending.
 \end{proof}
 
 \begin{remark}[Status]

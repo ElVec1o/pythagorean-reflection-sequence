@@ -47,9 +47,10 @@ the finitely supported integer flows on the honeycomb Cayley graph of the
 point group $\Z^2\rtimes C_2$. For all shapes outside countably many proper
 subvarieties, the word length of a configuration equals the $\ell^1$-norm of
 its flow plus twice the least number of edges connecting the support of the
-flow to the base vertex. That length formula is not new (it is the formula of
-Droms, Lewin and Servatius and of Myasnikov, Roman'kov, Ushakov and Vershik for
-the groups $F/N'$, the images of the Magnus embedding) and what is
+flow to the base vertex. That length formula is not new (it goes back to Theorem~2 of
+Droms, Lewin and Servatius and is, in the form used here, Theorem~2.10 of Myasnikov,
+Roman'kov, Ushakov and Vershik, for the groups $F/N'$, the images of the Magnus
+embedding) and what is
 established here is the identification which places $G_\tau$ in their setting,
 together with the small difference caused by our generators being involutions.
 The cancellation and single-lamp laws follow, and the
@@ -125,7 +126,7 @@ cubic graph whose hexagonal faces correspond to the sites, and determine the
 metric completely:
 
 \begin{theorem}[{see Theorem~\ref{thm:metric}; the length formula is
-\cite[Thm.~2.10]{MRUV} in the present setting}]\label{thm:introm}
+\cite[Thm.~2.10]{MRUV} in the present setting, going back to \cite[Thm.~2]{DLS}}]\label{thm:introm}
 For flow-generic $\tau$ (Definition~\ref{def:generic}) and every reduced
 configuration $c$,
 \[
@@ -144,8 +145,9 @@ follow (\S\ref{sec:flow}).
 The formula itself is known, and in greater generality: for a free group $F$ and
 any normal $N\vartriangleleft F$, the word length in $F/N'$ of an element is the
 $\ell^1$-norm of its flow on the Cayley graph of $F/N$ plus twice the size of a
-minimal connecting forest \cite[Thm.~2.10]{MRUV}, attributed there and in
-\cite[Lem.~3.2]{Sale} to \cite{DLS}. What is proved here is the identification
+minimal connecting forest \cite[Thm.~2.10]{MRUV}, restated as \cite[Lem.~3.2]{Sale}; it goes
+back to \cite[Thm.~2]{DLS}, where the connecting term is stated in a different form
+(\S\ref{sec:flow}). What is proved here is the identification
 that brings $G_\tau$ into that setting (Theorem~\ref{thm:structure}, which
 says that for flow-generic $\tau$ the translation subgroup is exactly the cycle
 space of $X$ and $G_\tau$ is the corresponding extension) and the
@@ -537,13 +539,20 @@ so induces a flow $\pi_w$, and the word length of $w$ in $F/N'$ is
 \]
 with $Q$ a set of edges of least cardinality making
 $\operatorname{supp}\pi_w\cup\{1,w^\mu\}$ connected: a \emph{minimal forest}
-for $w$. This is \cite[Thm.~2]{DLS}, reproved with the minimal-forest
-formulation as \cite[Thm.~2.10, with eqs.~(6),(7)]{MRUV} and restated as
-\cite[Lem.~3.2]{Sale}; in all three, $N$ is an arbitrary normal subgroup, so
+for $w$. This is \cite[Thm.~2.10, with eqs.~(6),(7)]{MRUV}, restated as
+\cite[Lem.~3.2]{Sale}; in both, $N$ is an arbitrary normal subgroup, so
 $F/N$ is an arbitrary finitely generated group and no commutativity is assumed.
-(The separate polynomial-time assertion of \cite[Thm.~1]{DLS} is shown to be
-fallacious in \cite[\S4]{MRUV}, which proves instead that the problem is
-NP-complete; the length formula is untouched by this.) The group $F/N'$ is the
+The formula goes back to \cite[Thm.~2]{DLS}, also for arbitrary $N$, where the
+connecting term is the weight of a minimal spanning tree on the components of
+$\operatorname{supp}\pi_w$ together with the base vertex, an edge between two
+components being weighted by their distance in $\Gamma$. That weight can exceed
+$|E(Q)|$, because a minimal forest may branch at vertices outside the support: for
+$F/N=\Z^2$ and closed flows around the unit squares with lower left corners $(10,0)$
+and $(5,5)$, the spanning-tree weight is $18$ and a connecting forest with $15$ edges
+exists (through $(6,1)$). We use the minimal-forest form. (The polynomial-time
+assertion of \cite[Thm.~1]{DLS} is shown to be fallacious in \cite[\S4]{MRUV},
+which proves instead, by a reduction from the rectilinear Steiner tree problem,
+that the problem is NP-complete.) The group $F/N'$ is the
 image of the Magnus embedding $F/N'\hookrightarrow\Z^r\wr F/N$ \cite{Magnus},
 whose metric behaviour is the subject of \cite{Sale,Vassileva}. The
 identification of $N/N'$ with the first homology of $\Gamma$ is already in

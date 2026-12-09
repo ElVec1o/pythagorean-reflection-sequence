@@ -22,7 +22,7 @@ No. U is the series of the generic group. A given triangle agrees with it only t
 No. paper1 refutes this: every algebraic shape deviates at some depth.
 
 **8. Is the length formula for translations new?**
-No. The formula (l^1 norm of a flow plus twice a connection cost) is that of Droms, Lewin and Servatius (1993) and Myasnikov, Roman'kov, Ushakov and Vershik (2010) for the groups F/N'. See also Sale on the Magnus embedding. paper4 places the triangle group in that setting and handles the difference due to involutive generators. In paper4's Lean section, the upper bound is machine-checked; its identification of translations with flows is not.
+No. The formula (l^1 norm of a flow plus twice a connection cost) goes back to Droms, Lewin and Servatius (1993, Theorem 2, stated there with a minimal spanning tree on the components of the support) and is, in the minimal-forest form used here, Theorem 2.10 of Myasnikov, Roman'kov, Ushakov and Vershik (2010), for the groups F/N'. See also Sale on the Magnus embedding. paper4 places the triangle group in that setting and handles the difference due to involutive generators. In paper4's Lean section, the upper bound is machine-checked; its identification of translations with flows is not.
 
 **9. What else is prior art?**
 Isola and Piergallini studied the generic triangle group, including that its rotation subgroup is free metabelian of rank two and that it is not finitely presented. Steinberg's formula for Coxeter growth series is classical. The differential transcendence of the Hahn-Exton q-cosine follows, in stronger form, from Adamczewski, Dreyfus and Hardouin, and the Riccati unsolvability is due to Nishioka.

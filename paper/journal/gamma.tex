@@ -153,17 +153,20 @@ bracket, not used in the proofs, gives $0.564680417441<x_1<0.564680417442$ (Rema
 for every finite generating set, and so are those of the Heisenberg group $H_3(\Z)$ (Duchin and Shapiro \cite{DuchinShapiro2019}).
 Stoll \cite{Stoll1996} showed that the higher Heisenberg group $H_5(\Z)$ has a rational growth series for one
 generating set and a transcendental one for another. Since $H_5(\Z)$ has polynomial growth, its growth series have
-integer coefficients and radius of convergence $1$, so by the P\'olya--Carlson theorem (stated for growth series
-right after Stoll's example in Bartholdi's survey \cite[\S B.1, Thm.~B.1]{Bartholdi2015}) Stoll's transcendental
+integer coefficients and radius of convergence $1$, so by the P\'olya--Carlson theorem (stated in Bartholdi's survey
+\cite[\S B.1, Thm.~B.1]{Bartholdi2015} for power series with integer coefficients, right after Stoll's example) Stoll's transcendental
 series has the unit circle as natural boundary and is not $D$-finite; the same argument applies to every group of
 intermediate growth. Non-$D$-finite growth series of groups of exponential growth are also classical: by an
 observation of Thurston (see Cannon \cite{Cannon1980} and Grigorchuk--de la Harpe \cite{GrigorchukHarpe1997}; a proof
 is written out in \cite[Prop.~3.1]{Bodart2025}), a recursively presented group with undecidable word problem has a
-non-computable, hence non-$D$-finite, growth series for every finite generating set. For wreath products, Parry
+non-computable growth series for every finite generating set. Such a series is not $D$-finite, since a $D$-finite
+series with rational coefficients satisfies a linear recurrence with polynomial coefficients and so has computable
+coefficients (this inference is ours; \cite[Prop.~3.1]{Bodart2025} states that the series is neither rational nor
+algebraic). For wreath products, Parry
 \cite{Parry1992} relates growth series of certain wreath products to travelling salesman problems and shows that
-many of them are irrational algebraic functions; according to \cite[\S C.1]{Bartholdi2015}, Johnson
-\cite{Johnson1991} obtains rational growth for wreath products over finite sets with more complicated generating
-sets (we have not read \cite{Johnson1991} and have not checked whether it bears on $\Gamma$); word-length formulas of lamplighter type are known, for instance for $G\wr\Z$
+many of them are irrational algebraic functions. Johnson \cite{Johnson1991} proves rationality of $H\wr G$ for $G$
+finite and $H$ of rational growth, with respect to the union of the generating sets (we rely on the review
+Zbl~0732.20016 and on \cite[\S C.1]{Bartholdi2015}); this does not cover $\Z\wr\Z$. Word-length formulas of lamplighter type are known, for instance for $G\wr\Z$
 \cite[Prop.~3.8]{ClearyTaback2005}. In Section~3 of \cite{Bodart2025}, Bodart studies central extensions $G_I$ of
 $C_2\wr\Z$ by $C_2$, indexed by sets $I\subseteq\Z$, which have exponential growth: for
 $S=\{a,az,t^{\pm1},t^{\pm1}z\}$ the growth series is rational \cite[Prop.~3.2]{Bodart2025}, and for
@@ -173,11 +176,16 @@ groups are not recursively presented and have undecidable word problem, the non-
 non-computability, and no natural boundary is asserted. He notes that before this, Stoll's computations for
 $H_5(\Z)$ were the only source of examples of a group with a rational and a transcendental growth series for two
 generating sets, from which further examples such as $H_n(\Z)$ ($n\ge5$ odd) and $H_5(\Z)*\Z$ can be derived. Pak
-and Soukup \cite[\S1.2]{PakSoukup2022} state that for the fundamental group of a $3$-dimensional
-$\mathrm{PSL}(2,\mathbb{R})$-manifold, a $\Z$-extension of a hyperbolic group, Shapiro \cite{Shapiro1994} found a rational
-series for one generating set and a non-algebraic one for another; other accounts, among them
-\cite{DuchinShapiro2019}, still describe Stoll's example as the only known one. We have not read \cite{Shapiro1994}
-and have not compared it with the present example. Bodart's Question~3.5 asks for necessary and sufficient
+and Soukup \cite[\S1.2]{PakSoukup2022} state that Shapiro \cite{Shapiro1994} found, for the fundamental group of a
+$3$-dimensional $\mathrm{PSL}(2,\mathbb{R})$-manifold, a rational growth series for one generating set and a
+non-algebraic one for another. According to the review of \cite{Shapiro1994} in zbMATH (Zbl~0863.57012) and to
+S\'anchez and Shapiro \cite[\S2.4]{SanchezShapiro2017}, the change from rational to transcendental established there
+concerns the growth series of the central (fibre) subgroup, measured in the word metric of the whole group, of a
+circle bundle over a surface of genus~$2$, not the growth series of the group. S\'anchez and Shapiro
+\cite[\S2.3]{SanchezShapiro2017} and Duchin and Shapiro \cite{DuchinShapiro2019} describe Stoll's groups as the only
+known examples of a group with a rational and an irrational growth series, and Putman \cite{Putman2006} records as
+open whether these $\mathrm{PSL}(2,\mathbb{R})$-manifold groups have rational growth for some generating set. We have
+not read \cite{Shapiro1994} itself. Bodart's Question~3.5 asks for necessary and sufficient
 conditions on $I$ under which the series for his $S'$ is rational, and whether eventual periodicity of $I$
 suffices. The present paper does not answer that question and does not concern the groups $G_I$. The group $\Gamma$
 has solvable word problem (exact arithmetic in $\Z[t^{\pm1}]$). What the paper gives is an explicit virtually
@@ -206,7 +214,7 @@ it is included because together with Theorem~A it gives the pair of Corollary~\r
 claimed: a group with a rational and a non-$D$-finite growth series for two generating sets (Stoll's $H_5(\Z)$,
 by P\'olya--Carlson, and Bodart's $G_I$); groups of exponential growth with non-$D$-finite growth series (Thurston's
 observation); and natural boundaries of growth series (P\'olya--Carlson, for polynomial and intermediate growth).
-What appears to be new, to our knowledge and subject to the unresolved comparison with \cite{Shapiro1994} above, is
+What appears to be new, to our knowledge (see the discussion of \cite{Shapiro1994} above), is
 the combination in Corollary~\ref{cor:pair}: a finitely generated linear group of exponential growth with solvable
 word problem, one of whose spherical growth series is proved not $D$-finite, with radius of convergence $x_1<1$
 (so that the P\'olya--Carlson theorem does not apply to it), infinitely many poles in $(x_1,1)$ and the unit circle
@@ -1329,7 +1337,7 @@ with small variations, as the only known example of a group with both rational a
 Corollary~\ref{cor:pair} is not stronger than Stoll's example in the nature of the second series. A group of
 polynomial growth has growth series with integer coefficients and radius of convergence $1$; by the
 P\'olya--Carlson theorem \cite{Carlson1921} (see \cite[\S B.1, Thm.~B.1]{Bartholdi2015}, where it is stated for
-growth series right after Stoll's example) such a series is rational or has the unit circle as natural boundary,
+power series with integer coefficients, right after Stoll's example) such a series is rational or has the unit circle as natural boundary,
 and in the second case it is not $D$-finite, since a $D$-finite series has only finitely many singularities. So
 Stoll's transcendental series is also not $D$-finite and has the unit circle as natural boundary. The differences
 are elsewhere: $\Gamma$ has exponential growth and is metabelian (virtually $\Z\wr\Z$) rather than nilpotent; the
@@ -1341,12 +1349,12 @@ non-$D$-finite series for $\{a,t^{\pm1},z\}$ \cite[Prop.~3.4]{Bodart2025}; this 
 and a group that is not recursively presented, and no natural boundary is asserted. $\Gamma$ and $G$ are linear
 (affine maps of $\C$) and have solvable word problem, and the non-$D$-finiteness of $U$ is proved analytically. More
 generally, by Thurston's observation \cite[Prop.~3.1]{Bodart2025} every recursively presented group with undecidable
-word problem has non-$D$-finite growth series for all finite generating sets. Finally, Pak and Soukup
-\cite[\S1.2]{PakSoukup2022} attribute to Shapiro \cite{Shapiro1994} a rational and a non-algebraic series for two
-generating sets of a $\Z$-extension of a hyperbolic group, which would be an exponential-growth example with solvable
-word problem; Duchin and Shapiro \cite{DuchinShapiro2019} describe Stoll's example as the only known one. The
-reports conflict, we have not read \cite{Shapiro1994}, and we make no comparison with it; in particular we do not
-claim that $\Gamma$ is the first example of exponential growth with a rational and an irrational growth series.
+word problem has non-$D$-finite growth series for all finite generating sets. Finally, Pak and Soukup \cite[\S1.2]{PakSoukup2022} attribute to Shapiro \cite{Shapiro1994} a rational and a
+non-algebraic growth series for two generating sets of a $\Z$-extension of a hyperbolic group; according to the
+zbMATH review of \cite{Shapiro1994} and to \cite[\S2.4]{SanchezShapiro2017}, the transcendental series there is the
+growth series of the central subgroup, not of the group, and \cite{DuchinShapiro2019,SanchezShapiro2017} describe
+Stoll's example as the only known one. We have not read \cite{Shapiro1994}; on the accounts available to us it does
+not give an exponential-growth group with a rational and an irrational growth series.
 
 The rational half is routine and of Parry type: on $\Gamma^+\cong\Z\wr\Z$ the word metric for $S_0$ is a sum of
 independent edge costs. Parry's formula for wreath products $K\wr\Z$ \cite[Cor.~3.3]{Parry1992}, as quoted by Bucher
@@ -1518,6 +1526,10 @@ arXiv:math/9703215.
 nilpotent groups}, arXiv:2210.09419 (2022).
 \bibitem{PrellbergBrak1995} T.~Prellberg and R.~Brak, \emph{Critical exponents from nonlinear functional equations
 for partially directed cluster models}, J.\ Stat.\ Phys.\ \textbf{78} (1995), 701--730.
+\bibitem{Putman2006} A.~Putman, \emph{The rationality of Sol-manifolds}, J.\ Algebra \textbf{304} (2006), 190--215;
+arXiv:math/0504112.
+\bibitem{SanchezShapiro2017} A.~P.~S\'anchez and M.~Shapiro, \emph{Growth in higher Baumslag--Solitar groups},
+Geom.\ Dedicata \textbf{195} (2018), 79--99; arXiv:1605.01131 (section numbers as in v5).
 \bibitem{Shapiro1994} M.~Shapiro, \emph{Growth of a $\mathrm{PSL}_2\mathbb R$ manifold group}, Math.\ Nachr.\
 \textbf{167} (1994), 279--312.
 \bibitem{Stoll1996} M.~Stoll, \emph{Rational and transcendental growth series for the higher Heisenberg groups},
