@@ -1,0 +1,1155 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\emergencystretch=3em
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{gap}{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cE}{c_{\mathrm e}}
+\newcommand{\cP}{c_{\mathrm p}}
+\newcommand{\cT}{c_{\mathrm t}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textit{Status.}~#1\par\smallskip}
+
+\title{Weighted growth series of a lamplighter-type group\\
+and a turning-cost criterion}
+\author{Vico Bonfioli\\ \small\texttt{vicobonfioli@gmail.com}}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Let $\Gamma=\langle a,\nu\rangle$ be the virtually $\Z\wr\Z$ group of the companion preprint~\cite{gamma}. For
+positive integer weights $c_a$ on $a^{\pm1}$ and $c_\nu$ on $\nu$, the weighted word length is $c_aE+c_\nu V$, with $E,V$
+the two terms of the length formula of~\cite{gamma}. \emph{Main result} (Theorem~\ref{thm:W}): for every pair of positive integer weights the weighted growth series
+is meromorphic in the unit disc with infinitely many poles in $(0,1)$, is not $D$-finite, and has the unit circle as
+natural boundary. The relevant Hahn--Exton function has order $c_\nu/c_a$, so every positive rational order occurs on one
+group. For the weighted set $\{a^{\pm1},b^{\pm1},\nu\}$, $b=\nu a\nu$, the series is rational. We also treat an abstract
+family of weighted counting models on the line with four integer costs $(\cE,\cP,\cT,\kappa)$, the \emph{free chain}. If
+$\cT\le\cP$ its series is rational (the rational branch). If $\cT>\cP$ the travel determinant is a Hahn--Exton series, the pure-travel series
+has infinitely many poles in $(0,1)$ and is not $D$-finite with the unit circle as natural boundary, and the same holds
+for the full free chain when $\cT\le\cE+2\cP$. This inequality is a sufficient condition for the method, not a boundary of
+the phenomenon. Open: the free chain with $\cT>\cE+2\cP$; any group or walk model for the free chain with $\cT>\cP$;
+whether the reflection group $G$ of~\cite{paper2a} is an instance of the mechanism (it is not shown to be);
+and any ``if and only if'' statement. A weighted length is not the word metric of a finite generating set.
+\end{abstract}
+
+\paragraph{Status.} This paper has not been refereed by an outside expert. Hostile referee-style reviews carried
+out by AI models (Opus) on 2026-12-10 re-derived the proofs of the sections on the model class, the operators, the
+eigenfunction, the pairing and Theorem~\ref{thm:W} and found no fatal error; the repairs they asked for are applied. Not separately covered by those reviews: the proof of
+Theorem~\ref{thm:wassembly}, and possibly the proof of Theorem~\ref{thm:cone}; both were read line by line in a later
+AI proofread (Opus, same date), which found no mathematical error in them.
+This is not a substitute for human refereeing, and not every proof has been checked independently by a human. Every
+result carries a status line saying what is proved in the text, what rests on numerics alone, and what is
+Lean-checked.
+
+\emph{Lean.} Lean~4 (core, no Mathlib, no \texttt{sorry}, no \texttt{native\_decide}) covers exactly two small
+standalone files, \file{T2SiteCost.lean} and \file{T2Convex.lean}, which will ship with this paper (at the time of writing
+they are in the repository's \file{lean/} directory, uncommitted). \file{T2SiteCost.lean}: integer minimisation of the
+site cost for the additive branch $\cT\le\cP$ and the convex branch $\cP\le\cT$, the marker-site rule when both neighbouring
+crossing numbers are $\ge1$ (doubled form), and exponent bookkeeping for the factorisation shift ($x^{\cT}$ for sectors
+$k\ge1$, none for $k=0$), on abstract integer exponents. \file{T2Convex.lean}: for $\cP\le\cT$, the increment of the doubled
+cost of one edge and its two sites under $m\mapsto m+2$, the arithmetic equivalence $\cT-\cP\le\cE+\cP\iff\cT\le\cE+2\cP$, and
+$0<\rho_B<1$ for rational $t,\rho$ in $(0,1)$ in integer form. Both files cover integer cost arithmetic only. Nothing analytic is
+formalised: not the lemmas of \S\ref{sec:E}, the determinants, the pairings, nor Theorem~\ref{thm:W}. The Lean files do not
+establish that Definition~\ref{def:chain} is the right definition of anything.
+
+\emph{Numerics.} Several claims are accompanied by computations: enumerations of configurations of the free chain,
+Dijkstra searches on $\Gamma$ in the model of affine maps over $\Z[t_0^{\pm1}]$ (independent of the length formulas),
+dense and tridiagonal operator computations for determinants, poles and pairings, and a double-precision scan for
+real zeros. The code is in Rust; integer computations are exact, and floating-point ones are marked ``double precision'' and are not
+interval-certified. A numerical check is reported as a check of a proved statement, never as part of a proof, unless stated.
+Section~\ref{sec:checks} lists them.
+
+\emph{Failed route.} Termwise positivity of the pairing $\sum_\varphi\gamma_\varphi R_\varphi$ at the poles, which holds at the
+first poles tested, is false (Remark~\ref{rem:nopos}, with counterexamples); nothing here uses it.
+
+Literature results are used as stated in the cited sources; the rationality theorem behind the natural boundary is
+\cite[Thm.~2.7.1 with Thm.~2.5.1]{CDT}, whose hypotheses were compared with the arXiv text. The
+relation of \S\ref{sec:E} to the literature is in Remark~\ref{rem:lit}.
+
+\paragraph{Repository.} The Rust programs and the two Lean files are intended for \file{code/gamma_weighted/} and
+\file{lean/} of\\
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, archived on Zenodo, concept DOI
+\href{https://doi.org/10.5281/zenodo.20370090}{10.5281/zenodo.20370090}.
+
+\section{Introduction}\label{sec:intro}
+
+The companion preprint~\cite{gamma} proves that the growth series of
+$\Gamma=\langle a,\nu\rangle$, $a(z)=tz+1-t$, $\nu(z)=-z$ ($t$ transcendental of modulus one), with respect to
+$\{a^{\pm1},\nu\}$ is not $D$-finite. Its mechanism is a transfer operator with kernel $[x^{|h-h'|}]$ whose
+Fredholm determinant is a Hahn--Exton series of order $0$ or $1$, and a monotonicity argument showing that no residue
+vanishes. The paper~\cite{paper2a} treats the full reflection group $G$ of the same triangle by a similar
+transfer model with Hahn--Exton order $-1/2$ (a $q$-cosine); there the passage from the model to the group
+rests on a stated hypothesis (M), which is not proved there.
+
+\paragraph{Relation to the literature.} Here $\Gamma=\Gamma^+\rtimes\langle\nu\rangle$ with $\Gamma^+\cong\Z\wr\Z$ of index $2$, so $\Gamma$ is
+virtually $\Z\wr\Z$ but is not $\Z\wr\Z$, and its generating set $\{a^{\pm1},\nu\}$ has two elements up to inverses. For wreath
+products $K\wr\Z$ with the standard generators (those of $K$ together with that of $\Z$), the growth series is rational whenever that of $K$ is, by Parry~\cite{Parry}; Johnson~\cite{Johnson}
+treats rational growth of wreath products with other generating sets (we have not read~\cite{Johnson}; we know it through~\cite{Bartholdi} and~\cite{Bodart}). These results concern $\Z\wr\Z$ with
+standard generators and do not apply to $\Gamma$ with $\{a^{\pm1},\nu\}$. That rationality of a growth series depends on the
+generating set is a known phenomenon: Stoll~\cite{Stoll} gave higher Heisenberg groups with a rational and a transcendental series, and Bodart~\cite{Bodart}
+gave finite extensions of $C_2\wr\Z$ with a rational series for one generating set and a non-rational (indeed
+non-computable) series for another. What we do not find in the literature is the specific combination proved here and
+in~\cite{gamma}: a virtually $\Z\wr\Z$ group with one finite generating set giving a rational series
+and another giving a series that is not $D$-finite and has the unit circle as natural boundary, together with the weighted family
+of Theorem~\ref{thm:W}. To our knowledge this has not been found in a literature search that did not include Johnson and Stoll in full.
+We found no prior work on weighted growth series of lamplighter-type groups. The Hahn--Exton ($q$-Bessel) function and its zeros are studied
+in~\cite{KS} and~\cite{SS}; the relation of \S\ref{sec:E} to those papers is stated in Remark~\ref{rem:lit}.
+
+This paper isolates what is common. The \emph{free chain} (Definition~\ref{def:chain}) is a sign-blind model with four
+integer costs $(\cE,\cP,\cT,\kappa)$ (edge, pass, turn, label multiplicity). For $\cT\ge\cP$ its transfer operator is, after
+conjugating by a diagonal matrix, $\operatorname{diag}(Q^h)\,[\rho^{|h-h'|}]$ with $\rho=x^{\cT-\cP}$ and
+$Q=x^{2(\cE+\cP)}$; two parameters $(\rho,Q)$ replace the single $x$ of~\cite{gamma}. This is a statement about the free
+chain only. The travel operator of the full model of~\cite{gamma} is not of this form: it is $DK_+$ with
+$K_+=K_0+\rho\,vv^{T}$, a rank-one perturbation of a free-chain kernel (Proposition~\ref{prop:Fplusw}), and the same holds
+for the other models discussed in \S\ref{sec:W}. Only the cone of~\cite{gamma} is a free chain
+(Remark~\ref{rem:labels}). A change of the cost of a
+\emph{turn} relative to a \emph{pass} changes the order of the Hahn--Exton function and, at $\cT=\cP$, makes the
+operator rank one.
+
+\paragraph{Results.}
+\begin{enumerate}[label=\textup{(\Roman*)},itemsep=1pt]
+\item (Theorem~\ref{thm:rational}, \S\ref{sec:model}) If $\cT\le\cP$ the free-chain series is rational.
+\item (Theorems~\ref{thm:order}, \ref{thm:cone}, \S\ref{sec:ops}) If $\cT>\cP$ the travel determinant is
+\[\textstyle\sum_k(-\lambda\kappa t(1-\rho^2))^kQ^{k(k-1)/2}/((Q;Q)_k(\rho^2;Q)_k),\]
+a Hahn--Exton series of order
+$\nu=(\cT-\cP)/(\cE+\cP)-1>-1$. The pure-travel (cone) series has infinitely many real poles, is not
+$D$-finite and has the unit circle as natural boundary, for every $\cT>\cP$.
+\item (Theorem~\ref{thm:free}, \S\ref{sec:free}) For the full free chain with $\cP<\cT\le\cE+2\cP$, every real
+zero of the travel determinant is a pole, with the same consequences. The leading coefficient is the square of a
+boundary pairing which equals $a_0e(0)+a_1e(1)$ up to a nonzero factor (notation of \S\ref{sec:free}), and
+Lemma~\ref{lem:T} excludes its vanishing.
+\item (Theorem~\ref{thm:W}, \S\ref{sec:W}) On $\Gamma$ with weights $(c_a,c_\nu)$ the metric is
+$c_aE+c_\nu V$, the weighted series is non-$D$-finite with natural boundary, the order is $c_\nu/c_a$, and
+the weighted set $\{a^{\pm1},b^{\pm1},\nu\}$ gives a rational series.
+\end{enumerate}
+
+\paragraph{What is not claimed.}
+\begin{itemize}[itemsep=1pt]
+\item The sign condition $\rho_B\le\rho$ of \S\ref{sec:free} holds for all $x\in(0,1)$ iff $\cT\le\cE+2\cP$,
+which makes $\cT\le\cE+2\cP$ \emph{sufficient} for the method. It is not a boundary of the phenomenon. For
+$\cT>\cE+2\cP$ the non-vanishing of the pairing is \textbf{open} (Open problem~\ref{gap:beyond}); numerically it never
+vanished in the cases tested. No ``if and only if'' about poles is claimed beyond the sign-blind free family
+treated here and $\Gamma$.
+\item The free chain is a weighted model defined by local rules. It is not identified with the length
+function of a walk model or of a group (Open problem~\ref{gap:nogroup}). Only a \emph{local} convexity statement is
+proved (Remark~\ref{rem:convex}).
+\item A weighted length is not a word metric. Theorem~\ref{thm:W} says nothing about unweighted finite
+generating sets other than those of~\cite{gamma}.
+\item For finite lamp groups (for instance $\Z_2\wr\Z$ and its finite extensions) the series of local-cost
+models are rational for the trivial reason that heights are bounded; the dichotomy has content only for
+infinite lamp groups.
+\item The lemmas of \S\ref{sec:E} on Hahn--Exton functions are not presented as new; they are adapted to our
+parametrisation from the mechanism of~\cite{KS,SS}, with the one exception described in Remark~\ref{rem:lit}. The rationality theorem behind the
+natural boundary is a theorem of~\cite{CDT}.
+\item Generating-set dependence of rationality is not claimed as a new phenomenon (see the paragraph on the literature above).
+\item The reflection group $G$ of~\cite{paper2a} is mentioned only in Remark~\ref{rem:G}; nothing about it is
+proved here.
+\item For general weights, the radius of convergence of the weighted series and the simplicity of its
+dominant pole are not claimed (item~(iv) of Theorem~A of~\cite{gamma} is not extended).
+\end{itemize}
+
+\paragraph{Notation.} $(y;Q)_k=\prod_{i=0}^{k-1}(1-yQ^i)$. For $x\in(0,1)$ and integer parameters put
+\[
+  N=\cE+\cP,\quad \delta=\cT-\cP,\quad t=x^{N},\quad Q=t^2=x^{2N},\quad \rho=x^{\delta},\quad a=\delta/N,
+\]
+so that $\rho^2=Q^{a}$, and $0<\rho,t,Q<1$ when $\delta\ge1$. The bilinear pairing
+$\langle f,g\rangle=\sum_i f_ig_i$ is used without complex conjugation, so that pairings are analytic in $x$.
+
+\section{The model class}\label{sec:model}
+
+The class is defined by local rules. No group or walk model is claimed to realise it (Open problem~\ref{gap:nogroup}).
+
+\subsection{Local costs}
+
+Let a site of the line have two adjacent edges crossed $m$ and $m'$ times by a closed or open walk. The visits of
+the walk to the site are \emph{passes} (one crossing on each side) and \emph{turns} (two crossings on the same side).
+If $p$ is the number of passes, the number of turns is $(m+m'-2p)/2$ and the cost of the site is
+$\cP p+\cT(m+m'-2p)/2$.
+
+\begin{definition}[site cost]\label{def:site}
+For $m\equiv m'\pmod 2$ let $\operatorname{Adm}(m,m')=\{p\in\Z:0\le p\le\min(m,m'),\ p\equiv m\ (2)\}$ and
+\[
+  s(m,m')=\min_{p\in\operatorname{Adm}(m,m')}\Bigl(\cP p+\cT\,\tfrac{m+m'-2p}{2}\Bigr).
+\]
+Put $A=\cT/2$, $B=\cP-\cT/2$ and $\sigma(m,m')=A\max(m,m')+B\min(m,m')$ for all integers $m,m'\ge0$.
+\end{definition}
+
+\begin{lemma}[local cost]\label{lem:site}
+Let $m\equiv m'\pmod2$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=0pt]
+\item If $\cT\le\cP$, then $s(m,m')=\cT\,\frac{m+m'}2+(\cP-\cT)\,(m\bmod2)$.
+\item If $\cT\ge\cP$, then $s(m,m')=\sigma(m,m')$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The cost is $\cT\frac{m+m'}2+(\cP-\cT)p$, affine in $p$. If $\cT\le\cP$ it is nondecreasing in $p$ and the
+least admissible $p$ is $m\bmod2$ (admissible: if $m$ is odd then $m,m'\ge1$). If $\cT\ge\cP$ it is
+nonincreasing and the largest admissible $p$ is $\min(m,m')$ (admissible since $\min(m,m')\equiv m$). Then the
+cost is $\cT\frac{m+m'}{2}+(\cP-\cT)\min=A\max+B\min$.
+\end{proof}
+
+\begin{lemma}[marker site]\label{lem:marker}
+Let $m_L\not\equiv m_R\pmod2$ and let $M(m_L,m_R)$ be the minimum of $s(m_L,m_R-1)$ (if $m_R\ge1$) and
+$s(m_L-1,m_R)$ (if $m_L\ge1$), at least one of which is available. Then
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=0pt]
+\item if $\cT\ge\cP$: $M(m_L,m_R)=\sigma(m_L,m_R)-\cT/2$;
+\item if $\cT\le\cP$: $M(m_L,m_R)=\cT\,(m_L+m_R-1)/2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Suppose both options are available. If $m_L>m_R$ then $m_L\ge m_R+1$ and the options cost
+$\sigma(m_L,m_R-1)=\sigma-B$ and $\sigma(m_L-1,m_R)=\sigma-A$, with $\sigma=\sigma(m_L,m_R)$. If $m_L<m_R$ they
+cost $\sigma-A$ and $\sigma-B$. Since $B\le A$ for $\cP\le\cT$, the minimum is $\sigma-A$. If only one option is
+available, say $m_L=0$, $m_R\ge1$ odd, then $M=\sigma(0,m_R-1)=A(m_R-1)=\sigma(0,m_R)-A$; the case $m_R=0$ is
+symmetric. (ii) One of $m_L,m_R$ is odd, hence $\ge1$, so the option reducing the odd side is always available; it leaves two
+even numbers, and Lemma~\ref{lem:site}(i) gives $\cT(m_L+m_R-1)/2$ with no parity term. The other option, if it exists,
+reduces the even side by one and leaves two odd numbers, so it costs $\cT(m_L+m_R-1)/2+(\cP-\cT)\ge$ the first. Hence the
+minimum is the first.
+\end{proof}
+
+\status{Proved in the text. Site and marker costs were also computed by explicit minimisation over all configurations of weight at most $x^{28}$ for $14$ parameter sets and agree with Lemmas~\ref{lem:site} and~\ref{lem:marker}. Lean: \file{T2SiteCost.lean} proves, for natural numbers, \texttt{site\_min\_additive} (Lemma~\ref{lem:site}(i)), \texttt{site\_min\_sigma} and \texttt{site\_min\_sigma2} (Lemma~\ref{lem:site}(ii), the latter in the doubled form $2s+\cT\min=\cT\max+2\cP\min$) and \texttt{marker\_min} (Lemma~\ref{lem:marker}(i), doubled, both options available, i.e.\ $m_L,m_R\ge1$). Not Lean-checked: the one-option case $m_L=0$ or $m_R=0$, and Lemma~\ref{lem:marker}(ii) including the comparison of the two options.}
+
+\begin{remark}[local monotonicity]\label{rem:convex}
+Let $\cP\le\cT$ and raise the crossing number $m$ of one edge by $2$. The crossing term increases by $2\cE$.
+For each of its two adjacent sites, $\sigma$ increases by $2A$ if $m\ge m'$ and by $2B$ if $m+2\le m'$, and by
+$A+B$ if $m'=m+1$; all are $\ge2B$. So the total cost of that edge and its two sites increases by at least
+$2\cE+4B=2\cE+4\cP-2\cT$, which is $\ge0$ iff $\cT\le\cE+2\cP$. In that range, extra crossings never lower the
+local cost. (This is monotonicity of the local cost under $m\mapsto m+2$, not a second-difference statement.)
+This is a statement about one edge and its two sites. It is \emph{not} shown that the free chain below is the minimum
+over crossing numbers of a walk model, and nothing in the sequel uses it.
+\end{remark}
+\status{Proved in the text. Lean: \file{T2Convex.lean}, theorems \texttt{sigma2\_raise}, \texttt{cost2\_raise}, \texttt{raise\_not\_cheaper} (the increment of $2\sigma$ and of the doubled cost of one edge and its two sites for $\cP\le\cT$) and \texttt{sign\_iff}, \texttt{exponent\_iff} (the arithmetic equivalence $\cT-\cP\le\cE+\cP\iff\cT\le\cE+2\cP$). Not covered: any minimisation over whole walks, real powers of $x$, and anything for $\cT>\cE+2\cP$.}
+
+\subsection{The free chain}
+
+\begin{definition}[free chain]\label{def:chain}
+Fix integers $\cE\ge1$, $\cP\ge0$, $\cT\ge0$, $\kappa\ge1$. A \emph{configuration of sector $k\ge1$} consists of
+integers $p,q\ge0$ and a sequence of $p+k+q$ edges: $p$ left bulk edges, $k$ travel edges, $q$ right bulk edges.
+Each edge has a crossing number $m\ge1$: odd for a travel edge, even for a bulk edge, and $\kappa$ labels; a bulk
+edge with $m=2$ that is \emph{not} the outermost edge of its extension carries one additional label (the
+\emph{zero lamp}). Write $\eta=m/2$ (the \emph{height}); travel heights are half-integers $h+\frac12$, bulk heights
+are integers $\ge1$. Let $m_1,\dots,m_n$ ($n=p+k+q$) be the crossing numbers in order and put $m_0=m_{n+1}=0$ (virtual ends). The
+\emph{sites} are the $n+1$ gaps between consecutive terms of $(m_0,m_1,\dots,m_n,m_{n+1})$; in particular an empty
+extension contributes no extra site. In sector $k\ge1$ a site is a \emph{marker site} iff its two crossing numbers have
+different parity (these are exactly the two sites adjacent to the first and last travel edge: between the left extension, or
+its virtual end, and the first travel edge, and between the last travel edge and the right extension, or its virtual end);
+all other sites are \emph{ordinary}. The weight of a configuration is $x$ to the
+power
+\[
+  \cE\sum_e m_e+\sum_{\text{ordinary sites}}s(m,m')+\sum_{\text{marker sites}}M(m_L,m_R),
+\]
+and ordinary sites at the ends are of the form $s(0,m)$ ($m$ even). A \emph{configuration of sector $0$} has no
+travel edge: $p,q\ge0$ bulk edges with the same label rules, all $n+1$ sites ordinary (the site between the two
+extensions has cost $s(m_L,m_R)$, both even, and there is no shift). Sector $k\le-1$ is the mirror image of sector $-k$. The
+\emph{series} is
+\[
+  U_F(x)=\sum_{\text{configurations}}x^{\text{weight}}.
+\]
+\end{definition}
+All exponents are nonnegative integers (by Lemmas~\ref{lem:site} and~\ref{lem:marker}, the site costs are integers
+for the parities that occur), only finitely many configurations have a given exponent, and so $U_F\in\Z[[x]]$.
+For $\cT\ge\cP$ the factorised form below is what the analysis uses.
+
+\begin{lemma}[factorisation]\label{lem:fact}
+Let $\cT\ge\cP$ and $\delta=\cT-\cP$. Write $d_T(\eta)=\kappa Q^\eta$ (travel), $d_B(\eta)=\kappa Q^\eta+[\eta=1]Q$
+(non-outermost bulk), $d_B^{\mathrm{out}}(\eta)=\kappa Q^\eta$ (outermost bulk), and let a virtual end have
+height $0$. The sum of $x^{\mathrm{weight}}$ over all labelings (the $\kappa$ labels and zero lamps) of a configuration of sector
+$k\ge1$ with given heights equals
+\[
+  x^{-\cT}\prod_{\text{edges}}d(\eta_e)\ \prod_{\text{all sites}}\rho^{|\eta-\eta'|},
+\]
+and for sector $0$ the same without $x^{-\cT}$ (for $\kappa=2$ and one travel edge with $p=q=0$, the weight of one labeling is $x^{w}$ and the right side is $2x^{w}$); here $\eta,\eta'$ are the heights of the two edges adjacent to the
+site (the height $0$ for a virtual end), and ``all sites'' includes marker and end sites.
+\end{lemma}
+\begin{proof}
+For any site with edges $m=2\eta$, $m'=2\eta'$, Lemma~\ref{lem:site}(ii) gives
+$\sigma=\cT\eta_{\max}+(2\cP-\cT)\eta_{\min}=\cP(\eta+\eta')+\delta|\eta-\eta'|$ (also for $\eta'=0$:
+$\sigma(0,m)=\cT\eta$). Hence $x^{\sigma}=x^{\cP\eta}x^{\cP\eta'}\rho^{|\eta-\eta'|}$. Every real edge is adjacent
+to exactly two sites, so the edge receives the factor $x^{2\cE\eta}x^{2\cP\eta}=Q^\eta$, and the label count gives
+$d$. The same holds for marker sites except that the exponent is $\sigma-\cT/2$ by Lemma~\ref{lem:marker}(i); a
+sector $k\ge1$ has two marker sites, so the total is $x^{-\cT}$. Sector $0$ has one middle site between two even
+edges, which is ordinary (Definition~\ref{def:chain}), with cost $s=\sigma$ and no shift.
+\end{proof}
+\status{Proved in the text. Every configuration of Definition~\ref{def:chain} was enumerated directly from the local costs and compared with the factorised form to $x^{40}$ (exact integers) for $(\cE,\cP,\cT,\kappa)=(1,0,1,2),(1,1,2,2),(1,1,1,2),(1,0,3,2),(2,1,6,1),(1,0,1,1)$, including the factor $x^{-\cT}$ for $k\ge1$ and no shift for $k=0$; all agree, and the unshifted form disagrees for $k\ge1$. A second enumeration in doubled exponents on $9$ parameter sets with $\cT\ge\cP$ to $x^{28}$ gave no mismatch. Lean: \texttt{exp2\_shift}, \texttt{exp2\_shift\_pos}, \texttt{exp2\_shift\_k0} check only the exponent bookkeeping (factored $=$ true $+\,2\cT$ in doubled exponents for $k\ge1$, equality for $k=0$) on abstract integer exponents.}
+
+\begin{remark}\label{rem:labels}
+The label rule (the zero lamp, with the outermost exception) is part of the definition; it has been compared only
+with brute-force enumeration of the same definition, not with any group (Open problem~\ref{gap:nogroup}).
+
+Scope of the comparison with the groups. Of the model of~\cite{gamma}, \emph{only the cone} ($p=q=0$, $\kappa=1$) is an
+instance of Definition~\ref{def:chain}; the full model of~\cite{gamma} is not: its zero lamp sits at kernel index $0$ rather
+than at height $1$, and its bulk kernel is sign dependent. For the group $G$ of~\cite{paper2a}, the travel block and the
+interior of the relaxed bulk match the chain at $(\cE,\cP,\cT,\kappa)=(1,1,2,2)$ (Remark~\ref{rem:G}); the junctions and
+runs of gap edges do not.
+\end{remark}
+
+\subsection{The rational branch}
+
+\begin{theorem}[$\cT\le\cP$]\label{thm:rational}
+If $\cT\le\cP$, then $U_F$ is a rational function. With $y=x^{\cE+\cT}$, $z=x^{\cP-\cT}$,
+$\omega_T=\kappa y/(1-y^2)$, $\omega_{\rm out}=\kappa y^2/(1-y^2)$, $\omega_B=\omega_{\rm out}+y^2$ and
+$\Lambda=1+\omega_{\rm out}/(1-\omega_B)$,
+\[
+  U_F=\Lambda^2\Bigl[1+2\,x^{-\cT}\,\frac{\omega_T}{1-z\,\omega_T}\Bigr].
+\]
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:site}(i) and Lemma~\ref{lem:marker}(ii) every site cost is additive: an ordinary site between
+edges $m,m'$ costs $\cT(m+m')/2$, plus $\cP-\cT$ if $m$ is odd; a marker site costs $\cT(m_L+m_R-1)/2$ (the
+odd side is the one reduced: the odd side is a travel edge, always $\ge1$, so that option is available). Every
+real edge has two adjacent sites, so the exponent of a configuration of sector $k\ge1$ is
+$\sum_e(\cE+\cT)m_e+(\cP-\cT)(k-1)-\cT$: the term $(\cP-\cT)$ occurs exactly at the $k-1$ ordinary sites between
+travel edges (both odd), not at bulk--bulk, end or marker sites. For sector $0$ the exponent is
+$\sum_e(\cE+\cT)m_e$. The sum over odd $m$ with $\kappa$ labels is $\omega_T$; over an even-$m$ bulk edge
+with $m\ge2$ it is $\omega_{\rm out}$, plus $y^2$ for the zero lamp on a non-outermost edge, giving $\omega_B$;
+an extension is empty or a sequence of non-outermost edges followed by one outermost edge, with generating function
+$\Lambda$. Sector $0$ gives $\Lambda^2$, and sectors $\pm k$ give $2x^{-\cT}\Lambda^2\omega_T^kz^{k-1}$; sum over
+$k\ge1$.
+\end{proof}
+\status{Proved in the text. The closed form was expanded in Rust and agrees with an enumeration of Definition~\ref{def:chain} for $(\cE,\cP,\cT,\kappa)=(1,1,1,2)$ and $(1,2,1,2)$ at $x^0,\dots,x^{12}$ and $x^{40}$ (exact integers; the coefficients of $x^{40}$ are $2150756$ and $15654740$). Lean: none for the generating-function step.}
+
+\begin{remark}[finite lamp groups]\label{rem:finite}
+A model whose heights are bounded has a finite transfer matrix, so its series is rational for any costs. This is
+the only sense in which, for example, $\Z_2\wr\Z$ is covered; it is not an instance of Theorem~\ref{thm:rational}.
+Also, the case $(\cE,\cP,\cT,\kappa)=(1,0,0,2)$ of Theorem~\ref{thm:rational} gives $\Lambda^2(1+O)/(1-O)$ with
+$O=2x/(1-x^2)$, $\Lambda=1+E'/(1-E_0)$, $E'=2x^2/(1-x^2)$, $E_0=E'+x^2$: the closed form of~\cite[Prop.~33]{gamma}
+for $(\Gamma^+,\{a^{\pm1},b^{\pm1}\})$. This is a comparison of closed forms, not an independent proof of that
+proposition.
+\end{remark}
+
+\section{Green operators, the determinant, and the order}\label{sec:ops}
+
+In this section $\cT>\cP$, so $\delta\ge1$, $N\ge1$, $0<\rho,t,Q<1$ and $\rho^2=Q^a$ with $a=\delta/N>0$. Fix $\kappa\ge1$. On
+$\ell^2(\Z_{\ge0})$ put
+\[
+  K=[\rho^{|h-h'|}]_{h,h'\ge0},\qquad D=\operatorname{diag}(\kappa\,t\,Q^h),\qquad T=DK,\qquad v=(\rho^{h+1/2})_{h\ge0}.
+\]
+A travel edge of height $\eta=h+\frac12$ has $d_T(\eta)=\kappa Q^{h+1/2}=\kappa tQ^h$, so $D=\operatorname{diag}(d_T)$.
+
+\begin{lemma}[Green matrices]\label{lem:green}
+Let $A_{ij}=u_{\min(i,j)}v_{\max(i,j)}$ with indices $i_1<\dots<i_k$ and all $u_i\ne0$. Then
+$\det A=u_{i_1}v_{i_k}\prod_{m<k}(u_{i_{m+1}}v_{i_m}-u_{i_m}v_{i_{m+1}})$.
+\end{lemma}
+\begin{proof}
+Subtract $u_{i_m}/u_{i_{m+1}}$ times row $m+1$ from row $m$, for $m=1,\dots,k-1$ (original rows). Row $m$
+becomes zero right of the diagonal with diagonal entry $u_{i_m}(u_{i_{m+1}}v_{i_m}-u_{i_m}v_{i_{m+1}})/u_{i_{m+1}}$; row
+$k$ has diagonal $u_{i_k}v_{i_k}$. The ratios $u_{i_m}/u_{i_{m+1}}$ telescope.
+\end{proof}
+
+\begin{lemma}[tridiagonal inverse]\label{lem:tri}
+For $0<\rho<1$, $K$ is bounded and positive definite on $\ell^2(\Z_{\ge0})$, with inverse
+\[
+  L=(1-\rho^2)^{-1}\bigl(\delta_{ij}(1+\rho^2-\rho^2\delta_{i0})-\rho\,\delta_{|i-j|,1}\bigr).
+\]
+If $\mu\in\C\setminus\{0\}$ and $R\in\ell^2$, $R\ne0$, satisfy $DKR=\mu R$, then $w=KR$ satisfies $\mu Lw=Dw$ and
+$w_0\ne0$. In particular every nonzero eigenvalue of $T$ is geometrically simple, and
+$\langle v,R\rangle=\rho^{1/2}w_0\ne0$.
+\end{lemma}
+\begin{proof}
+$LK=I$ is checked entrywise: row $0$ gives $\rho^j-\rho\cdot\rho^{|1-j|}=(1-\rho^2)\delta_{0j}$, and row $i\ge1$ gives
+$-\rho^{|i-1-j|+1}+(1+\rho^2)\rho^{|i-j|}-\rho^{|i+1-j|+1}=(1-\rho^2)\delta_{ij}$. $K$ is bounded (row sums
+$\le(1+\rho)/(1-\rho)$), and for real $f$,
+$\langle f,Kf\rangle=\frac1{2\pi}\int|\hat f|^2\frac{1-\rho^2}{|1-\rho e^{i\theta}|^2}\,d\theta\ge\frac{1-\rho}{1+\rho}\|f\|^2$.
+If $DKR=\mu R$ with $\mu\ne0$ then $w=KR\in\ell^2$ satisfies $R=Lw$, so $\mu Lw=\mu R=Dw$. Row $0$ of $\mu Lw=Dw$
+determines $w_1$ from $w_0$ (the off-diagonal entry $-\rho/(1-\rho^2)\neq0$), row $i$ determines $w_{i+1}$ from
+$w_i,w_{i-1}$; so $w_0=0$ forces $w=0$ and $R=Lw=0$. Hence the eigenspace is one-dimensional. Finally
+$\langle v,R\rangle=\rho^{1/2}\sum_h\rho^hR_h=\rho^{1/2}(KR)_0$.
+\end{proof}
+
+\begin{proposition}[determinant]\label{prop:det}
+For $\lambda\in\C$ and $0<x<1$ ($\cT>\cP$),
+\[
+  F(\lambda,x):=\det(I-\lambda T)=\sum_{k\ge0}\frac{\bigl(-\lambda\kappa t(1-\rho^2)\bigr)^k\,Q^{k(k-1)/2}}{(Q;Q)_k\,(\rho^2;Q)_k}.
+\]
+\end{proposition}
+\begin{proof}
+$D$ is trace class and $K$ bounded, so $T$ is trace class and $\det(I-\lambda T)=\sum_{k}(-\lambda)^k\sum_{|I|=k}\det T[I,I]$.
+By Lemma~\ref{lem:green} with $u_h=\rho^{-h}$, $v_h=\rho^h$, for $I=\{h_1<\dots<h_k\}$ and gaps $g_m=h_{m+1}-h_m$,
+$\det K[I,I]=\prod_{m<k}(1-\rho^{2g_m})$. Also $\det D[I,I]=(\kappa t)^kQ^{\sum h_m}$ and
+$\sum h_m=kh_1+\sum_{c=1}^{k-1}c\,g_{k-c}$. Summing over $h_1\ge0$ gives $1/(1-Q^k)$, and over each gap,
+\[
+  \sum_{g\ge1}Q^{cg}(1-\rho^{2g})=\frac{Q^c}{1-Q^c}-\frac{\rho^2Q^c}{1-\rho^2Q^c}=\frac{Q^c(1-\rho^2)}{(1-Q^c)(1-\rho^2Q^c)}.
+\]
+The product over $c=1,\dots,k-1$, times $(\kappa t)^k/(1-Q^k)$, is
+$(\kappa t)^kQ^{k(k-1)/2}(1-\rho^2)^{k-1}/((Q;Q)_k(\rho^2Q;Q)_{k-1})$, and
+$(\rho^2;Q)_k=(1-\rho^2)(\rho^2Q;Q)_{k-1}$. For $k=0$ the term is $1$.
+\end{proof}
+\status{Proved in the text. A dense determinant $\det(I-\lambda DK)$ was compared with the series at $\lambda\in\{0.5,1,2\}$ for $(\cE,\cP,\cT)=(c_a,0,c_\nu)$, $\kappa=1$, $(c_a,c_\nu)=(1,1),(2,1),(1,3),(3,2)$ (relative errors between $2\cdot10^{-14}$ and $7\cdot10^{-13}$), and for six further parameter sets with $n=400$ (relative difference $\le2.4\cdot10^{-11}$).}
+
+\begin{theorem}[order]\label{thm:order}
+$F(\lambda,x)=\bigl((Q;Q)_\infty/(\rho^2;Q)_\infty\bigr)\,y^{-\nu}J^{(3)}_\nu(y;Q)$ with
+$y^2=\lambda\kappa t(1-\rho^2)/Q$ and
+\[
+  \nu=\frac{\cT-\cP}{\cE+\cP}-1=a-1>-1,
+\]
+where $J_\nu^{(3)}(y;Q)=y^\nu\frac{(Q^{\nu+1};Q)_\infty}{(Q;Q)_\infty}\sum_{n\ge0}\frac{(-1)^nQ^{n(n+1)/2}y^{2n}}{(Q;Q)_n(Q^{\nu+1};Q)_n}$ is the
+Hahn--Exton function in base $Q$ (here $Q^{\nu+1}=\rho^2$). Examples: $(\cE,\cP,\cT)=(1,0,1)$ gives $\rho=t=x$,
+$Q=x^2$, $\nu=0$; with $\kappa=1$ this $F$ is the series $F_0$ of Theorem~9(a)--(c) of~\cite{gamma}. At $(1,0,1,1)$ the cone series of~\cite{gamma} satisfy $C_\Gamma=(1+x)C_F$: both cone weights reduce to $\sum(2h_j+1)+h_0+h_{k-1}+\sum|h_j-h_{j-1}|$ (marker cost $M(0,2h+1)=h$), and the factor $1+x$ is the sign of~\cite{gamma}. For $\kappa=2$ the series differs, since $\kappa$ multiplies $\lambda$; $(1,1,2)$ gives $t=x^2$, $Q=x^4$, $\rho=x$ and
+$\nu=-1/2$ (a $q$-cosine); $\cT\downarrow\cP$ is the degenerate order $\nu=-1$ of the rational branch.
+\end{theorem}
+\begin{proof}
+Compare $Q^{k(k-1)/2}=Q^{k(k+1)/2}Q^{-k}$ with the defining series, and $(\rho^2;Q)_k=(Q^{\nu+1};Q)_k$.
+\end{proof}
+\status{Proved in the text, as an identity of series; the identification with $J^{(3)}_\nu$ is a rescaling (see Remark~\ref{rem:lit}) and is not used in any proof below. Numerically, substituting the wrong orders $c_a/c_\nu$, $\nu+1$, $\nu-1$ into the series gives errors between $3.6\cdot10^{-2}$ and $6.4\cdot10^{-1}$ against the dense determinant. The first zero of $F(1,\cdot)$ is $0.6998366473$ for $(1,0,1)$, $\kappa=1$, and $0.6704130298$ for $(1,1,2)$, $\kappa=2$ (double precision); the latter is the number $1/\beta_2$ of~\cite{paper2a} and is an instance of an exact identity, Remark~\ref{rem:G}.}
+
+\begin{remark}[two conventions for the order]\label{rem:order}
+The determinant $F$ has Hahn--Exton order $\nu=a-1$ (Theorem~\ref{thm:order}). The eigenfunction $E$ of Section~\ref{sec:E} has order $a=2\alpha$, and on $\Gamma$ the order of $E$ is $c_\nu/c_a$ while the determinant has order $c_\nu/c_a-1\in(-1,\infty)$. The two functions have the same zero set, so ``the order of the model'' is a convention, not an invariant; each statement below says which one is meant.
+\end{remark}
+
+\begin{lemma}[scaling and eigenvalues]\label{lem:scale}
+Let $\mathbf S=D^{1/2}KD^{1/2}$, positive definite and trace class with $\operatorname{tr}\mathbf S=\kappa t/(1-Q)$, with
+eigenvalues $\mu_1(x)>\mu_2(x)>\dots>0$ (simple by Lemma~\ref{lem:tri}; $T$ and $\mathbf S$ have the same nonzero
+spectrum with algebraic multiplicities, and $\mathbf S$ is self-adjoint, so every nonzero eigenvalue of $T$ is
+algebraically simple). Then $F(\lambda,x)=\prod_k(1-\lambda\mu_k)$, each $\mu_n$ is continuous on $(0,1)$,
+$\mu_n(x)<1$ for $x$ small, and $\mu_n(x)\to\infty$ as $x\to1^-$ for every $n$.
+\end{lemma}
+\begin{proof}
+Continuity: $x\mapsto\mathbf S(x)$ is continuous in operator norm and ordered eigenvalues of compact self-adjoint
+operators are $1$-Lipschitz (min--max). Smallness: $\mu_1<\operatorname{tr}\mathbf S=\kappa x^N/(1-x^{2N})\to0$.
+The nonzero spectra agree: for bounded $X,Y$ and $\lambda\ne0$, $Y$ maps $\ker(XY-\lambda)^n$ injectively into
+$\ker(YX-\lambda)^n$ and $X$ maps back; apply to $X=D^{1/2}$, $Y=D^{1/2}K$.
+
+Scaling. Put $\varepsilon=1-Q$ and $\lambda=y\,\varepsilon^2/(\kappa t(1-\rho^2))$. The $k$-th term of
+$F(\lambda,x)$ is $\tau_k=(-y)^k\varepsilon^{2k}Q^{k(k-1)/2}/((Q;Q)_k(\rho^2;Q)_k)$. For real $s>0$ put
+$[s]_Q=(1-Q^s)/(1-Q)$. Then $[s]_Q\ge s\,Q^{(s-1)/2}$ for $s\ge1$, by $\sinh(sw)\ge s\sinh w$, $w>0$, applied to
+$[s]_Q=e^{-(s-1)u/2}\sinh(su/2)/\sinh(u/2)$ with $Q=e^{-u}$; and $[s]_Q\ge s\,Q^{s/2}$ for $0<s<1$, by convexity of
+$s\mapsto Q^s$, which gives $Q^s\le1-s(1-Q)$ (the sharper exponent $(s-1)/2$ is false for $s<1$, as a grid check shows).
+Since $[s]_Q\ge sQ^{s/2}$ also for $s\ge1$, the weaker form holds throughout. Since $\rho^2=Q^a$, $(\rho^2;Q)_k=\varepsilon^k\prod_{i<k}[a+i]_Q$. For $i\ge1$ the factor $[a+i]_Q$ is $\ge(a+i)Q^{(a+i-1)/2}$ (here $a+i\ge1$), and for $i=0$ it is $\ge a\,Q^{a/2}$ (both cases of the inequality). The exponents add to $ka/2+(k-1)(k-2)/4\le ka/2+k(k-1)/4$, so, as $Q<1$, $(\rho^2;Q)_k\ge\varepsilon^k(a)_kQ^{ka/2+k(k-1)/4}$; and $(Q;Q)_k=\varepsilon^k\prod_{i=1}^{k}[i]_Q\ge\varepsilon^kk!\,Q^{k(k-1)/4}$ by the sharper form at the integers $s=i\ge1$. (A weaker exponent would only add a factor $2^{k/2}$ for $Q\ge\frac12$ and change nothing below.) So for $Q\ge\frac12$,
+$|\tau_k|\le|y|^kQ^{-ka/2}/(k!\,(a)_k)\le(2^{a/2}|y|)^k/(k!\,(a)_k)$, summable locally uniformly in $y$. As
+$x\to1$ ($Q\to1$ with $\rho^2=Q^a$), $\tau_k\to(-y)^k/(k!(a)_k)$. So $y\mapsto F$ converges locally uniformly to the
+entire function $\Phi(y)=\sum_k(-y)^k/(k!(a)_k)$ of order $1/2$, not a polynomial, hence with infinitely many zeros
+(Hadamard). Fix $n$ and choose $Y$ such that $\Phi$ has no zero on $|y|=Y$ and at least $n$ zeros (with
+multiplicity) in $|y|<Y$. By Hurwitz, for $x$ close to $1$ the function $y\mapsto F$ also has at least $n$ zeros in
+$|y|<Y$; they are the numbers $\kappa t(1-\rho^2)/(\varepsilon^2\mu_k)$, real and positive. Hence the $n$-th
+smallest of them is $<Y$, i.e.\ $\mu_n(x)>\kappa t(1-\rho^2)/(\varepsilon^2Y)\to\infty$, because
+$t(1-\rho^2)/(1-Q)^2\to\infty$ as $x\to1$.
+\end{proof}
+
+\begin{proposition}[infinitely many real zeros]\label{prop:zeros}
+$F(1,\cdot)$ has infinitely many zeros in $(0,1)$, accumulating only at $1$, none in a neighbourhood of $0$. At each
+zero $x_m$, $1$ is an algebraically simple eigenvalue of $T(x_m)$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:scale}, $\mu_n<1$ near $0$ and $\mu_n\to\infty$ at $1$, and $\mu_n$ is continuous, so there is
+$c_n$ with $\mu_n(c_n)=1$, and $F(1,c_n)=0$. Since the $\mu_k(x)$ are distinct for fixed $x$, the $c_n$ are
+distinct. $F(1,\cdot)$ is real-analytic on $(0,1)$ with $F(1,0^+)=1$, so its zeros are isolated and accumulate only at
+$1$. Simplicity is Lemma~\ref{lem:scale}.
+\end{proof}
+\status{Proved in the text. The scaling argument avoids quoting zeros of Bessel functions; it uses only that an entire function of order $<1$ with finitely many zeros is a polynomial. Lean: none.}
+
+\begin{lemma}[a resolvent pairing has a pole]\label{lem:pole}
+Let $\mathcal T(x)=D(x)K(x)$ be as above (or, more generally, with $D$ diagonal and $K$ symmetric, as for $T_+=DK_+$ in \S\ref{sec:W}), analytic in $|x|<1$ with values in trace-class operators on $\ell^2$, let
+$x_m\in(0,1)$ with $1$ an algebraically simple eigenvalue of $\mathcal T(x_m)$ with real eigenvector $R$, and let $N(x)$ be an
+$\ell^2$-valued analytic function near $x_m$. Then $X(x)=\langle N,(I-\mathcal T)^{-1}DN\rangle$ is meromorphic near $x_m$ and has a pole of order exactly
+$r\ge1$ iff $\langle N(x_m),R\rangle\ne0$, where $r$ is the order of vanishing at $x_m$ of $1-\mu(x)$, $\mu$
+the eigenvalue branch with $\mu(x_m)=1$. If $\langle N(x_m),R\rangle=0$ the order is $<r$. The leading
+coefficient is $\langle N(x_m),R\rangle^2/\langle R,D^{-1}R\rangle$ times $(1-\mu)^{-1}$.
+\end{lemma}
+\begin{proof}
+$K$ is symmetric, so $D^{-1}R$ is a left eigenvector: $(D^{-1}R)^\top DK=(KR)^\top=(D^{-1}R)^\top$. By analytic perturbation theory
+there are an analytic branch $\mu(x)$ and an analytic rank-one Riesz projection $P(x)$ with
+$P(x_m)=R(D^{-1}R)^\top/\langle R,D^{-1}R\rangle$, and $(I-\mathcal T)^{-1}=P/(1-\mu)+H$ with $H$ analytic. $1-\mu\not\equiv0$: otherwise $\det(I-\mathcal T(x))\equiv0$ near $x_m$; but this Fredholm determinant is analytic in $|x|<1$ and equals $1$ at $x=0$,
+where $\mathcal T(0)=0$. The coefficient is
+$\langle N,PDN\rangle(x_m)=\langle N,R\rangle\langle D^{-1}R,DN\rangle/\langle R,D^{-1}R\rangle=\langle N,R\rangle^2/\langle R,D^{-1}R\rangle$.
+\end{proof}
+
+\begin{lemma}\label{lem:ode}
+A power series that continues meromorphically to $|x|<1$ with infinitely many poles there is not $D$-finite.
+\end{lemma}
+\begin{proof}
+Let $\sum_{i\le r}a_i(x)f^{(i)}=0$ with polynomials $a_i$, $a_r\ne0$, and $F$ the continuation. The left side at
+$F$ is meromorphic and vanishes near $0$, so everywhere. Let $p$ be a pole of $F$ with $a_r(p)\ne0$. On a disc $B$
+around $p$ free of zeros of $a_r$ the equation has $r$ independent holomorphic solutions, and on the slit disc the
+solution space is still $r$-dimensional, so $F$ there is a restriction of a solution holomorphic on $B$,
+hence bounded near $p$: a contradiction. So all poles are zeros of $a_r$, finitely many. (An inhomogeneous equation $\sum a_if^{(i)}=b$ with polynomial $b\ne0$ becomes homogeneous after replacing it by $b\,\bigl(\sum a_if^{(i)}\bigr)'-b'\sum a_if^{(i)}=0$, of order $r+1$ with polynomial coefficients; for constant $b$ one derivative suffices. $D$-finiteness is in any case defined by a homogeneous equation.)
+\end{proof}
+
+\begin{lemma}[natural boundary]\label{lem:boundary}
+Let $f\in\Z[[x]]$ continue meromorphically to $|x|<1$ with a sequence of poles $x_m\in(0,1)$, $x_m\to1$. Then $f$ is not $D$-finite and does not continue meromorphically across any arc of $|x|=1$.
+\end{lemma}
+\begin{proof}
+Non-$D$-finiteness is Lemma~\ref{lem:ode}. Suppose $f$ continues meromorphically across an open arc $A$. If $1\in A$,
+the poles accumulate at an interior point of the domain of meromorphy, impossible. Otherwise take a disc $B$
+centred on $A$ with $B\cap\{|x|=1\}\subset A$ and $1\notin\bar B$; $\Omega=\{|x|<1\}\cup B$ is simply connected and its
+conformal radius at $0$ exceeds $1$ (Schwarz lemma), and $f\in\Z[[x]]$ is meromorphic on $\Omega$. By the
+rationality theorem of Calegari, Dimitrov and Tang~\cite[Thm.~2.7.1, with Thm.~2.5.1]{CDT} (an integer series meromorphic on a contractible domain $\Omega\ni0$ of conformal radius $>1$ at $0$ is rational; this is the case $b=0$ of the holonomy bound of~\cite{CDT}: $\tau=0$, conformal radius $>1$, $m\le1$; it is the meromorphic form of the classical Borel--P\'olya theorem, stated for analytic continuation in~\cite[Thm.~1.2.4]{CDT}), $f\in\mathbb Q(x)$, contradicting the infinitely many poles.
+\end{proof}
+\status{Lemma~\ref{lem:ode} is proved in the text. Lemma~\ref{lem:boundary} is proved modulo the cited theorem of~\cite{CDT}; we compared the hypotheses of Thm.~2.7.1 and Thm.~2.5.1 there with the arXiv text: a contractible domain $\Omega\ni0$ of conformal radius $>e^{\tau(b)}$ and $\mathbb Q(x)$-linearly independent functions of the integer-coefficient type that are meromorphic in $\Omega$, with no bound on the number of poles. For $b=0$ one has $\tau=0$, and the bound $m\le\log\rho/\log\rho=1$ forces $1$ and $f$ to be $\mathbb Q(x)$-dependent. The P\'olya--Carlson theorem is neither applicable nor used.}
+
+\begin{theorem}[cone series, every $\cT>\cP$]\label{thm:cone}
+Let $\cE\ge1$, $\cP\ge0$, $\cT>\cP$, $\kappa\ge1$ and let the \emph{cone series} be the sum over configurations
+of sector $k\ge1$ with $p=q=0$ (no bulk edges):
+\[
+  C_F(x)=x^{-\cT}\sum_{k\ge1}\langle v,T^{k-1}Dv\rangle=x^{-\cT}\langle v,(I-T)^{-1}Dv\rangle .
+\]
+Then $C_F\in\Z[[x]]$ continues meromorphically to $|x|<1$; every zero of $F(1,\cdot)$ in $(0,1)$ is a pole
+of $C_F$ of order $r\ge1$ (the order of vanishing of $1-\mu$); there are infinitely many, accumulating only at
+$1$; $C_F$ is not $D$-finite and has the unit circle as natural boundary of its meromorphic continuation.
+This holds for every $\cT>\cP$, with no condition relating $\cT$ to $\cE+2\cP$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:fact} the weight of the configuration is $x^{-\cT}\prod d_T\prod\rho^{|\eta-\eta'|}$, with the
+virtual ends at both sides giving $\rho^{\eta}$ at the first and last edge; this is $x^{-\cT}v_{h_0}\prod
+d_T(h_j)\prod K(h_j,h_{j+1})\,v_{h_{k-1}}$, whose sum over $k$ and heights is the displayed expression.
+Write $v=\rho^{1/2}\tilde v$ with $\tilde v_h=\rho^h$ analytic in $x$; the product $\rho\langle\tilde v,(I-T)^{-1}D\tilde v\rangle$
+is analytic in $x$ wherever the resolvent is. Meromorphy: $x\mapsto T(x)$ is analytic from $|x|<1$ to trace-class operators ($D(x)$ in trace norm, $K(x)$ in
+operator norm on $|x|\le r<1$), so $(I-T)^{-1}$ is meromorphic by the analytic Fredholm theorem and equals the
+formal Neumann series for small $|x|$. Poles at real zeros: Proposition~\ref{prop:zeros}, Lemma~\ref{lem:pole} with
+$N=\tilde v$ and $\langle\tilde v,R\rangle=\rho^{-1/2}\langle v,R\rangle=w_0\ne0$ (Lemma~\ref{lem:tri}); the zeros accumulate only at $1$. Not
+$D$-finite and natural boundary: Lemma~\ref{lem:boundary}.
+\end{proof}
+\status{Proved in the text, modulo the cited rationality theorem used in Lemma~\ref{lem:boundary}. Numerically only the first zeros quoted in Theorem~\ref{thm:order} were computed; the existence of infinitely many zeros is proved, not computed. Lean: none.}
+
+\section{The eigenfunction, monotonicity, and the two-point lemma}\label{sec:E}
+
+Fix $0<\rho<1$ and $0<Q<1$ and $\alpha>0$ with $Q^\alpha=\rho$ (so $\rho^2=Q^{2\alpha}$; in \S\ref{sec:ops} $2\alpha=a$).
+Put
+\[
+  f(z)=\sum_{n\ge0}\frac{\bigl(-(1-\rho^2)\bigr)^nQ^{n(n+1)/2}}{(Q;Q)_n(\rho^2Q;Q)_n}\,z^n,\qquad E(z)=z^\alpha f(z)\quad(z>0).
+\]
+$f$ is entire with $f(0)=1$, so the zeros of $E$ in $(0,\infty)$ are isolated. $E$ is the Hahn--Exton function of order
+$2\alpha$ in base $Q$ (compare Theorem~\ref{thm:order}; this is not used in any proof).
+
+\begin{lemma}[recurrence]\label{lem:rec}
+For $z>0$: $\rho\bigl(E(z/Q)+E(Qz)\bigr)=\bigl(1+\rho^2-(1-\rho^2)z\bigr)E(z)$.
+\end{lemma}
+\begin{proof}
+Write $E=\sum a_nz^{\alpha+n}$. Using $Q^\alpha=\rho$, the coefficient of $z^{\alpha+n}$ on the left minus right is
+$a_n\bigl(Q^{-n}+\rho^2Q^n-1-\rho^2\bigr)+(1-\rho^2)a_{n-1}$, and
+$Q^{-n}+\rho^2Q^n-1-\rho^2=(Q^{-n}-1)(1-\rho^2Q^n)$. So the recurrence is equivalent to
+$a_n=-(1-\rho^2)Q^na_{n-1}/((1-Q^n)(1-\rho^2Q^n))$, which is the definition.
+\end{proof}
+
+\begin{lemma}[$\ell^2$ solutions]\label{lem:l2}
+Let $\lambda>0$ and $u_n=E(\lambda Q^n)$ $(n\in\Z)$. Then $u\in\ell^2(n\ge0)$ and $u_n\ne0$ for $n\ge n_1$. Let $n_0\in\Z$ and let
+$(g_n)_{n\ge n_0-1}$ satisfy $\rho(g_{n-1}+g_{n+1})=(1+\rho^2-(1-\rho^2)\lambda Q^n)g_n$ for all $n\ge n_0$, with $(g_n)_{n\ge n_0}\in\ell^2$.
+Then $g_n=c\,u_n$ for all $n\ge n_0-1$, for some constant $c$.
+\end{lemma}
+\begin{proof}
+$u_n=(\lambda Q^n)^\alpha f(\lambda Q^n)=O(\rho^n)$ and $f(\lambda Q^n)\to1$. By Lemma~\ref{lem:rec}, $u$ solves the same recurrence.
+For two solutions $g,g'$, the number $\rho(g_ng'_{n+1}-g_{n+1}g'_n)$ is independent of $n\ge n_0-1$ (multiply the equation
+for $g$ by $g'_n$, that for $g'$ by $g_n$, and subtract). For $g\in\ell^2$ and $g'=u$ the limit as $n\to\infty$ is $0$, so the
+constant is $0$. Hence $g_n/u_n$ is constant ($=c$) for $n\ge n_1$; $g-cu$ is a solution vanishing at two consecutive indices, and since the
+recurrence determines $g_{n-1}$ from $g_n,g_{n+1}$ ($\rho\ne0$) it vanishes down to $n_0-1$.
+\end{proof}
+
+\begin{lemma}[monotonicity of $\phi$]\label{lem:H}
+Let $\phi(z)=E(z/Q)/E(z)$ where $E(z)\ne0$. Then
+\[
+  \phi'(z)=-\frac{1-\rho^2}{\rho}\sum_{n\ge0}Q^n\frac{E(zQ^n)^2}{E(z)^2}\ \le\ -\frac{1-\rho^2}{\rho}<0,
+\]
+and $\phi(z)\to\rho^{-1}$ as $z\to0^+$.
+\end{lemma}
+\begin{proof}
+For $\lambda,\lambda'>0$ put $u_n=E(\lambda Q^n)$, $u'_n=E(\lambda'Q^n)$ and $W_n=u_nu'_{n+1}-u_{n+1}u'_n$. By
+Lemma~\ref{lem:rec} at $z=\lambda Q^n$ and $z=\lambda'Q^n$ (multiply the first by $u'_n$, the second by $u_n$,
+subtract), $\rho(W_{n-1}-W_n)=-(1-\rho^2)(\lambda-\lambda')Q^nu_nu'_n$ for $n\ge0$. Since $u_n,u'_n=O(\rho^n)$,
+$W_N\to0$; summing over $0\le n\le N$ and letting $N\to\infty$,
+\[
+  \rho\,W_{-1}=-(1-\rho^2)(\lambda-\lambda')\sum_{n\ge0}Q^nu_nu'_n,\qquad W_{-1}=u_{-1}u'_0-u_0u'_{-1}.
+\]
+If $E(\lambda)E(\lambda')\ne0$, dividing by $\rho u_0u_0'$ gives
+$\bigl(\phi(\lambda)-\phi(\lambda')\bigr)/(\lambda-\lambda')=-\frac{1-\rho^2}{\rho}\sum_nQ^nu_nu'_n/(u_0u'_0)$. The series
+converges uniformly for $\lambda'$ near $\lambda$; let $\lambda'\to\lambda$. The $n=0$ term is $1$. Finally
+$\phi(z)=Q^{-\alpha}f(z/Q)/f(z)\to\rho^{-1}$.
+\end{proof}
+
+\begin{lemma}[zeros of $E$]\label{lem:zeros}
+\textup{(a)} $E(\zeta)=E(\zeta/Q)=0$ for no $\zeta>0$.
+\textup{(b)} $E$ changes sign at each zero in $(0,\infty)$.
+\textup{(c)} If $\zeta<\zeta'$ are consecutive zeros of $E$, then $\zeta'>\zeta/Q$. Consequently every zero $\zeta$ is
+the only zero of $E$ in $[Q\zeta,\zeta/Q]$.
+\end{lemma}
+\begin{proof}
+(a) Otherwise $u_{-1}=u_0=0$ for $\lambda=\zeta$, and the recurrence gives $u_n=0$ for all $n\ge0$, contradicting
+$u_n\ne0$ for large $n$ (Lemma~\ref{lem:l2}).
+
+(b) Let $E(\zeta)=0$. By (a), $E(z/Q)$ has constant nonzero sign near $\zeta$, so $|\phi|\to\infty$ at $\zeta$. On
+each side of $\zeta$, $\phi$ is strictly decreasing (Lemma~\ref{lem:H}); a decreasing function with $|\phi|\to\infty$ at
+the right end of an interval tends to $-\infty$ there and at the left end to $+\infty$. So $\phi\to-\infty$ as
+$z\uparrow\zeta$ and $\phi\to+\infty$ as $z\downarrow\zeta$, and $E(z)=E(z/Q)/\phi(z)$ changes sign.
+
+(c) Let $\zeta_1<\zeta_2<\cdots$ be the zeros and $\zeta_0=0$. On $(\zeta_k,\zeta_{k+1})$, $\phi$ is continuous and
+strictly decreasing, from $+\infty$ (if $k\ge1$; from $1/\rho>0$ if $k=0$) to $-\infty$ (by (b)). So $E(z/Q)$ has
+exactly one zero in $(\zeta_k,\zeta_{k+1})$ and, by (a), none at the endpoints $\zeta_k,\zeta_{k+1}$: $E$ has exactly one zero
+in $(\zeta_k/Q,\zeta_{k+1}/Q)$. We show $\zeta_{k+1}>\zeta_k/Q$ by induction on $k$; it is trivial for $k=0$. If it holds
+for $k$, then $\zeta_{k+1}$ lies in $(\zeta_k/Q,\zeta_{k+1}/Q)$, is its only zero, and $E(\zeta_{k+1}/Q)\ne0$; so
+$(\zeta_{k+1},\zeta_{k+1}/Q]\subset(\zeta_k/Q,\zeta_{k+1}/Q]$ contains no zero and $\zeta_{k+2}>\zeta_{k+1}/Q$. The
+consequence follows: the preceding zero is $<Q\zeta$, the following one $>\zeta/Q$.
+\end{proof}
+\status{Proved in the text; the proofs are those of~\cite{gamma} with $(x,x^2)$ replaced by $(\rho,Q)$ and with $\alpha$ general; only $0<\rho,Q<1$ and $Q^\alpha=\rho$ are used. For the relation to the literature see Remark~\ref{rem:lit}. In the setting of $\Gamma$ we found $\phi(Q)>\phi(t)=1$ at $700$ poles, consistent with Lemma~\ref{lem:T} (this does not test monotonicity directly). Lean: none.}
+
+\begin{lemma}[two points]\label{lem:T}
+Let $0<z_1<z_2<z_1/Q$ with $E(z_1)E(z_2)\ne0$ and put $r_i=\phi(z_i)$. Then the inequalities $0\le r_1\le r_2$
+cannot both hold. More precisely, either $r_1>r_2$ \textup{(}and $E$ has no zero in $[z_1,z_2]$\textup{)}, or $r_1<0$.
+\end{lemma}
+\begin{proof}
+If $E$ has no zero in $[z_1,z_2]$, then $\phi$ is differentiable there and strictly decreasing
+(Lemma~\ref{lem:H}), so $r_1>r_2$. Otherwise there is a zero $\zeta\in(z_1,z_2)$ ($E(z_i)\ne0$). Since $z_2<z_1/Q$ we have
+$z_1>Qz_2>Q\zeta$, and $z_1<\zeta$ gives $z_1/Q<\zeta/Q$; also $z_1/Q>\zeta$ because $z_1>Q\zeta$. So $z_1$ and $z_1/Q$ lie in
+$[Q\zeta,\zeta/Q]$ on opposite sides of $\zeta$. By Lemma~\ref{lem:zeros}(b),(c), $\zeta$ is the only zero there and
+$E$ changes sign at it, so $E(z_1)E(z_1/Q)<0$, i.e.\ $r_1<0$. In both cases $0\le r_1\le r_2$ fails.
+\end{proof}
+\begin{lemma}[Dirichlet variant]\label{lem:Tdir}
+Let $0<z_1<z_2<z_1/Q$ with $E(z_2)=0$. Then $E(z_1)E(z_1/Q)<0$.
+\end{lemma}
+\begin{proof}
+Put $\zeta=z_2$. Then $z_1>Q\zeta$ (from $z_2<z_1/Q$), $z_1<\zeta$, and $z_1/Q>z_2=\zeta$; also $z_1/Q<\zeta/Q$. So $z_1$ and
+$z_1/Q$ lie in $[Q\zeta,\zeta/Q]$ strictly on opposite sides of $\zeta$. By Lemma~\ref{lem:zeros}(b),(c), $\zeta$ is the only
+zero of $E$ there and $E$ changes sign at it; hence $E(z_1)E(z_1/Q)<0$ (in particular both are nonzero).
+\end{proof}
+\status{Lemma~\ref{lem:T} is proved in the text. The case $r_1=0$ is covered by the dichotomy: it falls under the first alternative, where $r_2<r_1$ contradicts $r_1\le r_2$, or under the second, which forces $E(z_1/Q)\ne0$, so $r_1=0$ cannot occur there. The lemma needs $E(z_1)E(z_2)\ne0$, which holds in both uses below. The case $E(z_2)=0$ ($r_2=\infty$, a Dirichlet condition) is not covered by Lemma~\ref{lem:T}; it is the content of Lemma~\ref{lem:Tdir}. The case $E(z_1)=0$ is covered by neither, and no sign of $r_2$ is needed. The dichotomy was tested on $5854$ random pairs with no violation. Lemma~\ref{lem:Tdir} does not by itself make $G$ an instance of the mechanism of Section~\ref{sec:free}. Lean: none.}
+
+\begin{lemma}[Casoratian identity]\label{lem:cas}
+For $z>0$ and real $s\ne0$ put $C_s(z)=E(z)E(Q^{s+1}z)-E(Qz)E(Q^sz)$. Then
+\[
+  z\,E(z)E(Q^sz)=\frac{\rho}{(1-\rho^2)(1-Q^s)}\bigl(C_s(z)-C_s(z/Q)\bigr).
+\]
+Consequently, for $z_0>0$, $\sum_{n\ge0}Q^nz_0\,E(Q^nz_0)E(Q^{n+s}z_0)=-\dfrac{\rho\,C_s(z_0/Q)}{(1-\rho^2)(1-Q^s)}$.
+\end{lemma}
+\begin{proof}
+$C_s(z)-C_s(z/Q)=E(z)\bigl[E(Q^{s+1}z)+E(Q^{s-1}z)\bigr]-E(Q^sz)\bigl[E(Qz)+E(z/Q)\bigr]$. By Lemma~\ref{lem:rec} at the points
+$Q^sz$ and $z$, $\rho$ times this is $\bigl[(1+\rho^2-(1-\rho^2)Q^sz)-(1+\rho^2-(1-\rho^2)z)\bigr]E(z)E(Q^sz)=(1-\rho^2)z(1-Q^s)E(z)E(Q^sz)$.
+For the sum, telescope over $z=Q^nz_0$; $C_s(Q^nz_0)=O(\rho^{2n})\to0$.
+\end{proof}
+\status{Proved in the text. The closed forms that use it (Propositions~\ref{prop:pairing} and~\ref{prop:Wpairing}) were checked against direct operator computations.}
+
+\section{The full free chain}\label{sec:free}
+
+Throughout this section $\cP<\cT$ (so $\delta\ge1$), $\kappa\ge1$, $x\in(0,1)$, and $E$ is the function of \S\ref{sec:E} with
+$Q^\alpha=\rho$, $2\alpha=a=\delta/N$; put $e(\eta)=E(\kappa Q^\eta)$ for real $\eta$ and
+$\sigma_\kappa=(1-\rho^2)\kappa t$.
+
+\subsection{Operators and the assembly formula}
+
+Bulk operators act on $\ell^2(\Z_{\ge0})$ (heights $\eta=0,1,2,\dots$; $\eta=0$ is the virtual end):
+$K_B=[\rho^{|\eta-\eta'|}]$, $D_B=\operatorname{diag}(d_B(\eta))$ with $d_B(0)=0$ and
+$d_B(\eta)=\kappa Q^\eta+[\eta=1]Q$ for $\eta\ge1$. Put
+\[
+  \beta_0=\delta_0-\rho Q\,\delta_1,\qquad \beta=(I-D_BK_B)^{-1}\beta_0,\qquad \gamma=K_B\beta,
+\]
+and let $J:\ell^2(\Z_{\ge0})\to\ell^2(\Z_{\ge0})$, $(Jf)(h)=\sum_{\eta\ge0}\rho^{|h+1/2-\eta|}f(\eta)$ (travel heights
+$h+\frac12$ on the left, bulk heights on the right). Let $T=DK$, $D$ as in \S\ref{sec:ops}.
+
+\begin{proposition}[assembly]\label{prop:assembly}
+In $\Z[[x]]$ (as formal series, with Neumann expansions converging $x$-adically),
+\[
+  U_F(x)=\langle\beta,\gamma\rangle+2\,x^{-\cT}\,\langle l,(I-T)^{-1}D\,l\rangle,\qquad l=J\beta,
+\]
+where $\cT>\cP$.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:fact}. Consider an extension, a sequence of bulk edges $\eta_1,\dots,\eta_r$ ($r\ge0$), from the
+junction outward. Let $\beta(\eta_1)$ for $\eta_1\ge1$ be the total weight of the extension starting at $\eta_1$
+(its edge weights, the kernels between its edges and the end kernel $\rho^{\eta_r}$), excluding the kernel to the
+neighbouring site, and $\beta(0)=1$ for the empty extension (whose end kernel to the neighbour is then $\rho^{\eta_{\rm nb}}$, the kernel to
+height $0$). If the extension has a single edge it is outermost, weight $d_B(\eta_1)-Q[\eta_1=1]$, end kernel
+$\rho^{\eta_1}$; otherwise $\eta_1$ is non-outermost, weight $d_B(\eta_1)$, followed by the kernel
+$\rho^{|\eta_1-\eta_2|}$ and $\beta(\eta_2)$. Hence for $\eta\ge1$
+\[
+  \beta(\eta)=\bigl(d_B(\eta)-Q[\eta=1]\bigr)\rho^\eta+d_B(\eta)\sum_{\eta'\ge1}\rho^{|\eta-\eta'|}\beta(\eta')
+  =d_B(\eta)\bigl(K_B\beta\bigr)(\eta)-\rho Q[\eta=1],
+\]
+using $\rho^\eta=\rho^{|\eta-0|}\beta(0)$ and $\rho^1\cdot Q=\rho Q$ at $\eta=1$. With $\beta(0)=1$ and $d_B(0)=0$ this is
+$\beta=\beta_0+D_BK_B\beta$. For a sector $k\ge1$ with travel heights $h_0,\dots,h_{k-1}$ the weight is
+$x^{-\cT}$ times the product of the left extension, the junction kernel $\rho^{|h_0+1/2-\eta_1|}$, travel weights
+$d_T$ and kernels, and the right junction; summing over extensions gives $l(h_0)$ and $l(h_{k-1})$, hence
+$x^{-\cT}\langle l,D(KD)^{k-1}l\rangle$; sectors $\pm k$ contribute equally by definition. Sector $0$ is two extensions joined at the middle (ordinary) site, with kernel
+$\rho^{|\eta_1-\eta_1'|}$ (to height $0$ if one is empty), giving $\langle\beta,K_B\beta\rangle$.
+\end{proof}
+
+\begin{lemma}[bulk solution]\label{lem:bulk}
+Put $\Delta_B=e(0)-\bigl(\rho+(1-\rho^2)Q/\rho\bigr)e(1)$. If $\Delta_B\ne0$, then $I-D_BK_B$ is invertible on
+$\ell^2$, and with $c=(1-\rho^2)(1-Q)/\Delta_B$,
+\[
+  \gamma_\eta=c\,e(\eta)\quad(\eta\ge1),\qquad
+  \gamma_0=c\,e(0)-c(1-\rho^2)\frac Q\rho e(1)+(1-\rho^2)Q,\qquad \beta=\beta_0+c\,\beta_1,
+\]
+where $\beta_1(\eta)=d_B(\eta)e(\eta)$ for $\eta\ge1$ and $\beta_1(0)=0$. If $\Delta_B=0$, $1$ is an eigenvalue of
+$D_BK_B$.
+\end{lemma}
+\begin{proof}
+$\beta=\beta_0+D_B\gamma$ and $\gamma=K_B\beta$ give $L\gamma=\beta_0+D_B\gamma$ with $L=K_B^{-1}$ of Lemma~\ref{lem:tri}.
+Rows $i\ge2$ of this equation read $\rho(\gamma_{i-1}+\gamma_{i+1})=(1+\rho^2-(1-\rho^2)\kappa Q^i)\gamma_i$, the recurrence of
+Lemma~\ref{lem:rec} at $z=\kappa Q^i$; since $\gamma\in\ell^2$, Lemma~\ref{lem:l2} with $\lambda=\kappa$, $n_0=2$ gives
+$\gamma_i=c\,e(i)$ for $i\ge1$. Row $1$ reads $\rho\gamma_0=(1+\rho^2)\gamma_1-\rho\gamma_2-(1-\rho^2)\bigl(-\rho Q+(\kappa+1)Q\gamma_1\bigr)$.
+By Lemma~\ref{lem:rec} at $z=\kappa Q$, $\rho e(2)=(1+\rho^2-(1-\rho^2)\kappa Q)e(1)-\rho e(0)$, so
+$\gamma_0=c\,e(0)-c(1-\rho^2)(Q/\rho)e(1)+(1-\rho^2)Q$. Row $0$ reads $\gamma_0-\rho\gamma_1=1-\rho^2$ and yields
+$c\Delta_B=(1-\rho^2)(1-Q)$. Without the sources the same computation gives $c'\Delta_B=0$, which has a nonzero solution iff
+$\Delta_B=0$; so if $\Delta_B\ne0$, $I-D_BK_B$ is injective, hence invertible ($D_BK_B$ is trace class) and $\beta$ exists with
+the stated form. The formula for $\beta$ is $\beta=\beta_0+D_B\gamma$.
+\end{proof}
+\status{Proved in the text. The bulk vector was compared with a direct $260\times260$ computation and, at all poles of $36$ parameter sets, with a dense operator computation (relative error $\le2.1\cdot10^{-10}$ for the final pairing, Proposition~\ref{prop:pairing}). The constant is $(1-\rho^2)(1-Q)$, not $(1-\rho^2)^2$: the factor $1-Q$ comes from the source term $-\rho Q\,\delta_1$ of $\beta_0$ (the outermost-edge exception, which enters $\gamma_0$ as $(1-\rho^2)Q$), and $1-\rho^2$ comes from $L$. Lean: none.}
+
+\begin{lemma}[travel eigenvector and the pole condition]\label{lem:pole-cond}
+Let $x\in(0,1)$. Then $F(1,x)=0$ iff $E(\kappa t)\ne0$ and $\phi(\kappa t)=\rho$, i.e.\ $e(-\frac12)=\rho\,e(\frac12)$; in that case $E(\kappa t)=e(\tfrac12)\ne0$,
+$R=Dw$ with $w_h=e(h+\frac12)$ is an eigenvector of $T$ for the eigenvalue $1$, $KR=w$, and $\langle R,D^{-1}R\rangle>0$.
+\end{lemma}
+\begin{proof}
+$DKR=R$, $R\in\ell^2$, $R\ne0$ is equivalent to $Lw=Dw$ with $w=KR\in\ell^2$, $w\ne0$ (Lemma~\ref{lem:tri}). Rows $h\ge1$ of
+$Lw=Dw$ read $\rho(w_{h-1}+w_{h+1})=(1+\rho^2-(1-\rho^2)\kappa Q^{h+1/2})w_h$, the recurrence at $z=\kappa Q^{h+1/2}$.
+By Lemma~\ref{lem:l2} with $\lambda=\kappa t$, $n_0=1$, $w_h=c\,e(h+\frac12)$ for $h\ge0$. Row $0$ reads $\rho w_1=(1-\sigma_\kappa)w_0$. The
+recurrence at $z=\kappa Q^{1/2}=\kappa t$ gives $\rho\bigl(e(-\frac12)+e(\frac32)\bigr)=(1+\rho^2-\sigma_\kappa)e(\frac12)$, hence row $0$ holds iff $e(-\frac12)=\rho\,e(\frac12)$.
+Since $e(-\frac12)=E(\kappa t/Q)$, $e(\frac12)=E(\kappa t)$, this is $\phi(\kappa t)=\rho$ when $E(\kappa t)\ne0$; and
+$E(\kappa t)=0$ would force $E(\kappa t/Q)=0$, contradicting Lemma~\ref{lem:zeros}(a). Conversely, if $e(-\frac12)=\rho e(\frac12)$ the sequence $w_h=e(h+\frac12)$ is in $\ell^2$ and solves $Lw=Dw$, so
+$R=Lw=Dw$ satisfies $KR=w$ and $DKR=R$.
+\end{proof}
+
+\subsection{The pairing in closed form}
+
+\begin{proposition}[pairing]\label{prop:pairing}
+Let $x_m\in(0,1)$ with $F(1,x_m)=0$, $R=Dw$ as in Lemma~\ref{lem:pole-cond}, and put
+\[
+  N=\Delta_B\,J\beta_0+(1-\rho^2)(1-Q)\,J\beta_1 .
+\]
+Then
+\[
+  \langle N,R\rangle=\frac{\rho^{1/2}}{1+\rho}\,e(\tfrac12)\,\bigl(a_0\,e(0)+a_1\,e(1)\bigr),
+\]
+\[
+  a_0=(1+t)(\rho-t)+\sigma_\kappa(1+t+t^2),\qquad
+  a_1=-\rho(1+t)(\rho-t)-\sigma_\kappa t^2/\rho .
+\]
+When $\Delta_B\ne0$, $N=\Delta_Bl$ and so $\langle l,R\rangle=\langle N,R\rangle/\Delta_B$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: off-lattice values.} For a real vector $r$ on the travel lattice $\eta_T\in\{\frac12,\frac32,\dots\}$ with $Kr=w$ on the lattice,
+$\Phi(\eta)=\sum_{\eta_T}\rho^{|\eta_T-\eta|}r(\eta_T)$ for integer $\eta\ge1$ equals $\rho^{1/2}\bigl(w(\eta-\frac12)+w(\eta+\frac12)\bigr)/(1+\rho)$: for $y_0=\eta-\frac12$,
+write $A=\sum_{\eta_T\le y_0}\rho^{y_0-\eta_T}r$, $B=\sum_{\eta_T\ge y_0+1}\rho^{\eta_T-y_0-1}r$; then $w(y_0)=A+\rho B$, $w(y_0+1)=\rho A+B$ and
+$\Phi(y_0+\frac12)=\rho^{1/2}(A+B)$. For $\eta=0$, $\Phi(0)=\rho^{1/2}w(\frac12)$. At a pole, by Lemma~\ref{lem:pole-cond}, $w(-\frac12)=\rho w(\frac12)$, so both are given by the single formula
+$\Phi(\eta)=\rho^{1/2}(e(\eta-\frac12)+e(\eta+\frac12))/(1+\rho)$ for all $\eta\ge0$, with $r=R$, $w=e$.
+
+\emph{Step 2: the pairing.} $\langle J\beta,R\rangle=\sum_{\eta\ge0}\beta(\eta)\Phi(\eta)$. Write $\beta=\beta_0+c\beta_1$ with a free number $c$, $\beta_0=\delta_0-\rho Q\delta_1$,
+$\beta_1(\eta)=d_B(\eta)e(\eta)$ ($\eta\ge1$). The $\beta_0$ part gives $P_0=\frac{\rho^{1/2}}{1+\rho}e(\tfrac12)\bigl[(1+\rho)-\rho Q(1+(1-\sigma_\kappa)/\rho)\bigr]
+=\frac{\rho^{1/2}}{1+\rho}e(\tfrac12)\bigl[(1+\rho)-QA'\bigr]$ with $A'=1+\rho-\sigma_\kappa$; here
+$e(\frac32)=(1-\sigma_\kappa)e(\frac12)/\rho$, which follows from $\rho(e(-\frac12)+e(\frac32))=(1+\rho^2-\sigma_\kappa)e(\frac12)$ and
+$e(-\frac12)=\rho e(\frac12)$.
+The $\beta_1$ part is
+\[
+  P_1=\frac{\rho^{1/2}}{1+\rho}\Bigl[\sum_{\eta\ge1}\kappa Q^\eta e(\eta)\bigl(e(\eta-\tfrac12)+e(\eta+\tfrac12)\bigr)+Q\,e(1)\bigl(e(\tfrac12)+e(\tfrac32)\bigr)\Bigr],
+\]
+the last term being the extra $Q$ of $d_B(1)=\kappa Q+Q$. By Lemma~\ref{lem:cas} with $z_0=\kappa Q$ and $s=\mp\frac12$ (here $e(\eta)=E(\kappa Q^\eta)$):
+\[
+  \sum_{\eta\ge1}\kappa Q^\eta e(\eta)e(\eta+s)=-\frac{\rho\,C_s(0)}{(1-\rho^2)(1-Q^s)},\qquad C_s(0):=e(0)e(s+1)-e(1)e(s),
+\]
+with $1-Q^{-1/2}=-(1-t)/t$ and $1-Q^{1/2}=1-t$. Now $C_{-1/2}(0)=e(\frac12)\bigl(e(0)-\rho e(1)\bigr)$ and
+$C_{1/2}(0)=e(\frac12)\bigl((1-\sigma_\kappa)e(0)/\rho-e(1)\bigr)$, so the sum is
+\[
+  \frac{\rho\,e(\frac12)}{(1-\rho^2)(1-t)}\Bigl[t\bigl(e(0)-\rho e(1)\bigr)-(1-\sigma_\kappa)e(0)/\rho+e(1)\Bigr]
+  =\frac{e(\frac12)}{(1-\rho^2)(1-t)}\Bigl[\bigl(\rho t-1+\sigma_\kappa\bigr)e(0)+\rho(1-t\rho)e(1)\Bigr].
+\]
+Hence $P_1=\frac{\rho^{1/2}}{1+\rho}e(\tfrac12)\Bigl\{\dfrac{(\rho t-1+\sigma_\kappa)e(0)+\rho(1-t\rho)e(1)}{(1-\rho^2)(1-t)}+\dfrac{QA'}{\rho}e(1)\Bigr\}$.
+
+\emph{Step 3: algebra.} $\langle N,R\rangle=\Delta_BP_0+(1-\rho^2)(1-Q)P_1$ with $1-Q=(1-t)(1+t)$ is $\frac{\rho^{1/2}}{1+\rho}e(\frac12)$ times
+\[
+  \bigl[(1+\rho)-QA'\bigr]\Bigl[e(0)-\bigl(\rho+\tfrac{(1-\rho^2)Q}{\rho}\bigr)e(1)\Bigr]
+  +(1+t)\bigl[(\rho t-1+\sigma_\kappa)e(0)+\rho(1-t\rho)e(1)\bigr]+\frac{(1-\rho^2)(1-Q)QA'}{\rho}e(1).
+\]
+The coefficient of $e(0)$ is $(1+\rho)-t^2A'+(1+t)(\rho t-1+\sigma_\kappa)=(1+t)\bigl[(1+\rho)(1-t)+\rho t-1\bigr]+\sigma_\kappa(1+t+t^2)=(1+t)(\rho-t)+\sigma_\kappa(1+t+t^2)=a_0$.
+The coefficient of $e(1)$: the $Q^2$ terms of the first and last parts cancel, leaving
+\[
+ -\rho(1+\rho)+\frac Q\rho\bigl[A'-(1+\rho)(1-\rho^2)\bigr]+(1+t)\rho(1-t\rho)
+ =-\rho(1+\rho)(1-Q)-\frac{Q\sigma_\kappa}\rho+(1+t)\rho(1-t\rho),
+\]
+using $A'-(1+\rho)(1-\rho^2)=\rho^2(1+\rho)-\sigma_\kappa$; and $-\rho(1+\rho)(1-t^2)+(1+t)\rho(1-t\rho)=\rho(1+t)(t-\rho)$, so the coefficient is
+$-\rho(1+t)(\rho-t)-\sigma_\kappa t^2/\rho=a_1$.
+When $\Delta_B\ne0$, $\beta=\beta_0+c\beta_1$ with $c\Delta_B=(1-\rho^2)(1-Q)$ (Lemma~\ref{lem:bulk}), so $\Delta_B\,l=N$.
+\end{proof}
+\status{Proved in the text. Step~3 was done by hand and repeated by the referees; Steps~1--3 (including the Casoratian identity of Lemma~\ref{lem:cas}, the sums with $s=\mp\frac12$, every displayed intermediate expression and the final $a_0,a_1$) were then re-derived from the definitions and verified as exact identities of rational functions in $\rho,t,\kappa$ and the symbols $e(0),e(1),e(\frac12)$ by computer algebra (Wolfram Language), with no mismatch. The free chain was implemented from the definition (dense operator, $l=J\beta$ by a linear solve) and $\langle l,R\rangle$ was compared with $\rho^{1/2}e(\tfrac12)(a_0e(0)+a_1e(1))/((1+\rho)\Delta_B)$ at all poles of $36$ parameter sets $(\cE,\cP,\cT,\kappa)$: relative error $\le2.1\cdot10^{-10}$ (typically $10^{-14}$); a scan of $180$ parameter quadruples ($271$ real zeros) agrees to $11$ digits at three zeros. The pairing was nonzero at every pole tested (smallest $|\langle l,R\rangle|/\sum|l_hR_h|=0.995$). Lean: none (no Mathlib, hence no ring normaliser for these identities).}
+
+\begin{lemma}[signs]\label{lem:signs}
+For $0<\rho,t<1$ and $\kappa\ge1$: \textup{(i)} $a_0>0$. \textup{(ii)} $-a_1-\rho a_0=(\sigma_\kappa/\rho)\bigl(t^2-\rho^2(1+t+t^2)\bigr)$.
+\textup{(iii)} If $\rho\ge t$ then $-a_1>0$ and $0<\rho_B:=-a_1/a_0<\rho$.
+\textup{(iv)} $-a_1>0$ for all $0<\rho,t<1$; hence $\rho_B>0$ always.
+\end{lemma}
+\begin{proof}
+(i) $\sigma_\kappa\ge(1-\rho^2)t$, so $a_0\ge g(\rho):=(1+t)(\rho-t)+(1-\rho^2)t(1+t+t^2)$, concave in $\rho$ with
+$g(0)=t^3>0$ and $g(1)=1-t^2>0$, hence $g>0$ on $[0,1]$. (ii) Direct: $-a_1-\rho a_0=\sigma_\kappa t^2/\rho-\rho\sigma_\kappa(1+t+t^2)$.
+(iii) If $\rho\ge t$, $-a_1=\rho(1+t)(\rho-t)+\sigma_\kappa t^2/\rho>0$, and $\rho^2(1+t+t^2)>t^2$, so by (ii) $-a_1<\rho a_0$.
+(iv) By (iii) assume $\rho<t$ and write $\rho=ut$ with $0<u<1$. Since $\sigma_\kappa\ge(1-\rho^2)t$, $\rho(-a_1)\ge\rho^2(1+t)(\rho-t)+(1-\rho^2)t^3=t^3\bigl[1-u^2t^2-u^2(1-u)(1+t)\bigr]$, and as $t<1$ the bracket exceeds $1-3u^2+2u^3=(1-u)^2(1+2u)\ge0$.
+\end{proof}
+\status{Proved in the text; (i) uses $\kappa\ge1$. Item (iv) was first observed on a $2000\times2000$ grid and then proved; computer algebra (Wolfram \texttt{Resolve}) confirms it. Lean: none.}
+
+\begin{theorem}[free chain, $\cP<\cT\le\cE+2\cP$]\label{thm:free}
+Let $\cE\ge1$, $\cP\ge0$, $\kappa\ge1$ and $\cP<\cT\le\cE+2\cP$. Then $U_F\in\Z[[x]]$ continues meromorphically to $|x|<1$;
+every zero $x_m\in(0,1)$ of $F(1,\cdot)=\det(I-T)$ is a pole of $U_F$, of order exactly $2s+r$, where $r\ge1$ is the order of
+vanishing of $1-\mu$ and $s\ge0$ the order of vanishing of $\Delta_B$ at $x_m$; there are infinitely many such zeros, accumulating
+only at $1$; $U_F$ is not $D$-finite and the unit circle is the natural boundary of its meromorphic continuation.
+\end{theorem}
+\begin{proof}
+\emph{Continuation.} $D_B(x)K_B(x)$ and $T(x)$ are analytic in $|x|<1$ with values in trace-class operators and vanish at $x=0$, so
+$\beta=(I-D_BK_B)^{-1}\beta_0$ and $(I-T)^{-1}$ are meromorphic, and Proposition~\ref{prop:assembly} continues $U_F$. By
+Lemma~\ref{lem:bulk}, $\beta=\beta_0+c\beta_1$ at all real $x$ with $\Delta_B\ne0$ (a discrete set is excluded, because
+$\Delta_B$ is real analytic, and $\Delta_B\not\equiv0$ since $\Delta_B\to\kappa^\alpha\ne0$ as $x\to0$, using $e(\eta)=\kappa^\alpha\rho^\eta f(\kappa Q^\eta)$ for integer
+$\eta$, analytic in $x$); both sides are meromorphic, so the identity holds identically, with $\Delta_B$ and $\beta_1$ analytic in $|x|<1$. Write $J=\rho^{1/2}\tilde J$ with $\tilde J$ having integer powers of $\rho$; then
+$l=J\beta$, $N=\Delta_BJ\beta_0+(1-\rho^2)(1-Q)J\beta_1$ and $\tilde N=\rho^{-1/2}N$ is analytic, and
+\[
+  U_F=\langle\beta,K_B\beta\rangle+2x^{-\cT}\rho\,\Delta_B^{-2}\,\langle\tilde N,(I-T)^{-1}D\tilde N\rangle .
+\]
+\emph{Poles.} Let $x_m\in(0,1)$, $F(1,x_m)=0$. By Proposition~\ref{prop:zeros}, $1$ is an algebraically simple eigenvalue of $T(x_m)$. By Lemma~\ref{lem:pole}
+the pairing $\langle\tilde N,(I-T)^{-1}D\tilde N\rangle$ has a pole of order exactly $r\ge1$ at $x_m$ iff $\langle\tilde N,R\rangle\ne0$, and
+$\langle\tilde N,R\rangle=\rho^{-1/2}\langle N,R\rangle=e(\frac12)(a_0e(0)+a_1e(1))/(1+\rho)$ (Proposition~\ref{prop:pairing}, valid also if $\Delta_B(x_m)=0$).
+
+We show $a_0e(0)+a_1e(1)\ne0$. Since $\cT\le\cE+2\cP$ we have $\delta=\cT-\cP\le\cE+\cP=N$, so $\rho=x^\delta\ge x^N=t$ for $x\in(0,1)$.
+By Lemma~\ref{lem:signs}(iii), $0<\rho_B<\rho$. If $e(1)=0$ then $a_0e(0)=0$, so $e(0)=0$, contradicting Lemma~\ref{lem:zeros}(a) ($e(0)=E(\kappa)$,
+$e(1)=E(\kappa Q)$). So $e(1)\ne0$ and the combination vanishes iff $\phi(\kappa Q)=e(0)/e(1)=\rho_B$. Put $z_1=\kappa Q$, $z_2=\kappa t$:
+then $z_1<z_2<\kappa=z_1/Q$, $E(z_2)=e(\frac12)\ne0$ and $\phi(z_2)=\rho$ (Lemma~\ref{lem:pole-cond}), and $0<\rho_B<\rho$; this contradicts Lemma~\ref{lem:T}.
+
+\emph{Orders.} Let $s=\operatorname{ord}_{x_m}\Delta_B\ge0$. The second term has a pole of order exactly $2s+r$. $\beta$ has a pole of order $\le s$, so
+$\langle\beta,K_B\beta\rangle$ has order $\le2s<2s+r$. Hence $U_F$ has a pole of order exactly $2s+r$ at $x_m$.
+
+\emph{Consequences.} By Proposition~\ref{prop:zeros} there are infinitely many such $x_m$ tending to $1$. $U_F\in\Z[[x]]$; apply Lemma~\ref{lem:boundary}.
+\end{proof}
+\status{Proved in the text, modulo Lemma~\ref{lem:boundary}. The case $\Delta_B(x_m)=0$ is covered by the order count and by the fact that $\langle N,R\rangle$ is computed without dividing by $\Delta_B$. The combination $a_0e(0)+a_1e(1)$ was found nonzero at all poles of $36$ parameter sets, on both sides of the threshold. Not proved: that $U_F$ is the growth series of anything, and the radius of convergence of $U_F$. Lean: none for this theorem.}
+
+\begin{remark}[the threshold]\label{rem:threshold}
+$\rho\ge t$ for all $x\in(0,1)$ iff $\delta\le N$ iff $\cT\le\cE+2\cP$. The same inequality is the exponent form of the local convexity of
+Remark~\ref{rem:convex} (Lean: \texttt{exponent\_iff}). It is \emph{sufficient} for Lemma~\ref{lem:signs}(iii), hence for the argument, and nothing more.
+For $\cT>\cE+2\cP$ the criterion $\rho_B\le\rho$ fails for small $x$; by Lemma~\ref{lem:signs}(ii) it holds exactly when
+$\rho\ge t/\sqrt{1+t+t^2}$. At the real poles actually computed ($x<0.96$) the criterion still holds
+at some poles and fails at others; the criterion was found failing at one of $2$--$4$ poles in several cases
+beyond the threshold, e.g.\ $(\cE,\cP,\cT)=(1,0,2),(1,1,4),(2,0,3),(2,1,6),(1,2,7)$, all with $\kappa=2$, and holding at all tested poles in others.
+The pairing did not vanish at any pole tested beyond the threshold, but that is numerics at a few poles only.
+\end{remark}
+\begin{gap}\label{gap:beyond}
+\emph{The free chain with $\cT>\cE+2\cP$.} Non-vanishing of $a_0e(0)+a_1e(1)$ at every real zero of $F(1,\cdot)$ is not proved. Missing: a bound sharper than
+the monotonicity $\phi'\le-(1-\rho^2)/\rho$ of Lemma~\ref{lem:H}; the quantitative form of that bound gives, since $\rho_B>0$ by Lemma~\ref{lem:signs}(iv), the weaker sufficient condition
+$\rho_B<\rho+(1-\rho^2)\kappa t(1-t)/\rho$, which covers the sample violations checked by hand but not the whole $(\rho,t)$ square. The cone series of
+Theorem~\ref{thm:cone} is unaffected.
+\end{gap}
+
+\begin{gap}\label{gap:nogroup}
+\emph{No group or walk model is attached to the free chain with $\cT>\cP$.} Only the local convexity of Remark~\ref{rem:convex} is proved; the
+equality of $U_F$ with a minimum over crossing numbers of a walk model (which one might expect for $\cT\le\cE+2\cP$) is neither proved nor
+numerically tested. The label rules (zero lamp) of Definition~\ref{def:chain} are not validated against any group. For $\cT=\cP$ and the rational branch
+a group realisation exists in one case (Remark~\ref{rem:finite}); for $\cT>\cP$ none is known to us.
+\end{gap}
+
+
+\begin{remark}[the mechanism and what it does not cover]\label{rem:mech}
+In the free chain the pole point is $z_T=\kappa t$ with Robin value $\rho_T=\rho$, the residue numerator is a multiple of
+$E(z_B/Q)-\rho_B\,E(z_B)$ at $z_B=tz_T$, and Lemma~\ref{lem:T} excludes its vanishing when $0\le\rho_B\le\rho_T$. The same structure
+appears for the group $\Gamma$ in \S\ref{sec:W} (with $z_T=t$, $\rho_T=1$, $z_B=Q$). The group $G$ of~\cite{paper2a} is \emph{not} shown to be an instance: its pole condition there is a Dirichlet condition $E(z_2)=0$, which is outside Lemma~\ref{lem:T} (see Lemma~\ref{lem:Tdir}), and its junction is not re-derived here. Whether the structure appears, with a one-variable inequality
+$0\le\rho_B\le\rho_T$, for every ``admissible'' junction (finite-rank bulk perturbations, marker states, signed lamps) is not proved.
+\end{remark}
+\begin{gap}\label{gap:admissible}
+\emph{General admissible junctions.} A uniform theorem of the form ``junction data $+$ inequality $0\le\rho_B\le\rho_T$ implies non-$D$-finite'', with
+$\Gamma$ as an instance (and $G$ only if its junction were re-derived), would need $a_0,a_1$ to be computed for each junction and the inequality checked each time. This is
+done here for the free chain and for $\Gamma$ only; for $G$ the computation is in~\cite{paper2a} under its hypothesis (M), and nothing is re-derived here.
+\end{gap}
+\begin{gap}\label{gap:mixed}
+\emph{Signed models with sign-dependent costs.} A signed lamp with a sign-dependent pass cost gives a $2\times2$ block kernel that need not be a Green
+matrix. $\Gamma$ works because its opposite-sign kernel is rank one and the symmetry $\varphi\mapsto1-\varphi$ splits the problem. Nothing is claimed for
+signed models in general; in particular no ``if and only if'' over signed or marker-state models.
+\end{gap}
+
+\section{The weighted group \texorpdfstring{$\Gamma$}{Gamma}}\label{sec:W}
+
+\subsection{The weighted length}
+
+We use the group $\Gamma=\langle a,\nu\rangle$, the coordinates $(s,k,\varphi)$ and the length formula of~\cite{gamma}. For
+convenience: every element is $z\mapsto s\,t_0^kz+P(t_0)$ ($t_0$ transcendental of modulus one, $s=\pm1$, $k\in\Z$), $P=\sum_jx_j(t_0^j-t_0^{j+1})$,
+$x_j\equiv\tau_j\ (2)$ with $\tau_j=1$ on $0\le j<k$, $-1$ on $k\le j<0$, $0$ otherwise, and $\varphi_j=\frac12(x_j+\tau_j)\in\Z$. Right multiplication:
+$\nu$ flips $s$; $a$ moves the marker $k\mapsto k+1$ and, if $s=+1$, adds $1$ to $\varphi_k$; $a^{-1}$ moves it to $k-1$ and, if $s=+1$, subtracts $1$ from $\varphi_{k-1}$.
+With $w(x)=|x|$ for $x\ne0$, $w(0)=2$, $c_v=\varphi_v-\varphi_{v-1}-[v=0]$ and $\operatorname{hull}(g)$ the smallest interval of vertices containing $0$, $k$ and both
+endpoints of every edge with $x_j\ne0$,
+\[
+  E(g)=\sum_{j\text{ edge of hull}}w(x_j),\qquad V(g)=\sum_{v\in\Z}\bigl|c_v+[v=k][s=+1]\bigr|,\qquad \ell=E+V.
+\]
+By~\cite[Thm.~4]{gamma} the word length for $\{a^{\pm1},\nu\}$ is $|g|=\ell(g)$ and every triple $(s,k,\varphi)$ is an element. (That theorem is
+Lean-checked in~\cite{gamma}, in the model of affine maps over $\Z[t_0^{\pm1}]$; the identification with plane isometries is not.)
+
+For integers $c_a,c_\nu\ge1$ let the \emph{weighted length} $|g|_w$ be the least $c_a\,\#\{a^{\pm1}\text{-letters}\}+c_\nu\,\#\{\nu\text{-letters}\}$ over words for $g$.
+
+\begin{proposition}[weighted metric]\label{prop:wmetric}
+$|g|_w=c_aE(g)+c_\nu V(g)$ for every $g\in\Gamma$.
+\end{proposition}
+\begin{proof}
+\emph{Lower bound.} This uses only~\cite[Thm.~4]{gamma} ($\ell=E+V$ for the unweighted length) and~\cite[Lemma~6]{gamma}. Right multiplication by $a^{\pm1}$ leaves $V$ unchanged, and right multiplication by $\nu$ leaves $E$ unchanged and changes $V$ by exactly $1$ in absolute value. Since $|\ell(ga^{\pm1})-\ell(g)|\le1$ and $V$ is fixed, $|E(ga^{\pm1})-E(g)|\le1$. Along a word for $g$ starting at $1$ (where $E=V=0$), $E$ therefore changes only at letters $a^{\pm1}$, by at most $1$ each, and $V$ only at letters $\nu$, by at most $1$ each. Hence $E(g)\le\#\{a^{\pm1}\text{-letters}\}$ and $V(g)\le\#\{\nu\text{-letters}\}$, and the weight is $\ge c_aE(g)+c_\nu V(g)$.
+\emph{Upper bound.} By~\cite[Lemma~7]{gamma}, for $g\ne1$ there is $\gamma\in\{a,a^{-1},\nu\}$ with $\ell(g\gamma)=\ell(g)-1$. If $\gamma=\nu$, only the vertex term at $k$
+changes, so $E(g\nu)=E(g)$ and $V(g\nu)=V(g)-1$; if $\gamma=a^{\pm1}$ then $V(g\gamma)=V(g)$ and so $E(g\gamma)=E(g)-1$ (\cite[Lemma~6]{gamma}). By induction on $\ell$,
+$g\gamma$ has a word of weight $c_aE(g\gamma)+c_\nu V(g\gamma)$, and appending $\gamma^{-1}$ (weight $c_\nu$ resp.\ $c_a$) gives a word for $g$ of weight $c_aE(g)+c_\nu V(g)$.
+\end{proof}
+\status{Proved in the text, given~\cite{gamma} (the unweighted metric and its lemmas). A weighted Dijkstra on $\Gamma$ (affine maps over $\Z[t_0^{\pm1}]$, independent of the formulas) agrees with $c_aE+c_\nu V$ on every element within the weighted radius for $(c_a,c_\nu)=(1,1)$ (radius $20$, $1{,}193{,}869$ elements), $(1,2)$ ($28$), $(2,1)$ ($28$), $(1,3)$ ($32$), $(3,2)$ ($36$), $(2,3)$ ($36$), $(3,1)$ ($36$); a second Dijkstra run for $\{a^{\pm1},\nu\}$ against $c_aE+c_\nu V$ for $(2,5)$ ($r\le30$), $(1,1)$ ($r\le16$, $109{,}319$ elements) and $(3,1)$ ($r\le30$) gave no mismatch. The weighted extension is not Lean-checked.}
+
+\subsection{The weighted series and its assembly}
+
+Put $t=x^{c_a}$, $\rho=x^{c_\nu}$, $Q=t^2$. Then $x^{|g|_w}=t^{E(g)}\rho^{V(g)}$ and
+\[
+  U_w(x)=\sum_{g\in\Gamma}x^{|g|_w}\in\Z[[x]].
+\]
+On $\ell^2(\Z)$ (index $\varphi$) let $K=[\rho^{|\varphi-\varphi'|}]$, $(Sf)(\varphi)=f(\varphi-1)$,
+\[
+  D_T=\operatorname{diag}\bigl(t^{|2\varphi-1|}\bigr),\qquad D_B=\operatorname{diag}\bigl(Q^{|\varphi|}\ (\varphi\ne0),\ Q\ (\varphi=0)\bigr),
+\]
+\[
+  \beta=(1-Q)(I-D_BK)^{-1}\delta_0,\qquad\gamma=K\beta,\qquad b=\gamma+S\gamma .
+\]
+The constant is $1-Q=1-D_B(0)$, not $1-\rho^2$; the two coincide only when $c_a=c_\nu$ (this corrects a literal renaming of the unweighted formula).
+
+\begin{theorem}[assembly]\label{thm:wassembly}
+In $\Z[[x]]$,
+$U_w=\langle\beta,\gamma+S^{-1}\gamma\rangle+\langle b,(I-D_TK)^{-1}D_Tb\rangle$.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:wmetric}, the weight of $(s,k,\varphi)$ is $t^{E}\rho^{V}$. For $k\ge1$ an element is: a left extension (edges $L,\dots,-1$, empty or with $\varphi_L\ne0$), travel
+values $\varphi_0,\dots,\varphi_{k-1}$, a right extension (edges $k,\dots,R-1$, empty or with $\varphi_{R-1}\ne0$), and $s$. On a travel edge $x_j=2\varphi_j-1$, so $w=|2\varphi_j-1|$ and the edge weight is
+$t^{|2\varphi_j-1|}=D_T$; on a bulk edge $x_j=2\varphi_j$, $w=2|\varphi_j|$ (or $2$ if $\varphi_j=0$) and the weight is $D_B$. The vertex terms give $\rho^{|\varphi_v-\varphi_{v-1}|}$ at inner vertices,
+$\rho^{|\varphi_0-\varphi_{-1}-1|}$ at $0$, $\rho^{|\varphi_k-\varphi_{k-1}+[s=+1]|}$ at $k$, and $\rho^{|\varphi|}$ at an outer end. A right extension starting with value $\psi$ has total
+weight $r(\psi)=\delta_{\psi0}+\bigl((I-D_BK)^{-1}D_Bu\bigr)(\psi)$ with $u=K\delta_0-\delta_0$ (the empty extension acts as $\psi=0$). Since
+$D_Bu=(D_BK-I)\delta_0+(1-D_B(0))\delta_0=(D_BK-I)\delta_0+(1-Q)\delta_0$, we get $r=(1-Q)(I-D_BK)^{-1}\delta_0=\beta$; the left extension gives the same vector by reflection. The vertex
+weights at $0$ and $k$ are $K(\varphi_{-1}+1,\varphi_0)$ and $K(\varphi_{k-1}-\sigma,\varphi_k)$ with $\sigma=[s=+1]$, and summing the extensions gives $(S\gamma)(\varphi_0)$ and
+$(S^{\sigma}\gamma)(\varphi_{k-1})$. Summing over $s$ gives $b=\gamma+S\gamma$ at the right end, so the $k\ge1$ part is $W_+=\langle S\gamma,(I-D_TK)^{-1}D_Tb\rangle$. With $(Pf)(\varphi)=f(1-\varphi)$, $D_T$, $K$
+commute with $P$ and $\gamma$ is even, hence $PS\gamma=\gamma$ and $b$ is $P$-invariant; so $W_+=\frac12\langle b,(I-D_TK)^{-1}D_Tb\rangle$. By~\cite[Cor.~8]{gamma} the part $k\le-1$ equals $W_+$.
+For $k=0$ both markers sit at vertex $0$ with weight $K(\varphi_{-1}+1-\sigma,\varphi_0)$, giving $\langle\beta,\gamma+S^{-1}\gamma\rangle$. All series converge $x$-adically
+($D_B\equiv0\bmod x^{2c_a}$, $D_T\equiv0\bmod x^{c_a}$).
+\end{proof}
+\status{Proved in the text (the proof of~\cite[Thm.~15]{gamma} with the weights inserted). The right side was expanded as a truncated power series in Rust and compared with the Dijkstra sphere sizes for $n=0,\dots,20$: equal for all seven weight pairs above. This checks the constant $1-Q$. Not separately reviewed by the referees. Lean: none.}
+
+\subsection{The symmetric travel operator and its zeros}
+
+Identify a $P$-invariant $f$ with $\tilde f=(f(h+1))_{h\ge0}$. Let $D=\operatorname{diag}(tQ^h)_{h\ge0}$ and $K_+=[\rho^{|h-h'|}+\rho^{h+h'+1}]_{h,h'\ge0}$. Then $D_TK$ acts on $P$-invariant vectors as
+$T_+=DK_+$ (the mirror of $h'+1$ is $-h'$, at distance $h+h'+1$ from $h+1$), and $\langle f_1,f_2\rangle_{\Z}=2\langle\tilde f_1,\tilde f_2\rangle$.
+
+\begin{proposition}[the determinant $F_+^w$]\label{prop:Fplusw}
+Let $0<x<1$ and $K_0=[\rho^{|h-h'|}]_{h,h'\ge0}$, $a=c_\nu/c_a$ (so $\rho^2=Q^a$).
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $K_+=K_0+\rho\,vv^\top$, $v=(\rho^h)_h$, is bounded and positive definite, with $K_+^{-1}=L-\frac{\rho}{1+\rho}\delta_0\delta_0^\top$ \textup{(}$L$ as in Lemma~\textup{\ref{lem:tri}}\textup{)}, tridiagonal
+with off-diagonal entries $-\rho/(1-\rho^2)\ne0$. Every nonzero eigenvalue of $T_+$ is geometrically and algebraically simple, and an eigenvector $R$ for $\mu\ne0$ has $w=K_+R$ with $w_0\ne0$.
+\item $F_+^w(\lambda,x):=\det(I-\lambda T_+)=\sum_{k\ge0}\bigl(-\lambda t(1-\rho^2)\bigr)^kQ^{k(k-1)/2}\Bigl[\dfrac1{(Q;Q)_k(\rho^2;Q)_k}+\dfrac{\rho}{(Q;Q)_{k-1}(\rho^2;Q)_{k+1}}\Bigr]$,
+with $1/(Q;Q)_{-1}=0$.
+\item $F_+^w(1,\cdot)$ has infinitely many zeros in $(0,1)$, accumulating only at $1$, none near $0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $K_+=K_0+\rho vv^\top$ is positive definite since $K_0$ is (Lemma~\ref{lem:tri}). Here $v=K_0\delta_0$ (column $0$ of $K_0$), so $Lv=\delta_0$ (row $0$: $(1-\rho\cdot\rho)/(1-\rho^2)=1$; rows $i\ge1$: $-\rho^i+(1+\rho^2)\rho^i-\rho^{i+2}=0$ after the
+factor $\rho$), and $v^\top Lv=v_0=1$; Sherman--Morrison gives $K_+^{-1}=L-\rho\,Lvv^\top L/(1+\rho)=L-\frac\rho{1+\rho}\delta_0\delta_0^\top$. As in Lemma~\ref{lem:tri}, if $DK_+R=\mu R$, $\mu\ne0$, then $w=K_+R$ satisfies
+$\mu K_+^{-1}w=Dw$, whose rows determine $w$ from $w_0$ (off-diagonals nonzero), so the eigenspace is one-dimensional. The nonzero spectrum of $T_+$ with algebraic multiplicities equals that of the self-adjoint
+$\mathbf S_+=D^{1/2}K_+D^{1/2}$ (as in Lemma~\ref{lem:scale}), so algebraic and geometric multiplicities agree.
+
+(b) $K_+$ is a Green matrix with $u_h=\rho^{-h}+\rho^{h+1}$, $v_h=\rho^h$: for $h<h'$, $K_+(h,h')=u_hv_{h'}$ and
+$u_{h'}v_h-u_hv_{h'}=\rho^{-g}-\rho^{g}$, $g=h'-h$. Lemma~\ref{lem:green} gives, for $I=\{h_1<\dots<h_k\}$, $\det K_+[I,I]=u_{h_1}v_{h_k}\prod(\rho^{-g_m}-\rho^{g_m})=(1+\rho^{2h_1+1})\prod_m(1-\rho^{2g_m})$.
+As in Proposition~\ref{prop:det}, with $\det D[I,I]=t^kQ^{\sum h_m}$: the sum over $h_1\ge0$ of $(1+\rho^{2h_1+1})Q^{kh_1}$ is $1/(1-Q^k)+\rho/(1-\rho^2Q^k)$, the gap sums are unchanged, and
+$\frac{(1-\rho^2)^{k-1}}{(Q;Q)_{k-1}(\rho^2Q;Q)_{k-1}}\Bigl[\frac1{1-Q^k}+\frac\rho{1-\rho^2Q^k}\Bigr]$ rewrites, using $(\rho^2;Q)_k=(1-\rho^2)(\rho^2Q;Q)_{k-1}$ and $(\rho^2;Q)_{k+1}=(\rho^2;Q)_k(1-\rho^2Q^k)$, as
+$(1-\rho^2)^k\bigl[\frac1{(Q;Q)_k(\rho^2;Q)_k}+\frac{\rho}{(Q;Q)_{k-1}(\rho^2;Q)_{k+1}}\bigr]$.
+
+(c) Let $\nu_1(x)>\nu_2(x)>\cdots>0$ be the eigenvalues of $\mathbf S_+$ (trace class, injective, simple by (a)); $F_+^w(\lambda,x)=\prod(1-\lambda\nu_k)$, each $\nu_n$ is continuous, and
+$\nu_n<\operatorname{tr}\mathbf S_+=\sum_htQ^h(1+\rho^{2h+1})\le2t/(1-Q)<1$ for small $x$. For the scaling, put $\varepsilon=1-Q$, $\lambda=y\varepsilon^2/(t(1-\rho^2))$; the $k$-th term is
+$\tau_k=(-y)^k\varepsilon^{2k}Q^{k(k-1)/2}[\dots]$. By the bounds of Lemma~\ref{lem:scale} (with $\kappa=1$), the first part of $\tau_k$ is $\le(2^{a/2}|y|)^k/(k!(a)_k)$ for $Q\ge\frac12$, and since
+$(Q;Q)_{k-1}(\rho^2;Q)_{k+1}\ge\varepsilon^{2k}(k-1)!(a)_{k+1}Q^{(k^2-k+1)/2+(k+1)a/2}$, the second part is $\le Q^{-(1+(k+1)a)/2}|y|^k/((k-1)!(a)_{k+1})$, summable locally uniformly. As $x\to1$,
+$\tau_k\to(-y)^k\bigl[\frac1{k!(a)_k}+\frac1{(k-1)!(a)_{k+1}}\bigr]=(-y)^k\frac{a+2k}{k!(a)_{k+1}}$, and the limit $\Phi_+(y)=\sum_k(-y)^k(a+2k)/(k!(a)_{k+1})$ is entire of order $1/2$, not a
+polynomial (its $y^1$ coefficient is $-(a+2)/(a(a+1))\ne0$), hence has infinitely many zeros. The Hurwitz argument of Lemma~\ref{lem:scale} gives $\nu_n(x)\to\infty$ as $x\to1^-$ for every $n$. As in
+Proposition~\ref{prop:zeros}, each $\nu_n$ crosses $1$, and the zeros of the real-analytic function $F_+^w(1,\cdot)$ ($=1$ at $0^+$) accumulate only at $1$.
+\end{proof}
+\status{Proved in the text. The first zero of $F_+^w$ at $(c_a,c_\nu)=(1,1)$ is $0.5646804174$, the number of~\cite{gamma}; $100$ poles were computed per weight pair. Lean: none.}
+
+\subsection{Reduction of the pairing to the function \texorpdfstring{$E$}{E}}
+
+Now $E$ is the function of \S\ref{sec:E} with $Q^\alpha=\rho$, i.e.\ $2\alpha=a=c_\nu/c_a$ (since $\rho^2=Q^a$), and $e_m=E(t^m)$, $m\in\Z$.
+
+\begin{proposition}[the pole condition, the bulk and the pairing]\label{prop:Wpairing}
+Let $0<x<1$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $F_+^w(1,x)=0$ iff $e_{-1}=e_1$, i.e.\ $\phi(t)=1$, and then $e_1\ne0$, $R=D_Tw$ with $w_\varphi=e_{2\varphi-1}$ $(\varphi\ge1)$, $w_\varphi=w_{1-\varphi}$ is a $P$-invariant eigenvector of $D_TK$ for $1$, $KR=w$.
+\item Put $\Delta_B=\bigl(1+\rho^2-(1-\rho^2)Q\bigr)e_0-2\rho\,e_2$. If $\Delta_B\ne0$ then $I-D_BK$ is invertible on even vectors and $\gamma_\varphi=c\,e_{2|\varphi|}$ with $c=(1-\rho^2)(1-Q)/\Delta_B$; if $\Delta_B=0$, $1$ is an eigenvalue of $D_BK$ on even vectors.
+\item Let $g_\varphi=e_{2|\varphi|}$ and $\Pi=\sum_{n\ge1}t^{2n-1}e_{2n-1}(e_{2n}+e_{2n-2})$. At a zero of $F_+^w$, $\langle g,R\rangle=\Pi$ and
+\[
+  \Pi=-\frac{\rho\,e_1}{(1-\rho^2)(1-t)}\Bigl[(1-t)\,e_2-(1+t-2\rho t)\,e_0\Bigr].
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $L$ now denote $K^{-1}=(1-\rho^2)^{-1}\operatorname{tridiag}(-\rho,1+\rho^2,-\rho)$ on $\ell^2(\Z)$.
+(i) $D_TKR=R$ with $R\in\ell^2$ $P$-invariant is equivalent to $Lw=D_Tw$ for $w=KR$ ($P$-invariant, in $\ell^2$), i.e.\
+$\rho(w_{\varphi-1}+w_{\varphi+1})=(1+\rho^2-(1-\rho^2)t^{|2\varphi-1|})w_\varphi$. For $\varphi\ge1$ this is Lemma~\ref{lem:rec} at $z=t^{2\varphi-1}$; by Lemma~\ref{lem:l2} (with $\lambda=t^{-1}$, $n_0=1$) $w_\varphi=c\,e_{2\varphi-1}$ for $\varphi\ge0$.
+$P$-invariance gives $w_0=w_1$, i.e.\ $e_{-1}=e_1$. Conversely, if $e_{-1}=e_1$, define $w_\varphi=e_{2\varphi-1}$ for $\varphi\ge1$ and $w_\varphi=w_{1-\varphi}$ for $\varphi\le0$ (so $w_0=e_1=e_{-1}$);
+the equation at $\varphi=1$ is Lemma~\ref{lem:rec} at $z=t$, at $\varphi\ge2$ likewise, and at $\varphi\le0$ it follows by the symmetry $\varphi\mapsto1-\varphi$ of $t^{|2\varphi-1|}$. Then $R=D_Tw=Lw\in\ell^2$ and $KR=w$.
+If $e_1=e_{-1}=0$ then $E(t)=E(t/Q)=0$, contradicting Lemma~\ref{lem:zeros}(a). This identifies the zeros of $F_+^w(1,\cdot)$ (Proposition~\ref{prop:Fplusw}).
+(ii) $\beta=D_B\gamma+(1-Q)\delta_0$ gives $L\gamma=D_B\gamma+(1-Q)\delta_0$. For $\varphi\ge1$ this is Lemma~\ref{lem:rec} at $z=Q^\varphi$, so, by Lemma~\ref{lem:l2} with $\lambda=1$, $n_0=1$, $\gamma_\varphi=c\,e_{2\varphi}$ for all $\varphi\ge0$. $\gamma$ is even, and the equation at $\varphi=0$ reads $(1+\rho^2)\gamma_0-2\rho\gamma_1=(1-\rho^2)Q\gamma_0+(1-\rho^2)(1-Q)$, i.e.\ $c\Delta_B=(1-\rho^2)(1-Q)$. Without
+the source the same computation shows that an even $\ell^2$ solution of $L\gamma=D_B\gamma$ exists iff $\Delta_B=0$; so for $\Delta_B\ne0$, $1$ is not an eigenvalue of $D_BK$ on even vectors, and by the Fredholm alternative $\beta$
+exists.
+(iii) By $P$-invariance of $R$ and evenness of $g$, $\langle g,R\rangle=\sum_{\varphi\ge1}t^{2\varphi-1}e_{2\varphi-1}e_{2\varphi}+\sum_{n\ge1}t^{2n-1}e_{2n-1}e_{2n-2}=\Pi$ (put $\varphi=1-n$ in the terms with $\varphi\le0$). Apply Lemma~\ref{lem:cas}
+with $z_0=t$: for $s=\frac12$ it gives $P_1:=\sum_{n\ge1}t^{2n-1}e_{2n-1}e_{2n}=-\rho C_{1/2}(1/t)/((1-\rho^2)(1-t))$ with $C_{1/2}(1/t)=e_{-1}e_2-e_1e_0$; for $s=-\frac12$, using $1-Q^{-1/2}=-(1-t)/t$,
+$P_2:=\sum_{n\ge1}t^{2n-1}e_{2n-1}e_{2n-2}=\rho tC_{-1/2}(1/t)/((1-\rho^2)(1-t))$ with $C_{-1/2}(1/t)=e_{-1}e_0-e_1e_{-2}$. So
+$\Pi=-\frac{\rho}{(1-\rho^2)(1-t)}\bigl[(e_{-1}e_2-e_1e_0)+t(e_1e_{-2}-e_{-1}e_0)\bigr]$. Now use $e_{-1}=e_1$ and $e_{-2}=2\rho e_0-e_2$ (Lemma~\ref{lem:rec} at $z=1$):
+the bracket is $e_1[(1-t)e_2-(1+t-2\rho t)e_0]$.
+\end{proof}
+\status{Proved in the text. The closed form of $\Pi$ in (iii) (from Lemma~\ref{lem:cas}, $e_{-1}=e_1$ and Lemma~\ref{lem:rec} at $z=1$) and the row-$0$ equation in (ii) were verified as exact rational identities by computer algebra (Wolfram Language). $T$ was built from its definition (dense, and a tridiagonal half-line version up to $1.1\cdot10^6$ sites), and the poles, eigenvectors, $\beta$, $\gamma=K\beta$ and the pairing were computed directly and compared with the closed form $\Pi$ over the first $100$ poles of each weight pair: maximal relative difference $1.6\cdot10^{-11}$, $7.7\cdot10^{-11}$, $1.5\cdot10^{-10}$, $1.3\cdot10^{-9}$, $6\cdot10^{-9}$, $10^{-7}$ for $(c_a,c_\nu)=(1,1),(1,2),(2,3),(3,2),(2,1),(3,1)$ (the growth reflects the conditioning of the recursion). At $(1,1)$ the formula for $\Pi$ is that of~\cite[Prop.~19(iii)]{gamma}, since $(1-t)\bigl[e_2-(1+2x)e_0\bigr]=(1-t)e_2-(1+t-2\rho t)e_0$ at $\rho=t=x$. The bulk constant $c$ and $\Delta_B$ differ from~\cite{gamma} for $c_a\ne c_\nu$: there $\Delta_B$ has $1+q^2$ in place of $1+\rho^2-(1-\rho^2)Q$ and $(1-q)^2$ in place of $(1-\rho^2)(1-Q)$ (the values agree at $c_a=c_\nu=1$), so a literal renaming of $x,q$ in~\cite{gamma} would be wrong. Lean: none.}
+
+\begin{proposition}[the pairing does not vanish]\label{prop:Wnonvanish}
+If $0<x<1$ and $F_+^w(1,x)=0$ then $\Pi\ne0$. More precisely $e_2\ne0$ and $e_0/e_2\ne\rho_B:=(1-t)/(1+t-2\rho t)$, where $0<\rho_B<1$.
+\end{proposition}
+\begin{proof}
+$1+t-2\rho t-(1-t)=2t(1-\rho)>0$ and $1-t>0$, so $0<\rho_B<1$ (here $\rho<1$ because $c_\nu\ge1$). By Proposition~\ref{prop:Wpairing}(i), $e_{-1}=e_1\ne0$, so $\phi(t)=1$. Suppose $\Pi=0$; since $e_1\ne0$, $(1-t)e_2=(1+t-2\rho t)e_0$. If $e_2=0$ then $e_0=0$,
+contradicting Lemma~\ref{lem:zeros}(a) with $\zeta=Q$ ($E(Q)=E(1)=0$). So $e_2\ne0$ and $\phi(Q)=E(1)/E(Q)=e_0/e_2=\rho_B\in(0,1)$. Apply Lemma~\ref{lem:T} with $z_1=Q$, $z_2=t$: $Q<t<1=z_1/Q$, $E(z_1)E(z_2)=e_2e_1\ne0$, $r_1=\rho_B\in(0,1)$ and
+$r_2=\phi(t)=1$, so $0\le r_1\le r_2$, a contradiction.
+\end{proof}
+\status{Proved in the text. At all $700$ poles ($100$ for each of $7$ weight pairs), $e_0/e_2>1$ (range $[1.0000,1.6293]$) and never lies in $[0,1]$, and $\rho_B\in(0,1)$ tends to $c_a/(c_a+2c_\nu)$. Termwise positivity of the pairing is false and is not used (Remark~\ref{rem:nopos}). Lean: for rational $t=a/N$, $\rho=b/N$ with $0<a,b<N$, \texttt{rhoB\_pos} and \texttt{rhoB\_lt\_one} (\file{T2Convex.lean}) prove $0<\rho_B<1$ in the form $0<N^2-aN<N^2+aN-2ab$; real $t,\rho$ and the vanishing criterion are not formalised.}
+
+\begin{remark}[termwise positivity is false]\label{rem:nopos}
+Termwise positivity of the pairing, i.e.\ that all terms $\gamma_\varphi R_\varphi$ have the same sign at every pole, was a numerical observation at the first poles. It fails: a check found, with closed form and dense operator agreeing to $2\cdot10^{-13}$, a term of the wrong sign at the second pole for $(c_a,c_\nu)=(1,2)$ at $x=0.9140440649$ (the term $n=3$ is $-1.160\cdot10^{-5}$ against a positive total $3.23\cdot10^{-2}$; $|\langle\gamma,R\rangle|/\sum|\gamma_\varphi R_\varphi|=0.9993$) and for $(1,3)$ at $x=0.9092048962$ (ratio $0.9973$, term $-9.45\cdot10^{-6}$). The cause is that $E$ changes sign between $t^5$ and $t^6$ at these $x$. So the route via a constant sign of $e_{2n-1}(e_{2n}+e_{2n-2})$ is dead. Nothing in the paper uses positivity; non-vanishing is Proposition~\ref{prop:Wnonvanish}.
+\end{remark}
+
+\subsection{The theorem}
+
+\begin{theorem}[weighted $\Gamma$]\label{thm:W}
+Let $c_a,c_\nu\ge1$ be integers, $t=x^{c_a}$, $\rho=x^{c_\nu}$, $Q=t^2$, and $U_w=\sum_gx^{|g|_w}$.
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
+\item $|g|_w=c_aE(g)+c_\nu V(g)$ for all $g\in\Gamma$ \textup{(}Proposition~\ref{prop:wmetric}\textup{)}.
+\item $U_w$ continues meromorphically to $|x|<1$. Every zero $x_m\in(0,1)$ of $F_+^w(1,\cdot)$ is a pole, of order exactly $2s+r$ with $s=\operatorname{ord}_{x_m}\Delta_B\ge0$ and $r\ge1$ the order of vanishing of $1-\mu$,
+$\mu$ the eigenvalue branch of $T_+$ with $\mu(x_m)=1$. There are infinitely many such zeros, accumulating only at $1$.
+\item $U_w$ is not $D$-finite, and the unit circle is the natural boundary of its meromorphic continuation.
+\item The eigenfunction $E$ is a Hahn--Exton function of order $c_\nu/c_a$ in base $Q=x^{2c_a}$, and the one-sided determinant $\det\bigl(I-\lambda\operatorname{diag}(t^{2h+1})[\rho^{|h-h'|}]\bigr)$ has order $c_\nu/c_a-1$ in the sense of
+Theorem~\ref{thm:order}. Every positive rational number occurs as $c_\nu/c_a$ on the one group $\Gamma$.
+\item For the weighted set $\{a^{\pm1},b^{\pm1},\nu\}$, $b=\nu a\nu$, with weight $c_a$ on $a^{\pm1},b^{\pm1}$ and $c_\nu$ on $\nu$, the weighted length of $h\nu^\varepsilon$ ($h\in\Gamma^+$, $\varepsilon\in\{0,1\}$) is
+$c_a|h|_{\{a^{\pm1},b^{\pm1}\}}+c_\nu\varepsilon$ and the weighted growth series is the rational function $(1+x^{c_\nu})\,\sigma_H(x^{c_a})$, with $\sigma_H(z)=\dfrac{(1-z^2)^4(1+2z-z^2)}{(1-4z^2+z^4)^2(1-2z-z^2)}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Proposition~\ref{prop:wmetric}.
+
+(2) By Theorem~\ref{thm:wassembly}, as in the proof of Theorem~\ref{thm:free}: $D_B(x)K(x)$ (restricted to even vectors, which contain $\delta_0$ and are preserved, so that $\beta$ is the
+$(1-Q)\,(I-D_BK|_{\rm even})^{-1}\delta_0$ of the Neumann series) and $D_T(x)K(x)$ are analytic in $|x|<1$ with
+trace-class values and vanish at $0$, so $\beta$ and $(I-D_TK)^{-1}$ are meromorphic, and the right side of Theorem~\ref{thm:wassembly} continues $U_w$. Write $g_\varphi=\rho^{|\varphi|}f(Q^{|\varphi|})$ for $x$ complex ($=e_{2|\varphi|}$ for real $x$) and
+$\Delta_B=(1+\rho^2-(1-\rho^2)Q)e_0-2\rho e_2$ with $e_0=f(1)$, $e_2=\rho f(Q)$ analytic in $|x|<1$, $\Delta_B\to1$ as $x\to0$ so $\Delta_B\not\equiv0$. By Proposition~\ref{prop:Wpairing}(ii), $\gamma=c\,g$ at all real $x\in(0,1)$ off the discrete set
+$\{\Delta_B=0\}$; both sides are meromorphic, so $\gamma=cg$ identically, $c=(1-\rho^2)(1-Q)/\Delta_B$. From $\beta=D_B\gamma+(1-Q)\delta_0$ and $(S^{-1}g)(0)=g_1=e_2$:
+\[
+  U_w=c^2\bigl[A+B\bigr]+c\,(1-Q)(e_0+e_2),\qquad A=\langle D_Bg,g+S^{-1}g\rangle,\quad B=\langle b',(I-D_TK)^{-1}D_Tb'\rangle,\ b'=g+Sg .
+\]
+$A$ is analytic in $|x|<1$ (uniform convergence on compacts). $b'$ is $P$-invariant, so with $\tilde b_h=b'(h+1)=e_{2h}+e_{2h+2}$ and the identification above,
+$B=2\langle\tilde b,(I-T_+)^{-1}D\tilde b\rangle$, with $\tilde b$ analytic.
+
+Let $x_m\in(0,1)$ with $F_+^w(1,x_m)=0$. By Proposition~\ref{prop:Fplusw}(a) the eigenvalue $1$ of $T_+(x_m)$ is algebraically simple, with real eigenvector $\tilde R_h=tQ^he_{2h+1}$ (Proposition~\ref{prop:Wpairing}(i)).
+By Lemma~\ref{lem:pole} applied to $T_+=DK_+$, $N=\tilde b$: $B$ has a pole of order exactly $r\ge1$ at $x_m$ iff $\langle\tilde b,\tilde R\rangle\ne0$, and
+$\langle\tilde b,\tilde R\rangle=\frac12\langle b',R\rangle=\langle g,R\rangle=\Pi$ (using $\langle Sg,R\rangle=\langle g,R\rangle$: $\sum_\varphi g(\varphi-1)R(\varphi)=\sum_\psi g(-\psi)R(1-\psi)=\sum_\psi g(\psi)R(\psi)$ by evenness of $g$ and
+$P$-invariance of $R$), and $\Pi\ne0$ by Proposition~\ref{prop:Wnonvanish}. Let $s=\operatorname{ord}_{x_m}\Delta_B\ge0$ (the case $s>0$, i.e.\ $\Delta_B(x_m)=0$, is not excluded and is handled here). Then $c^2B$ has a pole of order exactly
+$2s+r$, $c^2A$ one of order at most $2s$, $c(1-Q)(e_0+e_2)$ one of order at most $s$. Since $r\ge1$, $U_w$ has a pole of order exactly $2s+r$ at $x_m$. By Proposition~\ref{prop:Fplusw}(c) there are infinitely many such $x_m$ accumulating only at $1$.
+
+(3) $U_w\in\Z[[x]]$; apply Lemma~\ref{lem:boundary}.
+
+(4) $\rho^2=Q^{c_\nu/c_a}$, so $a=c_\nu/c_a$ and $E$ has order $2\alpha=a$ (\S\ref{sec:E}); the determinant of $\operatorname{diag}(t^{2h+1})[\rho^{|h-h'|}]$ is Proposition~\ref{prop:det} with $(\cE,\cP,\cT)=(c_a,0,c_\nu)$, $\kappa=1$,
+so $N=c_a$, $\delta=c_\nu$, order $a-1$ by Theorem~\ref{thm:order}.
+
+(5) As in~\cite[Prop.~33]{gamma}: $a$ and $b$ have $s=+1$, conjugation by $\nu$ exchanges them, so $\Gamma=\Gamma^+\rtimes\langle\nu\rangle$ with $\Gamma^+=\langle a,b\rangle$. In a word over $S_b=\{a^{\pm1},b^{\pm1},\nu\}$ move every $\nu$ to the right, replacing each
+letter of $\{a^{\pm1},b^{\pm1}\}$ that it passes by its $\nu$-conjugate, which is again such a letter, and cancel $\nu^2$. This does not change the number of letters of $\{a^{\pm1},b^{\pm1}\}$, hence not their total weight $c_a\cdot\#$, and the number
+of letters $\nu$ in a word for $h\nu^\varepsilon$ is $\equiv\varepsilon\pmod 2$, so at least $\varepsilon$. The rewritten word is a word over $\{a^{\pm1},b^{\pm1}\}$ for $h$ followed by $\nu^\varepsilon$. So the weighted length is $\ge c_a|h|+c_\nu\varepsilon$,
+and the reverse inequality is trivial. Therefore the series is $(1+x^{c_\nu})\sum_{h\in\Gamma^+}x^{c_a|h|}=(1+x^{c_\nu})\sigma_H(x^{c_a})$, where $\sigma_H(z)=\sum_hz^{|h|}$ is the rational function of~\cite[Prop.~33]{gamma}, whose proof is a
+count of Euler trails and is not repeated here.
+\end{proof}
+\status{Items (1)--(4) are proved in the text, given~\cite{gamma} for the unweighted metric, and item~(3) modulo the cited rationality theorem. Item~(5) is proved modulo the formula for $\sigma_H$ of~\cite{gamma} (Lean-checked there except its growth rate $1+\sqrt2$); the weighted rewriting argument has no Lean check. Item~(5) was also checked by Dijkstra on $\Gamma$ in the affine model, independent of all formulas, with $S_b=\{a^{\pm1},b^{\pm1},\nu\}$: weight pairs $(1,1)$ ($r\le13$, $1{,}124{,}510$ elements), $(1,2)$ ($r\le13$), $(2,1)$ ($r\le22$), $(2,3)$ ($r\le22$), $(3,2)$ ($r\le30$); the sphere sizes equal the coefficients of $(1+x^{c_\nu})\sigma_H(x^{c_a})$ with the printed $\sigma_H$, with no mismatch. Item~(3) and the case $\Delta_B(x_m)=0$ are proved above and were not checked numerically; at every pole computed $s=0$, but $\Delta_B$ has zeros within $9\cdot10^{-4}$ to $1.2\cdot10^{-3}$ of travel poles in some cases, so the case $\Delta_B=0$ is not vacuous. For item~(1) seven weight pairs were checked; for item~(2) the first poles and pairing, and the assembly series; for item~(4) the pole condition $E(1/t)-E(t)=0$ to $10^{-16}$ at even roots with the stated order (wrong orders give errors $10^{-1}$ to $1$). Lean: nothing in this theorem. Not claimed: radius of convergence, simplicity of the dominant pole, or asymptotics of $u_n$ for general weights (item~(iv) of Theorem~A of~\cite{gamma}); for $(1,1)$ these are in~\cite{gamma}.}
+
+
+\begin{gap}\label{gap:growth}
+\emph{Dominant singularity for general weights.} The proof of~\cite[Thm.~25]{gamma} uses $\Delta_B>0$ on $(0,x_1]$ (via $\phi(x)\ge1$ and a numerical bound on $x_1<0.62$) and a domination argument for complex $x$, both specific to $c_a=c_\nu=1$.
+Not extended; no statement on the radius of convergence of $U_w$ is made.
+\end{gap}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[$\Gamma$ unweighted, and the reflection group $G$]\label{rem:G}
+For $c_a=c_\nu=1$, Proposition~\ref{prop:Wnonvanish} is \cite[Prop.~22]{gamma} and the pairing formula is \cite[Prop.~19(iii)]{gamma}. In the notation of Lemma~\ref{lem:T} this is the instance $z_1=Q$, $z_2=t$, $(r_1,r_2)=(\rho_B,1)$.
+
+\emph{The group $G$: what is matched exactly.} At $(\cE,\cP,\cT,\kappa)=(1,1,2,2)$ one has $Q=x^4=q^2$, $\rho^2=x^2=q$, $t=x^2$ with $q=x^2$, and the identity $(Q;Q)_k(\rho^2;Q)_k=(q^2;q^2)_k(q;q^2)_k=(q;q)_{2k}$, while $(\lambda\kappa t(1-\rho^2))^kQ^{k(k-1)/2}=(2\lambda(1-q))^kq^{k^2}$. So $F(\lambda,x)$ of Proposition~\ref{prop:det} is \emph{identically} the determinant series $\sum_k(-2\lambda(1-q))^kq^{k^2}/(q;q)_{2k}$ of~\cite{paper2a} (the $q$-cosine series), and all travel poles coincide, not only the first, $0.6704130298=1/\beta_2$ (checked numerically to $4\cdot10^{-15}$ at $15$ points).
+
+\emph{What is not matched.} The costs of $G$ away from the junctions (relaxed edge cost $|d|=m$, site cost $\max(|d|,|d'|)=\sigma$ with $A=1,B=0$, sign of a deposit giving $\kappa=2$, a gap edge behaving as the zero lamp) were read from~\cite{paper2a} and are \emph{not} machine-checked against an enumeration of $G$. The model differs from $G$ in three places: (1) at a site between two consecutive gap edges the chain charges $s(2,2)=2$, while $G$ charges $\max(0,0)=0$; (2) the marker sites ($G$ has $(\epsilon^*,\delta^*)$ data); (3) the cycle count $c$, which matters for $U$ and not for $V$. Hence $G$ is not a free chain, and the match is exact for the travel determinant and, as read, for the relaxed bulk interior, not for runs of gap edges, the junctions or the cycle count.
+
+For the reflection group $G$ the argument of~\cite{paper2a} (its theorem on real poles) does not use a Robin ratio: its pole point $Z$ is a zero of the $q$-cosine $E$ (a Dirichlet condition, $r_2=\infty$) and it uses the points $xZ<Z<Z/x$; this is the situation of Lemma~\ref{lem:Tdir}, not of Lemma~\ref{lem:T}. The argument has \emph{not} been re-derived here, $G$ is not claimed to be an instance of the mechanism of Section~\ref{sec:free}, and the passage from that model to the group rests on the hypothesis (M) of~\cite{paper2a}, which is not proved (Open problem~\ref{gap:admissible}).
+\end{remark}
+
+\begin{remark}[relation of \S\ref{sec:E} to the literature]\label{rem:lit}
+The functions $E$ of \S\ref{sec:E} are Hahn--Exton $q$-Bessel functions. In the base-$Q$ convention of \v{S}tampach and \v{S}to\-vi\v{c}ek~\cite{SS}, $E(z)$ is proportional to $J_{2\alpha}\bigl(\sqrt{(1-\rho^2)z};Q\bigr)$ (order $\nu=2\alpha$, since $Q^{\nu+1}=\rho^2Q$); this is a rescaling of the argument, a one-line comparison of series. In the base-$q^2$ convention of Koelink and Swarttouw~\cite{KS} one has $Q=q^2$, and the shift $z\mapsto z/Q$ is $x\mapsto x/q$. The function was introduced by Hahn and by Exton; we cite these only through~\cite{KS} and have not read the original papers.
+
+The mechanism of \S\ref{sec:E} is known, and we do not present it as new. Koelink and Swarttouw~\cite{KS} prove that the real zeros are simple and that there are infinitely many, and they evaluate sums over the lattice $q^k$ of products of two Hahn--Exton functions in closed form through Wronskian-type expressions; \v{S}tampach and \v{S}to\-vi\v{c}ek~\cite{SS} realise the Hahn--Exton function as the characteristic function of a Jacobi matrix, with $\ell^2$ solutions of the recurrence unique up to a constant. Accordingly Lemmas~\ref{lem:rec} and~\ref{lem:l2}, the identity of Lemma~\ref{lem:cas}, the formula for $\phi'$ in Lemma~\ref{lem:H} and Lemma~\ref{lem:zeros}(a),(b) are, as far as we have read~\cite{KS,SS}, instances of those results (the formula for $\phi'$ is of the same type as the $q$-integral evaluation of~\cite[\S3]{KS}; we did not compare it term by term with the derivative of that closed form). We give self-contained proofs adapted to our parametrisation. We did not find Lemma~\ref{lem:zeros}(c) (consecutive zeros of $E$ are separated by a factor $1/Q$) or the monotonicity of $\phi=E(z/Q)/E(z)$ stated in~\cite{KS,SS}. This is a statement about the passages we read, not a claim of priority. Lemmas~\ref{lem:T} and~\ref{lem:Tdir} and the pairing computations are specific to the operators of this paper.
+
+The rationality theorem used in Lemma~\ref{lem:boundary} is that of Calegari, Dimitrov and Tang~\cite{CDT}, in the case $b=0$ of Thm.~2.7.1 (with Thm.~2.5.1); the classical statement is the Borel--P\'olya theorem, and~\cite[Thm.~1.2.4]{CDT} is the form for analytic continuation only, which does not apply here because $f$ has infinitely many poles in the disc.
+\end{remark}
+
+\begin{remark}[finite lamp groups, weights and word metrics]\label{rem:last}
+For finite lamp groups all models of this type give rational series (Remark~\ref{rem:finite}); this agrees with the rationality of $K\wr\Z$ for rational $K$ with the standard generators~\cite{Parry,Johnson}, and with the sketch for $C_2\wr\Z$ in~\cite[Appendix~C.2]{Bartholdi}. So $\Z_2\wr\Z$ is covered only trivially. A weighted length with integer weights is the word metric of a multiset of generators only in the trivial
+sense of subdividing generators; no new unweighted finite generating set of $\Gamma$ or $G$ with Hahn--Exton order other than $0$ and $-\frac12$ is obtained.
+\end{remark}
+
+\begin{gap}\label{gap:open}
+\emph{Further open questions.} (a) An unweighted finite generating set of $\Gamma$ or $G$ with an order other than those of~\cite{gamma} and~\cite{paper2a}. (b) The exact statement of which finite generating sets give rational, $D$-finite or
+non-$D$-finite series. (c) Complex and negative-axis poles are not treated; real poles suffice for the conclusions above.
+\end{gap}
+
+\paragraph{Open problems, collected.} Open problem~\ref{gap:beyond}: the free chain with $\cT>\cE+2\cP$.
+Open problem~\ref{gap:nogroup}: no group or walk model for the free chain with $\cT>\cP$.
+Open problem~\ref{gap:admissible}: general admissible junctions; $G$ is not shown to be an instance.
+Open problem~\ref{gap:mixed}: signed models with sign-dependent costs.
+Open problem~\ref{gap:growth}: dominant singularity for general weights.
+Open problem~\ref{gap:open}: further questions. No ``if and only if'' statement is proved.
+
+\section{Numerical checks and Lean}\label{sec:checks}
+
+All programs are in Rust, each with a memory cap well under $1$~GB. ``Enumeration'' means a program written from the definition
+that does not share the formulas it tests; ``exact'' means integer arithmetic; everything else is double precision and not
+interval-certified. The checks do not enter any proof.
+
+\begin{center}\small
+\begin{tabular}{p{3.6cm}p{6.4cm}p{5.0cm}}
+\toprule
+Item & Numerical check & Lean (core, no Mathlib, no \texttt{sorry}, no \texttt{native\_decide})\\
+\midrule
+Lemmas~\ref{lem:site}, \ref{lem:marker} & enumeration of site and marker costs, $14$ parameter sets, weight $\le x^{28}$ (the combinatorics only; the brute force and the transfer-matrix check share the cost functions) & \file{T2SiteCost.lean}: \texttt{site\_min\_additive}, \texttt{site\_min\_sigma}, \texttt{site\_min\_sigma2}, \texttt{marker\_min} ($\cP\le\cT$, both sides $\ge1$, doubled)\\
+Remark~\ref{rem:convex} & none & \file{T2Convex.lean}: \texttt{sigma2\_raise}, \texttt{cost2\_raise}, \texttt{raise\_not\_cheaper}, \texttt{sign\_iff}, \texttt{exponent\_iff}\\
+Lemma~\ref{lem:fact} & exact enumeration of Definition~\ref{def:chain} vs factorised form, six parameter sets, to $x^{40}$ & \texttt{exp2\_shift}, \texttt{exp2\_shift\_pos}, \texttt{exp2\_shift\_k0} (exponent bookkeeping only)\\
+Theorem~\ref{thm:rational} & exact: closed form vs enumeration, $(1,1,1,2)$, $(1,2,1,2)$, $x^0,\dots,x^{12},x^{40}$ & none\\
+Prop.~\ref{prop:det}, Thm.~\ref{thm:order} & dense determinant; wrong orders; first zeros $0.6998366473$, $0.6704130298$ & none\\
+Lemmas~\ref{lem:H}--\ref{lem:T} & $\phi(Q)>\phi(t)=1$ at $700$ poles; $5854$ random pairs for Lemma~\ref{lem:T} & none\\
+Prop.~\ref{prop:pairing}, Thm.~\ref{thm:free} & $36$ parameter sets, relative error $\le2.1\cdot10^{-10}$; $271$ real zeros of $180$ quadruples & none\\
+Prop.~\ref{prop:wmetric} & exact: weighted Dijkstra, seven weight pairs, radii $20$--$36$; no mismatch & none for the weighted length\\
+Thm.~\ref{thm:wassembly} & exact: series to $n=20$ equals Dijkstra sphere sizes, seven weight pairs & none\\
+Prop.~\ref{prop:Wpairing}, \ref{prop:Wnonvanish} & $700$ poles, closed form vs operator, difference $\le10^{-7}$ & \texttt{rhoB\_pos}, \texttt{rhoB\_lt\_one} (rational $t,\rho$, integer inequality only)\\
+Thm.~\ref{thm:W}(5) & exact: Dijkstra, five weight pairs ($1.1$M elements at $(1,1)$), no mismatch & none\\
+Thm.~\ref{thm:W}(3) & none & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Everything not in the last column is not formalised. In the rows where the check is called exact it is exact up to the stated radius or order.
+
+\bigskip
+\noindent\textbf{Use of AI tools.} An AI system (Claude, by Anthropic) was used in obtaining the
+results, in drafting and in computation; the questions, prompts and
+research directions came from the author, who takes responsibility for the content. Not every
+proof has been checked independently by a human.
+
+\begin{thebibliography}{99}\small
+\bibitem{gamma} V.~Bonfioli, \emph{A virtually $\Z\wr\Z$ group with a two-element generating set whose growth series is not $D$-finite}, preprint (2026), file
+\file{paper/journal/gamma.tex} of \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}. Theorem, lemma and proposition numbers refer to the version of 9 December 2026.
+\bibitem{paper2a} V.~Bonfioli, \emph{The growth series of the generic right-triangle reflection group is not $D$-finite}, preprint (2026), file \file{paper/journal/paper2a.tex} of the same repository.
+\bibitem{Bartholdi} L.~Bartholdi, \emph{Growth of groups and wreath products}, arXiv:1512.07044 (2015); in: \emph{Groups, Graphs and Random Walks}, Cambridge Univ.\ Press, 2017, 1--76.
+\bibitem{Bodart} C.~Bodart, \emph{On finite extensions of lamplighter groups}, arXiv:2507.13203 (2025).
+\bibitem{CDT} F.~Calegari, V.~Dimitrov and Y.~Tang, \emph{The linear independence of $1$, $\zeta(2)$, and $L(2,\chi_{-3})$}, arXiv:2408.15403 (2024).
+\bibitem{Johnson} D.~L.~Johnson, \emph{Rational growth of wreath products}, in: \emph{Groups St Andrews 1989}, London Math.\ Soc.\ Lecture Note Ser., Cambridge Univ.\ Press, 1991, 309--315. Not read; cited through~\cite{Bartholdi} and~\cite{Bodart}.
+\bibitem{KS} H.~T.~Koelink and R.~F.~Swarttouw, \emph{On the zeros of the Hahn--Exton $q$-Bessel function and associated $q$-Lommel polynomials}, J.\ Math.\ Anal.\ Appl.\ \textbf{186} (1994), 690--710; arXiv:math/9703215.
+\bibitem{Parry} W.~Parry, \emph{Growth series of some wreath products}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{331} (1992), 751--759.
+\bibitem{SS} F.~\v{S}tampach and P.~\v{S}to\-vi\v{c}ek, \emph{The Hahn--Exton $q$-Bessel function as the characteristic function of a Jacobi matrix}, arXiv:1404.7647 (2014).
+\bibitem{Stoll} M.~Stoll, \emph{Rational and transcendental growth series for the higher Heisenberg groups}, Invent.\ Math.\ \textbf{126} (1996), 85--109.
+\end{thebibliography}
+\end{document}

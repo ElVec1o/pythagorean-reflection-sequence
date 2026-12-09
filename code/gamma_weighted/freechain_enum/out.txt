@@ -1,0 +1,43 @@
+=== (ce,cp,ct,kappa)=(1,0,1,2) [Gamma-like, ct>cp, ct<=ce+2cp] brute 1.8s
+  brute total x^0..x^12: [1, 4, 8, 16, 52, 100, 272, 560, 1384, 2916, 6836, 14560, 33016]
+  brute total x^40 = 59613262110816
+  DP-direct vs brute: total match=true sectors match=true
+  DP-factored: sector0 match=true sector>=1 (shift x^-ct) match=true total match=true lowtermsbelowshift=0 | unshifted sector>=1 match=false
+  => PASS
+=== (ce,cp,ct,kappa)=(1,1,2,2) [G-like, ct>cp, ct<=ce+2cp] brute 0.0s
+  brute total x^0..x^12: [1, 4, 0, 8, 0, 16, 20, 36, 32, 80, 128, 208, 244]
+  brute total x^40 = 32043872
+  DP-direct vs brute: total match=true sectors match=true
+  DP-factored: sector0 match=true sector>=1 (shift x^-ct) match=true total match=true lowtermsbelowshift=0 | unshifted sector>=1 match=false
+  => PASS
+=== (ce,cp,ct,kappa)=(1,1,1,2) [ct=cp] brute 0.0s
+  brute total x^0..x^12: [1, 4, 0, 8, 4, 36, 0, 80, 20, 276, 0, 632, 92]
+  brute total x^40 = 2150756
+  DP-direct vs brute: total match=true sectors match=true
+  DP-factored: sector0 match=true sector>=1 (shift x^-ct) match=true total match=true lowtermsbelowshift=0 | unshifted sector>=1 match=false
+  => PASS
+=== (ce,cp,ct,kappa)=(1,2,1,2) [ct<cp] brute 0.0s
+  brute total x^0..x^12: [1, 4, 0, 0, 12, 20, 0, 16, 68, 100, 32, 112, 340]
+  brute total x^40 = 15654740
+  DP-direct vs brute: total match=true sectors match=true
+  DP-factored: N/A (rho>1, factorisation not defined for ct<cp)
+  => PASS
+=== (ce,cp,ct,kappa)=(1,0,3,2) [ct>ce+2cp] brute 0.0s
+  brute total x^0..x^12: [1, 4, 8, 16, 32, 64, 144, 288, 628, 1252, 2672, 5360, 11252]
+  brute total x^40 = 3987466546936
+  DP-direct vs brute: total match=true sectors match=true
+  DP-factored: sector0 match=true sector>=1 (shift x^-ct) match=true total match=true lowtermsbelowshift=0 | unshifted sector>=1 match=false
+  => PASS
+=== (ce,cp,ct,kappa)=(2,1,6,1) [ct>ce+2cp, ce=2, kappa=1] brute 0.0s
+  brute total x^0..x^12: [1, 0, 2, 0, 0, 2, 0, 0, 2, 0, 0, 2, 0]
+  brute total x^40 = 204
+  DP-direct vs brute: total match=true sectors match=true
+  DP-factored: sector0 match=true sector>=1 (shift x^-ct) match=true total match=true lowtermsbelowshift=0 | unshifted sector>=1 match=false
+  => PASS
+=== (ce,cp,ct,kappa)=(1,0,1,1) [kappa=1 control] brute 1.8s
+  brute total x^0..x^12: [1, 2, 2, 2, 8, 8, 23, 26, 64, 78, 174, 220, 461]
+  brute total x^40 = 162921579
+  DP-direct vs brute: total match=true sectors match=true
+  DP-factored: sector0 match=true sector>=1 (shift x^-ct) match=true total match=true lowtermsbelowshift=0 | unshifted sector>=1 match=false
+  => PASS
+ALL PASS

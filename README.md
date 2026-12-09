@@ -1,6 +1,14 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.5.0, 2026-12-09.
+Version 12.9.0, 2026-12-10.
+
+**New in 12.9.0.** `gamma_weighted` (companion to `gamma`): for every pair of positive integer weights on the
+generators `a^{+-1}`, `nu` of the group Gamma of `gamma`, the weighted growth series is not D-finite and has the unit
+circle as natural boundary; with `b^{+-1}` added it is rational. A free-chain "turning-cost" model gives the same
+conclusion when `c_t <= c_e + 2 c_p` (a sufficient condition, not a boundary). Open: the free chain beyond that
+threshold, a group model for it, the group `G` of paper 2 as an instance, and any "iff". Reviewed only by AI
+(Opus) referees, no fatal error found; not refereed by a person. New Lean files `T2SiteCost`, `T2Convex`
+(integer cost arithmetic only); programs in `code/gamma_weighted/`.
 
 **New in 12.5.0.** `lamplighter_q35`: partial results toward the converse of Bodart's Question 3.5, which stays
 open: a necessary condition for rational growth (the rigid sets must grow at an algebraic-integer rate), and the
@@ -98,7 +106,7 @@ the four recovered terms.
 paper/
   journal/    the six release papers, .tex and .pdf
   OEIS/       b-files and the published-sequence index
-lean/         Lean 4, Mathlib-free project (9 targets)
+lean/         Lean 4, Mathlib-free project (99 targets)
   with_mathlib/   Lean 4, Mathlib project (174 default targets)
 code/
   data/       u_terms_43.txt
@@ -129,6 +137,7 @@ All the current papers are in `paper/journal/`, source and PDF. The transcendenc
 | `paper_orthoscheme` | 32 | Universality for orthoscheme reflection groups: the right-angled Coxeter envelope and the collision depth |
 | `merged_novel_paper` | 37 | Growth, collisions and lamplighter structure of generic triangle and orthoscheme reflection groups |
 | `gamma` | 25 | A virtually Z wr Z group with a two-element generating set whose growth series is not D-finite |
+| `gamma_weighted` | 26 | Weighted growth series of a lamplighter-type group and a turning-cost criterion |
 | `lamplighter_q35` | 7 | Rational growth of Bodart's central extensions for eventually periodic I |
 
 The set was consolidated from seven documents on 2026-08-10. The former
@@ -412,7 +421,7 @@ Two projects. No default target contains a `sorry`. The superseded `GraphCoprime
 
 | | Toolchain | Targets | Contents |
 |---|---|---|---|
-| `lean/` | `v4.13.0` | 97 | Mathlib-free. For the note `lamplighter_q35` (`BodartQ35`): the exact word length in Bodart's groups and the finite automaton for the rigidity condition (not the rationality of the series). The word-length formula of the paper `gamma` for the two-generator group (`GammaMetric`: both bounds, for every element, with the identification with composition of the affine maps `a`, `nu`; the series and analytic results of that paper are not formalised). The eight length-10 affine relations on `(3,4,5)`, the Coxeter relations, a first-principles BFS of A396406 to depth 17, the Fibonacci coincidence, the Schur-complement determinant identity on concrete leg sequences, Euler's theorem for finite directed multigraphs, the combinatorial core of the metric bounds, the rotation-relation classification, and the finite content of paper 1's appendices; the translation-metric lower bound in graph-and-walk form without a connectivity hypothesis (`TriangleConnectors`; the identification of word length and translations with walk flows is not formalised). Added in v12.6.0 to v12.8.0, all standard axioms only: `Bodart*` (the presented group of `lamplighter_q35`, rationality of the series for eventually periodic `I`, Johnson's theorem for the lamplighter, the decomposition of `R_I`, the sparse-set irrationality results; analytic results and most of the two-variable statement not formalised); `Dev*` (translation length theorem and arithmetic lemma of paper 1 in full; the quadratic deviation law as sphere counts in a concrete model of `W_T`, whose identification with the reflection group needs complex numbers and is not formalised; the general-shape theorem under a named hypothesis); `Gam*` (rationality of the growth series of `gamma` for the generating set `{a, b, nu}` in the affine model, not the growth rate and not the non-D-finite side); `M3*` (paper 2b's theorem `M3prime`, the identity behind the transfer model (M), for the definitions of `lean/M3Defs.lean`, with no formal link to `lean/with_mathlib/`; the passage from it to the asymptotic is not formalised). |
+| `lean/` | `v4.13.0` | 99 | Mathlib-free. For the note `lamplighter_q35` (`BodartQ35`): the exact word length in Bodart's groups and the finite automaton for the rigidity condition (not the rationality of the series). The word-length formula of the paper `gamma` for the two-generator group (`GammaMetric`: both bounds, for every element, with the identification with composition of the affine maps `a`, `nu`; the series and analytic results of that paper are not formalised). The eight length-10 affine relations on `(3,4,5)`, the Coxeter relations, a first-principles BFS of A396406 to depth 17, the Fibonacci coincidence, the Schur-complement determinant identity on concrete leg sequences, Euler's theorem for finite directed multigraphs, the combinatorial core of the metric bounds, the rotation-relation classification, and the finite content of paper 1's appendices; the translation-metric lower bound in graph-and-walk form without a connectivity hypothesis (`TriangleConnectors`; the identification of word length and translations with walk flows is not formalised). Added in v12.6.0 to v12.8.0, all standard axioms only: `Bodart*` (the presented group of `lamplighter_q35`, rationality of the series for eventually periodic `I`, Johnson's theorem for the lamplighter, the decomposition of `R_I`, the sparse-set irrationality results; analytic results and most of the two-variable statement not formalised); `Dev*` (translation length theorem and arithmetic lemma of paper 1 in full; the quadratic deviation law as sphere counts in a concrete model of `W_T`, whose identification with the reflection group needs complex numbers and is not formalised; the general-shape theorem under a named hypothesis); `Gam*` (rationality of the growth series of `gamma` for the generating set `{a, b, nu}` in the affine model, not the growth rate and not the non-D-finite side); `M3*` (paper 2b's theorem `M3prime`, the identity behind the transfer model (M), for the definitions of `lean/M3Defs.lean`, with no formal link to `lean/with_mathlib/`; the passage from it to the asymptotic is not formalised). Added in v12.9.0: `T2SiteCost`, `T2Convex` (integer cost arithmetic of the free chain of `gamma_weighted`: site-cost minimum, marker identity, convexity increment, `0 < rho_B < 1` at rational points; nothing analytic). |
 | `lean/with_mathlib/` | `v4.30.0` | 174 default (178 libraries) | Requires Mathlib. Symbolic universality over `Q(a,b)` through `u_22`; the site-cost chain of paper 2's model; Mobius/Riccati factorisation at `l^1`; the Polya-Carlson coefficient bound; the mod-3 kernel censuses; the orthoscheme normals, rank-two exclusion and length-6 triple; the orthoscheme Gram continuant locus (`OrthoschemeGram`); the Fredholm minors of the travel kernel (`FredholmMinor`); the pole lemma for linear ODEs and the non-D-finiteness argument (`ODEPoles`, `NonDFinite`); the round stable norm (`RoundNorm`); the gap-run count of `cTrue` (`GapRuns`); `prop:travelinv`'s cycle count, `cTrue = 0` and word length `= lRTrue` on every pure-travel element (`TravelInvCTrue`); the honeycomb distance and its graph realisation; the census identities and stratum censuses of paper 4; the Hahn-Exton exponent, ledger, exclusion and zero-series files; the corrected metric identity (`CorrectedSpan`, `PhiLipschitz`); and paper 2's junction pairing and model (`RJ*`, `Tstar*`, `RoomB34`, see below). |
 
 Four libraries of the second project are not default targets (`GraphCoprime`,
