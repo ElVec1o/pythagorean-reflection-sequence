@@ -1,6 +1,6 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.9.0, 2026-12-10.
+Version 12.9.1, 2026-12-10.
 
 **New in 12.9.0.** `gamma_weighted` (companion to `gamma`): for every pair of positive integer weights on the
 generators `a^{+-1}`, `nu` of the group Gamma of `gamma`, the weighted growth series is not D-finite and has the unit
@@ -201,7 +201,7 @@ papers state the same fact at different strengths, the weaker is used here.
   `prop:travelsum` at `k = 1` and the certified sign change at `q*`). The upper bound uses word length being at least the closed
   form `l_R` (Lean, `metricAll`) and the transfer model (M), whose assembly step is
   proved by hand and checked in Lean 4 for the definitions in `lean/M3Defs.lean`
-  (not formally linked to the Mathlib development), review pending. Because the relaxed series has non-negative
+  (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person. Because the relaxed series has non-negative
   coefficients, Pringsheim's theorem reduces the analytic part to the real segment,
   where paper 2's `lem:posseg` excludes zeros of the bulk and gate factors on
   `(0, 0.45]`; `code/beta2_gate` certifies this and the bracket for `q*` in exact
@@ -246,12 +246,12 @@ were carried as hypotheses by earlier versions. All three are now theorems:
   `wordLength = l_R + 2c` for every element (`metricAll`) and the faithfulness
   of the model to `W_univ` (`RJPhi.lean`) are formalised in Lean. The assembly
   step (M3'), in corrected form, has a hand proof in Appendix `app:M3prime` and
-  is checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), review pending; the 29 Mathlib-free files `lean/M3*.lean` prove it (`M3prime` in
+  is checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person; the 29 Mathlib-free files `lean/M3*.lean` prove it (`M3prime` in
   `lean/M3Prime.lean`) for their own transcription of the definitions.
 - **(T)**, invariance of the travel block, is `prop:travelinv`. The closed-form
   cycle count vanishes on pure-travel elements (Lean, `TravelInvCTrue.lean`);
   that the marker does not enter the travel operator rests on (M3'), proved by
-  hand and checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), review pending.
+  hand and checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person.
 - **(R-J)**, the non-vanishing of the junction pairing, is now
   `thm:realpoles` (paper2a, `sec:sep`): at every travel pole `q_m`, after the
   bulk denominator `D_y = S_e - g P_12` is cleared, the pairing reduces to
@@ -288,7 +288,7 @@ The results:
 - **`thm:V` and `thm:U` rest on `thm:model` alone.** `V` and `U` have a pole
   at every `x_m` (`thm:realpoles`) and are transcendental over `Q(x)`. The
   chain uses no floating-point or interval computation; its computer-checked
-  items are Lean proofs only. (M3') is proved by hand and checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), review pending.
+  items are Lean proofs only. (M3') is proved by hand and checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person.
 - **`thm:nonDfinite` and `thm:natboundary`.** `U` and `V` are not D-finite,
   even allowing coefficients holomorphic near the closed unit disc, so `u_n` and
   `v_n` are not P-recursive, and `|x| = 1` is a natural boundary of both
@@ -443,7 +443,7 @@ cited by paper 1 as a tier-(i) result. The remaining files use only Lean's stand
 analytic layer is not. The paper lists, per analytic statement, the missing
 Mathlib object that blocks it (`sec:leanboundary`). For `thm:V` and `thm:U` the
 inputs not formalised in the Mathlib development are the assembly (M3') (a hand
-proof, checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), review pending) and the analytic
+proof, checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person) and the analytic
 steps of `thm:realpoles` (the local form, the shift identities and the
 separation of the zeros of the q-cosine), all hand proofs; the gate `thm:star`
 and the interval certificates are no longer inputs. The analytic atoms are blocked
@@ -575,7 +575,7 @@ not a default target. Irreducibility is proved over integer coefficients; the
 passage to rational coefficients is Gauss's lemma and is not part of the Lean
 statement.
 
-**Travel-block invariance (`TravelInvCTrue.lean`).** A default target, importing `GapRuns` and `RJMetricAll`. It defines `PureTravel` (deposit support inside the travel interval) and proves `noGap_of_pureTravel` and `cTrue_eq_zero_of_noGap` (for `k* != 0`), `cTrue_eq_zero_of_pureTravel` (all `k*`) and `wordLength_eq_lRTrue_of_pureTravel` (via `metricAll`). No `sorry` or `native_decide`; the `#print axioms` lines of all four list only `propext`, `Classical.choice`, `Quot.sound`. This is the combinatorial part of `prop:travelinv` (paper2, paper2a) and of `prop:beta2-euler` (paper1), and the lower bound for `beta_2` uses its last theorem. That the marker does not enter the travel operator rests on (M3'), a hand proof checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), review pending.
+**Travel-block invariance (`TravelInvCTrue.lean`).** A default target, importing `GapRuns` and `RJMetricAll`. It defines `PureTravel` (deposit support inside the travel interval) and proves `noGap_of_pureTravel` and `cTrue_eq_zero_of_noGap` (for `k* != 0`), `cTrue_eq_zero_of_pureTravel` (all `k*`) and `wordLength_eq_lRTrue_of_pureTravel` (via `metricAll`). No `sorry` or `native_decide`; the `#print axioms` lines of all four list only `propext`, `Classical.choice`, `Quot.sound`. This is the combinatorial part of `prop:travelinv` (paper2, paper2a) and of `prop:beta2-euler` (paper1), and the lower bound for `beta_2` uses its last theorem. That the marker does not enter the travel operator rests on (M3'), a hand proof checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person.
 
 **New in v10.5.0.** Six files in `lean/with_mathlib/`, all in `defaultTargets`
 (130 targets from 129 source files at that version). None uses `sorry` or `native_decide`; the recorded axiom output
@@ -668,7 +668,7 @@ enter as hypotheses.
 
 **Open.** `(M2)`'s reverse shield inequality, which `thm:model` no longer needs;
 a formal link from the Mathlib-free Lean proof of the assembly (M3') (`lean/M3*.lean`,
-for the definitions in `lean/M3Defs.lean`, review pending; hand proof in paper 2's
+for the definitions in `lean/M3Defs.lean`, reviewed for faithfulness by an AI referee, not by a person; hand proof in paper 2's
 Appendix `app:M3prime`) to the Mathlib development and to plane isometries; and `lem:noab`. (The formalised metric identity's own
 lower bound, listed as open in v10.0.0, was closed in v10.3.0.)
 

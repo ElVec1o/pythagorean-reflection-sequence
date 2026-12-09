@@ -57,7 +57,7 @@ recursion covers both, and this proves the travel telescoping, the bulk dressing
 $t_0=b_1$ (equivalently $\det P=1$), the identity $t_1=P_{12}/S_e$ and the M\"obius factorisation
 of the gap-marked bulk resolvent; the site cost of the crossing optimisation is computed in closed
 form and formalised in Lean~4, with a correction of the marker clause of \textup{(M)}; a gap-free
-element has cycle count $c=0$; and the block decomposition \textup{(M3$'$)} is proved by hand and checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), review pending.
+element has cycle count $c=0$; and the block decomposition \textup{(M3$'$)} is proved by hand and checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person.
 \emph{The analytic estimates and certificates}: an absolute rectangle bound $|T_2|\le0.17\,\tau^{1/4}$
 on an auxiliary Mellin--Barnes integral, certified by interval arithmetic over parameter boxes,
 which gives a second proof that the travel poles are infinite and localises them in windows of
@@ -2868,7 +2868,7 @@ the three generators and is injective.
 \item \texttt{RJMetricAll.lean}: \texttt{metricAll}, $\mathrm{wordLength}=\ell_R+2c$ for every
 element, with $\ell_R,c$ the closed forms \texttt{lRTrue}, \texttt{cTrue}.
 \end{itemize}
-The assembly \textup{(M3$'$)} of Appendix~\ref{app:M3prime} is checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), review pending, in the separate Mathlib-free files \texttt{lean/M3*.lean}; no bridge from those definitions to the ones in \texttt{lean/with\_mathlib} is formalised.
+The assembly \textup{(M3$'$)} of Appendix~\ref{app:M3prime} is checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person, in the separate Mathlib-free files \texttt{lean/M3*.lean}; no bridge from those definitions to the ones in \texttt{lean/with\_mathlib} is formalised.
 What is \emph{not} formalised: the gate
 (Appendix~\ref{app:star}) and every analytic estimate behind it; the identification of the Lean
 eigen-recursion hypotheses with the operators $\mathcal T$ and $M_0$ at an actual travel pole; and
@@ -3036,7 +3036,7 @@ $\mathcal W$. A pure-travel element has no gap edge in its corrected span and no
 \texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel} in
 \texttt{lean/with\_mathlib/TravelInvCTrue.lean}, via \texttt{GapRuns.cut\_adj\_gap} and
 \texttt{metricAll}). That the marker $y$ does not enter the travel operator $\mathcal T=D_eK$ in
-the assembly is Theorem~\ref{thm:M3prime}, a hand proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), review pending. Neither the reading of $\ell_R$ as a
+the assembly is Theorem~\ref{thm:M3prime}, a hand proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person. Neither the reading of $\ell_R$ as a
 relaxed minimum nor Corollary~\ref{cor:localzero} is used.
 
 The proof printed in earlier versions argued through the component count of the optimisation:
@@ -3308,7 +3308,7 @@ by the P\'olya--Bertrandias theorem); for the travel resolvent the natural bound
 unconditional. Two questions remain open: whether the poles are dense on the circle, and whether
 $U$ and $V$ are $D$-algebraic.
 Every statement in \S\ref{sec:assembly} beyond the operator algebra rests on the transfer model
-\textup{(M)}, now {\cite[Theorem ``the transfer model \textup{(M)}'', \textup{thm:model}]{Bonfioli2026bA}}, whose assembly step is a hand proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), review pending.
+\textup{(M)}, now {\cite[Theorem ``the transfer model \textup{(M)}'', \textup{thm:model}]{Bonfioli2026bA}}, whose assembly step is a hand proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person.
 No input separates $U$ from $V$. The computer-assisted inputs are these. Needed for
 transcendence: the interval-arithmetic certificates behind the gate and the amplitude estimate
 $(\star)$ on $\tau\le5\cdot10^{-3}$ (Appendix~\ref{app:star}) and the verified bound on $T_2$
@@ -5213,7 +5213,7 @@ This appendix proves the assembly step \textup{(M3)} of {\cite[Theorem ``the tra
 {\cite[\textup{(eq:assembly)}]{Bonfioli2026bA}}. It is a \emph{hand proof}. Two independent adversarial reviews reconstructed it
 and found it correct; the second also compared an independent tuple enumerator against the
 model, with no mismatch. Theorem~\ref{thm:M3prime} is checked in Lean~4 for the definitions in
-\texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), review pending: the
+\texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person: the
 $29$ files \texttt{lean/M3*.lean} are Mathlib-free, use the standard axioms only, and prove the
 identity (theorem \texttt{M3prime} in \texttt{lean/M3Prime.lean}) for a transcription of the
 element type, of $\mathrm{SameElt}$, of the corrected span and of
@@ -5962,7 +5962,7 @@ Theorem~\ref{thm:M3prime}. The rearrangements are justified by Lemma~\ref{M3:lem
 \paragraph{What is and is not established here.}
 The following are established:
 \begin{itemize}
-\item the identity of Theorem~\ref{thm:M3prime}, as a hand proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), review pending (theorem \texttt{M3prime} in \texttt{lean/M3Prime.lean});
+\item the identity of Theorem~\ref{thm:M3prime}, as a hand proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person (theorem \texttt{M3prime} in \texttt{lean/M3Prime.lean});
 \item integrality;
 \item $x$-adic convergence.
 \end{itemize}
