@@ -655,3 +655,13 @@ roots = ["M3Conv"]
 [[lean_lib]]
 name = "M3PortSeries"
 roots = ["M3Port.PowerSeries", "M3Port.PowerSeriesU"]
+
+# CayleyLength: ma:cor:cayley -- word length = Cayley length in W_gen = <x,y,h> (affine maps of Z[t,t^-1]).
+[[lean_lib]]
+name = "CayleyLength"
+roots = ["M3Port.CayleyLength"]
+
+# CayleyGrowth: Phi bijection onto W_gen; Cayley growth series of W_gen = uSeries = diagSubst m3Series.
+[[lean_lib]]
+name = "CayleyGrowth"
+roots = ["M3Port.CayleyGrowth"]
