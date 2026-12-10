@@ -78,9 +78,10 @@ formally linked to the Mathlib development), reviewed for faithfulness by an AI 
 of the junction pairing and an analytic gate estimate proved partly by verified interval
 arithmetic, and in addition computer-assisted and proved in full only in repository notes, the
 poles of $U$ and $V$ accumulate at every point of $\arg x\in[\pi/6,5\pi/6]\cup[7\pi/6,11\pi/6]$.
-On the transfer model, $u_n=(C_++(-1)^nC_-)\beta_2^n+O(r^n)$ with $C_+>0>C_-$, $\beta_2=1.4916\ldots$ the
-inverse of the smallest pole, and $r=1.361$; the poles at $\pm1/\beta_2$ are the only singularities of $U$
-in $|x|<0.735$, by an argument-principle certificate in ball arithmetic.
+On the transfer model, $u_n=(C_++(-1)^nC_-)\beta_2^n+O(r^n)$ for every $r>1.3602$, with $C_+>0>C_-$ and
+$\beta_2=1.4916\ldots$ the inverse of the smallest pole; the poles at $\pm1/\beta_2$ are the only singularities of $U$
+in $|x|<\sqrt{0.5405}=0.73518\ldots$ (a disc containing $|x|\le1/1.3602=0.735186\ldots$), by an
+argument-principle certificate in ball arithmetic.
 The long proofs are given in a companion paper; the arc statements and the case $Q=-1$ are only
 sketched here, their full proofs being in repository notes.
 \end{abstract}
@@ -170,8 +171,11 @@ with two exceptions in \textup{(ii)}: the Mahler part uses, as it does for $G^T_
 statement of the companion paper, which rests on a verified interval bound; and the case $Q=-1$
 (Corollary~\ref{cor:Qminusone}) rests in addition on Theorem~\ref{thm:RJ} and on the
 computer-assisted certificates behind Corollary~\ref{cor:arcUV}, and its full proof is given in a
-repository note. \textup{(iv)} rests on Theorem~\ref{thm:model}, on an exact-rational certificate
-locating $q_1$, and on a hand-proved positivity segment of the companion paper.\textup{)}
+repository note. \textup{(iv)} rests on Theorem~\ref{thm:model}, on the hand location of $q_1$
+\textup{(}Lemma~\ref{lem:q1hand}, whose finite rational inequalities are checked in
+\texttt{lean/Q1Bracket.lean}\textup{)}, and on a hand-proved positivity segment of the companion
+paper; its explicit remainder radius also rests on the ball-arithmetic certificate of
+Theorem~\ref{thm:Gasym}\textup{(ii)}.\textup{)}
 \end{maintheorem}
 
 \paragraph{Outline of the proof.} The argument has five steps.
@@ -214,8 +218,9 @@ quantity $t_1$ and its positivity, which uses the gate, proved in \cite{Bonfioli
 interval-arithmetic certificates, and an interval certificate at the first twelve poles; it is
 used for the poles at $x=-x_m$ and off the real axis. In step 5 the accumulation statements off
 the real axis are computer-assisted (interval and Arb certificates), the arc statements and the
-case $Q=-1$ are proved in full only in repository notes, and Corollary~\ref{cor:beta} uses an
-exact-rational certificate for $q_1$.
+case $Q=-1$ are proved in full only in repository notes, and Corollary~\ref{cor:beta} locates $q_1$
+by the hand proof of Lemma~\ref{lem:q1hand}, whose finite rational inequalities are checked in
+\texttt{lean/Q1Bracket.lean}.
 
 \paragraph{The mechanism.} The proof does not go through the coefficients. It locates infinitely
 many poles of $U$ and $V$ inside the disc $|x|<1$ of meromorphy, beyond the radius of convergence
@@ -310,7 +315,8 @@ first twelve poles); the poles at $x=-x_m$ (Propositions~\ref{prop:minusx}
 and~\ref{prop:Vminusx}), which use Theorem~\ref{thm:RJ} and the gate, and at six poles a
 high-precision evaluation without interval arithmetic; the accumulation at $x=\pm i$,
 $\pm e^{\pm i\pi/4}$ and on the arcs, and the case $Q=-1$; and the growth rate,
-Corollary~\ref{cor:beta}, which uses an exact-rational certificate locating $q_1$ and a positivity
+Corollary~\ref{cor:beta}, which locates $q_1$ by the hand proof of Lemma~\ref{lem:q1hand} (its finite
+rational inequalities checked in \texttt{lean/Q1Bracket.lean}) and uses a positivity
 segment of \cite{Bonfioli2026bB}; and the asymptotics of $u_n$, Theorem~\ref{thm:Gasym}, whose
 explicit remainder radius rests on a ball-arithmetic argument-principle certificate. The gate itself, the amplitude estimate $(\star)$ and the lower
 bound on the bulk denominator at the travel poles, is proved in \cite{Bonfioli2026bB}, with
@@ -398,7 +404,10 @@ $(j+1)^2$, so each coefficient is a finite integer sum; $\Sigma_1=2q+2q^3-4q^4+6
 four blocks are holomorphic on $|q|<1$: by Proposition~\ref{prop:qtrig} and
 Lemma~\ref{lem:qsinenum} below each is a $q$-trigonometric series whose $j$-th term carries the
 Gaussian factor $q^{j^2+O(j)}$ against a denominator $(q;q)_{2j}$ or $(q;q)_{2j+1}$, bounded below
-by $|(q;q)_\infty|>0$ on compact subsets of the disc \textup{(}this is the first clause of
+in modulus by $(|q|;|q|)_\infty>0$, since $|1-q^i|\ge1-|q|^i$; this bound is uniform on
+$|q|\le\rho<1$, where $(|q|;|q|)_\infty\ge(\rho;\rho)_\infty$ \textup{(}for complex $q$ the bound
+$|(q;q)_n|\ge|(q;q)_\infty|$ is false: at $q=-\tfrac12$, $(q;q)_2=1.125<|(q;q)_\infty|=1.21\ldots$\textup{)}
+\textup{(}this is the first clause of
 {\cite[Theorem \textup{thm:blocks}]{Bonfioli2026bB}}, where the P\'olya--Carlson dichotomy for the four blocks is proved\textup{)}.
 The coefficients of $G^T_0$ are the integers $2,6,10,26,54,114,274,\dots$. They are not counts of
 pure-travel elements, which are $1,3,5,8,12,17,\dots$ by length \cite[\S\,\textup{sec:beta2}]{Bonfioli2026a}.
@@ -563,16 +572,34 @@ same function evaluated one half $q$-step below its own zero.
 \end{proposition}
 
 \begin{proof}
-Collapse the $k$-recursion \eqref{eq:krec} on its two odd ladders, the travel one carrying
-$\Sigma_1$ and the bulk one carrying $S_1$. Write $1-q^m=2e^{-m\tau/2}\sinh(m\tau/2)$ in the
-$\sinh$-forms of the two series
-({\cite[\S\,\textup{sec:sd}]{Bonfioli2026bB}}): the products collapse to
-$1-\Sigma_1=\sum_j(-1)^j\bigl(2(1-q)\bigr)^jq^{j^2}/(q;q)_{2j}$ and
-$1-S_1=\sum_j(-1)^j\bigl(2(1-q)\bigr)^jq^{j^2+j}/(q;q)_{2j}$, the second being $S_e$ as defined in
-\eqref{eq:blocks}. Comparing with the series for
-$\cos(z;q^2)$ term by term forces $q^2z^2=2(1-q)q$, i.e.\ $z=Z$, in the first case and
-$q^2z^2=2(1-q)q^2$, i.e.\ $z=z_0$, in the second; both series converge for $|q|<1$, the factor
-$q^{j^2}$ dominating. Both collapses are recomputed as identities of integer power series, to
+Collapse the $k$-recursion \eqref{eq:krec} at $k=1$, on its two odd ladders, the travel one
+carrying $\Sigma_1$ and the bulk one carrying $S_1$. Over a common denominator,
+\[
+  \gamma_k=\frac{2q^{k+1}\bigl(q(1-q^{k+1})-(1-q^{k+2})\bigr)}{(1-q^{k+1})(1-q^{k+2})}
+  =-\frac{2(1-q)\,q^{k+1}}{(1-q^{k+1})(1-q^{k+2})},\qquad C_k=q\,\gamma_k ,
+\]
+the second because $C_k=2q^{k+2}\bigl(q(1-q^{k+1})-(1-q^{k+2})\bigr)/\bigl((1-q^{k+1})(1-q^{k+2})\bigr)$.
+On the odd ladder $k=2i+1$ the denominators are $(1-q^{2i+2})(1-q^{2i+3})$, whose product over
+$i<j$ is $\prod_{m=2}^{2j+1}(1-q^m)=(q;q)_{2j+1}/(1-q)$; and $\sum_{i<j}(2i+2)=j^2+j$,
+$\sum_{i<j}(2i+3)=j^2+2j$. Hence
+\[
+  \prod_{i<j}\gamma_{2i+1}=\frac{(-1)^j[2(1-q)]^j\,q^{j^2+j}\,(1-q)}{(q;q)_{2j+1}},\qquad
+  \prod_{i<j}C_{2i+1}=\frac{(-1)^j[2(1-q)]^j\,q^{j^2+2j}\,(1-q)}{(q;q)_{2j+1}} .
+\]
+Multiplying by $\alpha_{2j+1}=2q^{2j+2}/(1-q^{2j+2})$, resp.\ $A_{2j+1}=2q/(1-q^{2j+2})$, and using
+$(q;q)_{2j+1}(1-q^{2j+2})=(q;q)_{2j+2}$, the $j$-th terms of $S_1$ and $\Sigma_1$ are
+\[
+  \frac{(-1)^j[2(1-q)]^{j+1}q^{(j+1)^2+(j+1)}}{(q;q)_{2j+2}},\qquad
+  \frac{(-1)^j[2(1-q)]^{j+1}q^{(j+1)^2}}{(q;q)_{2j+2}} .
+\]
+With $k=j+1$ this is
+$1-S_1=\sum_{k\ge0}(-1)^k[2(1-q)]^kq^{k^2+k}/(q;q)_{2k}$ and
+$1-\Sigma_1=\sum_{k\ge0}(-1)^k[2(1-q)]^kq^{k^2}/(q;q)_{2k}$, term by term, the term $k=0$ being the
+$1$; the first is $S_e$ as defined in \eqref{eq:blocks}. The $k$-th term of $\cos(z;q^2)$ is
+$(-1)^kq^{k^2+k}z^{2k}/(q;q)_{2k}$, and $z_0^{2k}=[2(1-q)]^k$, $Z^{2k}=[2(1-q)]^kq^{-k}$; so the two
+series are $\cos(z_0;q^2)$ and $\cos(Z;q^2)$ term by term. All series converge absolutely for
+$|q|<1$: $|(q;q)_n|\ge(|q|;|q|)_\infty>0$, and the factor $|q|^{k^2}$ dominates $2^k|1-q|^k$. No
+rearrangement is involved, since the identities hold for each $j$ separately. Both collapses are recomputed as identities of integer power series, to
 degree $1160$ in \texttt{blocks\_growth.py} and at two truncation degrees in
 \texttt{f2\_pole\_route.py}. The per-term identity is machine-checked in Lean~4
 (\texttt{GramCasoratian.lean}, theorem \texttt{sigma1\_term}; axioms \texttt{propext},
@@ -790,7 +817,9 @@ one of them and $|y|\le y_k+\delta$ contains no other; hence $\lambda_j(q)/\vare
 $j\le k$.
 
 (c) $q\mapsto\mathbf S(q)$ is continuous in trace norm, hence in operator norm, on $(0,1)$: its
-entries are continuous and $\sum_{s,s'}|\mathbf S[s,s']|$ converges locally uniformly. The ordered
+entries are continuous and $\sum_{s,s'}|\mathbf S[s,s']|$ converges locally uniformly, and
+$\sum_{s,s'}|A_{ss'}|$ bounds the trace norm of a matrix $A$ on $\ell^2$ (a sum of the rank-one
+operators $A_{ss'}e_se_{s'}^{\!\top}$, each of trace norm $|A_{ss'}|$). The ordered
 eigenvalues of positive compact operators are $1$-Lipschitz in operator norm (min--max), so each
 $1/\lambda_k$, and so each $\lambda_k$, is continuous. By (a) $\lambda_k>1$ on $(0,\sqrt2-1]$, and by
 (b) $\lambda_k(q)\to0$ as $q\to1$, so the intermediate value theorem gives $c_k$; it is a travel pole
@@ -1258,6 +1287,31 @@ evaluation at the transcendental $\zeta_T$, is an isomorphism by
 closed forms \texttt{lRTrue}, \texttt{cTrue} of \texttt{CorrectedSpan.lean}
 (\texttt{RJMetricAll.lean}, theorem \texttt{metricAll}).
 \end{itemize}
+The deduction in the first item is not a Lean theorem; it is the following hand argument. In
+$\Pi\ltimes\Z[t^{\pm1}]$ write the generators as $x=(\sigma,0)$, $y=(-\sigma,0)$,
+$h=(t^{-1}\sigma,1-t^{-1})$, and identify $(\ell,P)$ with the affine map $z\mapsto\ell\cdot z+P$ of
+$\Z[t^{\pm1}]$; the group law $(\ell,P)(\ell',P')=(\ell\ell',P+\ell\cdot P')$ is composition, and
+the identification is injective, since the map determines $P$ (its value at $0$) and then $\ell$
+(its values at $1$ and $t$). In \texttt{RJPhi.lean} the model element $g$ is sent to the map
+$\Phi(g)\colon z\mapsto\varepsilon^\ast t^{k^\ast}\sigma^{\delta^\ast}(z)+(t-1)D_g$, $D_g=\sum_jd_jt^j$,
+which depends only on the fields $(k^\ast,\varepsilon^\ast,\delta^\ast,d)$, that is only on the
+\texttt{SameElt}-class of $g$; $\Phi$ of the identity tuple is the identity map; and the three
+moves $s_1,s_2,s_3$ satisfy $\Phi(s_1g)=\Phi(g)\circ x$, $\Phi(s_2g)=\Phi(g)\circ y$,
+$\Phi(s_3g)=\Phi(g)\circ h$ (the intertwining). A step $\mathrm{Gen}(a,b)$ means that $b$ is
+\texttt{SameElt} to $s_ia$ for some $i$, so $\Phi(b)=\Phi(a)\circ\gamma_i$ with
+$\gamma_i\in\{x,y,h\}$. (1) By induction on $n$, if \texttt{Reaches}$(n,g)$ then $\Phi(g)$ is a
+product of $n$ generators; so $\Phi(g)\in W_{\mathrm{gen}}$ for every $g$ (every element is
+reachable), and its Cayley length is at most \texttt{wordLength}$(g)$. (2) Conversely, let
+$w=\gamma_1\cdots\gamma_n$ be a word in $\{x,y,h\}$, and let $g_0$ be the identity tuple and
+$g_j=s_{i_j}g_{j-1}$, where $\gamma_j$ is the generator of $s_{i_j}$. Then \texttt{Reaches}$(n,g_n)$
+and $\Phi(g_n)=\gamma_1\cdots\gamma_n$. So $\Phi$ maps onto $W_{\mathrm{gen}}$. If
+$\Phi(g)=\gamma_1\cdots\gamma_n$, then $\Phi(g)=\Phi(g_n)$, so $g$ is \texttt{SameElt} to $g_n$ by
+injectivity; since $\mathrm{Gen}$ is taken up to \texttt{SameElt}, the last step of the chain to
+$g_n$ also ends at $g$, so \texttt{Reaches}$(n,g)$ and \texttt{wordLength}$(g)\le n$. By (1) and (2),
+$\Phi$ induces a bijection from \texttt{SameElt}-classes onto $W_{\mathrm{gen}}$ under which
+\texttt{wordLength} is the Cayley length with respect to $\{x,y,h\}$, and the identity tuple goes to
+the identity.
+
 Given these, $\ell_R$ and $c$ are sums of site and edge costs whose only non-bulk sites are $0$ and
 $k^\ast$ (\cite[Corollaries \textup{cor:localcost} and \textup{cor:marker}]{Bonfioli2026bB}; a gap run of length $L$ contributes
 $q^Ly^{L-1}$ and a travel-interior site is never a cut). Summing these site costs chain by chain
@@ -1265,7 +1319,15 @@ gives \eqref{eq:gapkernel} with source $u$, the vectors
 \eqref{eq:junctionsym}--\eqref{eq:farjunction}, and the three sectors of \eqref{eq:assembly}; this
 is {\cite[Theorem ``\textup{(M3$'$)}'', \textup{thm:M3prime}]{Bonfioli2026bB}}, proved by hand in {\cite[Appendix \textup{app:M3prime}]{Bonfioli2026bB}} and checked in Lean~4 for
 the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development),
-reviewed for faithfulness by an AI referee, not by a person. The regrouping of
+reviewed for faithfulness by an AI referee, not by a person. Concretely: the metric identity of the
+second item is proved for the closed forms of \texttt{lean/with\_mathlib/CorrectedSpan.lean} (Lean
+v4.30.0, Mathlib), and the assembly for their Mathlib-free transcription in
+\texttt{lean/M3Defs.lean} (Lean v4.13.0); no Lean theorem states that the two transcriptions
+agree, and none can import the other. They were compared formula by formula
+($\alpha,\beta,\Phi$, site cost, $\mu$, cut, occupied set, span ends, $\ell_R$, $c$, boundary shield)
+and pointwise on enumerated elements, by AI review and software, not by a person. This is a
+formalisation gap, not a gap in the proof: the hand proof of
+{\cite[Theorem \textup{thm:M3prime}]{Bonfioli2026bB}} is about the closed forms themselves. The regrouping of
 $\mathcal W_0$ is {\cite[Remark ``the regrouping of $\mathcal W_0$'', \textup{M3:rem:W0regroup}]{Bonfioli2026bB}}; that step is a hand proof and
 is not formalised. Every identity holds in
 $\Z[y][[x]]$, and the series agree with enumeration as recorded in {\cite[\S\,\textup{sec:bridge}]{Bonfioli2026bB}}.
@@ -1325,8 +1387,10 @@ holomorphic in norm, and, with $M$ either operator and $\vartheta\in\{0,1\}$ its
 \cite[Definition ``section identity'', \textup{def:model}]{Bonfioli2026bB}, $\|M-M_N\|\le\sum_{s>N}2|q|^{\vartheta+s}\to0$ uniformly on $|q|\le r<1$; a locally
 uniform norm limit of holomorphic operator-valued maps is holomorphic. With compactness
 ({\cite[Lemma ``compactness and meromorphy'', \textup{lem:fred}]{Bonfioli2026bB}}) and invertibility near $q=0$ ({\cite[Lemma ``existence, uniqueness, analyticity'', \textup{lem:modelexist}]{Bonfioli2026bB}}), the analytic
-Fredholm theorem makes $(I-\mathcal T)^{-1}$ and $R_0=(I-M_0)^{-1}$ meromorphic on $|q|<1$ in
-operator norm, with poles only where $1-\Sigma_1=0$, resp.\ $S_e=0$ ({\cite[Corollary ``singularities of the two gapless resolvents'', \textup{cor:sing}]{Bonfioli2026bB}}).
+Fredholm theorem on Banach spaces \cite{GGK1990} makes $(I-\mathcal T)^{-1}$ and $R_0=(I-M_0)^{-1}$
+meromorphic on $|q|<1$ in operator norm (each value of the family is the norm limit of its
+finite-rank row truncations, as just described; the Hilbert-space statement
+\cite[Thm.~VI.14]{ReedSimonI} has a proof that uses only this and so also applies on $\ell^1$), with poles only where $1-\Sigma_1=0$, resp.\ $S_e=0$ ({\cite[Corollary ``singularities of the two gapless resolvents'', \textup{cor:sing}]{Bonfioli2026bB}}).
 
 \emph{Bulk quantities.} $u=(2q^{2b})_b$ is a norm-convergent, hence holomorphic, $\ell^1$-valued
 function, so $\Psi=R_0u$ is meromorphic $\ell^1$-valued and $t_1=v^{\!\top}\Psi$ is meromorphic.
@@ -1588,6 +1652,10 @@ $c(qu)-c(u)=qu\sin(qu;q^2)$; at $u=z_0/q$ it gives $c(z_0)-c(z_0/q)=z_0\sin(z_0;
 $T_1=\tfrac12\bigl(c(z_0)-c(z_0/q)\bigr)-c(z_0)=-\tfrac12\bigl(c(z_0)+c(z_0/q)\bigr)$, and
 $z_0=xZ$, $z_0/q=Z/x$. Finally $P_{12}=T_1$ by
 \cite[Corollary \textup{cor:cocycle}]{Bonfioli2026bB}.
+\emph{Complex $q$.} Since $c$ is even, $c(z_0)$ and $c(z_0/q)$ are the series
+$\sum_j(-1)^j[2(1-q)]^jq^{j^2+j}/(q;q)_{2j}$ and $\sum_j(-1)^j[2(1-q)]^jq^{j^2-j}/(q;q)_{2j}$ in $q$
+alone, which converge locally uniformly on $|q|<1$ ($|(q;q)_{2j}|\ge(|q|;|q|)_\infty$), as does $T_1$;
+so both sides are holomorphic on $|q|<1$ and the identity holds there, by the identity theorem.
 \end{proof}
 
 \noindent At a travel pole this is the second-difference identity of
@@ -1608,6 +1676,10 @@ Then
    \widetilde\Pi_q(q_m)&=\widetilde\Pi_1(q_m)-\frac{2q^2}{1+q}\,P_{12}
    =\frac{x(1+x)}{(1-x)(1+q)}\Bigl((1-x+2x^2-x^3)\,A-x(1-x+x^2)\,B\Bigr).
 \end{align*}
+The same two formulas hold with $x=-x_m$, where $\widetilde\Pi_y$ is the pairing
+$\langle\widetilde\lambda^{(y)},R\rangle$ with $\widetilde\lambda^{(y)}$ evaluated at $x=-x_m$ \textup{(}as in
+the last sentence of Proposition~\ref{prop:shape}\textup{)}, and $A=S_e(q_m)$, $B=c(Z/x_m)$ are
+unchanged \textup{(}$c$ is even, so $c(xZ)$ and $c(Z/x)$ do not depend on the sign of $x$\textup{)}.
 \end{proposition}
 
 \begin{proof}
@@ -1664,6 +1736,18 @@ denominator $(1-q)(1+q)$ and with $q^2(1-q)=x^4(1-x)(1+x)$,
 \]
 and $(1+q)+x^3(1-x)=(1+x)(1-x+2x^2-x^3)$, $-x(1+q)+x^3(1-x)=-x(1+x)(1-x+x^2)$, with
 $(1+x)/(1-q)=1/(1-x)$.
+
+\emph{The root $x=-x_m$.} Nothing above uses the sign of $x$. The quantities $R$, $K$, $\mathcal T$,
+$\widetilde\psi$, $S_e$, $P_{12}$, $\mathfrak g_V$, $\mathfrak g_U$ and $D_y$ are functions of
+$q=q_m$ alone, and the normalisation of $R$ involves only $q$. The variable $x$ enters only through
+the monomials of \eqref{eq:junctionsym}--\eqref{eq:farjunction}, and the four reductions
+$x^{\max(2s,2b)}=q^{\max(s,b)}$, $x^{\max(2s+2,2b)}=q\,q^{\max(s,b-1)}$,
+$x^{\max(2s+1,2b-1)}=x\,q^{\max(s,b-1)}$, $x^{\max(2s+1,2b+1)}=x\,q^{\max(s,b)}$ hold for either square
+root $x$ of $q$, because $x^{2n}=q^n$ and $x^{2n+1}=x\,q^n$. The shift identities for $X$ and $Y$
+involve $q$ only. The last step uses $S_e=A$, $P_{12}=-\tfrac12(A+B)$, which are statements about $q$
+(with $A=c(x_mZ)$, $B=c(Z/x_m)$; $c(u)=\cos(u;q^2)$ is a power series in $u^2$, hence even), and
+polynomial identities in $\Z[x]$ combined with $q=x^2$; these hold for every $x$ with $x^2=q$.
+So the computation, run with $x=-x_m$, gives the two formulas at $x=-x_m$.
 \end{proof}
 
 \noindent Where $D_y(q_m)\ne0$, dividing by $D_y(q_m)$ recovers the closed forms of
@@ -2174,8 +2258,9 @@ $A=S_e(q_1)=\cos(x_1Z;q_1^2)$ and $B=\cos(Z/x_1;q_1^2)$ as in Proposition~\ref{p
 $P(x)=1-x+2x^2-x^3$, $Q(x)=1-x+x^2$.
 
 \begin{theorem}[asymptotics of $u_n$]\label{thm:Gasym}
-\textup{(Standing: Theorem~\ref{thm:model}. Part \textup{(ii)} is computer-assisted, see
-Remark~\ref{rem:Gasym}.)}
+\textup{(Standing: Theorem~\ref{thm:model}. Part \textup{(ii)}, and with it the explicit $r$ in
+\textup{(iv)}, is computer-assisted, see Remark~\ref{rem:Gasym}; the hand-only form of \textup{(iv)},
+with an unspecified $r<\beta_2$, is Remark~\ref{rem:Gasymhand}.)}
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=0.1em,topsep=0.2em]
 \item $U$ is holomorphic on $\{|x|\le x_1\}\setminus\{x_1,-x_1\}$.
 \item $U$ has no other singularity in the disc $|x|<\rho_U$, $\rho_U:=\sqrt{0.5405}=0.73518\ldots$
@@ -2188,7 +2273,7 @@ where $\widetilde\Pi_q(\pm x_1)$ is the reduced junction pairing of Proposition~
 evaluated at $x=\pm x_1$, $R$ is the travel null vector normalised as in
 Proposition~\ref{prop:shape}, $D_q(q_1)>0$, and $\mu$ is the eigenvalue branch of $\mathcal T(q)$
 with $\mu(q_1)=1$. Moreover $a_+>0$ and $a_-<0$, so $\pm x_1$ are simple poles.
-\item Consequently, with $C_\pm=a_\pm/x_1$, for every $r>1/\rho_U=1.36020\ldots$,
+\item Consequently, with $C_\pm=a_\pm/x_1$, for every $r>1/\rho_U=1.36019\ldots$,
 \[
   u_n=\bigl(C_++(-1)^nC_-\bigr)\,\beta_2^{\,n}+O(r^n),\qquad C_+>0>C_-,\qquad
   \frac{C_-}{C_+}=-\Bigl(\frac{1-x_1}{1+x_1}\Bigr)^{4}
@@ -2287,7 +2372,7 @@ exists at $r^\ast$, and $(I-M_0)P=\mathfrak g\,u\,(v^{\!\top}P)$ with $v^{\!\top
 $P=\mathfrak g(v^{\!\top}P)R_0u$, hence $1=\mathfrak g\,v^{\!\top}R_0u=\mathfrak gt_1$ and
 $S_e(1-\mathfrak gt_1)=0$ at $r^\ast$. This contradicts
 \cite[Lemma ``a positivity segment'', \textup{lem:posseg}]{Bonfioli2026bB}: on $(0,0.45]$,
-$S_e\ge0.32$ and $|\mathfrak g_Ut_1|<|\mathfrak g_Vt_1|\le0.78$.
+$S_e\ge0.32$ and $|\mathfrak g_Ut_1|\le|\mathfrak g_Vt_1|\le0.78$.
 \end{proof}
 
 \begin{lemma}[the pairing at $-x_1$]\label{lem:Gminus}
@@ -2299,8 +2384,10 @@ $P(-x_1)A+x_1Q(-x_1)B>0$; hence
 \end{lemma}
 
 \begin{proof}
-The displayed formula is Proposition~\ref{prop:Pitilde} at $x=-x_1$; its proof uses only $q=x^2$,
-as noted in Proposition~\ref{prop:minusx}. By Lemma~\ref{lem:q1hand},
+The displayed formula is the second formula of Proposition~\ref{prop:Pitilde} at $x=-x_1$, which is
+part of that proposition \textup{(}its last sentence, proved in the paragraph ``the root $x=-x_m$''
+of its proof\textup{)}: with $x=-x_1$, $x(1+x)/((1-x)(1+q))=-x_1(1-x_1)/((1+x_1)(1+q_1))$,
+$1-x+2x^2-x^3=P(-x_1)$ and $-x(1-x+x^2)=x_1Q(-x_1)$. By Lemma~\ref{lem:q1hand},
 $x_1\in(0.67,0.6709)\subset[x_l,x_h]$ with $x_l=\frac{67}{100}$, $x_h=\frac{671}{1000}$; put
 $q_l=x_l^2$, $q_h=x_h^2$. By \eqref{eq:blocks} and the series of $\cos(\cdot;q^2)$, with
 $(Z/x)^2=2(1-q)/q^2$,
@@ -2388,6 +2475,19 @@ the first paragraph shows that $U$ has no singularity in $|x|<\rho_U$ other than
 Cauchy's estimate on $|x|=1/r$ gives $[x^n]H=O(r^n)$, and
 $[x^n]\bigl(a_+/(x_1-x)+a_-/(x_1+x)\bigr)=(a_++(-1)^na_-)x_1^{-n-1}$.
 \end{proof}
+
+\begin{remark}[the hand-only form of \textup{(iv)}]\label{rem:Gasymhand}
+Without the certificate (C2), parts \textup{(i)} and \textup{(iii)} still give the two-term
+asymptotic with an unspecified remainder: there is $r<\beta_2$ such that
+$u_n=(C_++(-1)^nC_-)\beta_2^{\,n}+O(r^n)$, with $C_+>0>C_-$ as in \textup{(iv)}. Indeed $U$ is
+meromorphic on $|x|<1$ (Lemma~\ref{lem:mero}), so it has finitely many poles in
+$|x|\le\tfrac12(1+x_1)$, and by \textup{(i)} those other than $\pm x_1$ have modulus $>x_1$; let
+$\rho'\in(x_1,\tfrac12(1+x_1)]$ be smaller than all of their moduli. Then $H$ of the proof of
+\textup{(iv)} is holomorphic on $|x|<\rho'$, and Cauchy's estimate gives $[x^n]H=O(r^n)$ for
+every $r>1/\rho'$, in particular for some $r<1/x_1=\beta_2$. This version uses no computer
+certificate, only Theorem~\ref{thm:model} and the hand proofs (with the finite rational checks in
+Lean) listed in Remark~\ref{rem:Gasym}; it does not give a value of $r$.
+\end{remark}
 
 \begin{remark}[standing and computations]\label{rem:Gasym}
 \emph{Inputs.} Parts \textup{(i)}, \textup{(iii)} and the signs of $C_\pm$ are a hand proof given
@@ -2922,8 +3022,7 @@ the catalytic variable, not in $x$, and is not affected by (i).
 We use the following rationality theorem.
 
 \begin{theorem}[P\'olya--Bertrandias]\label{thm:PB}
-Let $\Omega\subset\C$ be a simply connected domain containing $0$ and stable under complex
-conjugation, and let $\varphi$ be the Riemann map of the unit disc onto $\Omega$ with
+Let $\Omega\subset\C$ be a simply connected domain containing $0$, and let $\varphi$ be the Riemann map of the unit disc onto $\Omega$ with
 $\varphi(0)=0$, $\varphi'(0)>0$. If $\varphi'(0)>1$ and $f\in\Z[[x]]$ is the Taylor series at $0$ of
 a function meromorphic on $\Omega$, then $f$ is a rational function.
 \end{theorem}
@@ -3967,8 +4066,11 @@ uniform range $\tau\le5\cdot10^{-3}$ \cite{Bonfioli2026bB}, and, for statements 
 pole'', the interval certificate of the positivity of the pairing at the first twelve poles, with
 the interval zero count that indexes them. Needed for the poles at $x=-x_m$ at the six poles above
 $\tau=5\cdot10^{-3}$: the high-precision evaluation, without interval arithmetic, of the gate
-quantities there, with the enumeration of those six. Needed for Corollary~\ref{cor:beta}: the
-exact-rational certificate locating $q_1$. Needed for the remainder radius in
+quantities there, with the enumeration of those six. Needed for Corollary~\ref{cor:beta}: no
+computer certificate; $q_1$ is located by the hand proof of Lemma~\ref{lem:q1hand}, whose finite
+rational inequalities are checked in Lean (\texttt{lean/Q1Bracket.lean}), and the exact-rational
+certificate \cite[Lemma \textup{lem:beta2-pole}]{Bonfioli2026a} remains only as an independent
+cross-check. Needed for the remainder radius in
 Theorem~\ref{thm:Gasym}: the ball-arithmetic winding certificate (C2). Needed for the Mahler part of
 Proposition~\ref{prop:noqdiff}: the verified bound on $T_2$. Needed for the accumulation statements
 off the real axis and for Corollary~\ref{cor:Qminusone}: the interval and Arb certificates of
@@ -4066,6 +4168,10 @@ Adv.\ Math.\ \textbf{346} (2019), 219--263.
 \bibitem{Exton1978} H.~Exton, \emph{A basic analogue of the Bessel--Clifford equation},
 J\~n\=an\=abha \textbf{8} (1978), 49--56.
 
+\bibitem{GGK1990} I.~Gohberg, S.~Goldberg and M.~A.~Kaashoek, \emph{Classes of Linear Operators},
+Vol.~I, Oper.\ Theory Adv.\ Appl.~\textbf{49}, Birkh\"auser, Basel, 1990 (analytic Fredholm theorem
+for operator functions on Banach spaces).
+
 \bibitem{Grigorchuk1984} R.~I.~Grigorchuk, \emph{Degrees of growth of finitely generated groups
 and the theory of invariant means}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{48} (1984),
 939--985.
@@ -4110,6 +4216,10 @@ Soc.\ \textbf{331} (1992), 751--759.
 
 \bibitem{Polya1928} G.~P\'olya, \emph{\"Uber gewisse notwendige Determinantenkriterien f\"ur die
 Fortsetzbarkeit einer Potenzreihe}, Math.\ Ann.\ \textbf{99} (1928), 687--706.
+
+\bibitem{ReedSimonI} M.~Reed and B.~Simon, \emph{Methods of Modern Mathematical Physics I: Functional
+Analysis}, revised and enlarged ed., Academic Press, New York, 1980; Thm.~VI.14 (analytic Fredholm
+theorem).
 
 \bibitem{Simon} B.~Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., Math.\ Surveys
 Monogr.~120, Amer.\ Math.\ Soc., Providence, RI, 2005.

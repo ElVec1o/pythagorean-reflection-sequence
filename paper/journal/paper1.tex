@@ -391,6 +391,30 @@ We study the orbit of $T$ under $W(T)$ through breadth-first search in the Cayle
 \]
 where $\ell_S$ is word length with respect to $S$, and $u_0^T = 1$. All distances are computed in exact rational arithmetic, and the relations below are verified symbolically over $\mathbb{Q}(a,b)$. We write $u_d := u_d^T$ when the shape is fixed or immaterial.
 
+\begin{lemma}[orbit count equals element count]
+\label{lem:orbit-element}
+For every $g,h\in W(T)$, $g\cdot T=h\cdot T$ implies $g=h$. Consequently $g\mapsto g\cdot T$ is a
+bijection from $\{g\in W(T):\ell_S(g)=d\}$ onto $\mathcal{O}_d(T)$, and $u_d^T$ is also the
+number of elements of $W(T)$ of word length $d$.
+\end{lemma}
+
+\begin{proof}
+Put $k=h^{-1}g$, an isometry of $\mathbb{R}^2$ with $k\cdot T=T$ as a set. An isometry is affine,
+so it maps the closed triangle $T$ onto itself and its extreme points, the three vertices, onto
+the three vertices; it therefore permutes the vertices and maps each side onto a side of the same
+length. The side lengths are $a$, $b$ and $\sqrt{a^2+b^2}$; the last exceeds the other two, and
+$a\ne b$, so the three lengths are distinct. Hence $k$ maps each side onto itself, and each vertex,
+being the intersection of the two sides through it, to itself. An affine map of $\mathbb{R}^2$
+fixing three non-collinear points is the identity, so $k=1$ and $g=h$. The map $g\mapsto g\cdot T$
+is onto $\mathcal{O}_d(T)$ from $\{\ell_S(g)=d\}$ by definition, and injective by the first
+statement.
+\end{proof}
+
+\noindent The proof uses only $a\ne b$, not the rationality of the legs. For a right triangle
+with transcendental rotation number $\zeta_T$ (the generic group of \S\ref{sec:bonfioli}) the legs
+are unequal automatically, since $a=b$ gives $\zeta_T=i$; so there too the orbit-growth sequence is
+the spherical growth sequence of the group with respect to $S$.
+
 \begin{remark}
 \label{rem:two-layers}
 Two groups govern $u_d$. The \emph{abstract} group $W$ is the finitely presented Coxeter group of Theorem~\ref{thm:coxeter-presentation} below, depending only on the right-angle and non-isosceles hypotheses. The \emph{Euclidean} group $W(T)$ is its image under the affine action $\rho_T \colon W \to \mathrm{Aff}(\mathbb{R}^2)$ induced by the mirrors of $T$, which depends on the shape. Distinct words of $W$ may act identically on $\mathbb{R}^2$, collapsing orbit elements; the counts $u_d$ are those of the Euclidean orbit (Definition~\ref{def:deficit}).

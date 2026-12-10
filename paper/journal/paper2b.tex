@@ -249,7 +249,9 @@ which is \emph{not proved here}: see Remark~\textup{\ref{rem:growthstatus}}.
 The coefficients are integers by the order count above: each is a finite sum of integers.
 Convergence in $|q|<1$ is read off the closed forms: each block is a series whose $j$-th term carries the
 Gaussian factor $q^{j^2+O(j)}$ against a denominator $(q;q)_{2j}$ or $(q;q)_{2j+1}$ bounded below
-in modulus by $|(q;q)_\infty|>0$ on compact subsets of the punctured disc (for $\Sigma_1$ use
+in modulus by $(|q|;|q|)_\infty>0$, because $|1-q^i|\ge1-|q|^i$, uniformly on $|q|\le\rho<1$
+(where it is $\ge(\rho;\rho)_\infty$); the bound $|(q;q)_n|\ge|(q;q)_\infty|$ is false for complex $q$
+(at $q=-\tfrac12$, $(q;q)_2=1.125<|(q;q)_\infty|=1.21\ldots$) and is not used (for $\Sigma_1$ use
 $1-\Sigma_1=\cos(Z;q^2)=\sum_{j\ge0}(-1)^jq^{j^2}(2(1-q))^j/(q;q)_{2j}$ of
 {\cite[Proposition \textup{prop:qtrig}]{Bonfioli2026bA}}, in which the pole of $Z^2=2(1-q)/q$ at the origin is cancelled), so
 each series converges absolutely and locally uniformly there. Hence
@@ -840,8 +842,9 @@ intervals $(e^{-\tau^{[m]}},e^{-\tau^{[m+1]}})$, $m\ge4$. Finally $S_e=1-S_1$ by
 \end{proof}
 
 \noindent The zeros of $S_e$ are not the travel poles: those are the zeros of $\cos(Z;q^2)$, which
-is the same function a half $q$-step away ({\cite[Proposition \textup{prop:qtrig}]{Bonfioli2026bA}}), and $S_e$ is bounded away
-from $0$ at every travel pole by Proposition~\ref{prop:selower} (proved for $\tau_m\le1.29\cdot10^{-4}$;
+is the same function a half $q$-step away ({\cite[Proposition \textup{prop:qtrig}]{Bonfioli2026bA}}). That $S_e(q_m)\ne0$ at
+every travel pole is proved by hand in {\cite[Theorem \textup{thm:realpoles}]{Bonfioli2026bA}}; the
+quantitative statement that $S_e$ is bounded away from $0$ there is Proposition~\ref{prop:selower} (proved for $\tau_m\le1.29\cdot10^{-4}$;
 for $\tau_m\le5\cdot10^{-3}$ also by Lemma~\ref{app:Se}, at $q_1$ by Lemma~\ref{lem:posseg}, and at
 $q_2,\dots,q_6$ only by high-precision evaluation without interval arithmetic). Lemma~\ref{lem:infzeros} is used
 only in Corollary~\ref{cor:polepath}. The alternation it asserts is checked directly for
@@ -1872,7 +1875,8 @@ continuation as before.
 
 \noindent With $1-S_1=S_e$ ({\cite[Proposition \textup{prop:qtrig}]{Bonfioli2026bA}}) the first of these is $b_0=S_0/S_e$, the
 third line of the dictionary \eqref{eq:dict}; and $b_0$ is holomorphic and non-zero at every travel
-pole, by Propositions~\ref{prop:selower} and {\cite[\textup{prop:numnonvanish}]{Bonfioli2026bA}} respectively.
+pole, by {\cite[Theorem \textup{thm:realpoles}]{Bonfioli2026bA}} ($S_e(q_m)\ne0$, a hand proof) and
+{\cite[\textup{prop:numnonvanish}]{Bonfioli2026bA}} respectively.
 
 \subsection{The cocycle, the reciprocity, and the dictionary}\label{sec:cocycleid}
 
@@ -2008,7 +2012,11 @@ $\|M-M_N\|_{\ell^1\to\ell^1}\le\sup_{s'}\sum_{s>N}|e_s||q|^{\max(s,s')}
 \le\sum_{s>N}2|q|^{\vartheta+s}\to0$, so $M$ is a norm limit of finite-rank operators and is
 compact; the rank-one gap term is compact a fortiori. The family is holomorphic in $q$ on the
 connected domain $|q|<1$ and $I-M$ is invertible near $q=0$ (Lemma~\ref{lem:modelexist}), so the
-analytic Fredholm theorem applies.
+analytic Fredholm theorem on Banach spaces \cite{GGK1990} applies, each $M(q)$ being the norm
+limit of the finite-rank truncations $M_N$; the Hilbert-space statement
+\cite[Thm.~VI.14]{ReedSimonI} has a proof that uses only this, so it too applies verbatim on
+$\ell^1$. This gives meromorphy of $(I-M)^{-1}$, finite rank of the principal-part coefficients, and
+$\ker(I-M(q))\ne0$ at each pole.
 \end{proof}
 
 \begin{lemma}[the null space is at most one-dimensional]\label{lem:nullspace}
@@ -2033,9 +2041,11 @@ On $|q|<1$, the poles of $(I-M_0)^{-1}$ lie in the zero set of $S_e$ and the pol
 $(I-\mathcal T)^{-1}$ lie in the zero set of $1-\Sigma_1$; conversely every travel pole is a pole
 of $(I-\mathcal T)^{-1}$.
 In particular $b_0,b_1,t_0,t_1$ are holomorphic at every travel pole $q_m$ where $S_e(q_m)\ne0$,
-which is Proposition~\ref{prop:selower} (with the standing recorded after Lemma~\ref{lem:infzeros}:
-proved except at $q_2,\dots,q_6$, where it rests on high-precision evaluation without interval
-arithmetic), and $b_0(q_m)=S_0(q_m)/S_e(q_m)\ne0$ by
+which holds at every travel pole by
+{\cite[Theorem ``the real travel poles are poles of $V$ and $U$'', \textup{thm:realpoles}]{Bonfioli2026bA}},
+a hand proof with no numerical input (Proposition~\ref{prop:selower}, which gives a quantitative
+lower bound and at $q_2,\dots,q_6$ rests on high-precision evaluation without interval arithmetic,
+is only a numerical cross-check of the non-vanishing), and $b_0(q_m)=S_0(q_m)/S_e(q_m)\ne0$ by
 {\cite[Proposition ``the numerators do not vanish at the travel poles'', \textup{prop:numnonvanish}]{Bonfioli2026bA}}.
 \end{corollary}
 
@@ -2115,8 +2125,9 @@ the gate, and not as the bulk sum.
 \end{remark}
 
 \begin{remark}[the two hypotheses are the two the paper already carries]\label{rem:mobhyp}
-Invertibility of $I-M_0$ is $S_e\ne0$ (Corollary~\ref{cor:sing}), which at the travel poles is
-Proposition~\ref{prop:selower}. And $1-\mathfrak g_V t_1\ne0$ is $s\ne1$, the gate half $|s|<1$ of
+Invertibility of $I-M_0$ is $S_e\ne0$ (Corollary~\ref{cor:sing}), which at every travel pole is
+{\cite[Theorem \textup{thm:realpoles}]{Bonfioli2026bA}}, a hand proof (Proposition~\ref{prop:selower}
+is a numerical cross-check). And $1-\mathfrak g_V t_1\ne0$ is $s\ne1$, the gate half $|s|<1$ of
 \eqref{eq:gate}, which is Theorem~\ref{thm:star} with Lemma~\ref{app:Se};
 $1-\mathfrak g_Ut_1\ne0$ follows, since $\mathfrak g_U=\mathfrak g_V/(1+q)<\mathfrak g_V$ and
 $t_1>0$ at the poles. So Proposition~\ref{prop:mobius} consumes no hypothesis that
@@ -2207,23 +2218,61 @@ limits exist, needs only the split already carried out in \texttt{Telescope.row\
 
 \begin{lemma}[a positivity segment]\label{lem:posseg}
 For $0<q\le0.45$ one has $S_e(q)\ge0.32$ and $|s(q)|=\tfrac{q}{1-q}|P_{12}|/S_e\le0.78$. Since
-$q_1=0.4494536\ldots<0.45$, both hold on $(0,q_1]$.
+$q_1<0.45$ {\cite[Lemma ``the smallest travel pole'', \textup{lem:q1hand}]{Bonfioli2026bA}}, both hold on
+$(0,q_1]$.
 \end{lemma}
 
 \begin{proof}
 By {\cite[Proposition \textup{prop:qtrig}]{Bonfioli2026bA}}, $S_e=\sum_{j\ge0}(-1)^j[2(1-q)]^jq^{j^2+j}/(q;q)_{2j}$, and by
 \eqref{eq:p12banked},
-$P_{12}=\sum_{k\ge1}(-1)^{k-1}[2(1-q)]^kq^{k^2+k+1}(1-q^{2k})/(q;q)_{2k+1}$. For every $n$,
-$(q;q)_n\ge(q;q)_\infty\ge1-q-q^2$, the last step by truncating Euler's pentagonal series
-$1-q-q^2+q^5+q^7-\cdots$, whose tail is positive for $q\le\tfrac12$; on $q\le0.45$ this is
-$\ge0.3475$. Each term $[2(1-q)]^jq^{j^2+j}$ with $j\ge1$ increases on $(0,0.45]$, since
-$(j^2+j)/q-j/(1-q)>0$ there, so it is at most its value at $q=0.45$: successively
-$0.222750$, $0.010048$, $0.000092$, the remaining terms summing to less than $10^{-5}$. Hence
-$S_e\ge1-0.23290/0.3475\ge0.32$. The same estimate applied to $[2(1-q)]^kq^{k^2+k+1}$, likewise
-increasing, and to $(1-q^{2k})\le1$, gives $0.100238$, $0.004521$, $0.000042$ and a tail below
-$10^{-6}$, so $|P_{12}|\le0.104801/0.3475\le0.3016$ and
-$|s|\le\tfrac{0.45}{0.55}\cdot\tfrac{0.3016}{0.32}\le0.78$.
+$P_{12}=\sum_{k\ge1}(-1)^{k-1}[2(1-q)]^kq^{k^2+k+1}(1-q^{2k})/(q;q)_{2k+1}$. Put, at the endpoint
+$q=\tfrac9{20}$ where $2(1-q)=\tfrac{11}{10}$,
+\[
+  T_j=\bigl(\tfrac{11}{10}\bigr)^j\bigl(\tfrac9{20}\bigr)^{j^2+j},\qquad
+  Q_k=\bigl(\tfrac{11}{10}\bigr)^k\bigl(\tfrac9{20}\bigr)^{k^2+k+1}=\tfrac9{20}\,T_k .
+\]
+
+\emph{The denominators.} For $0<q<1$ every factor $1-q^i$ lies in $(0,1)$, so
+$(q;q)_n\ge(q;q)_\infty>0$ for every $n$. By Euler's pentagonal number theorem,
+$(q;q)_\infty=1-(q+q^2)+\sum_{k\ge2}(-1)^kp_k$ with
+$p_k=q^{k(3k-1)/2}+q^{k(3k+1)/2}$. Both exponents increase strictly with $k$, so
+$p_2>p_3>\cdots>0$ and $p_k\to0$; the alternating tail $\sum_{k\ge2}(-1)^kp_k$ therefore lies
+between $p_2-p_3>0$ and $p_2$ (Leibniz), and $(q;q)_\infty>1-q-q^2$ for every $0<q<1$. As
+$1-q-q^2$ decreases, on $(0,0.45]$ it is at least $1-0.45-0.2025=0.3475$ \textup{(E)}. Hence
+$(q;q)_n\ge0.3475$ for all $n$ and all $q\in(0,0.45]$.
+
+\emph{The numerators.} For $j\ge1$ the logarithmic derivative of $[2(1-q)]^jq^{j^2+j}$ is
+$(j^2+j)/q-j/(1-q)$, which is positive for $q<(j+1)/(j+2)$, in particular for $q\le0.45<\tfrac23$;
+for $[2(1-q)]^kq^{k^2+k+1}$ it is $(k^2+k+1)/q-k/(1-q)$, positive for
+$q<(k^2+k+1)/(k+1)^2$, in particular for $q\le0.45<\tfrac34$ \textup{(Mon)}. So on $(0,0.45]$ these
+numerators are at most $T_j$, resp.\ $Q_k$. The ratio $T_{j+1}/T_j=Q_{j+1}/Q_j
+=\tfrac{11}{10}(\tfrac9{20})^{2j+2}$ decreases in $j$, and at $j=4$ it is at most $\tfrac12$
+\textup{(Rt)}; so $\sum_{j\ge4}T_j\le2T_4$ and $\sum_{k\ge4}Q_k\le2Q_4$. In exact rational
+arithmetic,
+\[
+  T_1=0.22275,\quad T_2<0.010048,\quad T_3<0.000092,\quad 2T_4<4\cdot10^{-7},\qquad
+  \textstyle\sum_{j\ge1}T_j<0.23290 \quad\textup{(T)},
+\]
+\[
+  Q_1=0.1002375,\quad Q_2<0.0045215,\quad Q_3<0.0000413,\quad 2Q_4<2\cdot10^{-7},\qquad
+  \textstyle\sum_{k\ge1}Q_k<0.1048005 \quad\textup{(Q)}.
+\]
+
+\emph{Conclusion.} Bounding every term of $S_e$ with $j\ge1$ in modulus,
+$S_e\ge1-\sum_{j\ge1}T_j/0.3475\ge1-0.23290/0.3475\ge0.32$, the last step being
+$0.23290\le0.68\cdot0.3475$ \textup{(Se)}. Likewise, with $0<1-q^{2k}\le1$,
+$|P_{12}|\le\sum_{k\ge1}Q_k/0.3475\le0.1048005/0.3475\le0.3016$ \textup{(P)}. Since $q/(1-q)$
+increases, $|s|\le\tfrac{0.45}{0.55}\cdot\tfrac{0.3016}{0.32}\le0.78$, which is
+$0.45\cdot0.3016\le0.78\cdot0.55\cdot0.32$ \textup{(S)}.
 \end{proof}
+
+\noindent\emph{Standing.} The proof is by hand except for the finite inequalities \textup{(E)},
+\textup{(Rt)}, \textup{(T)}, \textup{(Se)}, \textup{(Q)}, \textup{(P)}, \textup{(S)}, \textup{(Mon)}
+between explicit rationals, which are checked in exact rational arithmetic by
+\texttt{lean/PossegBracket.lean} (Lean~4 core, no Mathlib, kernel \texttt{decide}, no
+\texttt{native\_decide}, no \texttt{sorry}; \texttt{\#print axioms} reports none). The Lean file does
+not check the pentagonal tail, the term-wise monotonicity or the geometric tail bound; those are
+the hand proof above. No floating-point or interval computation is used.
 
 \subsection{The site cost}\label{sec:sitecost}
 
@@ -2806,15 +2855,15 @@ At every travel pole $q_m$ the factorisation \eqref{eq:mobius} holds with
 $\kappa=t_0b_1-b_0t_1$ and $t_0=b_1$, and the dictionary \eqref{eq:dict} holds identically in
 $0<q<1$, in the completed form of Corollary~\ref{cor:dict}. Consequently the bulk quantities
 $B_0=1/(1-\mathfrak gt_1)$ and $B=b_1/(1-\mathfrak gt_1)$ of Remark~\ref{rem:bulksource} are finite at
-every travel pole, for $y=1$ and $y=q$. \textup{(}At $q_2,\dots,q_6$ the inputs $S_e\ne0$ and the gate
-rest on high-precision evaluation without interval arithmetic; at $q_1$ they are
-Lemma~\ref{lem:posseg}, and for $\tau_m\le5\cdot10^{-3}$ Lemma~\ref{app:Se} and
-Corollary~\ref{app:gate}.\textup{)}
+every travel pole, for $y=1$ and $y=q$. \textup{(}The input $S_e(q_m)\ne0$ is {\cite[Theorem \textup{thm:realpoles}]{Bonfioli2026bA}}, a hand
+proof, at every travel pole. At $q_2,\dots,q_6$ the gate rests on high-precision evaluation
+without interval arithmetic; at $q_1$ it is Lemma~\ref{lem:posseg}, and for
+$\tau_m\le5\cdot10^{-3}$ Corollary~\ref{app:gate}.\textup{)}
 \end{theorem}
 
 \begin{proof}
 Proposition~\ref{prop:mobius}, whose two hypotheses are supplied by Corollary~\ref{cor:sing} with
-Proposition~\ref{prop:selower} and by Remark~\ref{rem:mobhyp}; Proposition~\ref{prop:recip};
+{\cite[Theorem \textup{thm:realpoles}]{Bonfioli2026bA}} and by Remark~\ref{rem:mobhyp}; Proposition~\ref{prop:recip};
 Corollary~\ref{cor:dict}. Finiteness is $|\mathfrak g_Vt_1|\le0.983$ (Corollary~\ref{app:gate}) and
 $\mathfrak g_U<\mathfrak g_V$.
 \end{proof}
@@ -3317,8 +3366,12 @@ $(\star)$ on $\tau\le5\cdot10^{-3}$ (Appendix~\ref{app:star}) and the verified b
 certificate of the positivity of the pairing at the first twelve poles, with the interval zero count
 that indexes them, and the high-precision evaluation, without interval arithmetic, of $S_e$ and of
 the gate quantities at the six poles above $\tau=5\cdot10^{-3}$, with the enumeration of those six.
-Needed for the growth rate $\beta_2$: the exact-rational certificate locating $q_1$ and the interval
-certificate at $q_1$. The accumulation statements off the real axis in \cite{Bonfioli2026bA} use
+Needed for the growth rate $\beta_2$: no computer certificate. The location of $q_1$ is the hand
+proof {\cite[Lemma ``the smallest travel pole'', \textup{lem:q1hand}, \S\,\textup{sec:q1hand}]{Bonfioli2026bA}}, whose finite
+rational inequalities are checked in Lean (\texttt{lean/Q1Bracket.lean}), and the positivity segment
+at $q_1$ is Lemma~\ref{lem:posseg}, a hand proof whose finite rational inequalities are checked in
+\texttt{lean/PossegBracket.lean}; the exact-rational certificate of \cite{Bonfioli2026a} and the
+interval evaluations at $q_1$ remain only as independent cross-checks. The accumulation statements off the real axis in \cite{Bonfioli2026bA} use
 further interval and Arb certificates, recorded there. The series in question
 is the growth series of the universal group $W_{\mathrm{univ}}$; for a particular rational triangle
 it agrees with that of $W_T$ only to the effective universality depth of \cite{Bonfioli2026a}.
@@ -5948,9 +6001,11 @@ with $A_0,A_1,A_2$ absolutely convergent sums of monomials in $x$ and $y$ times 
 of $\Psi$. The $A_i$ contain no travel resolvent. As functions of $q$ they
 are singular only where $\Psi$ is, i.e.\ where $I-M_0$ is not invertible ($S_e=0$,
 Corollary~\ref{cor:sing}), and $B_0=1/(1-\mathfrak gt_1)$ only where $1-\mathfrak gt_1=0$. Neither
-occurs at a travel pole (Proposition~\ref{prop:selower}, Corollary~\ref{app:gate}; both use, at
-finitely many poles, high-precision evaluation without interval arithmetic), so
-$\mathcal W_0$ has no travel pole. The main results of \cite{Bonfioli2026bA} do not use this
+occurs at a travel pole: $S_e(q_m)\ne0$ at every travel pole by
+{\cite[Theorem \textup{thm:realpoles}]{Bonfioli2026bA}}, a hand proof, and
+$1-\mathfrak gt_1\ne0$ by Corollary~\ref{app:gate}, which at finitely many poles uses
+high-precision evaluation without interval arithmetic (Proposition~\ref{prop:selower} is a
+numerical cross-check of the first); so $\mathcal W_0$ has no travel pole. The main results of \cite{Bonfioli2026bA} do not use this
 sentence: {\cite[Lemma ``the bulk vector without its denominator'', \textup{lem:forward}]{Bonfioli2026bA}} removes both denominators.
 \end{remark}
 
@@ -6043,6 +6098,10 @@ J.~\'Ec.\ polytech.\ Math.\ \textbf{3} (2016), 31--65.
 \bibitem{GasperRahman2004} G.~Gasper and M.~Rahman, \emph{Basic Hypergeometric Series}, 2nd ed.,
 Encyclopedia of Mathematics and its Applications~96, Cambridge Univ.\ Press, 2004.
 
+\bibitem{GGK1990} I.~Gohberg, S.~Goldberg and M.~A.~Kaashoek, \emph{Classes of Linear Operators},
+Vol.~I, Oper.\ Theory Adv.\ Appl.~\textbf{49}, Birkh\"auser, Basel, 1990 (analytic Fredholm theorem
+for operator functions on Banach spaces).
+
 \bibitem{Hahn1953} W.~Hahn, \emph{Die mechanische Deutung einer geometrischen
 Differenzengleichung}, Z. Angew.\ Math.\ Mech.\ \textbf{33} (1953), 270--272.
 
@@ -6110,6 +6169,10 @@ Equations}, Lecture Notes in Mathematics~1666, Springer, 1997.
 
 \bibitem{RSZ2013} J.-P.~Ramis, J.~Sauloy, C.~Zhang, \emph{Local analytic classification of
 $q$-difference equations}, Ast\'erisque \textbf{355} (2013).
+
+\bibitem{ReedSimonI} M.~Reed and B.~Simon, \emph{Methods of Modern Mathematical Physics I: Functional
+Analysis}, revised and enlarged ed., Academic Press, New York, 1980; Thm.~VI.14 (analytic Fredholm
+theorem).
 
 \bibitem{RhinViola2001} G.~Rhin and C.~Viola, \emph{The group structure for $\zeta(3)$}, Acta Arith.
 \textbf{97} (2001), 269--293.
