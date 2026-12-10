@@ -71,7 +71,7 @@ defaultTargets = ["RoundNorm", "GapRuns", "NonDFinite", "OrthoschemeGram", "Fred
   "CoxeterGrowthAlg",
   "SymbolicForm",
   "CollisionBound",
-  "SymbolicGroup", "W3struct", "DimDropAssembly", "GraphCoprimeNarrow", "TravelInvCTrue", "M3Core", "M3PortChain", "M3Port"]
+  "SymbolicGroup", "W3struct", "DimDropAssembly", "GraphCoprimeNarrow", "TravelInvCTrue", "M3Core", "M3PortChain", "M3Port", "M3ConvCore", "M3PortSeries"]
 
 [[require]]
 name = "mathlib"
@@ -643,3 +643,15 @@ roots = ["M3Port.Card", "M3Port.ChainRec", "M3Port.ChainList", "M3Port.FirstStep
 [[lean_lib]]
 name = "M3Port"
 roots = ["M3Port.Agree", "M3Port.Values", "M3Port.Transport"]
+
+# M3ConvCore: ../M3Conv.lean (lem:conv(a), cTrue <= lRTrue + 1), compiled IN PLACE as M3Core.
+[[lean_lib]]
+name = "M3ConvCore"
+srcDir = ".."
+roots = ["M3Conv"]
+
+# M3PortSeries: the growth series W(x,y) as a Mathlib PowerSeries (Polynomial Int), and
+# thm:M3prime as an equality of power series.
+[[lean_lib]]
+name = "M3PortSeries"
+roots = ["M3Port.PowerSeries", "M3Port.PowerSeriesU"]

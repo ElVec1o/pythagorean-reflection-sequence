@@ -1328,9 +1328,7 @@ counterpart ($\alpha,\beta,\Phi$, site cost, $\mu$, cut, occupied set, span ends
 boundary shield; \texttt{M3Port/Agree.lean}, \texttt{M3Port/Values.lean}), and
 \texttt{M3Port.M3prime\_exists\_correctedSpan} states the assembly identity for
 \texttt{CorrectedSpan.lRTrue} and \texttt{cTrue} on \texttt{EltBridge.Elt} (axioms \texttt{propext},
-\texttt{Classical.choice}, \texttt{Quot.sound} only). What is not linked: the coefficient series
-$\mathcal W_\pm,\mathcal W_0$ and $P_c$ are Lean's own integer-valued functions of two natural
-numbers, not Mathlib power series, and the older forced-edge-$0$ span of \texttt{Realisation.lean}
+\texttt{Classical.choice}, \texttt{Quot.sound} only). The coefficient series are linked to Mathlib power series: \texttt{M3Port.elementSeries\_eq\_m3Series} proves, in \texttt{PowerSeries (Polynomial $\mathbb Z$)}, that the series counting element classes by \texttt{lRTrue}, \texttt{cTrue} equals the series built from $\mathcal W_+ + \mathcal W_- + \mathcal W_0$, and \texttt{M3Port.uSeries\_eq} proves, in \texttt{PowerSeries $\mathbb Z$} via \texttt{metricAll}, that the series counting classes by word length is its substitution $y\mapsto x^2$, so $U=\mathcal W(x,x^2)$ holds for the model's word length (same axioms); identifying that word length with Cayley length is a hand step. What is not linked: the older forced-edge-$0$ span of \texttt{Realisation.lean}
 is not covered. The hand proof of
 {\cite[Theorem \textup{thm:M3prime}]{Bonfioli2026bB}} is about the closed forms themselves. The regrouping of
 $\mathcal W_0$ is {\cite[Remark ``the regrouping of $\mathcal W_0$'', \textup{M3:rem:W0regroup}]{Bonfioli2026bB}}; that step is a hand proof and
