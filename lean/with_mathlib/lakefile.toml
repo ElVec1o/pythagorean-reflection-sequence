@@ -71,7 +71,7 @@ defaultTargets = ["RoundNorm", "GapRuns", "NonDFinite", "OrthoschemeGram", "Fred
   "CoxeterGrowthAlg",
   "SymbolicForm",
   "CollisionBound",
-  "SymbolicGroup", "W3struct", "DimDropAssembly", "GraphCoprimeNarrow", "TravelInvCTrue", "M3Core", "M3PortChain", "M3Port", "M3ConvCore", "M3PortSeries"]
+  "SymbolicGroup", "W3struct", "DimDropAssembly", "GraphCoprimeNarrow", "TravelInvCTrue", "M3Core", "M3PortChain", "M3Port", "M3ConvCore", "M3PortSeries", "EvalZeta"]
 
 [[require]]
 name = "mathlib"
@@ -665,3 +665,8 @@ roots = ["M3Port.CayleyLength"]
 [[lean_lib]]
 name = "CayleyGrowth"
 roots = ["M3Port.CayleyGrowth"]
+
+# EvalZeta: evaluation t -> zeta (zeta transcendental, |zeta|=1): W_gen ~= W_univ, Cayley length and growth series preserved.
+[[lean_lib]]
+name = "EvalZeta"
+roots = ["M3Port.EvalZeta", "M3Port.EvalZetaGrowth"]
