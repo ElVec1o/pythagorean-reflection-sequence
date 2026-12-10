@@ -1,0 +1,8 @@
+[package]
+name = "c2cert"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+[dependencies]
+[profile.release]
+debug = false

@@ -160,7 +160,9 @@ $\beta_2=1.4916177871\ldots$, where
 $\beta_2^{-2}$ is the smallest zero in $(0,1)$ of $q\mapsto J^{(3)}_{-1/2}(Z(q);q^2)$
 \textup{(}Corollary~\ref{cor:beta}\textup{)}. Moreover
 $u_n=(C_++(-1)^nC_-)\beta_2^n+O(r^n)$ for every $r>1.3602$, with $C_+>0>C_-$
-\textup{(}Theorem~\ref{thm:Gasym}; the explicit $r$ uses an interval certificate\textup{)}.
+\textup{(}Theorem~\ref{thm:Gasym}; the explicit $r$ uses an interval certificate, independently
+re-certified with FLINT/Arb ball arithmetic (argument principle, \texttt{code/c2cert}); the
+method's ceiling is $r=1.35970$\textup{)}.
 \end{enumerate}
 \textup{(}Standing: \textup{(iii)} is unconditional. \textup{(i)} and \textup{(ii)} rest on
 Theorem~\ref{thm:model}, through Theorem~\ref{thm:realpoles}, and use no numerical computation,
@@ -242,7 +244,8 @@ determinant, and Theorem~\ref{thm:fredholm} computes that determinant in closed 
 the $q$-cosine of Koornwinder and Swarttouw \cite{KS1992} and the Hahn--Exton $q$-Bessel
 function \cite{Hahn1953,Exton1978,KoelinkSwarttouw1994}. So the travel poles are the $q\in(0,1)$
 with $J^{(3)}_{-1/2}(Z(q);q^2)=0$ (Corollary~\ref{cor:qbessel}). A symmetrisation of $\mathcal T$ is
-a positive trace-class operator with simple eigenvalues $1/\lambda_k(q)$; the branches satisfy
+a positive trace-class operator with eigenvalues $1/\lambda_k(q)$, the eigenvalue $1$ being simple
+at each travel pole; the branches satisfy
 $\lambda_1(q)>(1-q^2)/(2q)$ and $\lambda_k(q)/(1-q)\to(2k-1)^2\pi^2/8$, so each crosses the level
 $1$, and distinct branches cross at distinct points: there are infinitely many travel poles
 (Proposition~\ref{prop:infpolesalt}), locally finite in $(0,1)$ (Lemma~\ref{lem:polefinite}), hence
@@ -630,9 +633,11 @@ $\mathbf S\phi=\kappa\phi$.
 the last two expressions being even in $\sqrt\lambda$. We write $\det(I-\lambda\mathcal T)$ for the
 same Fredholm series formed with the minors of $\mathcal T$; by \textup{(ii)} it is the same
 function.
-\item The eigenvalues of $\mathbf S$ are $1/\lambda_k(q)$, $k\ge1$, with
-$0<\lambda_1(q)<\lambda_2(q)<\cdots\to\infty$, all simple; $\sum_k1/\lambda_k(q)=2q/(1-q^2)$ and
-$F(\lambda,q)=\prod_{k\ge1}\bigl(1-\lambda/\lambda_k(q)\bigr)$.
+\item The eigenvalues of $\mathbf S$ are $1/\lambda_k(q)$, $k\ge1$, listed with multiplicity, with
+$0<\lambda_1(q)\le\lambda_2(q)\le\cdots\to\infty$; there are infinitely many of them,
+$\sum_k1/\lambda_k(q)=2q/(1-q^2)$ and
+$F(\lambda,q)=\prod_{k\ge1}\bigl(1-\lambda/\lambda_k(q)\bigr)$. At a travel pole the eigenvalue $1$ is
+simple, and at $q_1$ it is the simple top eigenvalue (Remark~\ref{rem:noKS}).
 \item $1-\Sigma_1=F(1,q)=\det(I-\mathcal T)$, and $S_e=F(q,q)=\det(I-q\mathcal T)=\det(I-M_0)$: the
 bulk operator $M_0$ of {\cite[Definition ``section identity'', \textup{def:model}]{Bonfioli2026bB}} is $q\mathcal T$ after the index shift $b=s+1$.
 \end{enumerate}
@@ -689,10 +694,12 @@ $\prod_k(1-\lambda\kappa_k)$ over its eigenvalues $\kappa_k>0$ counted with mult
 \cite[Ch.~3]{Simon}, so the $1/\kappa_k$ are the zeros of $F(\cdot,q)$, the multiplicity of
 $\kappa_k$ being the order of the zero. By \textup{(iii)} these are the $\lambda=x^2/Z^2$ with $x>0$
 a zero of $\cos(x;q^2)=c_qx^{1/2}J^{(3)}_{-1/2}(x;q^2)$ ($\cos(\cdot;q^2)$ is even with
-$\cos(0;q^2)=1$). For $\nu>-1$ the zeros of $J^{(3)}_\nu(\cdot;q^2)$ are real and simple and form
-an infinite sequence \cite[Cor.~3.2, Lemma~3.3, Thm.~3.4]{KoelinkSwarttouw1994}; here
-$\nu=-\tfrac12$ with base $q^2$. So the eigenvalues are simple and infinitely many, and the sum of
-the $1/\lambda_k$ is the trace.
+$\cos(0;q^2)=1$). By \textup{(i)}, $\mathbf S$ is injective and compact on the infinite-dimensional
+$\ell^2$, so it is not of finite rank and has infinitely many non-zero eigenvalues; the sum of the
+$1/\lambda_k$ is the trace. Simplicity where it is used is Remark~\ref{rem:noKS}. (For $\nu>-1$ the
+zeros of $J^{(3)}_\nu(\cdot;q^2)$ are real and simple \cite[Cor.~3.2, Lemma~3.3,
+Thm.~3.4]{KoelinkSwarttouw1994}, here with $\nu=-\tfrac12$ and base $q^2$, so in fact all
+eigenvalues are simple; this is not used.)
 
 (v) At $\lambda=1$, $F(1,q)=\sum_k(-1)^k(2(1-q))^kq^{k^2}/(q;q)_{2k}=1-\Sigma_1$
 (Proposition~\ref{prop:qtrig}); at $\lambda=q$, $F(q,q)=\sum_k(-2(1-q))^kq^{k^2+k}/(q;q)_{2k}=S_e$
@@ -734,8 +741,9 @@ Proposition~\ref{prop:shape}, and $\phi=D_e^{-1/2}R$ is the corresponding eigenv
 
 \begin{proof}
 Theorem~\ref{thm:fredholm}\textup{(iii)--(v)}, with $c_q>0$ and $Z>0$, and
-Proposition~\ref{prop:qtrig}; uniqueness of $k$ is the simplicity in
-Theorem~\ref{thm:fredholm}\textup{(iv)}, and the eigenvector is Theorem~\ref{thm:fredholm}\textup{(ii)}
+Proposition~\ref{prop:qtrig}; uniqueness of $k$ and simplicity are
+Remark~\ref{rem:noKS}\textup{(i)}, from
+{\cite[Lemma ``the null space is at most one-dimensional'', \textup{lem:nullspace}]{Bonfioli2026bB}}, and the eigenvector is Theorem~\ref{thm:fredholm}\textup{(ii)}
 with {\cite[Lemma ``the null space is at most one-dimensional'', \textup{lem:nullspace}]{Bonfioli2026bB}}.
 \end{proof}
 
@@ -787,13 +795,184 @@ eigenvalues of positive compact operators are $1$-Lipschitz in operator norm (mi
 $1/\lambda_k$, and so each $\lambda_k$, is continuous. By (a) $\lambda_k>1$ on $(0,\sqrt2-1]$, and by
 (b) $\lambda_k(q)\to0$ as $q\to1$, so the intermediate value theorem gives $c_k$; it is a travel pole
 by Corollary~\ref{cor:qbessel}. If $c_j=c_k$ with $j\ne k$, then $\lambda_j(c_k)=\lambda_k(c_k)=1$,
-against simplicity (Theorem~\ref{thm:fredholm}\textup{(iv)}).
+so the eigenvalue $1$ of $\mathbf S(c_k)$ has multiplicity at least $2$, against its simplicity at a
+travel pole (Remark~\ref{rem:noKS}\textup{(i)}, from
+{\cite[Lemma ``the null space is at most one-dimensional'', \textup{lem:nullspace}]{Bonfioli2026bB}}).
 
 The same argument with $\lambda_k(q)/q$ in place of $\lambda_k(q)$ gives {\cite[Lemma ``infinitude of the zeros of the bulk block'', \textup{lem:infzeros}]{Bonfioli2026bB}}
 without $T_2$ too: $S_e=F(q,q)=\prod_k(1-q/\lambda_k(q))$ vanishes exactly where some
 $\lambda_k(q)=q$; $\lambda_k(q)/q>(1-q^2)/(2q^2)>1$ for $q<1/\sqrt3$ by (a); $\lambda_k(q)/q\to0$ by
-(b); and two branches cannot both equal $q$ at the same point.
+(b); and since the eigenvalue $1/q$ of the compact $\mathbf S(q)$ has finite multiplicity, only
+finitely many branches equal $q$ at the same point.
 \end{proof}
+
+\subsection{Locating the smallest travel pole by hand}\label{sec:q1hand}
+
+Throughout this subsection $0<q<1$ and
+\[
+  f(q):=1-\Sigma_1(q)=F(1,q)=\sum_{k\ge0}(-1)^k\omega_k(q),\qquad
+  \omega_k(q):=\frac{2^k(1-q)^k\,q^{k^2}}{(q;q)_{2k}},
+\]
+the series of Theorem~\ref{thm:fredholm}\textup{(v)}; $\omega_0=1$ and
+$\omega_1(q)=2q/(1-q^2)$. The travel poles are the zeros of $f$ in $(0,1)$
+(Corollary~\ref{cor:qbessel}), and $q_1$ is the smallest one. For $K\ge0$ write
+$S_K(q)=\sum_{k=0}^K(-1)^k\omega_k(q)$, and put
+\[
+  a_0=\tfrac{41}{100},\qquad b_0=\tfrac9{20},\qquad
+  \rho=\frac{2b_0^5}{(1-b_0^5)(1-b_0^6)} .
+\]
+
+\begin{lemma}[the smallest travel pole]\label{lem:q1hand}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=0.1em,topsep=0.2em]
+\item For $0<q\le b_0$ and every $K\ge0$: $S_K(q)<f(q)$ if $K$ is odd and $f(q)<S_K(q)$ if $K$
+is even.
+\item $f>0$ on $(0,\sqrt2-1]$.
+\item $f$ is strictly decreasing on $[a_0,b_0]\supset[\sqrt2-1,b_0]$.
+\item $f(0.4489)>0>f(0.45)$.
+\end{enumerate}
+Consequently $f$ has exactly one zero in $(0,0.45]$; it is simple, it is $q_1$, and
+\[
+  0.4489<q_1<0.45,\qquad 0.67<x_1<0.6709,\qquad \tfrac49<q_1,\ \text{so }\beta_2<\tfrac32 .
+\]
+Moreover
+\[
+  1.4916177871143<\beta_2<1.4916177871144,
+\]
+and, sharper, $1.49161778711437422683671274<\beta_2<1.49161778711437422683671275$.
+\end{lemma}
+
+\begin{proof}
+\emph{Term-wise facts.} Each $\omega_k$ is positive on $(0,1)$, and for $k\ge1$ its logarithmic
+derivative is
+\[
+  L_k(q)=\frac{k^2}{q}-\frac{k}{1-q}+\sum_{m=1}^{2k}\frac{mq^{m-1}}{1-q^m}.
+\]
+For $q<\tfrac12$ one has $k/(1-q)<k^2/q$ (it is $q<k(1-q)$), so
+$0<L_k(q)<k^2/q+\sum_{m=1}^{2k}mq^{m-1}/(1-q^m)$; in particular every $\omega_k$ is increasing on
+$(0,\tfrac12)$. Since $1/(1-q^m)\le1/(1-q)$ and $\sum_{m\ge1}mq^{m-1}=(1-q)^{-2}$,
+\begin{equation}\label{eq:Lkbound}
+  0<L_k(q)<\frac{k^2}{q}+\frac1{(1-q)^3}\qquad(k\ge1,\ 0<q<\tfrac12).
+\end{equation}
+The ratio of consecutive terms is
+\[
+  \frac{\omega_{k+1}(q)}{\omega_k(q)}=\frac{2(1-q)\,q^{2k+1}}{(1-q^{2k+1})(1-q^{2k+2})},
+\]
+which, for $0<q\le b_0$, is at most $2b_0^3/((1-b_0^3)(1-b_0^4))$ when $k\ge1$, and this is
+$<0.21$ because
+\[
+  2b_0^3<0.21\,(1-b_0^3)(1-b_0^4)\qquad\textup{(R)},
+\]
+an inequality between explicit rationals (machine-checked, see below); and it is at most $\rho$
+when $k\ge2$, where $\rho=0.03791\ldots<0.038$ (only the exact rational $\rho$ enters \textup{(M)} below). Both bounds
+use that, after dropping the factor $1-q\le1$, the right side $2q^{2k+1}/((1-q^{2k+1})(1-q^{2k+2}))$
+increases in $q$ and decreases in $k$.
+
+\emph{(a)} By \textup{(R)}, $(\omega_k(q))_{k\ge1}$ is strictly decreasing to $0$ for
+$0<q\le b_0$. So for every $K\ge0$ the tail $\sum_{k>K}(-1)^k\omega_k(q)$ is non-zero, has the
+sign of $(-1)^{K+1}$, and has modulus less than $\omega_{K+1}(q)$ (Leibniz). This is (a).
+
+\emph{(b)} $\omega_1(q)=2q/(1-q^2)\le1$ if and only if $q^2+2q-1\le0$, that is
+$q\le\sqrt2-1$. So on $(0,\sqrt2-1]$, by (a) with $K=1$, $f(q)>1-\omega_1(q)\ge0$.
+
+\emph{(c)} On $I=[a_0,b_0]$, by the ratio bound with $k\ge2$ and the monotonicity of $\omega_2$,
+$\omega_k(q)\le\omega_2(b_0)\rho^{k-2}$ for $k\ge2$; with \eqref{eq:Lkbound},
+\[
+  \sum_{k\ge2}|\omega_k'(q)|=\sum_{k\ge2}\omega_k(q)L_k(q)
+  \le\omega_2(b_0)\sum_{k\ge2}\Bigl(\frac{k^2}{a_0}+\frac1{(1-b_0)^3}\Bigr)\rho^{k-2}
+  =\omega_2(b_0)\,C,
+\]
+\[
+  C:=\frac{4-3\rho+\rho^2}{a_0(1-\rho)^3}+\frac1{(1-b_0)^3(1-\rho)},
+\]
+using $\sum_{j\ge0}(j+2)^2\rho^j=(4-3\rho+\rho^2)/(1-\rho)^3$. This bound is uniform on $I$, so the
+series may be differentiated term by term there (Weierstrass), and
+\[
+  f'(q)\le-\omega_1'(q)+\omega_2(b_0)\,C\le-\omega_1'(a_0)+\omega_2(b_0)\,C<0\qquad(q\in I),
+\]
+because $\omega_1'(q)=2(1+q^2)/(1-q^2)^2$ increases in $q$. The last inequality is \textup{(M)}:
+numerically $\omega_1'(a_0)=3.3757\ldots$, $\rho=0.03791\ldots$, $C=16.895\ldots$,
+$\omega_2(b_0)=0.12978\ldots$, $\omega_2(b_0)C=2.1928\ldots$. Finally $a_0<\sqrt2-1$, since
+$1.41^2<2$ \textup{(S)}.
+
+\emph{(d)} By (a), $f(0.4489)>S_3(0.4489)=1.4450\ldots\cdot10^{-3}>0$ \textup{(P1)} and
+$f(0.45)<S_4(0.45)=-1.4375\ldots\cdot10^{-3}<0$ \textup{(P2)}. For the reader's check:
+$(\omega_1,\omega_2,\omega_3,\omega_4)$ is $(1.124374,\,0.1284697,\,0.00265074,\,1.0789\cdot10^{-5})$
+at $q=0.4489$ and $(1.128527,\,0.1297843,\,0.00270637,\,1.1185\cdot10^{-5})$ at $q=0.45$.
+
+\emph{Consequences.} By (b) and (c), $f(q)\ge f(0.4489)>0$ on $[\sqrt2-1,0.4489]$, and
+$f>0$ on $(0,\sqrt2-1]$; so $f$ has no zero in $(0,0.4489]$. By (d) and the intermediate value
+theorem it has a zero in $(0.4489,0.45)$, by (c) only one in $[a_0,b_0]$, and $f'<0$ there, so
+the zero is simple. It is the smallest zero of $f$ in $(0,1)$, that is $q_1$. Then
+$x_1=\sqrt{q_1}\in(0.67,\sqrt{0.45})\subset(0.67,0.6709)$, and $q_1>0.4489>\tfrac49$ gives
+$\beta_2=q_1^{-1/2}<\tfrac32$.
+
+\emph{Digits.} Put $q_{\mathrm{lo}}=10^{26}/14916177871144^2$ and
+$q_{\mathrm{hi}}=10^{26}/14916177871143^2$; both lie in $I$. Exact arithmetic gives
+$S_7(q_{\mathrm{lo}})>0$ \textup{(P3)} and $S_8(q_{\mathrm{hi}})<0$ \textup{(P4)}, so by (a)
+$f(q_{\mathrm{lo}})>0>f(q_{\mathrm{hi}})$, and by (c) $q_{\mathrm{lo}}<q_1<q_{\mathrm{hi}}$,
+which is $1.4916177871143<\beta_2<1.4916177871144$. The same argument with
+$q=10^{52}/(149161778711437422683671275)^2$, $S_{11}$, and
+$q=10^{52}/(149161778711437422683671274)^2$, $S_{12}$ \textup{(P5, P6)} gives the
+26-decimal bracket.
+\end{proof}
+
+\noindent\emph{Standing.} The proof is by hand except for the finite inequalities \textup{(R)},
+\textup{(M)}, \textup{(S)}, \textup{(P1)}--\textup{(P6)} between explicit rationals. Of these,
+\textup{(R)}, \textup{(M)}, \textup{(S)}, \textup{(P1)}, \textup{(P2)} can be checked with a
+pocket calculator to the decimals shown, with wide margins except
+\textup{(P1)}, \textup{(P2)}, where the margin is $1.4\cdot10^{-3}$ against terms of size $\le1.13$.
+All of them, including the large-integer cases \textup{(P3)}--\textup{(P6)}, are checked in exact
+rational arithmetic by \texttt{lean/Q1Bracket.lean} (Lean~4 core, no Mathlib, kernel
+\texttt{decide}, no \texttt{native\_decide}; \texttt{\#print axioms} reports none). The Lean file
+does not check the term-wise monotonicity, the alternating-series bracketing or the derivative
+estimate; those are the hand proof above. No floating-point or interval computation is used.
+
+\begin{remark}[what this replaces]\label{rem:q1hand}
+Lemma~\ref{lem:q1hand} supplies every property of $q_1$ that
+Corollary~\ref{cor:beta}, Lemmas~\ref{lem:Gseg} and~\ref{lem:Gminus} and
+Theorem~\ref{thm:Gasym}\textup{(i)},\textup{(iii)} take from the exact-rational certificate
+\cite[Lemma \textup{lem:beta2-pole}]{Bonfioli2026a}: $q_1\le0.45$ (so that
+\cite[\textup{lem:posseg}]{Bonfioli2026bB} applies on $(0,q_1]$), $q_1<1/\sqrt3$,
+$x_1\in[0.67,0.671]$, $\beta_2<\tfrac32$ and the printed digits of $\beta_2$; it also shows
+that $q_1$ is a simple zero of $1-\Sigma_1$. It does not replace parts (ii) and (iii) of
+\cite[Lemma \textup{lem:beta2-pole}]{Bonfioli2026a} (the value of $\Sigma_0(q^\ast)$ and the absence
+of non-real zeros of $1-\Sigma_1$ in $|q|\le\tfrac12$); neither is used by the statements listed
+above.
+\end{remark}
+
+\begin{remark}[simplicity without Koelink--Swarttouw]\label{rem:noKS}
+On the path to Theorems~\ref{thm:V}, \ref{thm:U}, Corollary~\ref{cor:beta} and
+Theorem~\ref{thm:Gasym}, the simplicity of the eigenvalues in
+Theorem~\ref{thm:fredholm}\textup{(iv)} is used only for the eigenvalue $1$ of $\mathbf S(q_m)$ at a
+travel pole, and there it follows without \cite{KoelinkSwarttouw1994}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=0.1em,topsep=0.2em]
+\item \emph{At every travel pole.} By Theorem~\ref{thm:fredholm}\textup{(ii)} the map
+$\phi\mapsto D_e^{1/2}\phi$ is a linear injection of $\ker(I-\mathbf S(q_m))$ into
+$\ker(I-\mathcal T(q_m))\subset\ell^1$, which has dimension at most $1$
+\cite[Lemma \textup{lem:nullspace}]{Bonfioli2026bB}. As $\mathbf S$ is self-adjoint, the eigenvalue
+$1$ of $\mathbf S(q_m)$ is simple, so exactly one $k$ has $\lambda_k(q_m)=1$. This is the
+uniqueness in Corollary~\ref{cor:qbessel}, and it gives the distinctness $c_j\ne c_k$ in
+Proposition~\ref{prop:infpolesalt}\textup{(c)}. (For the mere infinitude of the travel poles even
+less is needed: an eigenvalue of the compact $\mathbf S(c)$ has finite multiplicity, so one point
+$c$ can equal only finitely many $c_k$.)
+\item \emph{At $q_1$, by Perron's argument.} The entries of $\mathbf S(q_1)$ are strictly positive
+and $1=\|\mathbf S(q_1)\|$ (Lemma~\ref{lem:Gseg}\textup{(a)}, first sentence). By the fact in the
+proof of Lemma~\ref{lem:Gdom}, every real eigenvector $\varphi$ for $1$ has $|\varphi|$ an
+eigenvector with $|\varphi|>0$ entrywise; then
+$|\sum_j\mathbf S_{ij}\varphi_j|=\sum_j\mathbf S_{ij}|\varphi_j|$ forces $\varphi$ to have constant
+sign. If the eigenspace had dimension $\ge2$, it would contain a non-zero real $\varphi$ with
+$\varphi_0=0$, a contradiction. So $1$ is a simple eigenvalue, $\lambda_2(q_1)>1$, and the spectral
+gap used in Lemma~\ref{lem:Gseg}\textup{(a)} holds.
+\end{enumerate}
+That \emph{all} $\lambda_k(q)$ are simple for every $q$ follows from the Koelink--Swarttouw zero
+theory \cite{KoelinkSwarttouw1994}; it is not used by the statements above, and
+Theorem~\ref{thm:fredholm}\textup{(iv)} is therefore stated with multiplicities.
+The other half of Theorem~\ref{thm:fredholm}\textup{(iv)}, that there are infinitely many
+eigenvalues, also holds without \cite{KoelinkSwarttouw1994}: by
+Theorem~\ref{thm:fredholm}\textup{(i)}, $\mathbf S(q)$ is injective and compact on the
+infinite-dimensional space $\ell^2$, so it is not of finite rank, and a compact self-adjoint
+operator that is not of finite rank has infinitely many non-zero eigenvalues.
+\end{remark}
 
 \subsection{Local finiteness, and accumulation at $q=1$}\label{sec:polefinite}
 
@@ -1041,7 +1220,7 @@ $\mathrm{Site}_0(d_L,d_R)=\max(|d_L-1|,|d_R|)$, $d_L$ the last bulk deposit and 
 travel deposit, for all four marker data $(\varepsilon^\ast,\delta^\ast)$; at the far marker site
 it is the $(\varepsilon^\ast,\delta^\ast)$-dependent cost of {\cite[Corollary ``the marker junctions'', \textup{cor:marker}]{Bonfioli2026bB}}.
 \textup{(M2)} \emph{Shield law.} A maximal interior run of $L$ forced gap edges costs $q^L$ and
-carries $L-1$ isolated cycles; hence the gap-bridge kernel is $\mathfrak g(q,y)=q/(1-qy)$ and the
+contributes $L-1$ to the closed-form cycle count $c$; hence the gap-bridge kernel is $\mathfrak g(q,y)=q/(1-qy)$ and the
 gap-marked bulk kernel is the $K_{\mathfrak g}$ of \eqref{eq:gapkernel}.
 \textup{(M3)} \emph{Decomposition.} The bivariate series of {\cite[\S\,\textup{sec:bridge}]{Bonfioli2026bB}} is
 $\mathcal W=\mathcal W_++\mathcal W_-+\mathcal W_0$, the sectors $k^\ast>0$, $k^\ast<0$, $k^\ast=0$,
@@ -1069,10 +1248,12 @@ in \cite[Theorem ``Normal form and lamp model'', \textup{thm:normal-form}]{Bonfi
 are formalised in Lean~4 with the standard axioms only:
 \begin{itemize}
 \item the affine realisation intertwines the three generators and is injective, and every element
-of the model is reachable, so the word length of the model is the Cayley length in
-$W_{\mathrm{univ}}$ (\texttt{RJPhi.lean}: \texttt{intertwine\_s1}, \texttt{intertwine\_s2},
+of the model is reachable, so the word length of the model is the Cayley length in the affine
+group $W_{\mathrm{gen}}$ over $\Z[t^{\pm1}]$ (\texttt{RJPhi.lean}: \texttt{intertwine\_s1}, \texttt{intertwine\_s2},
 \texttt{intertwine\_s3}, \texttt{injective}; reachability is \texttt{reaches\_of\_phiZ} in
-\texttt{PhiLipschitz.lean});
+\texttt{PhiLipschitz.lean}); the passage from $W_{\mathrm{gen}}$ to $W_{\mathrm{univ}}$,
+evaluation at the transcendental $\zeta_T$, is an isomorphism by
+\cite[Theorem \textup{thm:deviation-general}]{Bonfioli2026a}, a hand proof not formalised;
 \item $\mathrm{wordLength}=\ell_R+2c$ for every element, with $\ell_R$ and $c$ the site-local
 closed forms \texttt{lRTrue}, \texttt{cTrue} of \texttt{CorrectedSpan.lean}
 (\texttt{RJMetricAll.lean}, theorem \texttt{metricAll}).
@@ -1820,8 +2001,8 @@ so
    \limsup_nv_n^{1/n}=\limsup_nu_n^{1/n}=\beta_2 ;
 \]
 in particular the value $\tfrac32$ is excluded as a growth rate. \textup{(}Standing:
-Theorem~\ref{thm:model}; the exact-rational certificate locating $q_1$
-\cite[Lemma \textup{lem:beta2-pole}]{Bonfioli2026a}; and the positivity segment
+Theorem~\ref{thm:model}; the location of $q_1$, Lemma~\ref{lem:q1hand}, a hand proof whose finite
+rational inequalities are checked in Lean (\texttt{lean/Q1Bracket.lean}); and the positivity segment
 \cite[Lemma \textup{lem:posseg}]{Bonfioli2026bB}, a hand proof. The poles at $x_1$ are
 Theorem~\ref{thm:realpoles}.\textup{)} It does not use
 {\cite[Remark ``the sharp size of $T_2$; \textup{\textsc{heuristic}}'', \textup{lem:cos}]{Bonfioli2026bB}},
@@ -1855,8 +2036,9 @@ satisfies $t_n\le u_n$, and $\limsup_nt_n^{1/n}\ge\beta_2$ by
 \cite[Proposition \textup{prop:beta2-tlower}]{Bonfioli2026a}, from the travel $k$-sum at $k=1$
 {\cite[Proposition \textup{prop:travelsum}]{Bonfioli2026bB}} and the certified sign change of $1-\Sigma_1$ at $q_1$.
 
-\emph{The value.} The certified bracket of $q_1$ \cite[Lemma \textup{lem:beta2-pole}]{Bonfioli2026a}
-gives $\beta_2=1.4916177871\ldots<\tfrac32$.
+\emph{The value.} The bracket of $q_1$ in Lemma~\ref{lem:q1hand} gives
+$1.4916177871143<\beta_2<1.4916177871144$, in particular $\beta_2<\tfrac32$; it agrees with the
+exact-rational certificate \cite[Lemma \textup{lem:beta2-pole}]{Bonfioli2026a}.
 
 \emph{What is not proved.} The statement is about $\limsup$. $V$ and $U$ also have a pole at
 $x=-x_1$ (Propositions~\ref{prop:Vminusx} and~\ref{prop:minusx} at $m=1$), the residues at $\pm x_1$
@@ -2074,7 +2256,9 @@ positive after a choice of sign.
 (a) By Theorem~\ref{thm:fredholm}\textup{(iv)} and Proposition~\ref{prop:infpolesalt}, $\lambda_1$ is
 continuous, $\lambda_1>1$ on $(0,\sqrt2-1]$, and $\lambda_1(r)=1$ makes $r$ a travel pole, so
 $\lambda_1>1$ on $(0,q_1)$; at $q_1$ some $\lambda_k=1$, so $\lambda_1(q_1)=1$ by continuity. So $1$
-is the top eigenvalue of $\mathbf S(q_1)$, simple by Theorem~\ref{thm:fredholm}\textup{(iv)}. Let
+is the top eigenvalue of $\mathbf S(q_1)$, simple by Remark~\ref{rem:noKS} (from
+{\cite[Lemma ``the null space is at most one-dimensional'', \textup{lem:nullspace}]{Bonfioli2026bB}},
+or by Perron's argument), so $\lambda_2(q_1)>1$. Let
 $\varphi$ be a real eigenvector; $\langle|\varphi|,\mathbf S|\varphi|\rangle\ge\langle\varphi,\mathbf
 S\varphi\rangle=\|\varphi\|^2$, so by the fact in the proof of Lemma~\ref{lem:Gdom}, $|\varphi|$ is an
 eigenvector and $|\varphi|>0$; by simplicity $\varphi=\pm|\varphi|$, and we take $\varphi>0$. By
@@ -2116,8 +2300,8 @@ $P(-x_1)A+x_1Q(-x_1)B>0$; hence
 
 \begin{proof}
 The displayed formula is Proposition~\ref{prop:Pitilde} at $x=-x_1$; its proof uses only $q=x^2$,
-as noted in Proposition~\ref{prop:minusx}. By Corollary~\ref{cor:beta},
-$x_1=1/1.4916177871\ldots\in[x_l,x_h]$ with $x_l=\frac{67}{100}$, $x_h=\frac{671}{1000}$; put
+as noted in Proposition~\ref{prop:minusx}. By Lemma~\ref{lem:q1hand},
+$x_1\in(0.67,0.6709)\subset[x_l,x_h]$ with $x_l=\frac{67}{100}$, $x_h=\frac{671}{1000}$; put
 $q_l=x_l^2$, $q_h=x_h^2$. By \eqref{eq:blocks} and the series of $\cos(\cdot;q^2)$, with
 $(Z/x)^2=2(1-q)/q^2$,
 \[
@@ -2220,7 +2404,9 @@ $D_q$, has radius below half its distance from $0$ ($2048$, resp.\ $2068$ arcs a
 bisection), the winding numbers are $1$, resp.\ $0$ \textup{(}the series are summed to $24$ terms
 with an explicit tail bound\textup{)}; (C3)~on the bracket of (C1),
 $\widetilde\Pi_q(-x_1)\in-0.0198617586\pm5\cdot10^{-12}$, $\widetilde\Pi_q(x_1)>0$ and $D_q(q_1)>0$,
-an independent check of Lemma~\ref{lem:Gminus}.
+an independent check of Lemma~\ref{lem:Gminus}. The radius $r=1.3602$ was independently
+re-certified with FLINT/Arb ball arithmetic (argument principle, \texttt{code/c2cert}), and the
+ceiling of this method is $r=1.35970$.
 
 \emph{The size of $r$.} $D_q$ has a real zero in $(0.5409,0.5411)$ (certified sign change), so
 $0.5405$ is close to the largest radius in $q$ that (C2) can use; numerically $D_q(0.54097)=0$,

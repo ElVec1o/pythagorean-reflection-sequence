@@ -1,0 +1,26 @@
+c2cert: FLINT/Arb acb ball arithmetic, prec 160 bits, K = 16 kept terms + rigorous tail
+--- real-axis values (certified balls) ---
+q = 449453630558/1000000000000:  1-Sigma_1 = [2.49368136074468e-12 +/- 3.08e-27] [+]   D_q = [0.413452468972563 +/- 4.72e-17] [+]
+q = 449453630560/1000000000000:  1-Sigma_1 = [-2.76699381855713e-12 +/- 4.70e-27] [-]   D_q = [0.413452468965456 +/- 3.51e-16] [+]
+q = 4489/10000:  1-Sigma_1 = [0.00145580334723940 +/- 9.53e-19] [+]   D_q = [0.415416981758962 +/- 6.19e-17] [+]
+q = 45/100:  1-Sigma_1 = [-0.00143755726787642 +/- 1.88e-18] [-]   D_q = [0.411508364787307 +/- 3.79e-16] [+]
+q = 5409/10000:  1-Sigma_1 = [-0.253543730676690 +/- 6.96e-17] [-]   D_q = [0.000389600451829320 +/- 8.59e-20] [+]
+q = 5411/10000:  1-Sigma_1 = [-0.254129306873718 +/- 2.55e-16] [-]   D_q = [-0.000741624240265406 +/- 3.38e-19] [-]
+q = 5405/10000:  1-Sigma_1 = [-0.252373013998764 +/- 4.30e-16] [-]   D_q = [0.00264854495209553 +/- 4.11e-18] [+]
+D_q(0.449453630558948) = [0.413452468969194 +/- 4.73e-16]
+--- winding numbers on |q| = R (argument principle) ---
+R = 44/100  1-Sigma_1  winding = 0   (arg sum / 2pi = [+/- 7.68e-45]; 268 arcs, max depth 10)
+R = 44/100  D_q        winding = 0   (arg sum / 2pi = [+/- 3.00e-45]; 256 arcs, max depth 8)
+R = 46/100  1-Sigma_1  winding = 1   (arg sum / 2pi = [1.00000000000 +/- 3e-17]; 270 arcs, max depth 10)
+R = 46/100  D_q        winding = 0   (arg sum / 2pi = [+/- 3.52e-45]; 256 arcs, max depth 8)
+R = 5/10  1-Sigma_1  winding = 1   (arg sum / 2pi = [1.00000000000 +/- 3e-17]; 266 arcs, max depth 9)
+R = 5/10  D_q        winding = 0   (arg sum / 2pi = [+/- 3.64e-45]; 256 arcs, max depth 8)
+R = 5405/10000  1-Sigma_1  winding = 1   (arg sum / 2pi = [1.00000000000 +/- 3e-17]; 270 arcs, max depth 9)
+R = 5405/10000  D_q        winding = 0   (arg sum / 2pi = [+/- 5.90e-44]; 288 arcs, max depth 14)
+R = 5408/10000  1-Sigma_1  winding = 1   (arg sum / 2pi = [1.00000000000 +/- 3e-17]; 270 arcs, max depth 9)
+R = 5408/10000  D_q        winding = 0   (arg sum / 2pi = [+/- 1.71e-43]; 296 arcs, max depth 16)
+R = 5409/10000  1-Sigma_1  winding = 1   (arg sum / 2pi = [1.00000000000 +/- 3e-17]; 270 arcs, max depth 9)
+R = 5409/10000  D_q        winding = 0   (arg sum / 2pi = [+/- 3.77e-43]; 300 arcs, max depth 17)
+R = 5415/10000  1-Sigma_1  winding = 1   (arg sum / 2pi = [1.00000000000 +/- 3e-17]; 270 arcs, max depth 9)
+R = 5415/10000  D_q        winding = 1   (arg sum / 2pi = [1.00000000000 +/- 3e-17]; 288 arcs, max depth 14)
+runcap: peak RSS 3 MB / cap 1000 MB, 1s / 1200s, reason=ok

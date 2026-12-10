@@ -78,8 +78,8 @@ that earlier versions carried as open hypotheses are named wherever they are use
 strand-walk transfer model $(M)$, the junction pairing $(R\!-\!J)$, and the invariance of the
 travel block $(T)$. All three are now proved in paper~2 \cite{paper2}, $(R\!-\!J)$ with computer
 assistance in the certificate ranges, and there the full growth series $U$ and its relaxed
-companion $V$ are proved transcendental over $\Q(x)$ with no hypothesis. That proof is not
-repeated here. Irrationality of $\beta_2$ is open.
+companion $V$ are proved transcendental over $\Q(x)$ with no hypothesis; that proof uses $(M)$
+and a numerics-free pole theorem, not $(R\!-\!J)$. It is not repeated here. Irrationality of $\beta_2$ is open.
 
 Sections~\ref{sec:masterC} and \ref{sec:faithful} settle the three-dimensional case. The
 conjecture that the orthoscheme representation is faithful at every Class C rational leg tuple is
@@ -120,8 +120,10 @@ half-shift identity. The effective strength of a result is the weakest label in 
 
 \subsection{The three former hypotheses}
 \begin{theorem}[transfer model, $(M)$; PROVED in \cite{paper2}]\label{hyp:M}
-The strand-walk model computes the relaxed word length, that is, the crossing optimisation of the
-site-cost chain is the relaxed length. This is Theorem~\texttt{thm:model} of \cite{paper2}.
+The word length in $W_{\mathrm{univ}}$ equals $\ell_R+2c$, with $\ell_R$ and $c$ the site-local
+closed forms, and the bivariate series of $(\ell_R,c)$ decomposes as the strand-walk transfer
+model prescribes. This is Theorem~\texttt{thm:model} of \cite{paper2}. That this closed-form
+$\ell_R$ is also the crossing optimisation over relaxed realisations is not proved there.
 \end{theorem}
 \begin{theorem}[junction pairing, $(R\!-\!J)$; PROVED in \cite{paper2}]\label{hyp:RJ}
 The junction pairing $\Pi_y(q_m)$ is nonzero at infinitely many travel poles $q_m$. This is

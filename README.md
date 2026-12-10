@@ -1,6 +1,21 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.9.1, 2026-12-10.
+Version 12.10.0, 2026-12-10.
+
+**New in 12.10.0 (corrections and de-numericisation of the flagship).** An audit of the main theorem of paper 2
+(transcendence, natural boundary and growth rate of U and V for the generic group) found the chain proved by hand,
+with overclaims in the wording. These are now fixed:
+- (R-J) is no longer listed as a dependency where thm:realpoles replaces it.
+- A396406 is described as the generic sequence. The (1,2) and (3,4) triangles deviate at depths 33 and 164.
+- The (M2) cycle-count wording and the domain of RJPhi are stated precisely.
+
+The smallest travel pole q_1 is now located by hand (`lem:q1hand` in paper2a): 0.4489 < q_1 < 0.45, so beta_2 < 3/2.
+The digits rest on finite rational arithmetic checked in `lean/Q1Bracket.lean` (core Lean, kernel `decide`, no axioms).
+Simplicity of the eigenvalue at travel poles no longer uses Koelink-Swarttouw.
+
+The error radius r > 1.3602 is independently re-certified with FLINT/Arb ball arithmetic (`code/c2cert`).
+
+The hand proof had one hostile AI review (sound, minor fixes applied); it has not been refereed by a person.
 
 **New in 12.9.0.** `gamma_weighted` (companion to `gamma`): for every pair of positive integer weights on the
 generators `a^{+-1}`, `nu` of the group Gamma of `gamma`, the weighted growth series is not D-finite and has the unit
@@ -106,7 +121,7 @@ the four recovered terms.
 paper/
   journal/    the six release papers, .tex and .pdf
   OEIS/       b-files and the published-sequence index
-lean/         Lean 4, Mathlib-free project (99 targets)
+lean/         Lean 4, Mathlib-free project (100 targets)
   with_mathlib/   Lean 4, Mathlib project (174 default targets)
 code/
   data/       u_terms_43.txt
@@ -244,7 +259,9 @@ were carried as hypotheses by earlier versions. All three are now theorems:
 
 - **(M)**, the strand-walk transfer model, is `thm:model`. The metric identity
   `wordLength = l_R + 2c` for every element (`metricAll`) and the faithfulness
-  of the model to `W_univ` (`RJPhi.lean`) are formalised in Lean. The assembly
+  of the model to the affine group `W_gen` over `Z[t^{+-1}]` (`RJPhi.lean`) are
+  formalised in Lean; the passage to `W_univ` (evaluation at the transcendental
+  `zeta_T`, paper1 `thm:deviation-general`) is a hand step. The assembly
   step (M3'), in corrected form, has a hand proof in Appendix `app:M3prime` and
   is checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person; the 29 Mathlib-free files `lean/M3*.lean` prove it (`M3prime` in
   `lean/M3Prime.lean`) for their own transcription of the definitions.
@@ -421,7 +438,7 @@ Two projects. No default target contains a `sorry`. The superseded `GraphCoprime
 
 | | Toolchain | Targets | Contents |
 |---|---|---|---|
-| `lean/` | `v4.13.0` | 99 | Mathlib-free. For the note `lamplighter_q35` (`BodartQ35`): the exact word length in Bodart's groups and the finite automaton for the rigidity condition (not the rationality of the series). The word-length formula of the paper `gamma` for the two-generator group (`GammaMetric`: both bounds, for every element, with the identification with composition of the affine maps `a`, `nu`; the series and analytic results of that paper are not formalised). The eight length-10 affine relations on `(3,4,5)`, the Coxeter relations, a first-principles BFS of A396406 to depth 17, the Fibonacci coincidence, the Schur-complement determinant identity on concrete leg sequences, Euler's theorem for finite directed multigraphs, the combinatorial core of the metric bounds, the rotation-relation classification, and the finite content of paper 1's appendices; the translation-metric lower bound in graph-and-walk form without a connectivity hypothesis (`TriangleConnectors`; the identification of word length and translations with walk flows is not formalised). Added in v12.6.0 to v12.8.0, all standard axioms only: `Bodart*` (the presented group of `lamplighter_q35`, rationality of the series for eventually periodic `I`, Johnson's theorem for the lamplighter, the decomposition of `R_I`, the sparse-set irrationality results; analytic results and most of the two-variable statement not formalised); `Dev*` (translation length theorem and arithmetic lemma of paper 1 in full; the quadratic deviation law as sphere counts in a concrete model of `W_T`, whose identification with the reflection group needs complex numbers and is not formalised; the general-shape theorem under a named hypothesis); `Gam*` (rationality of the growth series of `gamma` for the generating set `{a, b, nu}` in the affine model, not the growth rate and not the non-D-finite side); `M3*` (paper 2b's theorem `M3prime`, the identity behind the transfer model (M), for the definitions of `lean/M3Defs.lean`, with no formal link to `lean/with_mathlib/`; the passage from it to the asymptotic is not formalised). Added in v12.9.0: `T2SiteCost`, `T2Convex` (integer cost arithmetic of the free chain of `gamma_weighted`: site-cost minimum, marker identity, convexity increment, `0 < rho_B < 1` at rational points; nothing analytic). |
+| `lean/` | `v4.13.0` | 100 | Mathlib-free. For the note `lamplighter_q35` (`BodartQ35`): the exact word length in Bodart's groups and the finite automaton for the rigidity condition (not the rationality of the series). The word-length formula of the paper `gamma` for the two-generator group (`GammaMetric`: both bounds, for every element, with the identification with composition of the affine maps `a`, `nu`; the series and analytic results of that paper are not formalised). The eight length-10 affine relations on `(3,4,5)`, the Coxeter relations, a first-principles BFS of A396406 to depth 17, the Fibonacci coincidence, the Schur-complement determinant identity on concrete leg sequences, Euler's theorem for finite directed multigraphs, the combinatorial core of the metric bounds, the rotation-relation classification, and the finite content of paper 1's appendices; the translation-metric lower bound in graph-and-walk form without a connectivity hypothesis (`TriangleConnectors`; the identification of word length and translations with walk flows is not formalised). Added in v12.6.0 to v12.8.0, all standard axioms only: `Bodart*` (the presented group of `lamplighter_q35`, rationality of the series for eventually periodic `I`, Johnson's theorem for the lamplighter, the decomposition of `R_I`, the sparse-set irrationality results; analytic results and most of the two-variable statement not formalised); `Dev*` (translation length theorem and arithmetic lemma of paper 1 in full; the quadratic deviation law as sphere counts in a concrete model of `W_T`, whose identification with the reflection group needs complex numbers and is not formalised; the general-shape theorem under a named hypothesis); `Gam*` (rationality of the growth series of `gamma` for the generating set `{a, b, nu}` in the affine model, not the growth rate and not the non-D-finite side); `M3*` (paper 2b's theorem `M3prime`, the identity behind the transfer model (M), for the definitions of `lean/M3Defs.lean`, with no formal link to `lean/with_mathlib/`; the passage from it to the asymptotic is not formalised). Added in v12.9.0: `T2SiteCost`, `T2Convex` (integer cost arithmetic of the free chain of `gamma_weighted`: site-cost minimum, marker identity, convexity increment, `0 < rho_B < 1` at rational points; nothing analytic). Added in v12.10.0: `Q1Bracket` (rational inequalities behind the hand location of q_1; the bracketing and monotonicity arguments are on paper). |
 | `lean/with_mathlib/` | `v4.30.0` | 174 default (178 libraries) | Requires Mathlib. Symbolic universality over `Q(a,b)` through `u_22`; the site-cost chain of paper 2's model; Mobius/Riccati factorisation at `l^1`; the Polya-Carlson coefficient bound; the mod-3 kernel censuses; the orthoscheme normals, rank-two exclusion and length-6 triple; the orthoscheme Gram continuant locus (`OrthoschemeGram`); the Fredholm minors of the travel kernel (`FredholmMinor`); the pole lemma for linear ODEs and the non-D-finiteness argument (`ODEPoles`, `NonDFinite`); the round stable norm (`RoundNorm`); the gap-run count of `cTrue` (`GapRuns`); `prop:travelinv`'s cycle count, `cTrue = 0` and word length `= lRTrue` on every pure-travel element (`TravelInvCTrue`); the honeycomb distance and its graph realisation; the census identities and stratum censuses of paper 4; the Hahn-Exton exponent, ledger, exclusion and zero-series files; the corrected metric identity (`CorrectedSpan`, `PhiLipschitz`); and paper 2's junction pairing and model (`RJ*`, `Tstar*`, `RoomB34`, see below). |
 
 Four libraries of the second project are not default targets (`GraphCoprime`,
@@ -602,7 +619,7 @@ lines per file, 104 in all:
 | `RJClosedForm.lean` | 11 | The closed forms of `Pi_1`, `Pi_q` (`closed_form`, `closed_form_yq`) and the positivity step from the gate bound (`gate_bound`, `bracket_pos`, `bracket_yq_pos`). |
 | `RJIdentities.lean` | 15 | Auxiliary finite identities for the travel recursion (Casoratian telescoping). |
 | `RJLemmaJ.lean` | 10 | The junction cut criterion used in `app:M3prime`, against `SiteCost.PathData.cut`. |
-| `RJPhi.lean` | 15 | Faithfulness of the model: the affine realisation intertwines the three generators and is injective. |
+| `RJPhi.lean` | 15 | Faithfulness of the model to `W_gen` over `Z[t^{+-1}]`: the affine realisation intertwines the three generators and is injective. |
 | `RJMetricAll.lean` | 1 | `metricAll`: `wordLength = lRTrue + 2 cTrue` for every element. |
 | `TstarCore.lean` | 2 | The leapfrog drift identity behind the gate amplitude. |
 | `TstarAmplitude.lean` | 8 | Amplitude bounds for the leapfrog invariant `G_s` (AM-GM step, per-step ratio, telescoped max/min bound). |
