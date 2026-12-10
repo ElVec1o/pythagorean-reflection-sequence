@@ -1,6 +1,15 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.10.2, 2026-12-10.
+Version 12.10.3, 2026-12-10.
+
+**New in 12.10.3.** The last two formalisation-level gaps on the main theorem are closed.
+- **Metric identity.** The identity |g| = l_R + 2c (`RJMetricAll.metricAll`) now has a written hand proof, Appendix A of
+  the proof note in the companion repository. It had one hostile AI review: no mathematical error, minor fixes applied.
+- **Formal link.** `lean/with_mathlib/M3Port/` proves the Mathlib-free definitions of `lean/M3Defs.lean` equal to the
+  Mathlib ones, and states the assembly identity for them (`M3Port.M3prime_exists_correctedSpan`; standard axioms only).
+  `M3Defs.lean` is compiled unchanged; 17 M3 files are ported with proof-only changes.
+- **Doc fixes.** Stale comments in `PhiLipschitz.lean` and a wrong file pointer in paper1 are corrected.
+Still not linked: the coefficient series are integer arrays, not Mathlib power series. Not refereed by a person.
 
 **Main theorem in one place.** The proof that the growth series of the generic right-triangle reflection group is
 not D-finite is collected in a self-contained 33-page note, with the Lean checks and certificates it uses. It lives in
@@ -232,7 +241,7 @@ papers state the same fact at different strengths, the weaker is used here.
   `prop:travelsum` at `k = 1` and the certified sign change at `q*`). The upper bound uses word length being at least the closed
   form `l_R` (Lean, `metricAll`) and the transfer model (M), whose assembly step is
   proved by hand and checked in Lean 4 for the definitions in `lean/M3Defs.lean`
-  (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person. Because the relaxed series has non-negative
+  (formally linked to the Mathlib definitions by `M3Port.M3prime_exists_correctedSpan`), reviewed for faithfulness by an AI referee, not by a person. Because the relaxed series has non-negative
   coefficients, Pringsheim's theorem reduces the analytic part to the real segment,
   where paper 2's `lem:posseg` excludes zeros of the bulk and gate factors on
   `(0, 0.45]`; `code/beta2_gate` certifies this and the bracket for `q*` in exact
@@ -279,12 +288,12 @@ were carried as hypotheses by earlier versions. All three are now theorems:
   formalised in Lean; the passage to `W_univ` (evaluation at the transcendental
   `zeta_T`, paper1 `thm:deviation-general`) is a hand step. The assembly
   step (M3'), in corrected form, has a hand proof in Appendix `app:M3prime` and
-  is checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person; the 29 Mathlib-free files `lean/M3*.lean` prove it (`M3prime` in
+  is checked in Lean 4 for the definitions in `lean/M3Defs.lean` (formally linked to the Mathlib definitions by `M3Port.M3prime_exists_correctedSpan`), reviewed for faithfulness by an AI referee, not by a person; the 29 Mathlib-free files `lean/M3*.lean` prove it (`M3prime` in
   `lean/M3Prime.lean`) for their own transcription of the definitions.
 - **(T)**, invariance of the travel block, is `prop:travelinv`. The closed-form
   cycle count vanishes on pure-travel elements (Lean, `TravelInvCTrue.lean`);
   that the marker does not enter the travel operator rests on (M3'), proved by
-  hand and checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person.
+  hand and checked in Lean 4 for the definitions in `lean/M3Defs.lean` (formally linked to the Mathlib definitions by `M3Port.M3prime_exists_correctedSpan`), reviewed for faithfulness by an AI referee, not by a person.
 - **(R-J)**, the non-vanishing of the junction pairing, is now
   `thm:realpoles` (paper2a, `sec:sep`): at every travel pole `q_m`, after the
   bulk denominator `D_y = S_e - g P_12` is cleared, the pairing reduces to
@@ -321,7 +330,7 @@ The results:
 - **`thm:V` and `thm:U` rest on `thm:model` alone.** `V` and `U` have a pole
   at every `x_m` (`thm:realpoles`) and are transcendental over `Q(x)`. The
   chain uses no floating-point or interval computation; its computer-checked
-  items are Lean proofs only. (M3') is proved by hand and checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person.
+  items are Lean proofs only. (M3') is proved by hand and checked in Lean 4 for the definitions in `lean/M3Defs.lean` (formally linked to the Mathlib definitions by `M3Port.M3prime_exists_correctedSpan`), reviewed for faithfulness by an AI referee, not by a person.
 - **`thm:nonDfinite` and `thm:natboundary`.** `U` and `V` are not D-finite,
   even allowing coefficients holomorphic near the closed unit disc, so `u_n` and
   `v_n` are not P-recursive, and `|x| = 1` is a natural boundary of both
@@ -454,8 +463,8 @@ Two projects. No default target contains a `sorry`. The superseded `GraphCoprime
 
 | | Toolchain | Targets | Contents |
 |---|---|---|---|
-| `lean/` | `v4.13.0` | 101 | Mathlib-free. For the note `lamplighter_q35` (`BodartQ35`): the exact word length in Bodart's groups and the finite automaton for the rigidity condition (not the rationality of the series). The word-length formula of the paper `gamma` for the two-generator group (`GammaMetric`: both bounds, for every element, with the identification with composition of the affine maps `a`, `nu`; the series and analytic results of that paper are not formalised). The eight length-10 affine relations on `(3,4,5)`, the Coxeter relations, a first-principles BFS of A396406 to depth 17, the Fibonacci coincidence, the Schur-complement determinant identity on concrete leg sequences, Euler's theorem for finite directed multigraphs, the combinatorial core of the metric bounds, the rotation-relation classification, and the finite content of paper 1's appendices; the translation-metric lower bound in graph-and-walk form without a connectivity hypothesis (`TriangleConnectors`; the identification of word length and translations with walk flows is not formalised). Added in v12.6.0 to v12.8.0, all standard axioms only: `Bodart*` (the presented group of `lamplighter_q35`, rationality of the series for eventually periodic `I`, Johnson's theorem for the lamplighter, the decomposition of `R_I`, the sparse-set irrationality results; analytic results and most of the two-variable statement not formalised); `Dev*` (translation length theorem and arithmetic lemma of paper 1 in full; the quadratic deviation law as sphere counts in a concrete model of `W_T`, whose identification with the reflection group needs complex numbers and is not formalised; the general-shape theorem under a named hypothesis); `Gam*` (rationality of the growth series of `gamma` for the generating set `{a, b, nu}` in the affine model, not the growth rate and not the non-D-finite side); `M3*` (paper 2b's theorem `M3prime`, the identity behind the transfer model (M), for the definitions of `lean/M3Defs.lean`, with no formal link to `lean/with_mathlib/`; the passage from it to the asymptotic is not formalised). Added in v12.9.0: `T2SiteCost`, `T2Convex` (integer cost arithmetic of the free chain of `gamma_weighted`: site-cost minimum, marker identity, convexity increment, `0 < rho_B < 1` at rational points; nothing analytic). Added in v12.10.0: `Q1Bracket` (rational inequalities behind the hand location of q_1; the bracketing and monotonicity arguments are on paper). Added in v12.10.1: `PossegBracket` (rational bounds of paper 2b's `lem:posseg`). |
-| `lean/with_mathlib/` | `v4.30.0` | 174 default (178 libraries) | Requires Mathlib. Symbolic universality over `Q(a,b)` through `u_22`; the site-cost chain of paper 2's model; Mobius/Riccati factorisation at `l^1`; the Polya-Carlson coefficient bound; the mod-3 kernel censuses; the orthoscheme normals, rank-two exclusion and length-6 triple; the orthoscheme Gram continuant locus (`OrthoschemeGram`); the Fredholm minors of the travel kernel (`FredholmMinor`); the pole lemma for linear ODEs and the non-D-finiteness argument (`ODEPoles`, `NonDFinite`); the round stable norm (`RoundNorm`); the gap-run count of `cTrue` (`GapRuns`); `prop:travelinv`'s cycle count, `cTrue = 0` and word length `= lRTrue` on every pure-travel element (`TravelInvCTrue`); the honeycomb distance and its graph realisation; the census identities and stratum censuses of paper 4; the Hahn-Exton exponent, ledger, exclusion and zero-series files; the corrected metric identity (`CorrectedSpan`, `PhiLipschitz`); and paper 2's junction pairing and model (`RJ*`, `Tstar*`, `RoomB34`, see below). |
+| `lean/` | `v4.13.0` | 101 | Mathlib-free. For the note `lamplighter_q35` (`BodartQ35`): the exact word length in Bodart's groups and the finite automaton for the rigidity condition (not the rationality of the series). The word-length formula of the paper `gamma` for the two-generator group (`GammaMetric`: both bounds, for every element, with the identification with composition of the affine maps `a`, `nu`; the series and analytic results of that paper are not formalised). The eight length-10 affine relations on `(3,4,5)`, the Coxeter relations, a first-principles BFS of A396406 to depth 17, the Fibonacci coincidence, the Schur-complement determinant identity on concrete leg sequences, Euler's theorem for finite directed multigraphs, the combinatorial core of the metric bounds, the rotation-relation classification, and the finite content of paper 1's appendices; the translation-metric lower bound in graph-and-walk form without a connectivity hypothesis (`TriangleConnectors`; the identification of word length and translations with walk flows is not formalised). Added in v12.6.0 to v12.8.0, all standard axioms only: `Bodart*` (the presented group of `lamplighter_q35`, rationality of the series for eventually periodic `I`, Johnson's theorem for the lamplighter, the decomposition of `R_I`, the sparse-set irrationality results; analytic results and most of the two-variable statement not formalised); `Dev*` (translation length theorem and arithmetic lemma of paper 1 in full; the quadratic deviation law as sphere counts in a concrete model of `W_T`, whose identification with the reflection group needs complex numbers and is not formalised; the general-shape theorem under a named hypothesis); `Gam*` (rationality of the growth series of `gamma` for the generating set `{a, b, nu}` in the affine model, not the growth rate and not the non-D-finite side); `M3*` (paper 2b's theorem `M3prime`, the identity behind the transfer model (M), for the definitions of `lean/M3Defs.lean`, formally linked to `lean/with_mathlib/` by `M3Port`, see below; the passage from it to the asymptotic is not formalised). Added in v12.9.0: `T2SiteCost`, `T2Convex` (integer cost arithmetic of the free chain of `gamma_weighted`: site-cost minimum, marker identity, convexity increment, `0 < rho_B < 1` at rational points; nothing analytic). Added in v12.10.0: `Q1Bracket` (rational inequalities behind the hand location of q_1; the bracketing and monotonicity arguments are on paper). Added in v12.10.1: `PossegBracket` (rational bounds of paper 2b's `lem:posseg`). |
+| `lean/with_mathlib/` | `v4.30.0` | 174 default (178 libraries) | Requires Mathlib. Symbolic universality over `Q(a,b)` through `u_22`; the site-cost chain of paper 2's model; Mobius/Riccati factorisation at `l^1`; the Polya-Carlson coefficient bound; the mod-3 kernel censuses; the orthoscheme normals, rank-two exclusion and length-6 triple; the orthoscheme Gram continuant locus (`OrthoschemeGram`); the Fredholm minors of the travel kernel (`FredholmMinor`); the pole lemma for linear ODEs and the non-D-finiteness argument (`ODEPoles`, `NonDFinite`); the round stable norm (`RoundNorm`); the gap-run count of `cTrue` (`GapRuns`); `prop:travelinv`'s cycle count, `cTrue = 0` and word length `= lRTrue` on every pure-travel element (`TravelInvCTrue`); the honeycomb distance and its graph realisation; the census identities and stratum censuses of paper 4; the Hahn-Exton exponent, ledger, exclusion and zero-series files; the corrected metric identity (`CorrectedSpan`, `PhiLipschitz`); and paper 2's junction pairing and model (`RJ*`, `Tstar*`, `RoomB34`, see below). `M3Port/` (library `M3Core` compiles `M3Defs.lean` unchanged under v4.30.0, plus 17 M3 files ported with proof-only changes): `Agree`, `Values` prove every M3Defs definition equal to its `CorrectedSpan`/`Realisation` counterpart, and `M3Port.M3prime_exists_correctedSpan` states the assembly identity (M3') for `CorrectedSpan.lRTrue`/`cTrue` on `EltBridge.Elt`; axioms `propext`, `Classical.choice`, `Quot.sound` only. Not linked: the coefficient series (`Nat → Nat → Int`, not Mathlib power series) and the old forced-edge-0 span `PathData.A/B/lR`. |
 
 Four libraries of the second project are not default targets (`GraphCoprime`,
 `P1eArcDensity`, `P3NoQRelation`, `Paper4TierA`), so a bare `lake build` does not
@@ -476,7 +485,7 @@ cited by paper 1 as a tier-(i) result. The remaining files use only Lean's stand
 analytic layer is not. The paper lists, per analytic statement, the missing
 Mathlib object that blocks it (`sec:leanboundary`). For `thm:V` and `thm:U` the
 inputs not formalised in the Mathlib development are the assembly (M3') (a hand
-proof, checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person) and the analytic
+proof, checked in Lean 4 for the definitions in `lean/M3Defs.lean` (formally linked to the Mathlib definitions by `M3Port.M3prime_exists_correctedSpan`), reviewed for faithfulness by an AI referee, not by a person) and the analytic
 steps of `thm:realpoles` (the local form, the shift identities and the
 separation of the zeros of the q-cosine), all hand proofs; the gate `thm:star`
 and the interval certificates are no longer inputs. The analytic atoms are blocked
@@ -608,7 +617,7 @@ not a default target. Irreducibility is proved over integer coefficients; the
 passage to rational coefficients is Gauss's lemma and is not part of the Lean
 statement.
 
-**Travel-block invariance (`TravelInvCTrue.lean`).** A default target, importing `GapRuns` and `RJMetricAll`. It defines `PureTravel` (deposit support inside the travel interval) and proves `noGap_of_pureTravel` and `cTrue_eq_zero_of_noGap` (for `k* != 0`), `cTrue_eq_zero_of_pureTravel` (all `k*`) and `wordLength_eq_lRTrue_of_pureTravel` (via `metricAll`). No `sorry` or `native_decide`; the `#print axioms` lines of all four list only `propext`, `Classical.choice`, `Quot.sound`. This is the combinatorial part of `prop:travelinv` (paper2, paper2a) and of `prop:beta2-euler` (paper1), and the lower bound for `beta_2` uses its last theorem. That the marker does not enter the travel operator rests on (M3'), a hand proof checked in Lean 4 for the definitions in `lean/M3Defs.lean` (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person.
+**Travel-block invariance (`TravelInvCTrue.lean`).** A default target, importing `GapRuns` and `RJMetricAll`. It defines `PureTravel` (deposit support inside the travel interval) and proves `noGap_of_pureTravel` and `cTrue_eq_zero_of_noGap` (for `k* != 0`), `cTrue_eq_zero_of_pureTravel` (all `k*`) and `wordLength_eq_lRTrue_of_pureTravel` (via `metricAll`). No `sorry` or `native_decide`; the `#print axioms` lines of all four list only `propext`, `Classical.choice`, `Quot.sound`. This is the combinatorial part of `prop:travelinv` (paper2, paper2a) and of `prop:beta2-euler` (paper1), and the lower bound for `beta_2` uses its last theorem. That the marker does not enter the travel operator rests on (M3'), a hand proof checked in Lean 4 for the definitions in `lean/M3Defs.lean` (formally linked to the Mathlib definitions by `M3Port.M3prime_exists_correctedSpan`), reviewed for faithfulness by an AI referee, not by a person.
 
 **New in v10.5.0.** Six files in `lean/with_mathlib/`, all in `defaultTargets`
 (130 targets from 129 source files at that version). None uses `sorry` or `native_decide`; the recorded axiom output
@@ -700,9 +709,10 @@ enter as hypotheses.
   core is kernel-checked in `ZigzagParity`.
 
 **Open.** `(M2)`'s reverse shield inequality, which `thm:model` no longer needs;
-a formal link from the Mathlib-free Lean proof of the assembly (M3') (`lean/M3*.lean`,
-for the definitions in `lean/M3Defs.lean`, reviewed for faithfulness by an AI referee, not by a person; hand proof in paper 2's
-Appendix `app:M3prime`) to the Mathlib development and to plane isometries; and `lem:noab`. (The formalised metric identity's own
+for the assembly (M3'), now formally linked to `CorrectedSpan` by `M3Port.M3prime_exists_correctedSpan`
+(hand proof in paper 2's Appendix `app:M3prime`), the coefficient series `Wp/Wm/W0/Pc` are Lean's own
+`Nat → Nat → Int` objects, not Mathlib power series, and the old forced-edge-0 span of `Realisation`
+(`PathData.A/B/lR`) is not linked; the link to plane isometries is a hand step; and `lem:noab`. (The formalised metric identity's own
 lower bound, listed as open in v10.0.0, was closed in v10.3.0.)
 
 ## On the use of AI

@@ -7,10 +7,12 @@
   (`wordLength_eq_lRTrue_add_two_cTrue`, `le_antisymm` of the two directions below). This
   section's header used to describe the lower bound as open; that stood until the
   cancellation route sketched below (the corrected potential `Phi g = lRTrue g + 2 * cTrue g`
-  moving by at most `1` along every generator) was carried through the `s1`/`s2` cases here
-  plus the `s3`/kstar=0 growth-transition cases finished in `EltBridge.lean` (see
-  RESEARCH_LOG.md's "FINAL ATOM TABLE", 2026-09-08). The descent lemma `exists_descent`
-  became fully unconditional (no restriction on `g.kstar`), a strong induction on `PhiZ g`
+  moving by at most `1` along every generator) was carried through the `s1`/`s2` and `s3`
+  cases, all in THIS file (`cTrue_s3_eq` below; `EltBridge.lean` supplies the `s3`
+  site-cost lemmas and `s3_A_dist_le_one`; see RESEARCH_LOG.md's "FINAL ATOM TABLE",
+  2026-09-08). The descent lemma became fully unconditional in THIS file
+  (`exists_descent_unconditional`, combining `exists_descent` for `kstar != 0` and
+  `exists_descent_kstar_zero`), a strong induction on `PhiZ g`
   gives the general upper bound `wordLength_le_lRTrue_add_two_cTrue`, and combined with the
   pre-existing lower bound `wordLength_ge_lRTrue_add_two_cTrue` that gives the identity.
   Independently re-verified: `#print axioms` on all three theorems shows only
@@ -1217,7 +1219,8 @@ anticipate: at depth 30 (3336511 elements), `max |d(cTrue)| = 0` EXACTLY, while
 exchange/cancellation argument needed for `s3`, unlike `s1`/`s2`. This is evidence, not
 proof (Rule 7/8: floats and finite enumeration are not proof); the two boundary-transition
 cases below ARE proved, by direct computation. The general (`occTrue g` and
-`occTrue (s3 g)` both nonempty) case is NOT proved this block -- see the note after. -/
+`occTrue (s3 g)` both nonempty) case was not proved in this block; it was proved later in
+this file (`cTrue_s3_eq`). -/
 
 theorem minOccTrue_eq_of_singleton {g : EltBridge.Elt} {c : ℤ} (h : occTrue g = {c})
     (hne : (occTrue g).Nonempty) : (occTrue g).min' hne = c := by
@@ -1327,19 +1330,19 @@ theorem cTrue_s3_eq_of_s3g_empty (g : EltBridge.Elt) (he : occTrue (s3 g) = ∅)
     rw [hIoo, if_neg (fun h => not_shieldFires_of_kstar_ne_zero g hgkne h.1)]
     simp
 
-/-! `cTrue_s3_eq` (BOTH `occTrue g` and `occTrue (s3 g)` nonempty) is NOT proved here.
-Attempted approach: `occTrue_s3_subset`/`occTrue_g_subset` pin the symmetric difference to
+/-! HISTORICAL NOTE, now superseded: `cTrue_s3_eq` (BOTH `occTrue g` and `occTrue (s3 g)`
+nonempty) was not proved at this point; it IS proved later in this file (`cTrue_s3_eq`).
+Attempted approach at the time: `occTrue_s3_subset`/`occTrue_g_subset` pin the symmetric difference to
 `{p}`, so the window can gain or lose at most one occupied edge; the obstruction is that
 this can ALSO shift which SITE is the boundary of the interior `Ioo` range, so a site can
 move from excluded-boundary to counted-interior (or vice versa) at the same step that `p`
 itself enters or leaves the edge set -- two coupled effects, not one, and unlike the
 empty-window cases there is no computation forcing both effects into `Ioo (0,0)`. This is
 exactly the "exact cancellation, not better bookkeeping" difficulty the file header
-already named. Left open; the numeric evidence above says the cancellation is real, not
-that it is easy. -/
+already named. Left open at the time; since closed by `cTrue_s3_eq` below. -/
 
 /-! ### `cTrue`'s `s3` movement in the both-nonempty case: mechanism fully diagnosed
-numerically, not yet formalized
+numerically (HISTORICAL; since formalized as `cTrue_s3_eq` below)
 
 A second numeric pass (extending `s3_jump.rs` further) pinned the exact mechanism, and
 refutes a hoped-for shortcut. Over the 1546464 both-nonempty pairs where a window
@@ -1357,8 +1360,8 @@ can hold for `g` (with `cut 0` true) while `g.kstar = 0` and the window happens 
 move, and `ShieldFires (s3 g)` is then automatically false (`kstar` can be `0` for at most
 one of `g`, `s3 g`), so the two `ShieldFires` values genuinely can differ even with an
 unchanged window; the overall `cTrue` equality in that sub-case must still be going
-through a `cut 0` compensation, not a `ShieldFires` invariance. `cTrue_s3_eq` (any form)
-is NOT proved this block. This is now a complete, verified-by-enumeration description of
+through a `cut 0` compensation, not a `ShieldFires` invariance. `cTrue_s3_eq` was not
+proved in this block (it is now, below). This is now a complete, verified-by-enumeration description of
 the mechanism; formalizing the shield-flip exchange is the concrete next step, and it
 should be built on the general exchange machinery (`exchange_le_one`/`exchange_sq_le_one`)
 already in this file for `s1`/`s2`, not on a fresh invariance lemma. -/
@@ -1397,8 +1400,8 @@ whichever side has `kstar = 0`. That is not a coincidence: `ShieldFires` forces
 `<= 0`. This explains why the exchange only ever involves site `0`: it is the one site
 the `ShieldFires`-clamp forces to be the window's own left edge, so it is EXACTLY the
 site that flips between "excluded boundary" and "counted interior" when `kstar` moves
-away from `0`. `cTrue_s3_eq`'s both-nonempty case is still open, but the remaining
-casework is now: (a) neither side has `kstar = 0` -- expected to reduce to "the
+away from `0`. (HISTORICAL: `cTrue_s3_eq`'s both-nonempty case was then still open; it is
+now proved below as `cTrue_s3_eq`.) The remaining casework at the time was: (a) neither side has `kstar = 0` -- expected to reduce to "the
 newly-interior site is never a cut", by the same `vD`/`vArr` mechanism that makes
 `betaAt`/`alphaAt` nonzero at a nonzero `kstar`'s neighbouring site (checked by hand for
 one of the four directional sub-cases, not yet for all four, not yet formalized); (b)
@@ -1688,8 +1691,8 @@ theorem card_filter_insert_left (C : ℤ → Prop) [DecidablePred C] {A B : ℤ}
     ((Finset.Ioo (A - 1) (B + 1)).filter C).card = ((Finset.Ioo A (B + 1)).filter C).card := by
   rw [ioo_insert_left h, Finset.filter_insert, if_neg hnc]
 
-/-! `cTrue_s3_eq`'s last case (both `occTrue` nonempty, window moves) is STILL open
-after landing these. What's missing is the LINKING step: from a direction lemma's
+/-! HISTORICAL: `cTrue_s3_eq`'s last case (both `occTrue` nonempty, window moves) was still
+open after landing these; it is now closed (`cTrue_s3_eq` below). What's missing is the LINKING step: from a direction lemma's
 hypothesis (e.g. `g.delta = true`, `g.d g.kstar = 0`, the growth condition), derive the
 CONCRETE fact `BTrue (s3 g) = BTrue g + 1` (not just `<= BTrue g + 1` from the
 already-proved `BTrue_s3_dist_le_one`) -- i.e. that the window genuinely grows by

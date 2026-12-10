@@ -210,7 +210,7 @@ Steps 2, 3 and 4, and the deductions in step 5 other than Theorem~\ref{thm:arc} 
 Corollaries~\ref{cor:arcUV} and~\ref{cor:Qminusone} are hand proofs given here; the exponent
 bookkeeping of the $q$-series identities is also checked in Lean~4. In step 1 the metric identity
 and the faithfulness of the model are Lean-checked, and the assembly step is proved by hand
-in the companion paper \cite{Bonfioli2026bB} and checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person. Steps 1 to 4, and the deductions of (i) and (ii)
+in the companion paper \cite{Bonfioli2026bB} and checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (formally linked to the Mathlib definitions by \texttt{M3Port.M3prime\_exists\_correctedSpan}), reviewed for faithfulness by an AI referee, not by a person. Steps 1 to 4, and the deductions of (i) and (ii)
 of the Main Theorem other than the Mahler part and the case $Q=-1$, use no floating-point or
 interval computation. Section~\ref{sec:RJ} gives, as an additional
 result not used for the Main Theorem, a closed form for the junction pairing $\Pi_y$ in the bulk
@@ -303,7 +303,7 @@ $q$-difference equations with $Q$ not a root of unity and the natural boundary, 
 theorem, the transfer model \textup{(M)}, Theorem~\ref{thm:model}: its metric identity and the
 faithfulness of the model are formalised in Lean~4, and its block decomposition
 \textup{(M3$'$)} is a hand proof, given in the companion paper \cite{Bonfioli2026bB}, checked
-against exact enumeration to $x^{26}$ and checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person. Given \textup{(M)}, the chain is a hand
+against exact enumeration to $x^{26}$ and checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (formally linked to the Mathlib definitions by \texttt{M3Port.M3prime\_exists\_correctedSpan}), reviewed for faithfulness by an AI referee, not by a person. Given \textup{(M)}, the chain is a hand
 proof; the only machine-checked steps in it are Lean proofs, and it uses no floating-point or
 interval computation. It does not use the junction-pairing theorem, Theorem~\ref{thm:RJ}, the gate
 or any lower bound for $S_e$ at the travel poles.
@@ -546,7 +546,7 @@ $1-\Sigma_1$ is the same series in $\mathcal W(x,1)$ and in $\mathcal W(x,q)$.
 \cite[Definition \textup{def:pairing}]{Bonfioli2026bB}, nor
 \cite[Theorem \textup{thm:nogap} and Corollary \textup{cor:localzero}]{Bonfioli2026bB}. Its last
 step, that $y$ does not enter the travel operator in the assembly, rests on
-\cite[Theorem \textup{thm:M3prime}]{Bonfioli2026bB}, a hand proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person. Earlier
+\cite[Theorem \textup{thm:M3prime}]{Bonfioli2026bB}, a hand proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (formally linked to the Mathlib definitions by \texttt{M3Port.M3prime\_exists\_correctedSpan}), reviewed for faithfulness by an AI referee, not by a person. Earlier
 versions argued through the optimisation's $c$, using $\ell_T\ge\ell_R$ ``because the relaxed
 minimum ranges over a superset of the realisations''; that step is the unproved half of the
 metric formula \cite[Remark \textup{rem:metric-formula-status}]{Bonfioli2026a}, and the earlier proof
@@ -1318,15 +1318,20 @@ $q^Ly^{L-1}$ and a travel-interior site is never a cut). Summing these site cost
 gives \eqref{eq:gapkernel} with source $u$, the vectors
 \eqref{eq:junctionsym}--\eqref{eq:farjunction}, and the three sectors of \eqref{eq:assembly}; this
 is {\cite[Theorem ``\textup{(M3$'$)}'', \textup{thm:M3prime}]{Bonfioli2026bB}}, proved by hand in {\cite[Appendix \textup{app:M3prime}]{Bonfioli2026bB}} and checked in Lean~4 for
-the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development),
+the definitions in \texttt{lean/M3Defs.lean} (formally linked to the Mathlib definitions by \texttt{M3Port.M3prime\_exists\_correctedSpan}),
 reviewed for faithfulness by an AI referee, not by a person. Concretely: the metric identity of the
 second item is proved for the closed forms of \texttt{lean/with\_mathlib/CorrectedSpan.lean} (Lean
 v4.30.0, Mathlib), and the assembly for their Mathlib-free transcription in
-\texttt{lean/M3Defs.lean} (Lean v4.13.0); no Lean theorem states that the two transcriptions
-agree, and none can import the other. They were compared formula by formula
-($\alpha,\beta,\Phi$, site cost, $\mu$, cut, occupied set, span ends, $\ell_R$, $c$, boundary shield)
-and pointwise on enumerated elements, by AI review and software, not by a person. This is a
-formalisation gap, not a gap in the proof: the hand proof of
+\texttt{lean/M3Defs.lean} (Lean v4.13.0). The two are formally linked: \texttt{M3Defs.lean}, compiled
+unchanged under v4.30.0, is proved definition by definition equal to its \texttt{CorrectedSpan}
+counterpart ($\alpha,\beta,\Phi$, site cost, $\mu$, cut, occupied set, span ends, $\ell_R$, $c$,
+boundary shield; \texttt{M3Port/Agree.lean}, \texttt{M3Port/Values.lean}), and
+\texttt{M3Port.M3prime\_exists\_correctedSpan} states the assembly identity for
+\texttt{CorrectedSpan.lRTrue} and \texttt{cTrue} on \texttt{EltBridge.Elt} (axioms \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound} only). What is not linked: the coefficient series
+$\mathcal W_\pm,\mathcal W_0$ and $P_c$ are Lean's own integer-valued functions of two natural
+numbers, not Mathlib power series, and the older forced-edge-$0$ span of \texttt{Realisation.lean}
+is not covered. The hand proof of
 {\cite[Theorem \textup{thm:M3prime}]{Bonfioli2026bB}} is about the closed forms themselves. The regrouping of
 $\mathcal W_0$ is {\cite[Remark ``the regrouping of $\mathcal W_0$'', \textup{M3:rem:W0regroup}]{Bonfioli2026bB}}; that step is a hand proof and
 is not formalised. Every identity holds in
@@ -2224,7 +2229,7 @@ Theorems~\ref{thm:realpoles}, \ref{thm:V} and~\ref{thm:U}.
 The standing of Theorems~\ref{thm:V} and~\ref{thm:U} is that of Theorem~\ref{thm:model}: the metric
 identity and the faithfulness of the model (Lean); and the assembly \textup{(M3)}, a hand proof
 ({\cite[Appendix \textup{app:M3prime}]{Bonfioli2026bB}}), checked by exact series agreement to
-$x^{26}$ and checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person. Given \textup{(M)}, the chain from Lemma~\ref{lem:mero} through
+$x^{26}$ and checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (formally linked to the Mathlib definitions by \texttt{M3Port.M3prime\_exists\_correctedSpan}), reviewed for faithfulness by an AI referee, not by a person. Given \textup{(M)}, the chain from Lemma~\ref{lem:mero} through
 Theorem~\ref{thm:realpoles} is a hand proof; the only machine-checked steps in it are Lean proofs
 of exponent bookkeeping (Proposition~\ref{prop:qtrig}, Lemma~\ref{lem:halfstep}), and it uses no
 floating-point or interval computation. Theorem~\ref{thm:RJ}, the gate, the amplitude estimate
@@ -2236,7 +2241,7 @@ $(\star)$ and the lower bounds for $|S_e|$ at the travel poles
 count: a pure-travel element has no gap edge in its span and no boundary shield, so $c=0$ and its
 word length is $\ell_R$ (Lean, \texttt{TravelInvCTrue.wordLength\_eq\_lRTrue\_of\_pureTravel}); that
 $y$ does not enter the travel operator is {\cite[Theorem \textup{thm:M3prime}]{Bonfioli2026bB}}, a hand
-proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person. The relaxed-minimum reading of $\ell_R$ is not used.
+proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (formally linked to the Mathlib definitions by \texttt{M3Port.M3prime\_exists\_correctedSpan}), reviewed for faithfulness by an AI referee, not by a person. The relaxed-minimum reading of $\ell_R$ is not used.
 \end{remark}
 
 \subsection{Asymptotics of the sphere sizes}\label{sec:Gasym}
@@ -4058,7 +4063,7 @@ alone, through Theorem~\ref{thm:realpoles}: every real travel pole $q_m$ gives a
 $V$ at $x=\sqrt{q_m}$. In that chain the computer-checked items are Lean proofs only (the metric
 identity and the faithfulness of the model, and the exponent bookkeeping of the $q$-series
 identities); the assembly \textup{(M3$'$)}, {\cite[Theorem \textup{thm:M3prime}]{Bonfioli2026bB}},
-is a hand proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (not formally linked to the Mathlib development), reviewed for faithfulness by an AI referee, not by a person; and no floating-point or interval computation enters
+is a hand proof, checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (formally linked to the Mathlib definitions by \texttt{M3Port.M3prime\_exists\_correctedSpan}), reviewed for faithfulness by an AI referee, not by a person; and no floating-point or interval computation enters
 it. The computer-assisted inputs elsewhere are these. Needed for the sign of the junction pairing
 and the exact pole order (Theorem~\ref{thm:RJ}, Remark~\ref{rem:realpoles}): the
 interval-arithmetic certificates behind the gate and the amplitude estimate $(\star)$ on the

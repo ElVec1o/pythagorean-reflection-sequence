@@ -3890,8 +3890,8 @@ proves, unconditionally and for every reachable $g$,
 (theorem \texttt{wordLength\_eq\_lRTrue\_add\_two\_cTrue}), by an induction on
 a corrected potential $\Phi(g)=\texttt{lRTrue}(g)+2\cdot\texttt{cTrue}(g)$
 shown to move by at most $1$ along every generator, composed with a descent
-lemma (\texttt{exists\_descent}, made unconditional in
-\texttt{EltBridge.lean}) rather than by identifying the true defect as
+lemma (\texttt{exists\_descent\_unconditional}, also in
+\texttt{PhiLipschitz.lean}) rather than by identifying the true defect as
 finite-state. \texttt{wordLength} is the word metric of $W_{\mathrm{gen}}$
 (\texttt{EltBridge.Elt.wordLength}$\,:=\inf\{n:\texttt{Reaches}\ n\ g\}$), so
 this is $\ell_T$; \texttt{lRTrue} and \texttt{cTrue} are the corrected span

@@ -71,7 +71,7 @@ defaultTargets = ["RoundNorm", "GapRuns", "NonDFinite", "OrthoschemeGram", "Fred
   "CoxeterGrowthAlg",
   "SymbolicForm",
   "CollisionBound",
-  "SymbolicGroup", "W3struct", "DimDropAssembly", "GraphCoprimeNarrow", "TravelInvCTrue"]
+  "SymbolicGroup", "W3struct", "DimDropAssembly", "GraphCoprimeNarrow", "TravelInvCTrue", "M3Core", "M3PortChain", "M3Port"]
 
 [[require]]
 name = "mathlib"
@@ -620,3 +620,26 @@ roots = ["GraphCoprimeCore", "GraphCoprimeS1", "GraphCoprimePendant", "GraphCopr
 
 [[lean_lib]]
 name = "TravelInvCTrue"
+
+# M3Core: the Mathlib-free M3 files (../M3Defs.lean etc.) that elaborate UNCHANGED under this
+# package's v4.30.0 core, compiled IN PLACE from the parent package by srcDir, exactly as
+# RotationRelations above.  In particular M3Defs -- every object the link is about (Elt, trav,
+# alpha, beta, Phi, site, mu, cut, occ, A, B, lRTrue, cTrue, SF) -- is the very source the
+# v4.13.0 package builds, not a copy.
+[[lean_lib]]
+name = "M3Core"
+srcDir = ".."
+roots = ["M3Defs", "M3Span", "M3Sums", "M3Local", "M3Chain", "M3Split", "M3Junction", "M3Bij", "M3PS", "M3BulkEq", "M3Neumann"]
+
+# M3PortChain: copies of the 17 M3 files that do NOT elaborate unchanged under v4.30.0 (M3Card,
+# M3ChainRec) or import one that does not, with proof-level repairs only.  Namespace M3 is
+# kept, so the statement of M3.M3prime_exists is about M3Defs' Elt.  See M3Port/PORT_NOTES.
+[[lean_lib]]
+name = "M3PortChain"
+roots = ["M3Port.Card", "M3Port.ChainRec", "M3Port.ChainList", "M3Port.FirstStep", "M3Port.BulkSol", "M3Port.GF", "M3Port.Kinds", "M3Port.Vec", "M3Port.Paths", "M3Port.Tail", "M3Port.Ends", "M3Port.Junc", "M3Port.SecPM", "M3Port.Sec0", "M3Port.Link", "M3Port.Cfg", "M3Port.Prime"]
+
+# M3Port: the formal link between M3Defs and CorrectedSpan / Realisation, and the transport
+# of M3.M3prime_exists to EltBridge.Elt / CorrectedSpan.lRTrue / CorrectedSpan.cTrue.
+[[lean_lib]]
+name = "M3Port"
+roots = ["M3Port.Agree", "M3Port.Values", "M3Port.Transport"]
