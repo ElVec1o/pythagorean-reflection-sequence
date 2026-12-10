@@ -669,4 +669,4 @@ roots = ["M3Port.CayleyGrowth"]
 # EvalZeta: evaluation t -> zeta (zeta transcendental, |zeta|=1): W_gen ~= W_univ, Cayley length and growth series preserved.
 [[lean_lib]]
 name = "EvalZeta"
-roots = ["M3Port.EvalZeta", "M3Port.EvalZetaGrowth"]
+roots = ["M3Port.EvalZeta", "M3Port.EvalZetaGrowth", "M3Port.EvalZetaIsom"]
