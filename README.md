@@ -1,6 +1,11 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.10.1, 2026-12-10.
+Version 12.10.2, 2026-12-10.
+
+**Main theorem in one place.** The proof that the growth series of the generic right-triangle reflection group is
+not D-finite is collected in a self-contained 33-page note, with the Lean checks and certificates it uses. It lives in
+its own repository, [right-triangle-growth-nondfinite](https://github.com/ElVec1o/right-triangle-growth-nondfinite),
+DOI [10.5281/zenodo.25051694](https://doi.org/10.5281/zenodo.25051694). This repository remains the full archive.
 
 **New in 12.10.1.** Twelve issues were found while condensing the main theorem into a single proof note, and all are fixed:
 - Stale credits are corrected: q_1 now comes from `lem:q1hand`, and S_e(q_m) != 0 from `thm:realpoles`.
