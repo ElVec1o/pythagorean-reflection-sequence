@@ -72,15 +72,17 @@ then treat two growth series of groups. First, we derive a closed form in terms 
 generic angle (OEIS A396406), and deduce that this growth series is differentially transcendental. The derivation printed here starts from a
 transfer model quoted from unrefereed preprints of the author; the final statement is also a theorem in Lean~4, proved there from the definition of word length without assuming the model.
 Second, for every nontrivial finite
-group $F$ the wreath product $(\Z\times F)\wr\Z$ has a rational growth series for its standard generators and, given a
-formula for a word metric quoted from an unrefereed preprint, a differentially transcendental one for an explicit finite generating set. This second result is not formalised.
+group $F$ the wreath product $(\Z\times F)\wr\Z$ has a rational growth series for its standard generators and a
+differentially transcendental one for an explicit finite generating set. This second result is not formalised.
 \end{abstract}
 
 \paragraph{Status.} This preprint has not been refereed, and no human has checked the proofs. The review it has had was done by AI systems. The proofs were rewritten from working
 notes, and the text has had two AI referee passes (22 December 2026), which together re-derived the proofs in this paper; the two longest
 polynomial calculations were re-derived partly by hand and fully by computer algebra. The corrections made after the second pass have not been refereed.
-Four additions are later than both passes: the case $j\ge1$ of Corollary~\ref{cor:lambert}, Corollary~\ref{cor:classes}(ii) in its present generality,
-the remark after Theorem~\ref{thm:U}, and Corollary~\ref{cor:Gamma5}. Each was checked in one further AI pass only. The description of the
+Six additions are later than both passes: the case $j\ge1$ of Corollary~\ref{cor:lambert}, Corollary~\ref{cor:classes}(ii) in its present generality,
+the remark after Theorem~\ref{thm:U}, the proof of the word metric (Theorem~\ref{thm:metric}), Corollary~\ref{cor:Gamma5} with its present proof, and
+Remark~\ref{rem:isosceles}. Each was checked in one further AI pass only; the final wording of Remark~\ref{rem:isosceles} is later than that pass. The comparisons with the literature of 2026 in the introduction and in \S\ref{sec:open} were also written after
+the two passes. The description of the
 formalisation, in the introduction and in Appendix~\ref{app:lean}, is later still.
 
 Machine-checked in Lean~4 are Theorem~\ref{main:U}, without the transfer model as a hypothesis; the same statement for the companion series $V$; the criterion
@@ -90,9 +92,10 @@ and Lambert series, and Theorem~\ref{main:wreath}: for its part (ii) only the di
 checked, not its link to the group. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI
 system and not by a person. Table~\ref{tab:lean} lists every numbered statement.
 
-The printed proof of Theorem~\ref{main:U}, Theorem~\ref{main:wreath}(ii) and Corollary~\ref{cor:Gamma5} depend on results quoted from the
-preprints \cite{gamma,paper1,paper2a,paper2b} of the author, which are not refereed either; what is quoted is stated in
-\S\ref{sec:input} and \S\ref{sec:metric}. No printed proof relies on a computer calculation. The two longest
+The printed proof of Theorem~\ref{main:U} depends on a transfer model quoted from the
+preprints \cite{paper1,paper2a,paper2b} of the author, which are not refereed either; what is quoted, and how it also follows from the Lean development together with
+Appendix~\ref{app:scalar}, is stated in \S\ref{sec:input}. The differential transcendence in Corollary~\ref{cor:Gamma5} depends on two Lean theorems named in its proof. Theorem~\ref{main:wreath}
+does not depend on quoted preprints: the word metric it uses is proved in \S\ref{sec:metric}. Apart from the use of Lean just mentioned, no printed proof relies on a computer calculation. The two longest
 polynomial calculations, in Lemma~\ref{lem:X} and in \S\ref{app:collect}, are printed with intermediate steps that can be checked by hand, and
 were also verified by computer algebra; other computations are mentioned only as checks.
 
@@ -118,7 +121,16 @@ then $f$ is hypertranscendental (Theorem~\ref{thm:Aprime}; the more precise form
 A nonzero element of the ring in question has the same valuation at almost all points $c$. If $f$ satisfied a
 differential equation, the separant of a minimal equation would therefore have bounded size at the poles of $f$, and an
 equation whose separant is of bounded size cannot absorb a polar part that is small but not too small. Theorem~\ref{thm:D} is a version for the
-differential independence of several series. We did not find this criterion in the literature.
+differential independence of several series.
+
+The scheme of the proof (a relation of minimal degree, linearisation at the regular part, and a first small pole at infinitely many
+roots of unity) is not new for series in two variables: for $\sum_nT_n(q)u^n$ with $T_n\in\Q(q)$, poles of the $T_n$ at roots of
+unity were used by Rechnitzer \cite{Rechnitzer2003,Rechnitzer2006} and by Tu \cite{Tu2026} against linear equations, and by Li, Li, Qi
+and Sun \cite[\S2.4]{LiLiQiSun2026} against algebraic partial differential equations, with the $u$-adic filtration. Theorem~\ref{thm:A}
+replaces the $u$-adic filtration by the $\pi$-adic one at a single point. When $\OO$ has equal characteristic this is the same mechanism
+in one direction of differentiation. When $\OO$ is $p$-adic there is no free variable, and this is the case needed for series with integer
+coefficients and for Theorems~\ref{main:U} and~\ref{main:P} at algebraic parameters. We did not find a one-variable or $p$-adic form of
+the criterion in the literature.
 
 \paragraph{Series in the base $q$.} Write $(z;q)_n=\prod_{i=0}^{n-1}(1-zq^i)$ and $(z;q)_\infty=\prod_{i\ge0}(1-zq^i)$.
 
@@ -148,7 +160,7 @@ Appendix~\ref{app:scalar}) from a transfer model, Theorem~\ref{thm:model}, and a
 a theorem of the companion preprints \cite{paper1,paper2a,paper2b}, which have not been refereed; see \S\ref{sec:input}. Theorem~\ref{main:U} does not rest on these preprints alone: it is also a theorem in
 Lean~4 (\lean{growthSeriesC_hypertranscendental}), whose hypotheses are only that the parameter of the triangle is transcendental and of modulus $1$. The same argument applies to a companion series $V$
 (Theorem~\ref{thm:U}), and this statement is machine-checked too. The even section of $U$ is the growth series, for a generating set of five elements, of the group of
-orientation-preserving elements of $G$, which contains $\Z\wr\Z$ with index $2$ (Corollary~\ref{cor:Gamma5}, which uses quoted results).
+orientation-preserving elements of $G$, which contains $\Z\wr\Z$ with index $2$ (Corollary~\ref{cor:Gamma5}, whose proof takes the closed form of $U$ from the Lean development).
 The weaker statement that $U$ is not $D$-finite is in \cite{paper2a}.
 
 \begin{maintheorem}\label{main:wreath}
@@ -156,7 +168,7 @@ Let $F$ be a nontrivial finite group and $W=(\Z\times F)\wr\Z$, with $\mathsf b$
 generator of the factor $\Z$ of the lamp group at the origin. Then
 \begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
 \item the growth series of $W$ with respect to $\{\mathsf z^{\pm1}\}\cup(F\smallsetminus1)\cup\{\mathsf b^{\pm1}\}$ is rational;
-\item given the word metric quoted as Theorem~\textup{\ref{thm:metric}}, the growth series of $W$ with respect to
+\item the growth series of $W$ with respect to
 \[
   X_F=\{\,f\mathsf b\mathsf zf'\mathsf b,\ f\mathsf b,\ \mathsf zf\mathsf b\;:\;f,f'\in F\,\}^{\pm1}\cup\{\,f,\ \mathsf b^{-1}f\mathsf b\;:\;f\in F\smallsetminus1\,\},
 \]
@@ -164,8 +176,8 @@ a set of $2|F|^2+6|F|-2$ elements, satisfies no algebraic differential equation 
 \end{enumerate}
 \end{maintheorem}
 
-Part (i) is the case $m=2$ of \cite[Cor.~3.3]{Parry1992}; we include a short proof. Part (ii) uses the word metric of the group $\Gamma$ of
-the unrefereed preprint \cite{gamma}, which is quoted in \S\ref{sec:metric}. Neither part is formalised.
+Part (i) is the case $m=2$ of \cite[Cor.~3.3]{Parry1992}; we include a short proof. Part (ii) uses the word metric of a group $\Gamma$ studied in
+the unrefereed preprint \cite{gamma}; we prove the formula for it in \S\ref{sec:metric}, independently of that preprint. Neither part is formalised.
 
 \paragraph{Context and limits of the claims.} Differentially transcendental growth series are known to exist for a
 different reason. By an observation of Thurston (see Cannon \cite{Cannon1980} and Grigorchuk and de la Harpe \cite{GrigorchukHarpe1997}; a proof is
@@ -184,12 +196,16 @@ itself); the top group $\Z$ considered here is infinite.
 On the side of the criterion, $p$-adic methods for differentially algebraic series go back at least to Sibuya and
 Sperber \cite{SibuyaSperber1981}; see Krattenthaler and Rivoal \cite{KrattenthalerRivoal2025} for recent
 work. Those results bound the valuations of the coefficients and do not restrict series with integer coefficients. Vargas-Montoya
-\cite{VargasMontoya2025} gives a $p$-adic criterion for the algebraic independence of $E$- and $G$-functions. Reductions modulo powers of $2$ of an integer series
+\cite{VargasMontoya2025} gives a $p$-adic criterion for the algebraic independence of $E$- and $G$-functions.
+A different arithmetic obstruction is classical: the coefficients of a differentially algebraic series lie in a finitely generated field
+\cite[Ch.~8]{Mahler1976}. Li \cite{LiHeat2026} uses it for a series from probability and gives a proof in Lean. It does not restrict
+series with rational coefficients.
+Reductions modulo powers of $2$ of an integer series
 from statistical mechanics whose differential algebraicity is an open question, the susceptibility of the
 square-lattice Ising model, are studied in \cite{GuttmannMaillard2015,BoukraaMaillard2016,GuttmannEtAl2016}. Our criterion does
 not apply to that series as far as we can see. For the $q$-difference point of view with $q$ as a
-second variable see Di~Vizio and Hardouin \cite{DiVizioHardouin2012}; statements with a free argument do not specialise
-to a fixed one.
+second variable see Di~Vizio and Hardouin \cite{DiVizioHardouin2012}; statements with a free argument specialise to transcendental values of the argument (compare \cite[Cor.~2.2]{LiLiQiSun2026}), but not to
+an integer or an algebraic number.
 
 \paragraph{Formalisation.} Part of this paper has been formalised in Lean~4 with Mathlib, without \texttt{sorry}, without \lean{native_decide} and with the
 standard axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} only. The files are in the directory \file{lean/hypertrans/} of the repository \cite{lean}. The main statement is
@@ -203,9 +219,12 @@ formal proof of it in the same repository. Also formalised are the corresponding
 and~\ref{thm:D}, Corollary~\ref{cor:Fm}, and special cases of the results of \S\ref{sec:qseries}. In particular the two series of Theorem~\ref{main:P} are covered if $a$ is
 transcendental, or rational, nonzero and with numerator different from $\pm1$; the numbers $a=1/n$ and the irrational algebraic numbers are not.
 
+Formal proofs of differential transcendence exist for a series with irrational coefficients \cite{LiHeat2026}, and formal statements for
+series in two variables \cite{LiLiQiSun2026}. We are not aware of another formal proof for a series in one variable with integer coefficients.
+
 Theorem~\ref{main:wreath} is not formalised. For part (ii), Lean proves that the right side of Theorem~\ref{thm:closed} is differentially transcendental for every
 integer $\kappa\ge2$ (\lean{wreath_nat}), and that its even section is. It is \emph{not} proved in Lean that this series is the growth series of any group: the word metric, the labelled group
-$\mathcal P_F$, the resolvent \eqref{eq:UU} and Theorem~\ref{thm:closed} itself have no formal counterpart there. Appendix~\ref{app:lean} describes how the statements
+$\mathcal P_F$, the resolvent \eqref{eq:UU} and Theorem~\ref{thm:closed} itself have no formal counterpart in these files. Appendix~\ref{app:lean} describes how the statements
 are encoded and lists, for every numbered statement of the paper, what is formalised.
 
 \paragraph{Notation.} Some letters have a local meaning. In \S\ref{sec:criterion} $\kappa_c$ is a valuation, in \S\ref{sec:wreath} $\kappa$ is the order of
@@ -745,9 +764,16 @@ length the maps of $\C$ that are products of
 $z\mapsto\bar z$, $z\mapsto-\bar z$, $z\mapsto\zeta^{-1}\bar z+1-\zeta^{-1}$ is the specialisation $y=x^2$ of a series $\WW^{\mathrm{Lean}}(x,y)$ defined in Lean by its coefficients.
 Since the generators are involutions, these maps form the group $G$ with $t=\zeta^{-1}$; this is also a Lean statement, \texttt{Wuniv\_eq\_image} in \file{lean/with_mathlib/M3Port/EvalZetaIsom.lean}.
 
-That $\WW^{\mathrm{Lean}}(x,y)$ is the series \eqref{eq:M3} printed here is not a formal statement, but it follows from two proofs of the same formula. Lean proves
-\eqref{eq:scalar}, multiplied by $(1-qy)^2C$, for $\WW^{\mathrm{Lean}}(x,y)$ (\lean{master_poly} in \file{SF9.lean}), and Theorem~\ref{thm:scalar} proves \eqref{eq:scalar} by hand for \eqref{eq:M3}. As $C$, $D_y$, $1-x$ and $1-qy$ have constant term $1$,
-the formula determines the series. The formal proof of Theorem~\ref{main:U} does not need this comparison: it works with $\WW^{\mathrm{Lean}}$ throughout.
+That $\WW^{\mathrm{Lean}}(x,y)$ is the series \eqref{eq:M3} is not a formal statement. It follows from two proofs of the same formula:
+Lean proves \eqref{eq:scalar}, multiplied by $(1-qy)^2C$, for $\WW^{\mathrm{Lean}}$ over $\Q$ (\lean{master_poly} in \file{SF9.lean}; its
+hypothesis on vanishing coefficients is \lean{M3Port.W_eq_zero}), and Theorem~\ref{thm:scalar}, whose proof in
+Appendix~\ref{app:scalar} uses only the definition \eqref{eq:M3}, gives the same equation for $\WW$. In it the unknown series is
+multiplied by $4x(1-x)^2(1-qy)^2D_y^2C$, a nonzero element of the integral domain $\Q[y][[x]]$. Hence
+$\WW=\WW^{\mathrm{Lean}}$, and with \lean{growthSeriesC_eq} this gives Theorem~\ref{thm:model}. So Theorem~\ref{thm:model} holds
+given the Lean development and Appendix~\ref{app:scalar}; the hand proof in \cite{paper1,paper2a,paper2b} is not used. The statements
+on the growth series of $G$ below need less: Lean proves the closed form \eqref{eq:UV} for the growth series itself
+(\lean{isClosedU_growth} with \lean{growthSeriesC_eq}), and the proofs of Lemmas~\ref{lem:mod2}, \ref{lem:resU} and of
+Theorem~\ref{thm:U} use no other property of $U$. The formal proof of Theorem~\ref{main:U} works with $\WW^{\mathrm{Lean}}$ throughout and does not need the comparison.
 
 That $\WW(x,y)$ is a well-defined element of $\Z[y][[x]]$ can be seen directly: $P_b$ is divisible by $2x^{4b}$, and $(I-\mathsf D\mathsf K)^{-1}\mathsf D=\sum_n(\mathsf D\mathsf K)^n\mathsf D$ is divisible by $2x^2$.
 In the rest of this section $U(x)$ and $V(x)$ denote the series $\WW(x,x^2)$ and $\WW(x,1)$, so that nothing up to and including Theorem~\ref{thm:U}
@@ -918,26 +944,31 @@ arithmetic.
 
 \subsection{The group \texorpdfstring{$\Gamma$}{Gamma} and its word metric}\label{sec:metric}
 
-Let $t$ be transcendental with $|t|=1$, $a(z)=tz+1-t$, $\nu(z)=-z$ and $\Gamma=\langle a,\nu\rangle$. We recall the
-description of $\Gamma$ in \cite{gamma}. Every element is a map $z\mapsto\mathsf st^kz+\sum_jx_j(t^j-t^{j+1})$ with
-$\mathsf s=\pm1$, $k\in\Z$ and $x:\Z\to\Z$ finitely supported. We think of $j$ as the edge between the vertices $j$ and $j+1$
+Let $t$ be transcendental with $|t|=1$, $a(z)=tz+1-t$, $\nu(z)=-z$ and $\Gamma=\langle a,\nu\rangle$. For
+$\mathsf s=\pm1$, $k\in\Z$ and $x:\Z\to\Z$ finitely supported let $(\mathsf s,k,x)$ denote the map
+$z\mapsto\mathsf st^kz+\sum_jx_j(t^j-t^{j+1})$. We think of $j$ as the edge between the vertices $j$ and $j+1$
 of the line $\Z$ and of $k$ as the position of a marker. For $g=(\mathsf s,k,x)$ and with $e_j$ the indicator of the edge $j$,
+composition gives
 \begin{equation}\label{eq:action}
-  ga=(\mathsf s,k+1,x+\mathsf s\,e_k),\qquad ga^{-1}=(\mathsf s,k-1,x-\mathsf s\,e_{k-1}),\qquad g\nu=(-\mathsf s,k,x).
+  ga=(\mathsf s,k+1,x+\mathsf s\,e_k),\qquad ga^{-1}=(\mathsf s,k-1,x-\mathsf s\,e_{k-1}),\qquad g\nu=(-\mathsf s,k,x),
 \end{equation}
-Let $\tau_j=1$ for $0\le j<k$, $\tau_j=-1$ for $k\le j<0$ and $\tau_j=0$ otherwise. Then $x_j\equiv\tau_j$ modulo $2$, and
-$\varphi_j=\frac12(x_j+\tau_j)$ is an integer. Let $\hull(g)$ be the smallest interval of vertices containing $0$, $k$
+so every element of $\Gamma$ is of this form. The map determines the triple: its linear part is $\mathsf st^k$, and $t$ is
+not a root of unity; its constant term is $(1-t)\sum_jx_jt^j$, and $t$ is transcendental.
+Let $\tau_j=1$ for $0\le j<k$, $\tau_j=-1$ for $k\le j<0$ and $\tau_j=0$ otherwise. By \eqref{eq:action} a letter $a^{\pm1}$
+changes $x_j$ and $\tau_j$ by $\pm1$ for one and the same $j$, and $\nu$ changes neither. Hence $x_j\equiv\tau_j$ modulo $2$
+on $\Gamma$, and $\varphi_j=\frac12(x_j+\tau_j)$ is an integer; a letter $a^{\pm1}$ read in mode $\mathsf s=+1$ changes
+$\varphi_j$ by $\pm1$ according to the direction, and in mode $\mathsf s=-1$ it does not change $\varphi$.
+Let $\hull(g)$ be the smallest interval of vertices containing $0$, $k$
 and both ends of every edge $j$ with $x_j\ne0$. Put $w(0)=2$, $w(m)=|m|$ for $m\ne0$, and
 \[
   \mathcal V(g)=\sum_{v\in\Z}\bigl|\varphi_v-\varphi_{v-1}-[v=0]+[v=k][\mathsf s=+1]\bigr| .
 \]
 
-\begin{theorem}[{\cite[\S~``The word metric'', \texttt{thm:metric}]{gamma}}]\label{thm:metric}
+\begin{theorem}\label{thm:metric}
 Every triple $(\mathsf s,k,\varphi)$ with $\varphi:\Z\to\Z$ finitely supported belongs to $\Gamma$, and its word length with
 respect to $\{a^{\pm1},\nu\}$ is $\sum_{j}w(x_j)+\mathcal V(g)$, the first sum being over the edges of $\hull(g)$.
 \end{theorem}
-The preprint \cite{gamma} is not refereed. The proof there is by hand, and according to \cite{gamma} the statement is also checked in Lean~4 (\file{lean/GammaMetric.lean} of the repository, theorems
-\texttt{wordLength\_eq\_ell} and \texttt{metric\_affine}). We have not checked that Lean proof, and the Lean files of the present paper do not use it. We shall need the following part of the lower bound.
+This is \cite[\texttt{thm:metric}]{gamma}; the proof below is different from the one given there and does not use it. We begin with a part of the lower bound.
 
 \begin{lemma}\label{lem:lower}
 Let a word in $a^{\pm1},\nu$ represent $g$, and let $m_j$ be the number of its letters $a^{\pm1}$ that move the marker across
@@ -951,6 +982,63 @@ $1$ (compare $x$ and $\tau$ in \eqref{eq:action}). So $M_i$ with $i$ odd adds to
 $\varphi_v-\varphi_{v-1}=S_v-T_v$ with $S_v=\#\{i\text{ odd}:p_{i-1}=v\}$ and $T_v=\#\{i\text{ odd}:p_i=v\}$. Here
 $S_v-[v=0]\ge0$, because $i=1$ is odd, and $T_v-[v=k][\mathsf s=+1]\ge0$. Hence the summand of $\mathcal V(g)$ at $v$ is at most
 $S_v+T_v-[v=0]-[v=k][\mathsf s=+1]$, and the sum over $v$ is $2\lceil n/2\rceil-1-[\mathsf s=+1]=n-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:metric}]
+\emph{Lower bound.} Let a word represent $g$. The vertices visited by the marker form an interval containing $0$, $k$ and
+both ends of every edge $j$ with $x_j\ne0$, so every edge of $\hull(g)$ is crossed. By Lemma~\ref{lem:lower}, $m_j\ge|x_j|$ and
+$m_j\equiv x_j$ modulo $2$; hence $m_j\ge w(x_j)$ on $\hull(g)$, and there are at least $\mathcal V(g)$ letters $\nu$.
+The length of the word is $\sum_jm_j$ plus the number of letters $\nu$.
+
+\emph{Upper bound.} Let $(\mathsf s,k,\varphi)$ be any triple and $x=2\varphi-\tau$. Call a step of the marker positive or
+negative according to the mode $\mathsf s=\pm1$ in which it is made. By the remark on $\varphi$ after \eqref{eq:action},
+a walk from $0$ to $k$
+that starts in mode $+1$, ends in mode $\mathsf s$, and for every $j$ makes $\varphi_j$ more positive steps up than down across $j$,
+is a word for $(\mathsf s,k,\varphi)$; its length is the number of steps plus the number of changes of sign, where the initial sign $+$ and
+the final sign $\mathsf s$ are taken into account. We construct such a walk with $w(x_j)$ steps across each
+edge $j$ of $\hull(g)$ and $\mathcal V(g)$ changes of sign.
+
+\emph{The arcs.} Over an edge $j$ of $\hull(g)$ place the following signed arcs between $j$ and $j+1$.
+If $x_j>0$: $\varphi_j$ positive arcs up and $\varphi_j-\tau_j$ negative arcs down.
+If $x_j<0$: $-\varphi_j$ positive arcs down and $\tau_j-\varphi_j$ negative arcs up.
+If $x_j=0$, so that $\tau_j=\varphi_j=0$: one arc up and one arc down, both of the same sign. On each maximal run of consecutive edges with
+$x_j=0$ this sign is constant: it is $+$ if the run contains the vertex $0$, it is $\mathsf s$ if the run contains $k$ and not $0$, and
+it is $+$ otherwise. The numbers are nonnegative, because $\varphi_j=\frac12(x_j+\tau_j)$ and $\varphi_j-\tau_j=\frac12(x_j-\tau_j)$.
+There are $w(x_j)$ arcs over $j$, the positive ones have net number $\varphi_j$ upwards, and all of them together have net number $\tau_j$ upwards.
+Add an arc of sign $+$ that enters the vertex $0$ from outside and an arc of sign $\mathsf s$ that leaves the vertex $k$ to the outside.
+Now every vertex has as many incoming as outgoing arcs.
+
+\emph{Pairings.} At each vertex $v$ of $\hull(g)$ pair the incoming with the outgoing arcs so that the number of pairs of unequal sign is
+least. This number is the absolute value of the difference between the numbers of positive outgoing and positive
+incoming arcs, which is the summand of $\mathcal V(g)$ at $v$; and the unequal pairs at $v$ are either all $(+,-)$ or all $(-,+)$.
+At the vertices outside $\hull(g)$ the summand of $\mathcal V(g)$ is $0$.
+The pairings decompose the
+arcs into one trail, from the first extra arc to the last, and closed trails; call these the components. Choose
+the pairings, subject to minimality at every vertex, such that the number of components is least. We claim that it is $1$. Then the trail is
+the required walk.
+
+Suppose there are at least two components. Every edge of $\hull(g)$ carries an arc and the extra arcs end in $\hull(g)$,
+so the arcs form a connected graph, and some vertex $v$ is passed by two different
+components. If pairs $(\alpha,\beta)$ and $(\alpha',\beta')$ at $v$ belong to different components and $\alpha,\alpha'$ have the same
+sign, or $\beta,\beta'$ have, then exchanging $\beta$ and $\beta'$ keeps the number of unequal pairs and joins the two components, a
+contradiction. So any two pairs at $v$ in different components differ in both signs. An unequal pair shares a sign with every pair
+$(+,+)$ and $(-,-)$ and with every unequal pair at $v$. Hence there is no unequal pair at $v$, each component has pairs of one sign only at $v$, and both signs occur.
+
+(1) Suppose an edge $j$ at $v$ with $x_j\ne0$ has arcs in both directions. Then all its positive arcs have one direction and all its negative
+arcs the other. A component with arcs in both directions over $j$ would have both signs at $v$. So each component uses $j$ in
+one direction only. A closed trail crosses $j$ equally often in both directions, so no closed trail uses $j$; and the
+open trail uses $j$ in one direction only. This is a contradiction.
+
+(2) So every edge at $v$ has $x_j=0$ or arcs in one direction only. In the second case $\varphi_j=0$ or $\varphi_j=\tau_j$, hence
+$|x_j|=|\tau_j|=1$, there is a single arc over $j$, and it points from $0$ towards $k$. In particular an edge with
+$\tau_j=0$ has $x_j=0$, and an edge with $\tau_j\neq0$ carries one arc.
+If $v$ lies strictly between $0$ and $k$, only one pair passes $v$, a contradiction.
+If $v=k\ne0$, the edge from the side of $0$ brings one arc, and all other arcs at $v$ have sign $\mathsf s$: the extra arc, and those of the
+other edge, if present; that edge has $x_j=0$, and its run contains $k$ and not $0$. As there is no unequal pair, all signs at $v$ are $\mathsf s$.
+If $v=0\ne k$, in the same way all signs at $v$ are $+$.
+If $v=0=k$, all arcs at $v$ except possibly the outgoing extra arc have sign $+$; as there is no unequal pair, all signs are $+$.
+If $v$ is not between $0$ and $k$, the edges at $v$ belong to one run, and all signs at $v$ are equal.
+In each case only one sign occurs at $v$, a contradiction.
 \end{proof}
 
 \subsection{Adding labels}
@@ -1315,7 +1403,7 @@ $W=(\Z\times F)\wr\Z\to\mathcal P^{\ev}$ that maps $X_F$ onto $\mathcal Y$.
 The map $(g,h)\mapsto k+[\mathsf s=-1]$ modulo $2$ is a homomorphism $\mathcal P_F\to\Z/2$ with value $1$ on every element of $\Slab$. So $\mathcal P^{\ev}$ is its kernel. A geodesic word of even length can be cut into
 pairs of consecutive letters, none of which is trivial; so $|\cdot|_{\mathcal Y}\le\frac12|\cdot|_{\Slab}$, and the converse inequality is clear.
 
-Let $T_R$ denote the translation $z\mapsto z+R$. The translations in $\Gamma$ are the $T_{2(1-t)R}$, $R\in\Z[t^{\pm1}]$: they are the elements with $\mathsf s=+1$, $k=0$, and for these the parity condition of Theorem~\ref{thm:metric} says that the lamp configuration is even. Put
+Let $T_R$ denote the translation $z\mapsto z+R$. The translations in $\Gamma$ are the $T_{2(1-t)R}$, $R\in\Z[t^{\pm1}]$: they are the elements with $\mathsf s=+1$, $k=0$, and for these Theorem~\ref{thm:metric} and the parity condition before it say that the lamp configuration is even. Put
 $\mathbf c=a\nu$, that is $\mathbf c(z)=-tz+1-t$. It has $\mathsf s=-1$, $k=1$, and $\mathbf cT_R\mathbf c^{-1}=T_{-tR}$. The elements $(\mathsf s,k)$ with $k+[\mathsf s=-1]$ even form the infinite cyclic group generated by $(-1,1)$. So
 $\mathcal P^{\ev}$ is the semidirect product of $\{T_{2(1-t)R}\}\times F^{(\Z)}$ with the infinite cyclic group generated by $\boldsymbol\tau=(\mathbf c,\mathsf b)$. Conjugation by $\boldsymbol\tau$ acts on the first factor, a free module of rank one over $\Z[(-t)^{\pm1}]=\Z[t^{\pm1}]$ with
 generator $\boldsymbol\sigma=T_{-2(1-t)}$, as multiplication by $-t$, and on $F^{(\Z)}$ as the shift. So $\mathsf z\mapsto(\boldsymbol\sigma,1)$, $f\mapsto(1,f)$, $\mathsf b\mapsto\boldsymbol\tau$ defines an isomorphism from
@@ -1353,15 +1441,14 @@ these series depend on $F$ only through $|F|$. The smallest case is $F=\Z/2$, wh
 As a check, a breadth-first search in $\mathcal P_F$ for $F$ of order $2$ and $3$, for both groups of order $4$ and for the symmetric group of degree $3$ agreed with Proposition~\ref{prop:label} on all elements
 reached (about $1.1\cdot10^7$), and the sphere sizes agreed with \eqref{eq:UU}.
 
-\begin{corollary}[uses Theorems~\ref{thm:model} and~\ref{thm:metric}]\label{cor:Gamma5}
+\begin{corollary}\label{cor:Gamma5}
 Take the same number $t$ in \S\ref{sec:input} and in \S\ref{sec:metric}. Then $\Gamma=\langle a,\nu\rangle$ is the
-group of orientation-preserving elements of the triangle group $G$, and the growth series of $\Gamma$ with
-respect to the five elements $a^{\pm1}$, $\nu$, $(a\nu)^{\pm1}$ is the even section
+group of orientation-preserving elements of the triangle group $G$, it contains $\Z\wr\Z$ as a subgroup of index $2$, and its
+growth series with respect to the five elements $a^{\pm1}$, $\nu$, $(a\nu)^{\pm1}$ is the even section
 \[
    \sum_{n\ge0}u_{2n}q^n=1+5q+13q^2+34q^3+89q^4+225q^5+\cdots
 \]
-of the growth series of $G$. Assuming Theorem~\ref{thm:model}, it satisfies no algebraic differential equation
-over $\C(q)$. Assuming the description of $\Gamma$ in Theorem~\ref{thm:metric}, the group $\Gamma$ contains $\Z\wr\Z$ as a subgroup of index $2$.
+of the growth series of $G$. This series satisfies no algebraic differential equation over $\C(q)$.
 \end{corollary}
 \begin{proof}
 Let $r_1(z)=\bar z$, $r_2(z)=-\bar z$, $r_3(z)=t\bar z+1-t$ and $R=\{r_1,r_2,r_3\}$. Then $r_3r_1=a$,
@@ -1369,13 +1456,24 @@ $r_1r_2=r_2r_1=\nu$ and $r_3r_2=a\nu$, so $R\cdot R\smallsetminus\{1\}=\{a^{\pm1
 reverses orientation. So an element of $G$ preserves orientation if and only if its length with respect to $R$
 is even, and these elements form the subgroup generated by $R\cdot R$, which is $\Gamma$. As in the proof of
 Lemma~\ref{lem:evengroup}, on this subgroup the length with respect to $R\cdot R\smallsetminus\{1\}$ is half the
-length with respect to $R$. Hence the growth series is the even section of that of $G$. By
-Theorem~\ref{thm:model} this is the series $H_0$ for $H=\WW(x,x^2)$, which is hypertranscendental over $\C(q)$ by
-the proof of Theorem~\ref{thm:U}. For the trivial group $F$ we have $\mathcal P_F=\Gamma$, and the last statement is
-Lemma~\ref{lem:evengroup}, whose proof uses Theorem~\ref{thm:metric}.
+length with respect to $R$. Hence the growth series is the even section $H_0$ of the growth series $H$ of $G$. By \lean{growthSeriesC_eq} and
+\lean{isClosedU_growth}, $H$ satisfies \eqref{eq:UV}; the proof of Theorem~\ref{thm:U} uses no other property of $H$ and shows that
+$H_0$ is hypertranscendental over $\C(q)$.
+
+It remains to find the subgroup of index $2$. The linear part of $g=(\mathsf s,k,x)$ is $\mathsf st^k$, and $g\mapsto\mathsf st^k$ is a homomorphism $\Gamma\to\C^\times$. As $t$ is not a root
+of unity, $\chi(g)=k+[\mathsf s=-1]$ modulo $2$ is a well-defined homomorphism $\Gamma\to\Z/2$, with $\chi(a)=\chi(\nu)=1$. Let
+$\Gamma^{\ev}$ be its kernel, of index $2$. By Schreier's lemma with the transversal $\{1,\nu\}$, and since $\nu^2=1$, it is generated by
+$\mathbf c=a\nu$ and $\nu a$. Here $\mathbf c(z)=-tz+1-t$ and $\nu a=T_{-2(1-t)}\mathbf c$, where $T_R(z)=z+R$; so
+$\Gamma^{\ev}=\langle\mathbf c,T_{2(1-t)}\rangle$. Since $\mathbf cT_R\mathbf c^{-1}=T_{-tR}$, the elements
+$\mathbf c^nT_{2(1-t)}\mathbf c^{-n}=T_{2(1-t)(-t)^n}$, $n\in\Z$, generate $A=\{T_{2(1-t)R}:R\in\Z[t^{\pm1}]\}$. This group is normalised by
+$\mathbf c$ and contains $T_{2(1-t)}$, so it is normal in $\Gamma^{\ev}$ and $\Gamma^{\ev}=A\langle\mathbf c\rangle$. As $t$ is
+transcendental, the $T_{2(1-t)(-t)^n}$ form a basis of the free abelian group $A$, and conjugation by $\mathbf c$ shifts it. The linear
+part $(-t)^n$ of $\mathbf c^n$ is not $1$ for $n\ne0$, so $A\cap\langle\mathbf c\rangle=1$ and $\mathbf c$ has infinite order. Hence
+$\Gamma^{\ev}=A\rtimes\langle\mathbf c\rangle\cong\Z\wr\Z$.
 \end{proof}
 
-The differential transcendence of the even section is not stated separately in Lean. As a check, a breadth-first search in $\Gamma$ with these five generators gave $u_0,u_2,\dots,u_{22}$.
+The last statement of the corollary depends on the two Lean theorems named in the proof; the rest of
+the corollary is proved here. The differential transcendence of the even section is not stated separately in Lean. As a check, a breadth-first search in $\Gamma$ with these five generators gave $u_0,u_2,\dots,u_{22}$.
 
 \begin{remark}\label{rem:kappaone}
 For $\kappa=1$ the series $\UU_1$ is the growth series of $\Gamma$ with respect to $\{a^{\pm1},\nu\}$. It is not
@@ -1390,9 +1488,26 @@ do not know a finite generating set of $\Z\wr\Z$ itself whose growth series is d
 Let $a$ be an algebraic unit, $a\ne\pm1$. Is $\prod_{n\ge1}(1-aq^n)$ differentially algebraic over $\C(q)$? By Lemma~\ref{lem:theta} the answer is the same for $a$ and $1/a$.
 \end{question}
 
+Luo and Tian \cite{LuoTian2026a,LuoTian2026b} prove differential transcendence of the Ising free energy in a nonzero field from
+denominators $B^{r^2}$ at order $2r$ for a fugacity $A/B$, and for algebraic integers from the size $|\beta|^{r^2}$ at a Galois conjugate
+$\beta$ of modulus greater than $1$. Neither argument applies to $\prod(1-aq^n)$: the coefficient of $q^n$ has degree $O(\sqrt n)$ in $a$,
+so its denominators and all its conjugates stay within the bounds of Sibuya--Sperber \cite{SibuyaSperber1981} and of Maillet. In particular they give nothing for
+Question~\ref{q:unit}.
+
 \begin{question}\label{q:Gamma}
 Is the growth series of $\Gamma$ with respect to $\{a^{\pm1},\nu\}$ differentially algebraic?
 \end{question}
+
+\begin{remark}\label{rem:isosceles}
+The series of Question~\ref{q:Gamma} is also the growth series, for the three side reflections, of the reflection group
+of an isosceles triangle whose apex angle $\varphi$ has $e^{i\varphi}$ transcendental. To see this, let $t=e^{i\varphi}$, let $G$ and $r_1,r_2,r_3$ be as in the proof of
+Corollary~\ref{cor:Gamma5}, and put $H=\{1,r_1\}$. The linear parts of the elements of $G$ show that $r_1\mapsto r_1$, $r_2,r_3\mapsto1$ defines a homomorphism $G\to H$; let $N$ be its kernel. The
+elements $r_2$, $r_3$, $r_1r_3r_1$ of $N$ are the reflections in the sides of an isosceles triangle with apex $1$ and apex angle $\varphi$; the mirror of $r_2$ is the base and that of
+$r_1$ is the axis. Let $Y$ be the graph with vertex set $G/H$ in which $gH$ is joined to $ghsH$ for $h\in H$, $s\in\{r_2,r_3\}$; it is connected. Each of $N$ and $\Gamma$ contains exactly one element
+of every coset $gH$. For $n\in N$ we have $nhsH=n(hsh^{-1})H$ with $hsh^{-1}\in\{r_2,r_3,r_1r_3r_1\}$, and for $g\in\Gamma$ we have $ghsH=g(hsh')H$ with $h'\in H$ chosen such that
+$hsh'\in\Gamma$, and then $hsh'\in\{\nu,a,a^{-1}\}$. So $Y$ is the Cayley graph of $N$ for the three reflections and that of $\Gamma$ for $\{a^{\pm1},\nu\}$. The first terms of the series are
+$1,3,6,12,24,48,96,185,356$.
+\end{remark}
 
 \begin{question}\label{q:area}
 Is the area generating function $G(1;q)$ of staircase polygons differentially algebraic over $\C(q)$?
@@ -1678,7 +1793,7 @@ Thm.~\ref{thm:U} & yes, for $\WW^{\mathrm{Lean}}$ & \lean{U_arr_hypertranscenden
 Rem.~\ref{rem:generic} & no & \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:wreath}}}\\*
-Thm.~\ref{thm:metric} & no & quoted; the Lean proof mentioned in \cite{gamma} is neither used nor checked here\\
+Thm.~\ref{thm:metric} & no & proved by hand in \S\ref{sec:metric}; a Lean proof of the same statement is \file{lean/GammaMetric.lean} (\lean{wordLength_eq_ell}, \lean{metric_affine}) in the repository of \cite{gamma}, not used here\\
 Lem.~\ref{lem:lower}, Prop.~\ref{prop:label}, \ref{prop:assembly} & no & \\
 Thm.~\ref{thm:closed} & no & its right side is defined in Lean (\lean{UUcl}); the equality with $\UU_\kappa$ is not proved there\\
 Lem.~\ref{lem:X} & partly & \lean{taylor_X}, \lean{Xi1_coeff}: what the residue computation uses\\
@@ -1687,10 +1802,12 @@ Lem.~\ref{lem:Theta} & partly & \lean{Xi1_coeff}, \lean{Xi1_ne}: the coefficient
 Prop.~\ref{prop:residue} & partly & \lean{loc_reg}, \lean{residue_value}: summed over $j$, as used\\
 Thm.~\ref{thm:UU} & partly & \lean{wreath_even_hypertranscendental}, \lean{wreath_hypertranscendental}, \lean{wreath_nat}: for the right side of Thm.~\ref{thm:closed}, not for the resolvent $\UU_\kappa$\\
 Lem.~\ref{lem:evengroup} & no & \\
-Cor.~\ref{cor:Gamma5}, Rem.~\ref{rem:kappaone} & no & \\
+Cor.~\ref{cor:Gamma5} & no & its proof uses \lean{isClosedU_growth} and \lean{M3Port.EvalZeta.growthSeriesC_eq}\\
+Rem.~\ref{rem:kappaone} & no & \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:open} and Appendix~\ref{app:scalar}}}\\*
 Questions~\ref{q:unit}, \ref{q:Gamma}, \ref{q:area} & -- & \\
+Rem.~\ref{rem:isosceles} & no & \\
 Lem.~\ref{lem:bulk} & yes & \lean{Tr.bulk_sol}, \lean{Tr.S1_sol}, \lean{Tr.B0_sol}, \lean{Tr.B0z_sol}\\
 Lem.~\ref{lem:lambda} & yes & \lean{Tr.lamV_sol}\\
 Lem.~\ref{lem:rho0}, \ref{lem:TPhi} & other route & \lean{Tr.GV_eq}, \lean{Tr.GV_sol}: an explicit solution of the linear system\\
@@ -1755,18 +1872,33 @@ Vol.~2, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{160}, Cambridge Univ.\ Pr
 \textbf{54}, Academic Press, 1973.
 \bibitem{KrattenthalerRivoal2025} C.~Krattenthaler and T.~Rivoal, \emph{Arithmetic properties of the Taylor
 coefficients of differentially algebraic power series}, arXiv:2502.09259 (2025).
+\bibitem{LiHeat2026} T.~Li, \emph{Heat equation persistence is differentially transcendental in every dimension except two},
+preprint, 1 December 2026, revised 11 December 2026.
+\bibitem{LiLiQiSun2026} J.~Li, Y.~Li, Y.~Qi and H.-Y.~Sun, \emph{Differential transcendence and non-holonomicity of the
+three-dimensional Ising model}, arXiv:2612.02396 (2026).
+\bibitem{LuoTian2026a} R.~Luo and J.~Tian, \emph{Droplets obstruct Onsager-type solutions of the Ising model in a magnetic
+field}, arXiv:2610.20569 (2026).
+\bibitem{LuoTian2026b} R.~Luo and J.~Tian, \emph{Galois conjugation, droplet growth, and the differential transcendence of the
+Ising model in nonzero field}, arXiv:2611.08033 (2026).
 \bibitem{Macdonald1981} I.~G.~Macdonald, \emph{Numbers of conjugacy classes in some finite classical groups}, Bull.\
 Austral.\ Math.\ Soc.\ \textbf{23} (1981), 23--48.
+\bibitem{Mahler1976} K.~Mahler, \emph{Lectures on Transcendental Numbers}, Lecture Notes in Math.\ \textbf{546}, Springer, 1976.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A396406,
 \url{https://oeis.org/A396406}.
 \bibitem{Parry1992} W.~Parry, \emph{Growth series of some wreath products}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{331}
 (1992), 751--759.
 \bibitem{Ramanujan1916} S.~Ramanujan, \emph{On certain arithmetical functions}, Trans.\ Cambridge Philos.\ Soc.\
 \textbf{22} (1916), no.~9, 159--184.
+\bibitem{Rechnitzer2003} A.~Rechnitzer, \emph{Haruspicy and anisotropic generating functions}, Adv.\ Appl.\ Math.\ \textbf{30} (2003),
+228--257.
+\bibitem{Rechnitzer2006} A.~Rechnitzer, \emph{Haruspicy 2: the anisotropic generating function of self-avoiding polygons is not
+D-finite}, J.\ Combin.\ Theory Ser.~A \textbf{113} (2006), 520--546.
 \bibitem{SibuyaSperber1981} Y.~Sibuya and S.~Sperber, \emph{Arithmetic properties of power series solutions of
 algebraic differential equations}, Ann.\ of Math.\ \textbf{113} (1981), 111--157.
 \bibitem{Stoll1996} M.~Stoll, \emph{Rational and transcendental growth series for the higher Heisenberg groups},
 Invent.\ Math.\ \textbf{126} (1996), 85--109.
+\bibitem{Tu2026} Z.~C.~Tu, \emph{Cyclotomic resonances and generic non-D-finiteness of the three-dimensional Ising model},
+arXiv:2611.37518 (2026).
 \bibitem{VargasMontoya2025} D.~Vargas-Montoya, \emph{On the algebraic independence of $E$- and $G$-functions, I: a
 $p$-adic criterion}, arXiv:2502.00768 (2025).
 \bibitem{Wall1963} G.~E.~Wall, \emph{On the conjugacy classes in the unitary, symplectic and orthogonal groups},

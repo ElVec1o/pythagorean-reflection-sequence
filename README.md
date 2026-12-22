@@ -1,6 +1,11 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.11.0, 2026-12-22.
+Version 12.11.1, 2026-12-22.
+
+**New in 12.11.1.** `paper/journal/hypertrans.tex`: corrects a sentence on specialising a free argument; compares with two
+December 2026 preprints, one of which uses the same proof scheme as the criterion in a two-variable setting; adds a
+proof of the word metric previously quoted; drops a hypothesis from one corollary; adds a remark on isosceles
+triangles. AI-reviewed only.
 
 **New in 12.11.0: differential transcendence.** New paper `paper/journal/hypertrans.tex`. The growth series of the
 generic right-triangle reflection group satisfies no algebraic differential equation of any order. This is checked in
