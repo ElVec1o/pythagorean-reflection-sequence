@@ -364,7 +364,7 @@ No false blueprint step found. L21 as written has one typo only in notation: del
 Build order: build_list_un3.txt (HTUN15), with ./build_par.sh after build_list_un2.txt. Axioms of both capstones: propext, Classical.choice, Quot.sound. No sorry, no native_decide.
 
 ## (A) k^j Lambert series, several j or several a_i: STOPPED, not claimed
-- Paper (private/hypertrans/paper/hypertrans.tex): Cor 3.6 (cor:lambert) = ONE parameter a (transcendental or non-unit), any j >= 0: L^(j)_a is hypertranscendental. Already in Lean (HTUN9/10, `lambertJ_ht'`).
+- Paper (paper/journal/hypertrans.tex): Cor 3.6 (cor:lambert) = ONE parameter a (transcendental or non-unit), any j >= 0: L^(j)_a is hypertranscendental. Already in Lean (HTUN9/10, `lambertJ_ht'`).
 - Cor 3.7(ii) (cor:classes) = independence of L_{a_1},...,L_{a_r} for j = 0 only (a_i with valuations strictly increasing). Lean: `lambert_pow_indep`. No statement with k^j and several a_i, and none with several j.
 - Several a_i with the same j>0: the printed proof of 3.6 gives (A1) with the same m_i, kappa_i, M_i (the residue [s^-1] is -N^(j-1) zeta, a unit), so a hand extension looks routine, but it is not stated or reviewed anywhere. No reviewer has checked it.
 - Several j with the same a: the criterion of thm:D needs strictly increasing valuations v(a_i); equal a gives equal valuations, so thm:D does not apply. For a = 1 and j odd the series is Eisenstein (DA), so any such statement needs hypotheses. Nothing in the paper, REPORT/REVIEW (S1_round2, which concerns Z wr Z, not this) or the blueprint. Treated as unclaimed; not formalised.
