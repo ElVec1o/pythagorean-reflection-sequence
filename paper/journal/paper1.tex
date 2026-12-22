@@ -1043,7 +1043,8 @@ shape is the primitive integer polynomial
 \[
 \mu_T(t) \;=\; c_T\, t^2 - e_T\, t + c_T \;\in\; \mathbb{Z}[t],
 \]
-with roots $\zeta_T^{\pm 1}$, where $e_T = 2\,|a^2-b^2|$ when $a+b$ is odd
+with roots $\zeta_T^{\pm 1}$ when $a>b$ (and $-\zeta_T^{\pm 1}$ when
+$a<b$), where $e_T = 2\,|a^2-b^2|$ when $a+b$ is odd
 and $e_T = |a^2 - b^2|$ when $a, b$ are both odd. The absolute value is not
 cosmetic: every statement below assumes $0 < e_T < 2c_T$, and the tables and
 the deviation law are written in this convention. Without it the pair $(1,2)$
@@ -1053,9 +1054,9 @@ in every lamp profile computed from $\mu_T$. Equivalently one may order the
 legs so that $a > b$.
 \end{definition}
 
-For example, $(a,b) = (1,2)$ gives $\zeta_T = (-3+4i)/5$, $c_T = 5$,
-$e_T = 6$ and $\mu_T = 5t^2 - 6t + 5$, while $(a,b) = (3,4)$ gives
-$\zeta_T = (-7+24i)/25$, $c_T = 25$, $e_T = 14$ and
+For example, $(a,b) = (2,1)$ gives $\zeta_T = (3+4i)/5$, $c_T = 5$,
+$e_T = 6$ and $\mu_T = 5t^2 - 6t + 5$, while $(a,b) = (4,3)$ gives
+$\zeta_T = (7+24i)/25$, $c_T = 25$, $e_T = 14$ and
 $\mu_T = 25t^2 - 14t + 25$.
 
 \begin{lemma}[Arithmetic of the complexity]
@@ -1726,7 +1727,7 @@ $n_T=6c_T+e_T$ for $e_T\le\frac34c_T$ (minimizer $m=1$),
 $n_T=9c_T-3e_T$ for $\frac34c_T\le e_T<c_T$, and $n_T=3(c_T+e_T)$ for
 $e_T>c_T$ (minimizer $m=1+t$). In terms of the triangle the regimes are angle
 windows: with $\beta=\arctan(b/a)\in(45^\circ,90^\circ)$ the boundaries are
-$\tan\beta=\sqrt{11/5}$ ($\beta\approx56.3^\circ$, where $e_T=\frac34c_T$)
+$\tan\beta=\sqrt{11/5}$ ($\beta\approx56.0^\circ$, where $e_T=\frac34c_T$)
 and $\beta=60^\circ$ (where $e_T=c_T$, excluded for rational legs). These two
 boundary identities, $e_T=c_T\Leftrightarrow b^2=3a^2$ and
 $e_T=\frac34c_T\Leftrightarrow5b^2=11a^2$, are formally verified in Lean
@@ -3146,7 +3147,8 @@ proved). Carries of typical elements grow like the square root of the length
 and cover the whole profile. The mechanism that gives non-$D$-finiteness for the
 universal series in \cite{Bonfioli2026b}, infinitely many poles of the travel
 block inside the unit disc, does not appear to transfer. Pure-travel elements
-remain distinct in $W_T$. However, the magnitude sector of the transfer that
+already collide in $W_T$: for $\mu_T=5t^2-6t+5$ the charge sequences
+$(5,-5,5,1)$ and $(-5,7,-5,1)$ differ by $2t\mu_T$. The magnitude sector of the transfer that
 produces the travel poles is collapsed by the carries. We have not proved
 this, and state it only as a heuristic. A proof of
 Conjecture~\ref{conj:WT-nonDfinite} would seem to need a transfer in which the
