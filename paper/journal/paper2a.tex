@@ -1282,12 +1282,14 @@ group $W_{\mathrm{gen}}$ over $\Z[t^{\pm1}]$ (\texttt{RJPhi.lean}: \texttt{inter
 \texttt{intertwine\_s3}, \texttt{injective}; reachability is \texttt{reaches\_of\_phiZ} in
 \texttt{PhiLipschitz.lean}); the passage from $W_{\mathrm{gen}}$ to $W_{\mathrm{univ}}$,
 evaluation at the transcendental $\zeta_T$, is an isomorphism by
-\cite[Theorem \textup{thm:deviation-general}]{Bonfioli2026a}, a hand proof not formalised;
+\cite[Theorem \textup{thm:deviation-general}]{Bonfioli2026a}, also checked in Lean for $|\zeta_T|=1$ transcendental
+(\texttt{M3Port/EvalZeta.lean}, \texttt{evalZ\_injective});
 \item $\mathrm{wordLength}=\ell_R+2c$ for every element, with $\ell_R$ and $c$ the site-local
 closed forms \texttt{lRTrue}, \texttt{cTrue} of \texttt{CorrectedSpan.lean}
 (\texttt{RJMetricAll.lean}, theorem \texttt{metricAll}).
 \end{itemize}
-The deduction in the first item is not a Lean theorem; it is the following hand argument. In
+The deduction in the first item is also a Lean theorem (\texttt{M3Port/CayleyLength.lean},
+\texttt{cayleyLength\_Phi} and \texttt{phiCls\_bijective}); the argument is as follows. In
 $\Pi\ltimes\Z[t^{\pm1}]$ write the generators as $x=(\sigma,0)$, $y=(-\sigma,0)$,
 $h=(t^{-1}\sigma,1-t^{-1})$, and identify $(\ell,P)$ with the affine map $z\mapsto\ell\cdot z+P$ of
 $\Z[t^{\pm1}]$; the group law $(\ell,P)(\ell',P')=(\ell\ell',P+\ell\cdot P')$ is composition, and
@@ -1328,7 +1330,7 @@ counterpart ($\alpha,\beta,\Phi$, site cost, $\mu$, cut, occupied set, span ends
 boundary shield; \texttt{M3Port/Agree.lean}, \texttt{M3Port/Values.lean}), and
 \texttt{M3Port.M3prime\_exists\_correctedSpan} states the assembly identity for
 \texttt{CorrectedSpan.lRTrue} and \texttt{cTrue} on \texttt{EltBridge.Elt} (axioms \texttt{propext},
-\texttt{Classical.choice}, \texttt{Quot.sound} only). The coefficient series are linked to Mathlib power series: \texttt{M3Port.elementSeries\_eq\_m3Series} proves, in \texttt{PowerSeries (Polynomial $\mathbb Z$)}, that the series counting element classes by \texttt{lRTrue}, \texttt{cTrue} equals the series built from $\mathcal W_+ + \mathcal W_- + \mathcal W_0$, and \texttt{M3Port.uSeries\_eq} proves, in \texttt{PowerSeries $\mathbb Z$} via \texttt{metricAll}, that the series counting classes by word length is its substitution $y\mapsto x^2$, so $U=\mathcal W(x,x^2)$ holds for the model's word length (same axioms); identifying that word length with Cayley length is a hand step. What is not linked: the older forced-edge-$0$ span of \texttt{Realisation.lean}
+\texttt{Classical.choice}, \texttt{Quot.sound} only). The coefficient series are linked to Mathlib power series: \texttt{M3Port.elementSeries\_eq\_m3Series} proves, in \texttt{PowerSeries (Polynomial $\mathbb Z$)}, that the series counting element classes by \texttt{lRTrue}, \texttt{cTrue} equals the series built from $\mathcal W_+ + \mathcal W_- + \mathcal W_0$, and \texttt{M3Port.uSeries\_eq} proves, in \texttt{PowerSeries $\mathbb Z$} via \texttt{metricAll}, that the series counting classes by word length is its substitution $y\mapsto x^2$, so $U=\mathcal W(x,x^2)$ holds for the model's word length (same axioms); that word length is the Cayley length by \texttt{M3Port.cayleyCount\_eq\_countU} and \texttt{M3Port.growthSeries\_eq} (\texttt{M3Port/CayleyGrowth.lean}). What is not linked: the older forced-edge-$0$ span of \texttt{Realisation.lean}
 is not covered. The hand proof of
 {\cite[Theorem \textup{thm:M3prime}]{Bonfioli2026bB}} is about the closed forms themselves. The regrouping of
 $\mathcal W_0$ is {\cite[Remark ``the regrouping of $\mathcal W_0$'', \textup{M3:rem:W0regroup}]{Bonfioli2026bB}}; that step is a hand proof and

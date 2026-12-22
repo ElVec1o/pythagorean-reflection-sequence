@@ -2918,7 +2918,7 @@ the three generators and is injective.
 \item \texttt{RJMetricAll.lean}: \texttt{metricAll}, $\mathrm{wordLength}=\ell_R+2c$ for every
 element, with $\ell_R,c$ the closed forms \texttt{lRTrue}, \texttt{cTrue}.
 \end{itemize}
-The assembly \textup{(M3$'$)} of Appendix~\ref{app:M3prime} is checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (formally linked to the Mathlib definitions by \texttt{M3Port.M3prime\_exists\_correctedSpan}), reviewed for faithfulness by an AI referee, not by a person, in the separate Mathlib-free files \texttt{lean/M3*.lean}; no bridge from those definitions to the ones in \texttt{lean/with\_mathlib} is formalised.
+The assembly \textup{(M3$'$)} of Appendix~\ref{app:M3prime} is checked in Lean~4 for the definitions in \texttt{lean/M3Defs.lean} (formally linked to the Mathlib definitions by \texttt{M3Port.M3prime\_exists\_correctedSpan}), reviewed for faithfulness by an AI referee, not by a person; the proof is in the Mathlib-free files \texttt{lean/M3*.lean}.
 What is \emph{not} formalised: the gate
 (Appendix~\ref{app:star}) and every analytic estimate behind it; the identification of the Lean
 eigen-recursion hypotheses with the operators $\mathcal T$ and $M_0$ at an actual travel pole; and
@@ -5271,8 +5271,8 @@ model, with no mismatch. Theorem~\ref{thm:M3prime} is checked in Lean~4 for the 
 $29$ files \texttt{lean/M3*.lean} are Mathlib-free, use the standard axioms only, and prove the
 identity (theorem \texttt{M3prime} in \texttt{lean/M3Prime.lean}) for a transcription of the
 element type, of $\mathrm{SameElt}$, of the corrected span and of
-$\ell_R^{\mathrm{true}},c^{\mathrm{true}}$. No bridge from that transcription to the
-definitions in \texttt{lean/with\_mathlib} or to plane isometries is formalised. The Mathlib
+$\ell_R^{\mathrm{true}},c^{\mathrm{true}}$. The transcription is linked to the definitions in \texttt{lean/with\_mathlib}, and from there to
+plane isometries, by the files \texttt{lean/with\_mathlib/M3Port/}. The Mathlib
 development formalises the objects the proof is about: the site costs, the cut predicate and
 $\ell_R^{\mathrm{true}},c^{\mathrm{true}}$ (\texttt{Realisation.lean},
 \texttt{CorrectedSpan.lean}), the junction-cut characterisation (\texttt{RJLemmaJ.lean}), and
@@ -6028,10 +6028,11 @@ The following are not established here:
 \begin{itemize}
 \item any statement about a specific rational triangle beyond the universality depth
   (Corollary~\ref{cor:M3prime-growth});
-\item a formal identification of the coefficient series of \texttt{lean/M3Defs.lean} with Mathlib
-  power series, or a formal link to plane isometries (the definitions themselves are linked to
-  \texttt{lean/with\_mathlib/CorrectedSpan.lean} by \texttt{M3Port.M3prime\_exists\_correctedSpan}).
+\item a second, human, check that the Lean statements say what the text says.
 \end{itemize}
+The identification of the coefficient series with Mathlib power series and the link to plane
+isometries are formalised in \texttt{lean/with\_mathlib/M3Port/} (\texttt{PowerSeries.lean},
+\texttt{CayleyGrowth.lean}, \texttt{EvalZetaGrowth.lean}, \texttt{EvalZetaIsom.lean}).
 The inputs taken from Lean are the definitions of \texttt{siteCost}, \texttt{cut},
 \texttt{ATrue}, \texttt{BTrue}, \texttt{lRTrue}, \texttt{cTrue} and \texttt{ShieldFires}, the
 junction lemmas of \texttt{RJLemmaJ.lean}, and \texttt{metricAll} (for the corollary only).

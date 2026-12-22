@@ -1,0 +1,1777 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\WW}{\mathcal{W}}
+\newcommand{\UU}{\mathcal{U}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\hull}{\operatorname{hull}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\trdeg}{\operatorname{tr.deg}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Un}{\operatorname{U}}
+\newcommand{\Slab}{S_{\mathrm{lab}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+
+\title{A valuation criterion for differential transcendence,\\ with applications to growth series of groups\\[2pt]
+\large preprint}
+\author{Vico Bonfioli\\ \small\texttt{vicobonfioli@gmail.com}}
+\date{22 December 2026}
+
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\C}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\Z}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\Vert}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We give a criterion for a power series $f(q)$ to satisfy no algebraic differential equation over $\C(q)$.
+The series is assumed to be a limit, for the Gauss norm over a complete discrete valuation ring of characteristic
+$0$, of rational functions whose denominators have unit constant term; the criterion applies when $f$ has, in
+infinitely many residue classes, polar parts that are small but not too small. We apply it to series in the base $q$. The product
+$\prod_{n\ge1}(1-aq^n)$ is differentially transcendental in $q$ for every complex number $a\ne0$ that is not an
+algebraic unit; the generating functions of the class numbers of $\GL_n(\mathbb F_Q)$ and of $\Un_n(\mathbb F_Q)$
+are differentially transcendental, and for $\GL_n$ those attached to $Q=p,p^2,p^3,\dots$ are differentially independent. We
+then treat two growth series of groups. First, we derive a closed form in terms of four $q$-series for the growth series of the reflection group of a right triangle with
+generic angle (OEIS A396406), and deduce that this growth series is differentially transcendental. The derivation printed here starts from a
+transfer model quoted from unrefereed preprints of the author; the final statement is also a theorem in Lean~4, proved there from the definition of word length without assuming the model.
+Second, for every nontrivial finite
+group $F$ the wreath product $(\Z\times F)\wr\Z$ has a rational growth series for its standard generators and, given a
+formula for a word metric quoted from an unrefereed preprint, a differentially transcendental one for an explicit finite generating set. This second result is not formalised.
+\end{abstract}
+
+\paragraph{Status.} This preprint has not been refereed, and no human has checked the proofs. The review it has had was done by AI systems. The proofs were rewritten from working
+notes, and the text has had two AI referee passes (22 December 2026), which together re-derived the proofs in this paper; the two longest
+polynomial calculations were re-derived partly by hand and fully by computer algebra. The corrections made after the second pass have not been refereed.
+Four additions are later than both passes: the case $j\ge1$ of Corollary~\ref{cor:lambert}, Corollary~\ref{cor:classes}(ii) in its present generality,
+the remark after Theorem~\ref{thm:U}, and Corollary~\ref{cor:Gamma5}. Each was checked in one further AI pass only. The description of the
+formalisation, in the introduction and in Appendix~\ref{app:lean}, is later still.
+
+Machine-checked in Lean~4 are Theorem~\ref{main:U}, without the transfer model as a hypothesis; the same statement for the companion series $V$; the criterion
+(Theorems~\ref{thm:A}, \ref{thm:Aprime} and~\ref{thm:D}, in the encoding described in Appendix~\ref{app:lean}); and Theorem~\ref{main:P} for part of the parameters $a$.
+Not machine-checked are the remaining cases of Theorem~\ref{main:P}, the results on class numbers and staircase polygons, except for some differential independence statements on products
+and Lambert series, and Theorem~\ref{main:wreath}: for its part (ii) only the differential transcendence of the closed form is
+checked, not its link to the group. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI
+system and not by a person. Table~\ref{tab:lean} lists every numbered statement.
+
+The printed proof of Theorem~\ref{main:U}, Theorem~\ref{main:wreath}(ii) and Corollary~\ref{cor:Gamma5} depend on results quoted from the
+preprints \cite{gamma,paper1,paper2a,paper2b} of the author, which are not refereed either; what is quoted is stated in
+\S\ref{sec:input} and \S\ref{sec:metric}. No printed proof relies on a computer calculation. The two longest
+polynomial calculations, in Lemma~\ref{lem:X} and in \S\ref{app:collect}, are printed with intermediate steps that can be checked by hand, and
+were also verified by computer algebra; other computations are mentioned only as checks.
+
+\section{Introduction}
+
+A power series $f\in\C[[q]]$ is \emph{differentially algebraic} over $\C(q)$ if $\Omega(f,f',\dots,f^{(N)})=0$ for some
+$N\ge0$ and some nonzero polynomial $\Omega\in\C(q)[Y_0,\dots,Y_N]$; otherwise it is \emph{differentially transcendental},
+or \emph{hypertranscendental}. Several power series are \emph{differentially independent} over $\C(q)$ if they and all their
+derivatives are algebraically independent over $\C(q)$. Most known results on hypertranscendence of $q$-series concern a function of $z$
+satisfying a linear equation under $z\mapsto qz$ with $q$ fixed
+\cite{HardouinSinger2008,AdamczewskiDreyfusHardouin2021}. Here the variable is the base $q$ itself, and no such
+equation is available.
+
+\paragraph{The criterion.} Let $\OO$ be a complete discrete valuation ring of characteristic $0$, for instance
+$\Z_p$ or $\C[[\lambda]]$, with valuation $v$. Consider a series $f$ that is, modulo every power of the maximal ideal, a rational
+function of $q$ whose denominator has unit constant term. Suppose that at infinitely many integral points $c$, no two in the
+same residue class, the polar part of $f$ at $c$ has coefficients of valuation at least $n_c$, with equality for
+one of them, and has bounded order modulo valuation $M_c$. If
+\[
+  \min(M_c,2n_c)-n_c\longrightarrow\infty ,
+\]
+then $f$ is hypertranscendental (Theorem~\ref{thm:Aprime}; the more precise form is Theorem~\ref{thm:A}). The proof is short.
+A nonzero element of the ring in question has the same valuation at almost all points $c$. If $f$ satisfied a
+differential equation, the separant of a minimal equation would therefore have bounded size at the poles of $f$, and an
+equation whose separant is of bounded size cannot absorb a polar part that is small but not too small. Theorem~\ref{thm:D} is a version for the
+differential independence of several series. We did not find this criterion in the literature.
+
+\paragraph{Series in the base $q$.} Write $(z;q)_n=\prod_{i=0}^{n-1}(1-zq^i)$ and $(z;q)_\infty=\prod_{i\ge0}(1-zq^i)$.
+
+\begin{maintheorem}\label{main:P}
+Let $a$ be a nonzero complex number that is transcendental, or algebraic but not an algebraic unit. Then
+$\prod_{n\ge1}(1-aq^n)$ and $\sum_{k\ge1}a^kq^k/(1-q^k)$ satisfy no algebraic differential equation over $\C(q)$.
+\end{maintheorem}
+
+For $a\in\{0,1,-1\}$ the product is differentially algebraic. For the product, the case of the other algebraic
+units, among them the roots of unity of order at least $3$ and the units of infinite order, is left open. The
+Lambert series is not treated here for any algebraic unit $a$, the values $a=\pm1$ included.
+Further applications in \S\ref{sec:qseries} concern the
+series $\sum_k\lambda^kq^{e(k)}/(q;q)_k^m$, the class numbers of $\GL_n(\mathbb F_Q)$ and $\Un_n(\mathbb F_Q)$, and staircase
+polygons counted by area with a weight per column.
+
+\paragraph{Growth series.} The growth series of a group $G$ with respect to a finite generating set $S$ is
+$\sum_{g\in G}x^{|g|_S}$.
+
+\begin{maintheorem}\label{main:U}
+Let $G$ be the group generated by the reflections in the sides of a right triangle with generic angle. Then its growth
+series $U(x)=1+3x+5x^2+8x^3+13x^4+\cdots$ with respect to the three side reflections (OEIS A396406) satisfies no
+algebraic differential equation over $\C(x)$.
+\end{maintheorem}
+
+The proof printed here derives a closed form for $U$ (Theorem~\ref{thm:scalar}, proved in
+Appendix~\ref{app:scalar}) from a transfer model, Theorem~\ref{thm:model}, and applies the criterion to the closed form at the prime $2$. The transfer model is
+a theorem of the companion preprints \cite{paper1,paper2a,paper2b}, which have not been refereed; see \S\ref{sec:input}. Theorem~\ref{main:U} does not rest on these preprints alone: it is also a theorem in
+Lean~4 (\lean{growthSeriesC_hypertranscendental}), whose hypotheses are only that the parameter of the triangle is transcendental and of modulus $1$. The same argument applies to a companion series $V$
+(Theorem~\ref{thm:U}), and this statement is machine-checked too. The even section of $U$ is the growth series, for a generating set of five elements, of the group of
+orientation-preserving elements of $G$, which contains $\Z\wr\Z$ with index $2$ (Corollary~\ref{cor:Gamma5}, which uses quoted results).
+The weaker statement that $U$ is not $D$-finite is in \cite{paper2a}.
+
+\begin{maintheorem}\label{main:wreath}
+Let $F$ be a nontrivial finite group and $W=(\Z\times F)\wr\Z$, with $\mathsf b$ a generator of the top group and $\mathsf z$ a
+generator of the factor $\Z$ of the lamp group at the origin. Then
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item the growth series of $W$ with respect to $\{\mathsf z^{\pm1}\}\cup(F\smallsetminus1)\cup\{\mathsf b^{\pm1}\}$ is rational;
+\item given the word metric quoted as Theorem~\textup{\ref{thm:metric}}, the growth series of $W$ with respect to
+\[
+  X_F=\{\,f\mathsf b\mathsf zf'\mathsf b,\ f\mathsf b,\ \mathsf zf\mathsf b\;:\;f,f'\in F\,\}^{\pm1}\cup\{\,f,\ \mathsf b^{-1}f\mathsf b\;:\;f\in F\smallsetminus1\,\},
+\]
+a set of $2|F|^2+6|F|-2$ elements, satisfies no algebraic differential equation over $\C(x)$.
+\end{enumerate}
+\end{maintheorem}
+
+Part (i) is the case $m=2$ of \cite[Cor.~3.3]{Parry1992}; we include a short proof. Part (ii) uses the word metric of the group $\Gamma$ of
+the unrefereed preprint \cite{gamma}, which is quoted in \S\ref{sec:metric}. Neither part is formalised.
+
+\paragraph{Context and limits of the claims.} Differentially transcendental growth series are known to exist for a
+different reason. By an observation of Thurston (see Cannon \cite{Cannon1980} and Grigorchuk and de la Harpe \cite{GrigorchukHarpe1997}; a proof is
+written out in \cite[Prop.~3.1]{Bodart2025}), a recursively presented group with undecidable word problem has a
+non-computable growth series for every finite generating set. Bodart also gives groups with a rational growth series for one generating set
+and a non-computable one for another \cite[Prop.~3.2 and~3.4]{Bodart2025}. A differentially algebraic series with rational coefficients is
+determined by a differential equation over $\Q(q)$ and finitely many coefficients, hence is computable (see Denef and Lipshitz
+\cite{DenefLipshitz1984} for algorithmic questions on such series). So the non-computable series among these are differentially transcendental; this inference is ours. The groups of Theorems~\ref{main:U} and~\ref{main:wreath}
+have solvable word problem and their series are explicit. To our knowledge, no explicit growth series of a group
+with solvable word problem was previously known to be differentially transcendental. That one group can have a rational
+and a transcendental growth series is due to Stoll \cite{Stoll1996}, for higher Heisenberg groups; see
+\cite{DuchinShapiro2019,Bodart2025} for later comments. For wreath products over finite sets, Johnson \cite{Johnson1991}
+obtained rationality for certain generating sets (see \cite[\S C.1]{Bartholdi2017}; we have not seen \cite{Johnson1991}
+itself); the top group $\Z$ considered here is infinite.
+
+On the side of the criterion, $p$-adic methods for differentially algebraic series go back at least to Sibuya and
+Sperber \cite{SibuyaSperber1981}; see Krattenthaler and Rivoal \cite{KrattenthalerRivoal2025} for recent
+work. Those results bound the valuations of the coefficients and do not restrict series with integer coefficients. Vargas-Montoya
+\cite{VargasMontoya2025} gives a $p$-adic criterion for the algebraic independence of $E$- and $G$-functions. Reductions modulo powers of $2$ of an integer series
+from statistical mechanics whose differential algebraicity is an open question, the susceptibility of the
+square-lattice Ising model, are studied in \cite{GuttmannMaillard2015,BoukraaMaillard2016,GuttmannEtAl2016}. Our criterion does
+not apply to that series as far as we can see. For the $q$-difference point of view with $q$ as a
+second variable see Di~Vizio and Hardouin \cite{DiVizioHardouin2012}; statements with a free argument do not specialise
+to a fixed one.
+
+\paragraph{Formalisation.} Part of this paper has been formalised in Lean~4 with Mathlib, without \texttt{sorry}, without \lean{native_decide} and with the
+standard axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} only. The files are in the directory \file{lean/hypertrans/} of the repository \cite{lean}. The main statement is
+the following. For $\zeta\in\C$ transcendental with $|\zeta|=1$, let $u_n$ be the number of maps $\C\to\C$ that are products of $n$, and not of fewer, of the three reflections
+\[
+  z\mapsto\bar z,\qquad z\mapsto-\bar z,\qquad z\mapsto\zeta^{-1}\bar z+1-\zeta^{-1}.
+\]
+Then no nonzero polynomial with coefficients in $\C[x]$ in $f=\sum u_nx^n$ and its derivatives vanishes (\lean{growthSeriesC_hypertranscendental}). With $t=\zeta^{-1}$ these are the reflections of
+\S\ref{sec:input}, and coefficients in $\C(x)$ instead of $\C[x]$ give the same notion, so this is Theorem~\ref{main:U}. The transfer model is not a hypothesis: the Lean proof uses the
+formal proof of it in the same repository. Also formalised are the corresponding statement for $V$ (\lean{companion_hypertranscendental}), Theorems~\ref{thm:A}, \ref{thm:Aprime}
+and~\ref{thm:D}, Corollary~\ref{cor:Fm}, and special cases of the results of \S\ref{sec:qseries}. In particular the two series of Theorem~\ref{main:P} are covered if $a$ is
+transcendental, or rational, nonzero and with numerator different from $\pm1$; the numbers $a=1/n$ and the irrational algebraic numbers are not.
+
+Theorem~\ref{main:wreath} is not formalised. For part (ii), Lean proves that the right side of Theorem~\ref{thm:closed} is differentially transcendental for every
+integer $\kappa\ge2$ (\lean{wreath_nat}), and that its even section is. It is \emph{not} proved in Lean that this series is the growth series of any group: the word metric, the labelled group
+$\mathcal P_F$, the resolvent \eqref{eq:UU} and Theorem~\ref{thm:closed} itself have no formal counterpart there. Appendix~\ref{app:lean} describes how the statements
+are encoded and lists, for every numbered statement of the paper, what is formalised.
+
+\paragraph{Notation.} Some letters have a local meaning. In \S\ref{sec:criterion} $\kappa_c$ is a valuation, in \S\ref{sec:wreath} $\kappa$ is the order of
+$F$. The letter $t$ is a transcendental number of modulus $1$, and $s=q-c$ is the local coordinate at a point $c$, except that in \S\ref{sec:input} and
+Appendix~\ref{app:scalar} $s$ and $t$ are also indices and $s(u)$ is a series. $N$ is the order of a differential polynomial in
+\S\ref{sec:criterion} and of a root of unity later. $G$ is a staircase generating function in \S\ref{sec:qseries} and a group in \S\ref{sec:triangle}.
+The letter $\pi$ is a uniformiser in \S\ref{sec:criterion}, the number $3.14\ldots$ in the example after
+Theorem~\ref{thm:Pa}, and $\pi_j$, $\pi(z)$ are residues in \S\ref{sec:wreath}. In \S\ref{sec:wreath} $x$ is the
+variable of the growth series, and $x_j\in\Z$ is the value on the edge $j$ of the configuration of an element of
+$\Gamma$.
+
+\paragraph{Organisation.} Section~\ref{sec:criterion} contains the criterion, \S\ref{sec:qseries} the applications
+to $q$-series, \S\ref{sec:triangle} the triangle group and \S\ref{sec:wreath} the wreath products. Open questions
+are collected in \S\ref{sec:open}. Appendix~\ref{app:scalar} proves the closed form used in \S\ref{sec:triangle}, and
+Appendix~\ref{app:lean} describes the formalisation.
+
+\section{The criterion}\label{sec:criterion}
+
+\subsection{Differential algebra}\label{sec:diffalg}
+
+All fields have characteristic $0$. Let $k\subseteq L$ be differential fields and write $k\langle f\rangle$ for the
+differential field generated by $f$ over $k$. An element $f\in L$ is differentially algebraic over $k$ if and only if
+$\trdeg_kk\langle f\rangle<\infty$: if $\Omega(f,\dots,f^{(N)})=0$ with $\Omega\neq0$ of minimal order $N$ and, for that order,
+minimal degree, then $\partial \Omega/\partial Y_N$ does not vanish at $f$, and differentiating the relation gives
+$f^{(N+1)}\in k(f,\dots,f^{(N)})$; the converse is clear. It follows from the additivity of transcendence degrees that the elements of $L$ that are differentially algebraic over $k$ form a
+differential field, and that an element differentially algebraic over this field is differentially algebraic over $k$ (see Kolchin
+\cite{Kolchin1973}). The derivations $d/dq$ and $q\,d/dq$ give the same notion over $\C(q)$. Two consequences are used.
+
+\begin{lemma}\label{lem:DA}
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item Let $u\ne0$ be differentially algebraic over $\C(q)$. Then $f$ is differentially algebraic if and only if $uf$
+is. If $f_1,\dots,f_r$ are differentially independent, so are $uf_1,\dots,uf_r$.
+\item Let $H\in\C[[x]]$ and $H(x)=H_0(x^2)+xH_1(x^2)$. If $H$ is differentially algebraic over $\C(x)$, then
+$H_0(q)$ is differentially algebraic over $\C(q)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The first statement is clear. Suppose the $uf_i$ are not independent. A relation of minimal degree among them
+involves some $uf_i$ with nonvanishing separant, so $uf_i$ is differentially algebraic over
+$\C(q)\langle uf_j:j\ne i\rangle$, hence over $M\langle u\rangle$ with $M=\C(q)\langle f_j:j\neq i\rangle$. As $u$ is
+differentially algebraic over $M$, so are $uf_i$ and $f_i$. Clearing denominators gives a nontrivial
+differential relation among the $f$'s.
+(b) $H(-x)$ is differentially algebraic over $\C(x)$, hence so is $H_0(x^2)=\frac12(H(x)+H(-x))$. Since
+$d/dx=2x\,d/dq$ for $q=x^2$, the field $\C(x)\langle H_0(x^2)\rangle$ is the compositum of $\C(x)$ and $\C(q)\langle H_0(q)\rangle$, and
+$\C(x)$ is algebraic over $\C(q)$. So $\trdeg_{\C(q)}\C(q)\langle H_0\rangle<\infty$.
+\end{proof}
+
+\subsection{The rings}
+
+Let $\OO$ be a complete discrete valuation ring of characteristic $0$ with uniformiser $\pi$, valuation $v$
+($v(\pi)=1$), fraction field $K$ and residue field $k$ of characteristic $p\ge0$. Put
+\[
+   L(m)=v(p)\log_p(m+1)\ \text{ if }p>0,\qquad L(m)=0\ \text{ if }p=0 .
+\]
+For a series $g$ with coefficients in a valued ring, $v(g)$ denotes the infimum of the valuations of its coefficients.
+A finite extension $K'$ of $K$ is given the unique extension of $v$, which may take fractional values; $\OO'$ is its
+valuation ring and $k'$ its residue field. A bar denotes reduction.
+
+\begin{definition}\label{def:R}
+Let $\Sigma=\{d\in\OO[q]:d(0)\in\OO^\times\}$. Then $\OO[q]_\Sigma\subset\OO[[q]]$, and $\RR=\RR_\OO$ is the closure
+of $\OO[q]_\Sigma$ for the Gauss norm: $g\in\RR$ if and only if for every $M$ there is $\varrho\in\OO[q]_\Sigma$ with
+$v(g-\varrho)\ge M$.
+\end{definition}
+
+\begin{lemma}\label{lem:R}
+$\RR$ is a ring stable under $d/dq$, $\RR\cap\pi^M\OO[[q]]=\pi^M\RR$, and $\RR/\pi\RR$ is the localisation of $k[q]$
+at the polynomials with nonzero constant term, a subring of $k(q)$. An element of $\RR$ whose reduction is a unit of
+$\RR/\pi\RR$ is a unit of $\RR$.
+\end{lemma}
+\begin{proof}
+Let $n/d\in\OO[q]_\Sigma\cap\pi^M\OO[[q]]$ with $n\in\OO[q]$ and $d\in\Sigma$. Then $n=d\cdot(n/d)\in\pi^M\OO[[q]]\cap\OO[q]=\pi^M\OO[q]$. So
+$\OO[q]_\Sigma\cap\pi^M\OO[[q]]=\pi^M\OO[q]_\Sigma$. If $g\in\RR\cap\pi^M\OO[[q]]$, approximants of $g$ to precision
+$M+M'$ lie in $\pi^M\OO[q]_\Sigma$; dividing by $\pi^M$ shows $g\in\pi^M\RR$. The first and third statements follow, the third because
+$\RR=\OO[q]_\Sigma+\pi\RR$. If $\bar g$ is a unit, choose $h\in\RR$ with $gh=1-u$, $u\in\pi\RR$; then $h\sum_iu^i$ is
+an inverse of $g$ in $\RR$, which is complete.
+\end{proof}
+
+Let $c\in\OO'$ and $s=q-c$. Put
+\[
+  \EE_c=\Bigl\{\sum_{i\in\Z}a_is^i:\ a_i\in\OO',\ v(a_i)\to\infty\text{ as }i\to-\infty\Bigr\},\qquad
+  \EE_c^{\ge M}=\{g\in\EE_c:v(g)\ge M\}.
+\]
+This is a ring, complete for $v$, on which $d/ds$ acts continuously; $\EE_c^{\ge M}$ is an ideal stable under $d/ds$.
+The reduction of $\EE_c$ modulo the maximal ideal of $\OO'$ is the field $k'((s))$, and an element with nonzero reduction is
+a unit (invert the reduction, lift, and use a geometric series).
+
+\begin{lemma}\label{lem:iota}
+There is a unique continuous ring homomorphism $\iota_c:\RR\to\EE_c$ that extends $\OO\subseteq\OO'$ and has $\iota_c(q)=c+s$. It satisfies
+$\iota_c(\pi^M\RR)\subseteq\EE_c^{\ge M}$ and $\iota_c(g')=\frac{d}{ds}\iota_c(g)$.
+\end{lemma}
+\begin{proof}
+For $d\in\Sigma$ the reduction of $d(c+s)$ is $\bar d(\bar c+s)\ne0$, so $d(c+s)$ is a unit of $\EE_c$. This defines
+$\iota_c$ on $\OO[q]_\Sigma$, compatibly with derivations. By Lemma~\ref{lem:R} it is continuous, and it extends to
+the closure.
+\end{proof}
+
+\begin{lemma}[generic value]\label{lem:generic}
+Let $0\ne g\in\RR$ and $a=v(g)$. There is a finite set $Z_g\subset\bar k$ such that for all $c$ with
+$\bar c\notin Z_g$ the constant coefficient $[s^0]\iota_c(g)$ has valuation exactly $a$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:R}, $g=\pi^aw$ with $w\in\RR$ and $\bar w=n/d\neq0$ in $k(q)$. Let $Z_g$ be the set of zeros of
+$nd$. If $\bar c\notin Z_g$, then the reduction of $\iota_c(w)$ is $n(\bar c+s)/d(\bar c+s)\in k'[[s]]$, with nonzero constant term.
+\end{proof}
+
+\begin{definition}\label{def:polar}
+For $f\in\RR$ write $\iota_c(f)=\sum_ia_is^i$. The \emph{polar coefficients} of $f$ at $c$ are the $a_{-i}$,
+$i\ge1$, and $n_c(f)=\min_{i\ge1}v(a_{-i})$ (with $n_c(f)=\infty$ if they all vanish).
+\end{definition}
+
+\begin{remark}\label{rem:laurent}
+The $a_i$ are the coefficients of the expansion in $\EE_c$. For a rational function whose denominator is a power of
+$s$ times a unit of $\OO'[[s]]$ this is the Laurent expansion at $c$, but in general it is not: over $\Z_2$, the image of
+$1/(1+q)$ in $\EE_1$, where $1+q=2+s$, is $\sum_{i\ge0}(-2)^is^{-i-1}$.
+\end{remark}
+
+\subsection{Statements and proofs}
+
+\begin{theorem}\label{thm:A}
+Let $f\in\RR$. Suppose that there is an infinite sequence of points $c$, each in the valuation ring $\OO'$ of a finite extension of $K$, with pairwise distinct
+reductions in $\bar k$, and for each of them an integer $m_c\ge1$ and real numbers $\kappa_c$, $M_c$ such that
+\begin{equation}\label{eq:A1}
+  v(a_{-m_c})=\kappa_c,\qquad v(a_{-i})\ge M_c\quad\text{for all }i>m_c ,
+\end{equation}
+where $\iota_c(f)=\sum a_is^i$, and such that along the sequence
+\begin{equation}\label{eq:A2}
+  \min\bigl(M_c,2n_c(f)\bigr)-\kappa_c-L(m_c)\longrightarrow\infty .
+\end{equation}
+Then $f$ satisfies no algebraic differential equation over $K(q)$; in particular it is transcendental over $K(q)$. If
+moreover the coefficients of $f$ lie in a subfield $F$ of $K$ and $F$ is embedded in $\C$, then $f$, read in
+$\C[[q]]$, is differentially transcendental over $\C(q)$.
+\end{theorem}
+\begin{proof}
+We first deduce the last statement from the first. The existence of a nonzero $\Omega$ of order at most $N$, total degree at most $e$ and
+with coefficients polynomials in $q$ of degree at most $e'$ such that $\Omega(f)=0$ is the existence of a nontrivial
+solution of a homogeneous system of linear equations with coefficients in $F$. If there is a solution over $\C$,
+there is one over $F$, hence one over $K$.
+
+Suppose that $f$ is differentially algebraic over $K(q)$. Among all nonzero differential polynomials over $K(q)$ that vanish
+at $f$ choose $\Omega$ of minimal total degree. Let $N$ be its order, so that $\Omega\in K(q)[Y_0,\dots,Y_N]$ and $Y_N$
+occurs, and let $S=\partial \Omega/\partial Y_N$. Then $S\ne0$, and $S$ has smaller total degree than $\Omega$, so $S(f)\neq0$. We
+may multiply $\Omega$ by an element of $K[q]$ and assume that its coefficients are in $\OO[q]$. Then $S(f)$ is a nonzero element of $\RR$; let $a=v(S(f))$. For $m\ge1$ we have
+$m(m+1)\cdots(m+N-1)=N!\binom{m+N-1}{N}$. If $p>0$, then $v_p\binom AB\le\log_pA$ by Kummer's theorem, and
+$m+N-1\le(m+1)(N+1)$. So in all cases
+\begin{equation}\label{eq:bm}
+  b_m:=v\bigl(m(m+1)\cdots(m+N-1)\bigr)\le v(N!)+L(m)+L(N).
+\end{equation}
+Write $n=n_c(f)$, $m=m_c$, $\kappa=\kappa_c$, $M=M_c$ and $\mu=\min(M,2n)$. Since $\kappa\ge n$, \eqref{eq:A2} implies
+$n\to\infty$. As the reductions are pairwise distinct, we can fix a point $c$ of the sequence with
+$\bar c\notin Z_{S(f)}$, $n>a$ and
+\begin{equation}\label{eq:choice}
+  \mu-\kappa-L(m)>a+v(N!)+L(N).
+\end{equation}
+
+Work in $\EE=\EE_c$, and write $f$ for $\iota_c(f)$. Decompose $f=f_++h+g$ with
+\[
+  f_+=\sum_{i\ge0}a_is^i\in\OO'[[s]],\qquad h=\sum_{i=1}^{m}a_{-i}s^{-i},\qquad g=\sum_{i>m}a_{-i}s^{-i}.
+\]
+Then $h+g$ and all its derivatives lie in $\EE^{\ge n}$, and $g$ and all its derivatives lie in $\EE^{\ge M}$.
+
+(i) The divided higher partial derivatives of a polynomial with coefficients in $\OO[q]$ have coefficients in $\OO[q]$. So Taylor's formula at
+$f_+$ gives
+\[
+  \Omega(f)=\Omega(f_+)+\sum_{j=0}^{N}c_j\,(h+g)^{(j)}+\rho,\qquad c_j=\frac{\partial \Omega}{\partial Y_j}(f_+)\in\OO'[[s]],
+\]
+where $\rho$ is of degree at least $2$ in the derivatives of $h+g$, hence $\rho\in\EE^{\ge2n}$. Therefore
+\begin{equation}\label{eq:lin}
+  0=\Omega(f)\equiv \Omega(f_+)+\sum_{j=0}^{N}c_jh^{(j)}\pmod{\EE^{\ge\mu}}.
+\end{equation}
+
+(ii) We have $h^{(j)}=\sum_{i=1}^m(-1)^ji(i+1)\cdots(i+j-1)a_{-i}s^{-i-j}$, and $\Omega(f_+)$ and the $c_j$ contain no negative
+powers of $s$. So the coefficient of $s^{-(m+N)}$ in the right side of \eqref{eq:lin} comes only from $j=N$, $i=m$ and
+the constant term of $c_N$, and
+\begin{equation}\label{eq:top}
+  v\bigl(m(m+1)\cdots(m+N-1)\,a_{-m}\,c_N(0)\bigr)\ge\mu .
+\end{equation}
+
+(iii) We have $c_N=S(f_+)$, and $S(f)-S(f_+)$ lies in the ideal generated by the derivatives of $h+g$, so in
+$\EE^{\ge n}$. Hence $[s^0]S(f)-c_N(0)$ has valuation at least $n>a$. By Lemma~\ref{lem:generic},
+$v([s^0]S(f))=a$. So $v(c_N(0))=a$.
+
+(iv) Now \eqref{eq:top} reads $b_m+\kappa+a\ge\mu$, and by \eqref{eq:bm} this contradicts \eqref{eq:choice}.
+\end{proof}
+
+If the orders of the polar parts are bounded, no individual coefficient has to be computed.
+
+\begin{theorem}\label{thm:Aprime}
+Let $f\in\RR$. Suppose that there are an integer $D\ge1$ and an infinite sequence of points $c\in\OO'$ as in Theorem~\ref{thm:A}, with pairwise distinct
+reductions, and numbers $M_c$ with $v(a_{-i})\ge M_c$ for all $i>D$, such that $n_c(f)<M_c$ and
+\begin{equation}\label{eq:Aprime}
+  \min\bigl(M_c,2n_c(f)\bigr)-n_c(f)\longrightarrow\infty .
+\end{equation}
+Then the conclusions of Theorem~\ref{thm:A} hold.
+\end{theorem}
+\begin{proof}
+Fix $c$ and put $n=n_c(f)$, $M=M_c$, $\Delta=(\min(M,2n)-n)/(D+1)$. We may assume $\Delta>0$. For $1\le j\le D$ let
+$m_j$ be the largest $i\le D$ with $v(a_{-i})<n+j\Delta$; it exists because the minimum $n<M$ is attained at some
+$i\le D$. Then $m_1\le m_2\le\dots\le m_D$.
+
+If $m_j=m_{j+1}$ for some $j<D$, put $m=m_j$ and $\kappa=v(a_{-m})$. Then $\kappa<n+j\Delta$, and
+$v(a_{-i})\ge n+(j+1)\Delta>\kappa+\Delta$ for $m<i\le D$. Otherwise $m_1<\dots<m_D$, so $m_D=D$; put $m=D$ and
+$\kappa=v(a_{-D})<n+D\Delta$. In both cases \eqref{eq:A1} holds with $M$ replaced by $M'=\min(M,\kappa+\Delta)$. Moreover
+$M-\kappa>M-n-D\Delta\ge\Delta$ and $2n-\kappa>n-D\Delta\ge\Delta$, so $\min(M',2n)-\kappa\ge\Delta$. Since $m\le D$, the term
+$L(m)$ is bounded, and $\Delta\to\infty$ by \eqref{eq:Aprime}. Theorem~\ref{thm:A} applies.
+\end{proof}
+
+\begin{theorem}[differential independence]\label{thm:D}
+Let $f_1,\dots,f_r\in\RR$. Suppose that there is an infinite sequence of points $c\in\OO'$ as in Theorem~\ref{thm:A}, with pairwise distinct reductions, such that for
+each $c$ and each $i$ the condition \eqref{eq:A1} holds for $f_i$ with data $(m_i,\kappa_i,M_i)$ depending on $c$, and that with $n_i=n_c(f_i)$ and
+\[
+  \mu_i=\min(M_i,\,2n_i,\,n_{i+1},\,\dots,\,n_r)
+\]
+one has $\mu_i-\kappa_i-L(m_i)\to\infty$ for every $i$. Then $f_1,\dots,f_r$ are differentially independent over
+$K(q)$, and over $\C(q)$ if their coefficients lie in a common subfield $F$ of $K$ that is embedded in $\C$.
+\end{theorem}
+\begin{proof}
+The descent to $F$ is as before. Let $\Omega\ne0$ be a differential polynomial over $K(q)$ in $Y_1,\dots,Y_r$ of minimal total
+degree with $\Omega(f_1,\dots,f_r)=0$, scaled to have coefficients in $\OO[q]$. Let $i$ be the smallest index such that a
+derivative of $Y_i$ occurs in $\Omega$, let $N$ be the highest order of $Y_i$ in $\Omega$, and $S=\partial \Omega/\partial Y_i^{(N)}$. By
+minimality $S(f)\ne0$; let $a=v(S(f))$. For $j>i$ we have $n_j\ge\mu_i$ and $\mu_i-\kappa_i\to\infty$ with
+$\kappa_i\ge n_i$; also $\mu_i-\kappa_i\le n_i$. So $n_j\to\infty$ for all $j\ge i$. Choose $c$ in the sequence with
+$\bar c\notin Z_{S(f)}$, $\min_{j\ge i}n_j>a$ and $\mu_i-\kappa_i-L(m_i)>a+v(N!)+L(N)$. Modulo $\EE_c^{\ge\mu_i}$ the
+series $f_j$ with $j>i$ are equal to their regular parts $f_{j,+}$, those with $j<i$ do not occur, and $f_i$ is
+$f_{i,+}+h_i$ with $h_i$ of order $m_i$ and the terms quadratic in $h_i$ negligible. So \eqref{eq:lin} holds modulo
+$\EE_c^{\ge\mu_i}$ with the sum running over the derivatives of $Y_i$ only, and steps (ii)--(iv) of the proof of
+Theorem~\ref{thm:A} apply without change.
+\end{proof}
+
+\begin{remark}\label{rem:termwise}
+The criterion cannot be applied termwise to series outside $\RR$, on which $\iota_c$ is not defined. For $a=2$ the series $\sum_{k\ge1}(a^k-a^{-k})q^k/(1-q^k)$ is differentially algebraic
+(proof of Corollary~\ref{cor:lambert}), while one of its two parts, $\sum_k2^kq^k/(1-q^k)$, is in $\RR_{\Z_2}$ and is
+hypertranscendental by Corollary~\ref{cor:lambert}. The other half has coefficients with unbounded denominators.
+\end{remark}
+
+\section{Series in the base \texorpdfstring{$q$}{q}}\label{sec:qseries}
+
+\subsection{A general family}
+
+\begin{proposition}\label{prop:B}
+Let $F\subseteq\C$ be a field with a discrete valuation $v$, $\OO$ the completed valuation ring, and $\lambda\in F$ with
+$v(\lambda)>0$. Let $r_k\in\OO[q]_\Sigma$ $(k\ge0)$ have coefficients in $F$, with $\ord_qr_k\to\infty$, and put
+$f=\sum_k\lambda^kr_k$. Suppose that there are an integer $D\ge1$, an infinite sequence of points $c\in\OO'$ with pairwise distinct
+reductions, and integers $0<k_1(c)<k_2(c)$ with $k_1\to\infty$ and $k_2-k_1\to\infty$, such that
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\iota_c(r_k)\in\OO'[[s]]$ for $k<k_1$;
+\item $\iota_c(r_k)\in s^{-D}\OO'[[s]]$ for $k_1\le k<k_2$;
+\item for some $i\in\{1,\dots,D\}$ the coefficient $[s^{-i}]\iota_c(r_{k_1})$ is a unit of $\OO'$.
+\end{enumerate}
+Then $f$ satisfies no algebraic differential equation over $\C(q)$.
+\end{proposition}
+\begin{proof}
+The partial sums of $f$ are in $\OO[q]_\Sigma$ and converge for the Gauss norm, so $f\in\RR$. Since $\ord_qr_k\to\infty$, every coefficient of $f$ is a
+finite sum and lies in $F$, as the passage to $\C$ in Theorem~\ref{thm:Aprime} requires. Further
+$\iota_c(f)=\sum_k\lambda^k\iota_c(r_k)$. By (a) and (b), $v(a_{-i})\ge M:=k_2v(\lambda)$ for $i>D$. All polar coefficients are in
+$\lambda^{k_1}\OO'$, and for the index $i$ of (c), $a_{-i}\in\lambda^{k_1}(\text{unit}+\lambda\OO')$. So
+$n_c(f)=k_1v(\lambda)$ and $\min(M,2n_c)-n_c=\min(k_2-k_1,k_1)\,v(\lambda)\to\infty$. Theorem~\ref{thm:Aprime} applies.
+\end{proof}
+
+\begin{corollary}\label{cor:Phi}
+Let $m\ge1$, let $e:\Z_{\ge0}\to\Z_{\ge0}$ satisfy $e(k)\ge k$, and let $\lambda\in\C$ be transcendental, or algebraic with
+$v_{\mathfrak p}(\lambda)>0$ for some prime $\mathfrak p$ of $\Q(\lambda)$. Then
+\[
+   \Phi(q)=\sum_{k\ge0}\frac{\lambda^kq^{e(k)}}{(q;q)_k^m}
+\]
+satisfies no algebraic differential equation over $\C(q)$.
+\end{corollary}
+\begin{proof}
+Let $F=\Q(\lambda)$, with the $\lambda$-adic valuation if $\lambda$ is transcendental and with $v_{\mathfrak p}$ if it
+is algebraic; let $p\ge0$ be the residue characteristic. Let $N\ge2$, with $p\nmid N$ if $p>0$, and let $c=\zeta$ be
+a primitive $N$-th root of unity. Its reduction has exact order $N$, so different $N$ give different
+reductions. If $N\nmid i$, then $\zeta^i$ is a root of unity of order dividing $N$ and different from $1$, so $1-\zeta^i$ is a unit of $\OO'$ and
+$1-q^i$ is a unit of $\OO'[[s]]$. Further $1-q^N=-N\zeta^{-1}s(1+\cdots)$ is $s$ times a unit of $\OO'[[s]]$. For $k<2N$ the
+only possible multiple of $N$ among $1,\dots,k$ is $N$. So (a) and (b) of Proposition~\ref{prop:B} hold with $k_1=N$, $k_2=2N$, $D=m$. Since
+$\prod_{i=1}^{N-1}(1-\zeta^i)=N$,
+\[
+  [s^{-m}]\,\iota_\zeta\Bigl(\frac{q^{e(N)}}{(q;q)_N^m}\Bigr)=\zeta^{e(N)}\Bigl(-\frac{\zeta}{N^2}\Bigr)^m
+\]
+is a unit, which is (c).
+\end{proof}
+
+For $m=1$ and $e(k)=k$, $k(k+1)/2$, Euler's identities \cite[\S1.3]{GasperRahman2004} give the products
+$1/(\lambda q;q)_\infty$ and $(-\lambda q;q)_\infty$. For $m=1$ and $e(k)=k^2$ one gets the Rogers--Ramanujan series in the base $q$
+with parameter $\lambda$. At $\lambda=1$ this is a modular form up to a power of $q$, hence differentially algebraic, so the
+condition on $\lambda$ cannot be omitted. The case $m=2$, $e(k)=k(k+1)/2$, $\lambda=-z^2$ is a $q$-Bessel series of order $0$
+at a fixed argument.
+
+\subsection{Theta functions at a fixed argument}
+
+The following is classical. We give a proof because we need the statement in this form.
+
+\begin{lemma}\label{lem:theta}
+Let $a\in\C\smallsetminus\{0,1\}$. Then
+\[ \Theta_a(q)=\sum_{n\in\Z}(-1)^na^nq^{n(n-1)/2}\quad\text{and}\quad A_a(q)=\bigl(a\frac{\partial}{\partial a}\Theta_a(q)\bigr)/\Theta_a(q) \]
+are differentially algebraic
+over $\C(q)$.
+\end{lemma}
+\begin{proof}
+Work with power series in $q$ whose coefficients are in $\C[a^{\pm1},(1-a)^{-1}]$, and with the commuting derivations $D=q\,\partial/\partial q$ and
+$\delta=a\,\partial/\partial a$. Note that $\Theta_a=1-a+O(q)$. Write $\Theta=\Theta_a$, $A=\delta\Theta/\Theta$ and $A_2=\delta A$. Termwise,
+$D\Theta=\frac12(\delta^2-\delta)\Theta$, so
+\begin{equation}\label{eq:heat}
+   \frac{D\Theta}{\Theta}=\tfrac12\,(A_2+A^2-A).
+\end{equation}
+By Jacobi's triple product, $\Theta=(1-a)\prod_{n\ge1}(1-aq^n)(1-q^n/a)(1-q^n)$. Hence
+\begin{equation}\label{eq:Alog}
+  A=-\frac a{1-a}-\sum_{n\ge1}\frac{aq^n}{1-aq^n}+\sum_{n\ge1}\frac{q^n/a}{1-q^n/a},\qquad
+  -A_2=\sum_{n\in\Z}\frac{aq^n}{(1-aq^n)^2},
+\end{equation}
+where for $n<0$ the last summand is rewritten as $(q^{|n|}/a)/(1-q^{|n|}/a)^2$. Let $E_2,E_4,E_6$ be the Eisenstein series
+normalised to have constant term $1$. Then $\wp:=-A_2+\frac1{12}E_2$ is the Weierstrass function of the lattice $2\pi i(\Z+\tau\Z)$, $q=e^{2\pi i\tau}$, at $z=\log a$
+(see \cite[Ch.~XX, XXI]{WhittakerWatson}). With $'=\delta$ it satisfies
+\[
+  \wp'^2=4\wp^3-\tfrac1{12}E_4\,\wp+\tfrac1{216}E_6,\qquad \wp''=6\wp^2-\tfrac1{24}E_4,\qquad \wp'''=12\,\wp\wp'.
+\]
+Applying $\delta$, $\delta^2$, $\delta^3$ to \eqref{eq:heat} (that is, to $D\log\Theta$) gives
+\begin{align*}
+  DA&=\tfrac12\bigl(-\wp'+2AA_2-A_2\bigr),\\
+  D\wp&=\tfrac12\bigl(\wp''-2A_2^2+2A\wp'-\wp'\bigr)+\tfrac1{144}(E_2^2-E_4),\\
+  D\wp'&=\tfrac12\bigl(\wp'''+6A_2\wp'+2A\wp''-\wp''\bigr),
+\end{align*}
+where in the second line Ramanujan's equation $DE_2=\frac1{12}(E_2^2-E_4)$ was used. With his other two equations \cite{Ramanujan1916},
+$DE_4=\frac13(E_2E_4-E_6)$ and $DE_6=\frac12(E_2E_6-E_4^2)$, we see that for fixed $a$ the ring
+$\C[E_2,E_4,E_6,A,\wp,\wp']\subset\C[[q]]$ is stable under $D$. It has finite transcendence degree, so all its elements are
+differentially algebraic over $\C$, among them $A$ and, by \eqref{eq:heat}, $D\Theta/\Theta$. Hence $\Theta$ is
+differentially algebraic.
+\end{proof}
+
+We also need the well-known fact that $(q;q)_\infty$ is differentially algebraic. It holds because
+$D\log(q;q)_\infty=\frac1{24}(E_2-1)$. If $g(q)$ is differentially algebraic, so is $g(q^2)$: its derivatives lie in the field generated over
+$\C(q)$ by the $g^{(i)}(q^2)$, which has finite transcendence degree. Hence $(-q;q)_\infty=(q^2;q^2)_\infty/(q;q)_\infty$ is differentially algebraic as well.
+
+\subsection{The product \texorpdfstring{$\prod(1-aq^n)$}{prod(1-a q^n)} and Lambert series}
+
+\begin{theorem}\label{thm:Pa}
+For $a\in\C$ let $P_a(q)=\prod_{n\ge1}(1-aq^n)$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item For $a\in\{0,1,-1\}$, $P_a$ is differentially algebraic over $\C(q)$.
+\item If $a\neq0$ is transcendental, or algebraic and not an algebraic unit, then $P_a$ and $1/P_a$ satisfy no
+algebraic differential equation over $\C(q)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) was just explained. (ii) $P_a$ and $1/P_a$ are differentially algebraic or not at the same time. If $a$ is transcendental or
+$v_{\mathfrak p}(a)>0$ for some prime $\mathfrak p$ of $\Q(a)$, use $1/P_a=\sum_ka^kq^k/(q;q)_k$ and
+Corollary~\ref{cor:Phi}. Otherwise $a$ is algebraic, not a unit, and $v_{\mathfrak p}(a)\le0$ for all $\mathfrak p$; so
+$v_{\mathfrak p}(1/a)>0$ for some $\mathfrak p$, and $P_{1/a}$ is hypertranscendental by the first case. By the triple product,
+$\Theta_a=(1-a)\,P_a\,P_{1/a}\,(q;q)_\infty$, and $a\ne1$. By Lemma~\ref{lem:theta} the nonzero function $P_aP_{1/a}$ is
+differentially algebraic. So $P_a$ is not.
+\end{proof}
+
+For example $\prod(1-2q^n)$, $\prod(1+2q^n)$, $\prod(1-\frac12q^n)$, $\prod(1-\sqrt2\,q^n)$ and $\prod(1-\pi q^n)$ are
+hypertranscendental. The theorem does not decide $\prod(1-(1+\sqrt2)q^n)$ or $\prod(1-e^{2\pi i/3}q^n)$.
+
+\begin{corollary}\label{cor:lambert}
+Let $a$ be as in Theorem~\ref{thm:Pa}\textup{(ii)} and $j\ge0$ an integer. Then
+\[
+  \mathcal L^{(j)}_a(q)=\sum_{k\ge1}\frac{k^ja^kq^k}{1-q^k}=\sum_{n\ge1}\Bigl(\sum_{d\mid n}d^ja^d\Bigr)q^n
+\]
+satisfies no algebraic differential equation over $\C(q)$. For $j=0$ this is
+$\mathcal L_a=\mathcal L^{(0)}_a=\sum_{n\ge1}aq^n/(1-aq^n)$.
+\end{corollary}
+\begin{proof}
+If $a$ is transcendental or $v_{\mathfrak p}(a)>0$ for some $\mathfrak p$, apply Proposition~\ref{prop:B} with
+$\lambda=a$ and $r_k=k^jq^k/(1-q^k)$ at the points $c=\zeta$ of the proof of Corollary~\ref{cor:Phi}, with
+$k_1=N$, $k_2=2N$, $D=1$: for $k<2N$ only $k=N$ gives a pole, and $[s^{-1}]\iota_\zeta(r_N)=-N^{j-1}\zeta$ is a
+unit. Otherwise this case applies to $1/a$. Let $\delta=a\,\partial/\partial a$. Then
+$\delta^j\mathcal L_a=\mathcal L^{(j)}_a$ and $\delta^j(\mathcal L_{1/a})=(-1)^j\mathcal L^{(j)}_{1/a}$, and by
+\eqref{eq:Alog}, $\mathcal L_a-\mathcal L_{1/a}=-A_a-\frac a{1-a}$. So
+$\mathcal L^{(j)}_a-(-1)^j\mathcal L^{(j)}_{1/a}$ is a constant minus $\delta^jA_a$. In the notation of the proof of
+Lemma~\ref{lem:theta}, $\delta A=\frac1{12}E_2-\wp$ and $\delta^jA=-\wp^{(j-1)}$ for $j\ge2$; since
+$\wp''=6\wp^2-\frac1{24}E_4$, these lie in the ring $\C[E_2,E_4,E_6,A,\wp,\wp']$, all of whose elements are
+differentially algebraic over $\C(q)$.
+\end{proof}
+
+For $a=1$ and $j$ odd the series is an Eisenstein series up to a constant, hence differentially algebraic.
+
+Theorem~\ref{thm:Pa} and Corollary~\ref{cor:lambert} give Theorem~\ref{main:P}.
+
+\subsection{Class numbers of finite classical groups}
+
+Let $Q$ be a prime power, let $\Un_n(\mathbb F_Q)$ be the unitary group of a nondegenerate Hermitian form on $\mathbb F_{Q^2}^n$, let $k(H)$ be the number of conjugacy classes of a finite group $H$, and let $k_n(Q)$ be the number of similarity
+classes of $n\times n$ matrices over $\mathbb F_Q$. Then
+\begin{equation}\label{eq:classes}
+ \sum_{n\ge0}k(\GL_n(\mathbb F_Q))u^n=\prod_{i\ge1}\frac{1-u^i}{1-Qu^i},\quad
+ \sum_{n\ge0}k(\Un_n(\mathbb F_Q))u^n=\prod_{i\ge1}\frac{1+u^i}{1-Qu^i},\quad
+ \sum_{n\ge0}k_n(Q)u^n=\prod_{i\ge1}\frac1{1-Qu^i}.
+\end{equation}
+The first is due to Feit and Fine \cite{FeitFine1960} (see also Macdonald \cite{Macdonald1981}) and the second to Wall \cite{Wall1963}; both are quoted here from
+\cite[\S3]{FulmanGuralnick2012}. The first and third also follow from the rational canonical form: a similarity class is a chain
+$d_1\mid d_2\mid\cdots\mid d_l$ of monic invariant factors, equivalently a sequence of monic polynomials $e_i$ with
+$\sum_ii\deg e_i=n$; there are $Q^b$ choices of $e_i$ of degree $b$, and $Q^b-Q^{b-1}$ choices with $e_i(0)\neq0$ if $b\ge1$.
+
+\begin{corollary}\label{cor:classes}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item For every prime power $Q$, none of the three series in \eqref{eq:classes} satisfies an algebraic differential
+equation over $\C(u)$.
+\item Let $F\subseteq\C$ be a field with a discrete valuation $v$, and let $a_1,\dots,a_r\in F$ with
+$0<v(a_1)<v(a_2)<\dots<v(a_r)$. Then $1/P_{a_1},\dots,1/P_{a_r}$ are differentially independent over $\C(q)$, and
+so are $\mathcal L_{a_1},\dots,\mathcal L_{a_r}$. This applies to $a_i=b^{e_i}$ with $v(b)>0$ and distinct exponents
+$e_i\ge1$, and to complex numbers $a_1,\dots,a_r$ that are algebraically independent over $\Q$. In particular,
+for a prime $p$ and each of the three series in \eqref{eq:classes}, the series attached to $Q=p,p^2,p^3,\dots$
+are differentially independent over $\C(u)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) follows from Theorem~\ref{thm:Pa} with $a=Q$, since $(u;u)_\infty$ and $(-u;u)_\infty$ are nonzero and
+differentially algebraic. 
+(ii) Take $f_i=1/P_{a_i}=\sum_ka_i^kq^k/(q;q)_k$, and $c=\zeta$, $N$ as in the proof of
+Corollary~\ref{cor:Phi}. That proof, with $\lambda=a_i$, shows that \eqref{eq:A1} holds with $m_i=1$,
+$\kappa_i=n_i=N\,v(a_i)$ and $M_i=2N\,v(a_i)$. So in Theorem~\ref{thm:D} we have
+$\mu_i=N\min\bigl(2v(a_i),v(a_{i+1})\bigr)$ for $i<r$ and $\mu_r=2N\,v(a_r)$. Hence
+$\mu_i-\kappa_i=N\min\bigl(v(a_i),v(a_{i+1})-v(a_i)\bigr)$ for $i<r$ and $\mu_r-\kappa_r=N\,v(a_r)$, and both tend
+to infinity with $N$. For $\mathcal L_{a_i}$ the proof of
+Corollary~\ref{cor:lambert} gives \eqref{eq:A1} with the same $m_i$, $\kappa_i$, $M_i$. If $a_1,\dots,a_r$ are
+algebraically independent, let $T,w_2,\dots,w_r$ be indeterminates; then $a_1\mapsto T$, $a_i\mapsto w_iT^i$
+$(i\ge2)$ defines an embedding of $\Q(a_1,\dots,a_r)$ in $\Q(w_2,\dots,w_r)((T))$, because $T,w_2T^2,\dots,w_rT^r$
+are algebraically independent, and for the $T$-adic valuation $v(a_i)=i$. The last statement follows with
+$a_i=p^i$ and Lemma~\ref{lem:DA}(a), applied to the multipliers $(u;u)_\infty$ and $(-u;u)_\infty$.
+\end{proof}
+
+\subsection{Staircase polygons with a weight per column}
+
+A staircase polygon (parallelogram polyomino) is a finite sequence of columns of heights $h_1,\dots,h_l\ge1$ in which
+the lower ends and the upper ends of consecutive columns are weakly increasing and consecutive columns share at least one
+unit edge. Let $G(x;q)$ be the generating function with weight $x$ per column and $q$ per unit of area. The
+following formula is known \cite{BousquetMelouViennot1992}; we include a short proof in the present normalisation.
+
+\begin{lemma}\label{lem:staircase}
+$G=J_1/J_0$, where
+$\displaystyle J_0=\sum_{n\ge0}\frac{(-x)^nq^{n(n+1)/2}}{(q;q)_n^2}$ and
+$\displaystyle J_1=-\sum_{n\ge1}\frac{(-x)^nq^{n(n+1)/2}}{(q;q)_{n-1}(q;q)_n}$.
+\end{lemma}
+\begin{proof}
+A column of height $h'$ can be placed after one of height $h$ in $\min(h,h')$ ways. So the generating function $a_h$ of what
+may follow a column of height $h$ is the unique solution in $\Z[x][[q]]$ of
+\begin{equation}\label{eq:stair}
+   a_h=1+\sum_{h'\ge1}\min(h,h')\,xq^{h'}a_{h'}\qquad(h\ge0),
+\end{equation}
+where we have added the value $a_0=1$. Then
+\[ G=\sum_{h\ge1}xq^ha_h=a_1-a_0,\qquad\text{and we put}\quad
+A_h=\sum_{n\ge0}(-x)^nq^{n(n+1)/2+nh}/(q;q)_n^2. \]
+Comparing coefficients of $x^n$ and using
+$q^n+q^{-n}-2=q^{-n}(1-q^n)^2$, we get
+\[ A_{h+1}-2A_h+A_{h-1}=-xq^hA_h\qquad(h\ge1). \]
+We claim $a_h=A_h/A_0$. Let $b_h$ be the right side of
+\eqref{eq:stair} for this choice of $a$. The second difference of $\min(h,h')$ in $h$ at $h\ge1$ is $-1$ if $h=h'$ and $0$ otherwise, so
+$b-a$ has vanishing second differences, and $b_0=1=a_0$. Hence $b_h-a_h=h\alpha$ with $\alpha\in\Z[x][[q]]$. For
+$h\to\infty$ each coefficient of $b_h$ and of $a_h$ is eventually constant, so $\alpha=0$. Therefore
+$G=(A_1-A_0)/A_0$, and $A_0=J_0$, $A_1-A_0=J_1$.
+\end{proof}
+
+\begin{corollary}\label{cor:staircase}
+Let $x\in\C$ be transcendental, or algebraic with $v_{\mathfrak p}(x)>0$ for some prime $\mathfrak p$ of $\Q(x)$. Then
+$q\mapsto G(x;q)$ satisfies no algebraic differential equation over $\C(q)$. For an indeterminate $x$, the bivariate series $G(x;q)$
+satisfies no algebraic differential equation in $\partial/\partial q$ over $\C(x,q)$.
+\end{corollary}
+\begin{proof}
+For the first statement let $F=\Q(x)$ with the valuation of the proof of Corollary~\ref{cor:Phi} for $\lambda=x$; for the second let
+$\OO=\C[[x]]$, so that $K(q)\supset\C(x,q)$. In both cases use the points $\zeta$ of that proof, of order $N\ge2$ prime to the residue characteristic. Since $J_0\equiv1$ modulo $x$, it is
+a unit of $\RR$, and $G\in\RR$. Modulo $x^{2N}$ only the terms with $n<2N$ matter. They are in $s^{-2}\OO'[[s]]$, and
+those with $n<N$ are in $\OO'[[s]]$. So $\iota_\zeta(J_i)\equiv J_{i,+}+R_i$ modulo $x^{2N}$ with $J_{i,+}\in\OO'[[s]]$
+and $R_i$ a polynomial in $s^{-1}$ without constant term, of degree at most $2$, with coefficients in $x^N\OO'$. Since $R_iR_j\equiv0$,
+\[
+  \iota_\zeta(G)\equiv\frac{J_{1,+}}{J_{0,+}}+\frac{R_1}{J_{0,+}}-\frac{J_{1,+}R_0}{J_{0,+}^2}\pmod{x^{2N}} .
+\]
+So $v(a_{-i})\ge M:=2N\,v(x)$ for $i>2$, and all polar coefficients are in $x^N\OO'$. Now compute $a_{-1}$ modulo $x^{N+1}$. Here
+$J_{0,+}\equiv1$ and $J_{1,+}\equiv0$ modulo $x$, and $R_1$ modulo $x^{N+1}$ comes from the term $n=N$ of $J_1$ alone, whose denominator contains
+the factor $1-q^N$ once. Hence
+\[
+  a_{-1}\equiv-(-x)^N\zeta^{N(N+1)/2}\,\frac{1}{N^2}\Bigl(-\frac\zeta N\Bigr)\pmod{x^{N+1}},
+\]
+which has valuation $N\,v(x)$. So $n_\zeta(G)=N\,v(x)$, and $\min(M,2n_\zeta)-n_\zeta=N\,v(x)\to\infty$. Theorem~\ref{thm:Aprime} applies with $D=2$.
+\end{proof}
+
+The case $x=1$, the generating function by area alone, is not covered.
+
+\section{The reflection group of a generic right triangle}\label{sec:triangle}
+
+\subsection{The input: the transfer model}\label{sec:input}
+
+Let $t\in\C$ be transcendental with $|t|=1$, and let $G$ be the group generated by the reflections
+$z\mapsto\bar z$, $z\mapsto-\bar z$, $z\mapsto t\bar z+1-t$ in the sides of a right triangle. As an
+abstract marked group it does not depend on $t$. If the legs have ratio $r$, then $t^{\pm1}=(1+ir)^2/(1+r^2)=(1+ir)/(1-ir)$, so $t$ is transcendental if
+and only if $r$ is; this is the condition used in \cite{paper1}, and it is what ``generic angle'' means here. Let $U(x)=\sum_nu_nx^n$ be its growth series with respect to these three
+reflections. The coefficients $u_n$ form the sequence A396406 of \cite{OEIS}.
+
+The transfer model expresses $U$ through a series in two variables. Let $q=x^2$, let $y$ be an
+indeterminate, and
+\[
+  \g=\sum_{L\ge1}q^Ly^{L-1}=\frac q{1-qy}.
+\]
+Let $(P_b)_{b\ge1}$ be the unique solution in $\Z[y][[x]]$ of
+\begin{equation}\label{eq:bulk}
+   P_b=2q^b\Bigl(q^b+\sum_{a\ge1}\bigl(q^{\max(a,b)}+\g\,q^{a+b}\bigr)P_a\Bigr)\qquad(b\ge1),
+\end{equation}
+and put $\mathcal S=\sum_{b\ge1}q^bP_b$, $B_0=1+\g\mathcal S$, $B_{0z}=1+y\,\g\mathcal S$. For $s\ge0$ let $B_0^{[0]}=B_{0z}$, $B_0^{[s]}=B_0$ for $s\ge1$, and
+\begin{equation}\label{eq:lambda}
+\begin{aligned}
+ \lambda_s={}&B_0^{[s]}x^{2s}+B_0x^{2s+2}+\sum_{b\ge1}P_b\bigl(x^{\max(2s,2b)}+x^{\max(2s+2,2b)}\bigr)\\
+ &+2B_0x^{2s+1}+\sum_{b\ge1}P_b\bigl(x^{\max(2b-1,2s+1)}+x^{\max(2b+1,2s+1)}\bigr).
+\end{aligned}
+\end{equation}
+Let $\mathsf D=\diag(2q^{s+1})_{s\ge0}$ and $\mathsf K=[q^{\max(s,t)}]_{s,t\ge0}$. Finally let
+\begin{equation}\label{eq:W0}
+  \WW_0=\sum_{\varepsilon=\pm1}\ \sum_{\delta\in\{0,1\}}\ \sum_{(u,w)}\ \sum_{(u',w')}x^{\,j}\,w\,w'\,y^{\chi},\qquad
+  j=\max\bigl(|u-1+\varepsilon[\delta=0]|,\ |u'-\varepsilon[\delta=1]|\bigr),
+\end{equation}
+where $(u,w)$ and $(u',w')$ both run over the list
+\[
+  \mathsf E:(0,1),\qquad \mathsf Z:(0,\g\mathcal S),\qquad \mathsf N_{\pm,b}:(\pm2b,\tfrac12P_b)\quad(b\ge1),
+\]
+and $\chi=1$ if $\delta=0$, $(u',w')$ is of kind $\mathsf Z$ and $u=1-\varepsilon$, while $\chi=0$ in all other cases.
+Put
+\begin{equation}\label{eq:M3}
+  \WW(x,y)=\frac1{2x}\bigl\langle\lambda,(I-\mathsf D\mathsf K)^{-1}\mathsf D\lambda\bigr\rangle+\WW_0 .
+\end{equation}
+
+\begin{theorem}[transfer model \cite{paper1,paper2a,paper2b}]\label{thm:model}
+$\WW(x,y)$ is a well-defined element of $\Z[y][[x]]$, and $U(x)=\WW(x,x^2)$.
+\end{theorem}
+
+This is the only external result used in this section. It is quoted from preprints of the author that have not been
+refereed: the model is \cite[\texttt{thm:model}]{paper2a}, and the statement on growth series is \cite[\texttt{cor:M3prime-growth}]{paper2b}; names in typewriter type are labels in their source files, in the version given in the bibliography. The proof has three steps.
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
+\item A normal form identifies the elements of a group $W_{\mathrm{gen}}$ of affine maps over $\Z[t^{\pm1}]$, $t$ an indeterminate, with explicit integer data
+\cite[\texttt{thm:normal-form}]{paper1}, and for a transcendental number $t$ evaluation is an isomorphism $W_{\mathrm{gen}}\to G$
+\cite[\texttt{thm:deviation-general}]{paper1}.
+\item The word length is $\ell_R+2c$ for two explicit functions $\ell_R$, $c$ of these data (Lean theorem \texttt{metricAll}).
+\item $\sum x^{\ell_R}y^{c}=\WW(x,y)$, the \emph{block assembly} \textup{(M3$'$)}; a hand proof is in \cite[\texttt{thm:M3prime}]{paper2b}.
+\end{enumerate}
+The repository also contains a Lean~4 chain for these steps, on which the formal proof of Theorem~\ref{main:U} is built. For step (1) it does not prove
+\cite[\texttt{thm:normal-form}]{paper1} as stated; it proves that the elements of $W_{\mathrm{gen}}$ are in bijection with explicit integer data
+(\texttt{phiCls\_bijective}) and that evaluation at a transcendental number of modulus $1$ (the number $t^{-1}$ here) is injective and preserves word length
+(\texttt{evalZ\_injective}, \texttt{cayleyLengthC\_evalZ}). The last statement of the chain is
+\texttt{growthSeriesC\_eq} in \file{lean/with_mathlib/M3Port/EvalZetaGrowth.lean}: for $\zeta\in\C$ transcendental with $|\zeta|=1$, the series counting by least word
+length the maps of $\C$ that are products of
+$z\mapsto\bar z$, $z\mapsto-\bar z$, $z\mapsto\zeta^{-1}\bar z+1-\zeta^{-1}$ is the specialisation $y=x^2$ of a series $\WW^{\mathrm{Lean}}(x,y)$ defined in Lean by its coefficients.
+Since the generators are involutions, these maps form the group $G$ with $t=\zeta^{-1}$; this is also a Lean statement, \texttt{Wuniv\_eq\_image} in \file{lean/with_mathlib/M3Port/EvalZetaIsom.lean}.
+
+That $\WW^{\mathrm{Lean}}(x,y)$ is the series \eqref{eq:M3} printed here is not a formal statement, but it follows from two proofs of the same formula. Lean proves
+\eqref{eq:scalar}, multiplied by $(1-qy)^2C$, for $\WW^{\mathrm{Lean}}(x,y)$ (\lean{master_poly} in \file{SF9.lean}), and Theorem~\ref{thm:scalar} proves \eqref{eq:scalar} by hand for \eqref{eq:M3}. As $C$, $D_y$, $1-x$ and $1-qy$ have constant term $1$,
+the formula determines the series. The formal proof of Theorem~\ref{main:U} does not need this comparison: it works with $\WW^{\mathrm{Lean}}$ throughout.
+
+That $\WW(x,y)$ is a well-defined element of $\Z[y][[x]]$ can be seen directly: $P_b$ is divisible by $2x^{4b}$, and $(I-\mathsf D\mathsf K)^{-1}\mathsf D=\sum_n(\mathsf D\mathsf K)^n\mathsf D$ is divisible by $2x^2$.
+In the rest of this section $U(x)$ and $V(x)$ denote the series $\WW(x,x^2)$ and $\WW(x,1)$, so that nothing up to and including Theorem~\ref{thm:U}
+depends on Theorem~\ref{thm:model}; in the printed proof only the identification of $U$ with the growth series of $G$ does. The series $V$ is the generating function of $\ell_R$, called the relaxed companion of $U$ in \cite{paper2b}.
+
+\subsection{The closed form}
+
+For $m\in\Z$ put
+\begin{equation}\label{eq:Fm}
+  F_m(q)=\sum_{k\ge0}\frac{(-2(1-q))^k\,q^{k^2+mk}}{(q;q)_{2k}},\qquad A=F_1,\quad B=F_{-1},\quad C=F_0,\quad E=F_2 .
+\end{equation}
+
+\begin{theorem}\label{thm:scalar}
+Put $P=-\frac12(A+B)$, $D_y=A-\g P$, $\sigma=-(1-y)\g P$ and
+\begin{align*}
+ \Lambda_y&=(1+x)A+2xP+2x(1-x)\sigma,\\
+ R_y&=(1-2x-x^2+4x^3+2x^4)A^2+2x(1+x^2+2x^4)AP+4x^3P^2+4x^3(1-x^2)\sigma(x^2A+P).
+\end{align*}
+Then in $\Q[y][[x]]$
+\begin{equation}\label{eq:scalar}
+   4x(1-x)^2D_y^2\;\WW(x,y)=\Lambda_y^2\,\frac EC-R_y .
+\end{equation}
+\end{theorem}
+The proof is in Appendix~\ref{app:scalar}. We only need $y=q$ and $y=1$. Substituting $P=-\frac12(A+B)$ we find for $y=1$
+\[
+  \Lambda_1=A-xB,\qquad R_1=(1-3x-x^2+4x^3+2x^4-2x^5)A^2-x(1-x^2+2x^4)AB+x^3B^2,
+\]
+and for $y=q$, where $\sigma=-qP/(1+q)$,
+\begin{align*}
+  (1+q)\Lambda_q&=(1+x)\bigl[(1-x+2x^2-x^3)A-x(1-x+x^2)B\bigr],\\
+  (1+q)^2R_q&=(1+q)^2R_1+x^5(1-q^2)(A+B)\bigl((2q-1)A-B\bigr).
+\end{align*}
+Moreover $D_1=G_V/(1-q)$ and $D_q=G_U/(1-q^2)$ with
+\[
+  2G_V=(2-q)A+qB,\qquad 2G_U=(2+q-2q^2)A+qB .
+\]
+Hence
+\begin{equation}\label{eq:UV}
+  U=\frac{(1+x)^2N_U}{4x\,C\,G_U^2},\qquad V=\frac{(1+x)^2N_V}{4x\,C\,G_V^2},
+\end{equation}
+\[
+  N_U=\bigl((1+q)\Lambda_q\bigr)^2E-(1+q)^2R_q\,C,\qquad N_V=\Lambda_1^2E-R_1C,
+\]
+and $N_U$, $N_V$ are cubic forms in $A,B,C,E$ with coefficients in $\Z[x]$.
+
+\subsection{The functions \texorpdfstring{$F_m$}{F\_m} at roots of unity of odd order}
+
+From now on $\OO=\Z_2$, and the points are the primitive $N$-th roots of unity $c=\zeta$ with $N=2J-1\ge3$ odd. Then
+$\OO'=\Z_2[\zeta]$. As in the proof of Corollary~\ref{cor:Phi}, $1-q^i$ is a unit of $\OO'[[s]]$ for $N\nmid i$, and $1-q^N$ is $s$
+times a unit. Put $\xi=\zeta^J$, so that $\xi^2=\zeta^{N+1}=\zeta$. We write congruences modulo $2^M$ for congruences modulo $\EE_\zeta^{\ge M}$.
+
+\begin{lemma}\label{lem:Fm}
+For every integer $m\ge-1$ we have $F_m\in\RR$, $F_m\equiv1\pmod2$, and
+\[
+  \iota_\zeta(F_m)\equiv F_{m,+}+\frac{\eta_m}{s}\pmod{2^N},\qquad\eta_m\equiv2^J\rho\,\xi^m\pmod{2^{J+1}},
+\]
+where $F_{m,+}\in\OO'[[s]]$, $F_{m,+}\equiv1\pmod2$, $\eta_m\in\OO'$, and $\rho\in\OO'$ is a unit that does not depend on $m$.
+\end{lemma}
+\begin{proof}
+Write $F_m=\sum_k2^kr_k$ with $r_k=(-1)^k(1-q)^kq^{k^2+mk}/(q;q)_{2k}$. The partial sums are in
+$\OO[q]_\Sigma$, so $F_m\in\RR$, and $r_0=1$. Among $1,\dots,2k$ there is no multiple of $N$ if $k<J$, and exactly one,
+namely $N$, if $J\le k<N$. So $\iota_\zeta(r_k)$ is in $\OO'[[s]]$ for $k<J$ and in $s^{-1}\OO'[[s]]$ for $J\le k<N$. The terms with
+$k\ge N$ vanish modulo $2^N$. This gives the decomposition, with $\eta_m=\sum_{J\le k<N}2^k\,\Res_{q=\zeta}r_k\equiv2^J\Res_{q=\zeta}r_J$ modulo $2^{J+1}$.
+Finally $\Res_{\zeta}r_J=\zeta^{mJ}\rho=\xi^m\rho$, where $\rho$ is the residue of $(-1)^J(1-q)^Jq^{J^2}/(q;q)_{2J}$, a product of units.
+\end{proof}
+
+\begin{corollary}\label{cor:Fm}
+For $m\ge-1$ the series $F_m$ satisfies no algebraic differential equation over $\C(q)$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:Fm}, $n_\zeta(F_m)=J$ and $v(a_{-i})\ge N=2J-1$ for $i\ge2$. So $\min(N,2J)-J=J-1\to\infty$, and
+Theorem~\ref{thm:Aprime} applies with $D=1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{main:U}}
+
+Let $(\mathsf N,\mathsf G,\epsilon,\epsilon')$ be $(N_U,G_U,3,2)$ or $(N_V,G_V,1,1)$, and let $H=U$ or $V$ accordingly. Write
+$\mathsf N=\mathsf N_0+x\mathsf N_1$ with $\mathsf N_i\in\Z[q][A,B,C,E]$, and $H(x)=H_0(q)+xH_1(q)$. The even part of
+$(1+x)^2\mathsf N/x=(1+q+2x)(\mathsf N_0+x\mathsf N_1)/x$ is
+\[
+   X:=2\mathsf N_0+(1+q)\mathsf N_1\in\Z[q][A,B,C,E],\qquad\text{so}\qquad
+   f:=4H_0=\frac{X(A,B,C,E)}{C\,\mathsf G^2}.
+\]
+
+\begin{lemma}\label{lem:mod2}
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\mathsf G\in\RR$ and $\mathsf G\equiv(1+q)^{\epsilon'}\pmod2$. So $C\mathsf G^2$ is a unit of $\RR$, and
+$f\in\RR$.
+\item $X(1,1,1,1)\equiv0\pmod2$ in $\Z[q]$.
+\item For all $v_A,v_B,v_C,v_E$, the differential of the polynomial $X$ at $(1,1,1,1)$ satisfies
+$dX(v)\equiv(1+q)^{\epsilon+1}(v_A+v_B)\pmod2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The terms with $k\ge2$ in \eqref{eq:Fm} are divisible by $4$. The terms with $k=1$ are $-2q^2/(1-q^2)$ for $A$ and $-2/(1-q^2)$ for
+$B$. Hence, modulo $2$, $\frac12(A+B)\equiv1-\frac{1+q^2}{1-q^2}\equiv0$ and $\frac12(B-A)\equiv-\frac{1-q^2}{1-q^2}\equiv1$. So
+$G_U=(1-q^2)A+q\cdot\frac12(A+B)\equiv(1+q)^2$ and $G_V=A+q\cdot\frac12(B-A)\equiv1+q$. Also $C\equiv1$. Use Lemma~\ref{lem:R}.
+
+(b) It suffices that $\mathsf N(1,1,1,1)\equiv0$ modulo $2$ in $\Z[x]$. Modulo $2$ we have
+\begin{equation}\label{eq:mod2}
+\begin{gathered}
+ R_1\equiv(1+x+x^2)A^2+x(1+x^2)AB+x^3B^2,\qquad (1+q)^2R_q\equiv(1+q)^2\bigl[R_1+x^5(A+B)^2\bigr],\\
+ (1+q)\Lambda_q\equiv(1+x)\bigl[(1+x+x^3)A+x(1+x+x^2)B\bigr].
+\end{gathered}
+\end{equation}
+At $A=B=1$ we get $R_1\equiv1+x^2$, $\Lambda_1^2\equiv(1+x)^2\equiv1+q$, $(1+q)\Lambda_q\equiv(1+x)^3$ and
+$(1+q)^2R_q\equiv(1+q)^3$. So $N_V\equiv0$ and $N_U\equiv(1+x)^6-(1+q)^3\equiv0$.
+
+(c) Squares have vanishing differential modulo $2$. So $d(\Lambda_1^2)\equiv0$, $d((1+q)^2\Lambda_q^2)\equiv0$ and, by \eqref{eq:mod2},
+$dR_1\equiv x(1+x^2)(v_A+v_B)$ at $A=B=1$, $d((1+q)^2R_q)\equiv(1+q)^2dR_1$. With the values found in (b),
+\[
+  d\mathsf N(v)\equiv(1+q)^{\epsilon}\bigl[v_E+v_C+x(v_A+v_B)\bigr]\pmod2 .
+\]
+Therefore $d\mathsf N_1(v)\equiv(1+q)^\epsilon(v_A+v_B)$, and $dX\equiv(1+q)\,d\mathsf N_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:resU}
+Let $N=2J-1$ with $J\ge3$, and $\iota_\zeta(f)=\sum_ia_is^i$. Then $v(a_{-i})\ge2J-2$ for $i\ge2$, and
+$a_{-1}\equiv2^J\rho\,(1+\zeta)/\xi\pmod{2^{J+1}}$. In particular $v(a_{-1})=J$.
+\end{lemma}
+\begin{proof}
+Write $\mathbf F=(A,B,C,E)$, and $\iota_\zeta(\mathbf F)\equiv\mathbf F_++\boldsymbol\eta/s$ modulo $2^N$ as in Lemma~\ref{lem:Fm}. Let $l=2\mathsf G$, a
+linear form in $\mathbf F$ with coefficients in $\Z[q]$. Then $l(\mathbf F_+)\equiv l(\iota_\zeta\mathbf F)=2\iota_\zeta(\mathsf G)$ modulo $2^J$. So
+$l(\mathbf F_+)\in2\OO'[[s]]$; put $\mathsf G_+=\frac12l(\mathbf F_+)\in\OO'[[s]]$ and $\gamma=\frac12l(\boldsymbol\eta)\in2^{J-1}\OO'[[s]]$. Then
+$\iota_\zeta(\mathsf G)\equiv\mathsf G_++\gamma/s$ modulo $2^{N-1}=2^{2J-2}$, and $\mathsf G_+\equiv\iota_\zeta(\mathsf G)$ modulo $2^{J-1}$, so
+$\mathsf G_+(0)\equiv(1+\zeta)^{\epsilon'}$ modulo $2$. Since $\zeta\not\equiv1$ modulo the maximal ideal, $1+\zeta$ is a unit, and $\mathsf G_+$ is a unit of
+$\OO'[[s]]$. As $\gamma^2$ is divisible by $2^{2J-2}$,
+\[
+  \iota_\zeta(C\mathsf G^2)\equiv w+\frac\omega s\pmod{2^{2J-2}},\qquad w=C_+\mathsf G_+^2,\qquad
+  \omega=\eta_0\mathsf G_+^2+2C_+\mathsf G_+\gamma\in2^J\OO'[[s]],
+\]
+where $\eta_0$ is the residue belonging to $C=F_0$, and $w$ is a unit. Next, $X(\iota_\zeta\mathbf F)\equiv X(\mathbf F_+)+s^{-1}dX_{\mathbf F_+}(\boldsymbol\eta)$ modulo $2^{2J-1}$, and
+$(w+\omega/s)^{-1}\equiv w^{-1}-\omega/(w^2s)$ modulo $2^{2J}$. Multiplying,
+\[
+  \iota_\zeta(f)\equiv\frac{X(\mathbf F_+)}{w}+\frac{Y}{s}\pmod{2^{2J-2}},\qquad
+  Y=\frac{dX_{\mathbf F_+}(\boldsymbol\eta)}{w}-\frac{X(\mathbf F_+)\,\omega}{w^2}\in2^J\OO'[[s]].
+\]
+So $v(a_{-i})\ge2J-2$ for $i\ge2$ and $a_{-1}\equiv Y(0)$ modulo $2^{2J-2}$, where $2J-2\ge J+1$. Now compute $Y(0)$ modulo $2^{J+1}$. Since
+$\mathbf F_+\equiv(1,1,1,1)$ modulo $2$, Lemma~\ref{lem:mod2}(b) gives $X(\mathbf F_+)\equiv0$ modulo $2$, and the second term of $Y$ does not contribute. By Lemma~\ref{lem:Fm},
+$\boldsymbol\eta\equiv2^J\rho\,(\xi,\xi^{-1},1,\zeta)$, and by Lemma~\ref{lem:mod2}(c)
+\[
+  dX_{\mathbf F_+}(\boldsymbol\eta)(0)\equiv2^J\rho\,(1+\zeta)^{\epsilon+1}(\xi+\xi^{-1})=2^J\rho\,(1+\zeta)^{\epsilon+2}\,\xi^{-1}.
+\]
+Finally $w(0)\equiv(1+\zeta)^{2\epsilon'}=(1+\zeta)^{\epsilon+1}$ modulo $2$.
+\end{proof}
+
+\begin{theorem}\label{thm:U}
+The series $U(x)=\WW(x,x^2)$ and $V(x)=\WW(x,1)$ satisfy no algebraic differential equation over $\C(x)$.
+\end{theorem}
+\begin{proof}
+The series $f=4H_0$ is in $\RR_{\Z_2}$ and has rational coefficients. By Lemma~\ref{lem:resU} the hypothesis of
+Theorem~\ref{thm:Aprime} holds at the points $\zeta$ of odd order $N=2J-1\ge5$, with $D=1$, $n_\zeta(f)=J$ and $M_\zeta=2J-2$. So $H_0$ is hypertranscendental over $\C(q)$, and
+by Lemma~\ref{lem:DA}(b) $H$ is hypertranscendental over $\C(x)$.
+\end{proof}
+
+\begin{remark}\label{rem:generic}
+For an indeterminate $y$ the series $\WW(x,y)\in\Z[y][[x]]$ satisfies no algebraic differential equation in
+$\partial/\partial x$ over $\C(x,y)$. Indeed, as in the proof of Theorem~\ref{thm:A} such an equation could be
+taken with coefficients in $\Q[x,y]$, and not all divisible by $y-1$; putting $y=1$ would give a nonzero
+differential polynomial over $\Q[x]$ that vanishes at $V$.
+\end{remark}
+
+Together with Theorem~\ref{thm:model} this proves Theorem~\ref{main:U}. The formal proof has the same structure, with the formal version of the model in place of the quotation. As a check, the closed form \eqref{eq:UV} was compared with the known values of
+$u_n$, and with \eqref{eq:M3} up to $x^{150}$, and the predicted poles of $H_0$, $H=U$, modulo $2^M$ were found in the expansion for $M\le10$, all in exact
+arithmetic.
+
+\section{Wreath products \texorpdfstring{$(\Z\times F)\wr\Z$}{(Z x F) wr Z}}\label{sec:wreath}
+
+\subsection{The group \texorpdfstring{$\Gamma$}{Gamma} and its word metric}\label{sec:metric}
+
+Let $t$ be transcendental with $|t|=1$, $a(z)=tz+1-t$, $\nu(z)=-z$ and $\Gamma=\langle a,\nu\rangle$. We recall the
+description of $\Gamma$ in \cite{gamma}. Every element is a map $z\mapsto\mathsf st^kz+\sum_jx_j(t^j-t^{j+1})$ with
+$\mathsf s=\pm1$, $k\in\Z$ and $x:\Z\to\Z$ finitely supported. We think of $j$ as the edge between the vertices $j$ and $j+1$
+of the line $\Z$ and of $k$ as the position of a marker. For $g=(\mathsf s,k,x)$ and with $e_j$ the indicator of the edge $j$,
+\begin{equation}\label{eq:action}
+  ga=(\mathsf s,k+1,x+\mathsf s\,e_k),\qquad ga^{-1}=(\mathsf s,k-1,x-\mathsf s\,e_{k-1}),\qquad g\nu=(-\mathsf s,k,x).
+\end{equation}
+Let $\tau_j=1$ for $0\le j<k$, $\tau_j=-1$ for $k\le j<0$ and $\tau_j=0$ otherwise. Then $x_j\equiv\tau_j$ modulo $2$, and
+$\varphi_j=\frac12(x_j+\tau_j)$ is an integer. Let $\hull(g)$ be the smallest interval of vertices containing $0$, $k$
+and both ends of every edge $j$ with $x_j\ne0$. Put $w(0)=2$, $w(m)=|m|$ for $m\ne0$, and
+\[
+  \mathcal V(g)=\sum_{v\in\Z}\bigl|\varphi_v-\varphi_{v-1}-[v=0]+[v=k][\mathsf s=+1]\bigr| .
+\]
+
+\begin{theorem}[{\cite[\S~``The word metric'', \texttt{thm:metric}]{gamma}}]\label{thm:metric}
+Every triple $(\mathsf s,k,\varphi)$ with $\varphi:\Z\to\Z$ finitely supported belongs to $\Gamma$, and its word length with
+respect to $\{a^{\pm1},\nu\}$ is $\sum_{j}w(x_j)+\mathcal V(g)$, the first sum being over the edges of $\hull(g)$.
+\end{theorem}
+The preprint \cite{gamma} is not refereed. The proof there is by hand, and according to \cite{gamma} the statement is also checked in Lean~4 (\file{lean/GammaMetric.lean} of the repository, theorems
+\texttt{wordLength\_eq\_ell} and \texttt{metric\_affine}). We have not checked that Lean proof, and the Lean files of the present paper do not use it. We shall need the following part of the lower bound.
+
+\begin{lemma}\label{lem:lower}
+Let a word in $a^{\pm1},\nu$ represent $g$, and let $m_j$ be the number of its letters $a^{\pm1}$ that move the marker across
+the edge $j$. Then $m_j\ge|x_j|$ and $m_j\equiv x_j\pmod2$, and the number of letters $\nu$ is at least $\mathcal V(g)$.
+\end{lemma}
+\begin{proof}
+Each crossing of $j$ changes $x_j$ by $\pm1$, which gives the first statement. Write the word as
+$M_1\nu M_2\nu\cdots\nu M_n$ with $M_i$ words in $a^{\pm1}$, and let $p_i$ be the marker position after $M_i$, $p_0=0$, $p_n=k$. Then $\mathsf s=+1$ if and only if $n$ is odd. In mode
+$\mathsf s=-1$ the moves do not change $\varphi$; in mode $\mathsf s=+1$ a crossing upwards adds $1$ to $\varphi_j$ and a crossing downwards subtracts
+$1$ (compare $x$ and $\tau$ in \eqref{eq:action}). So $M_i$ with $i$ odd adds to $\varphi_j$ the number $[p_{i-1}\le j]-[p_i\le j]$, and
+$\varphi_v-\varphi_{v-1}=S_v-T_v$ with $S_v=\#\{i\text{ odd}:p_{i-1}=v\}$ and $T_v=\#\{i\text{ odd}:p_i=v\}$. Here
+$S_v-[v=0]\ge0$, because $i=1$ is odd, and $T_v-[v=k][\mathsf s=+1]\ge0$. Hence the summand of $\mathcal V(g)$ at $v$ is at most
+$S_v+T_v-[v=0]-[v=k][\mathsf s=+1]$, and the sum over $v$ is $2\lceil n/2\rceil-1-[\mathsf s=+1]=n-1$.
+\end{proof}
+
+\subsection{Adding labels}
+
+Let $F$ be a finite group, $\kappa=|F|$, and let $F\wr\Z=F^{(\Z)}\rtimes\langle\mathsf b\rangle$; an element is a pair $(h,k)$ with
+$h=(h_j)_{j\in\Z}$ finitely supported and $k\in\Z$, right multiplication by $f\in F$ (the lamp group at $0$) multiplies $h_k$ by $f$ on the
+right, and right multiplication by $\mathsf b$ raises $k$ by $1$. Let
+\[
+  \mathcal P=\mathcal P_F=\Gamma\times_\Z(F\wr\Z)
+\]
+be the group of pairs with the same marker position $k$. Its elements are written $(g,h)$ with $g\in\Gamma$ and
+$h\in F^{(\Z)}$. Put
+\[
+   \Slab=\{(a,f\mathsf b)^{\pm1}:f\in F\}\cup\{(\nu,1)\}.
+\]
+Right multiplication by $(a,f\mathsf b)$ moves the marker across the edge $k$ upwards and multiplies $h_k$ by $f$; right multiplication by $(a,f\mathsf b)^{-1}$ moves it across the edge
+$k-1$ downwards and multiplies $h_{k-1}$ by $f^{-1}$. We therefore regard $h_j$ as a label of the edge $j$: every crossing of $j$
+multiplies $h_j$ on the right by an arbitrary element of $F$, and nothing else changes $h_j$. Let $\hull(g,h)$ be the
+smallest interval of vertices containing $\hull(g)$ and both ends of every edge $j$ with $h_j\ne1$.
+
+\begin{proposition}\label{prop:label}
+$\Slab$ generates $\mathcal P$, and for $(g,h)\in\mathcal P$
+\[
+   |(g,h)|_{\Slab}=\sum_{j\text{ edge of }\hull(g,h)}w(x_j)+\mathcal V(g).
+\]
+\end{proposition}
+\begin{proof}
+\emph{Lower bound.} A word of length $n$ for $(g,h)$ projects letter by letter to a word of length $n$ for $g$. With $m_j$
+as in Lemma~\ref{lem:lower}, $m_j\ge1$ whenever $h_j\ne1$. The visited vertices form an interval containing $0$, $k$ and both
+ends of every edge with $x_j\neq0$ or $h_j\ne1$, hence containing $\hull(g,h)$; so every edge of $\hull(g,h)$ is
+crossed. By parity $m_j\ge w(x_j)$ there. Together with the bound for the letters $\nu$ this gives $n\ge\sum w(x_j)+\mathcal V(g)$.
+
+\emph{Upper bound.} Take a geodesic word for $g$. By Theorem~\ref{thm:metric} its length is
+$\sum_{\hull(g)}w(x_j)+\mathcal V(g)$. By the lower bound (with $h=1$) equality holds everywhere, so $m_j=w(x_j)$ on
+the edges of $\hull(g)$ and $m_j=0$ elsewhere. So the walk stays in $\hull(g)$ and visits both its end vertices. Let $\hull(g,h)$ have $r$ edges to
+the right and $r'$ edges to the left of $\hull(g)$. At a moment when the marker is at the right end of $\hull(g)$ insert
+$a^ra^{-r}$, and at a moment when it is at the left end insert $a^{-r'}a^{r'}$. The word still represents $g$, and its
+length has grown by $2(r+r')$, which is the sum of $w(x_j)=w(0)=2$ over the new edges. Now every edge of $\hull(g,h)$ is crossed at least once and no
+other edge is crossed. Replace the letters $a^{\pm1}$ by letters $(a,f\mathsf b)^{\pm1}$, choosing $f$ at the first crossing of each edge $j$ so that the label becomes $h_j$, and $f=1$ at
+all other crossings. The result is a word of the required length for $(g,h)$. Since $(g,h)$ was arbitrary, $\Slab$ generates $\mathcal P$.
+\end{proof}
+
+\subsection{The growth series as a resolvent}
+
+Let $q=x^2$. On functions on $\Z$ (index $\varphi$) let $K=[x^{|\varphi-\varphi'|}]$, $(Sf)(\varphi)=f(\varphi-1)$,
+$D_T=\diag(x^{|2\varphi-1|})$, and $D_B=\diag(x^{2|\varphi|})$ except that the entry at $\varphi=0$ is $x^2$. Let $\delta_0$ be the unit
+vector at $0$ and $\langle f,g\rangle=\sum_\varphi f(\varphi)g(\varphi)$. For a parameter $\kappa$ put
+\begin{gather}
+  \beta=(1-q)(I-\kappa D_BK)^{-1}\delta_0,\qquad\gamma=K\beta,\qquad b=\gamma+S\gamma,\notag\\
+  \UU_\kappa(x)=\langle\beta,\gamma+S^{-1}\gamma\rangle+\bigl\langle b,(I-\kappa D_TK)^{-1}\kappa D_Tb\bigr\rangle .\label{eq:UU}
+\end{gather}
+Since $D_T\equiv0$ modulo $x$ and $D_B\equiv0$ modulo $x^2$, this is a well-defined element of $\Z[\kappa][[x]]$.
+
+\begin{proposition}\label{prop:assembly}
+The growth series of $\mathcal P_F$ with respect to $\Slab$ is $\UU_\kappa(x)$ with $\kappa=|F|$.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:metric} the elements are the data $(\mathsf s,k,\varphi,h)$. Let $k\ge1$, $\hull(g,h)=[l,r]$ and $\theta=[\mathsf s=+1]$. On the travel edges
+$0\le j<k$ we have $x_j=2\varphi_j-1$, with weight $x^{w(x_j)}=D_T(\varphi_j)$, and on the other edges of the hull $x_j=2\varphi_j$, with weight
+$D_B(\varphi_j)$. Each edge carries one of $\kappa$ labels. The vertex terms give the factor $K(\varphi_{v-1},\varphi_v)$ at
+$v\ne0,k$ (also at the ends of the hull, where the value outside is $0$), $K(\varphi_{-1}+1,\varphi_0)$ at $v=0$, and
+$K(\varphi_{k-1}-\theta,\varphi_k)$ at $v=k$. Consider the edges $k,\dots,r-1$ on the right. Either there are none, and then $\varphi_k=0$, or
+$(\varphi_{r-1},h_{r-1})\neq(0,1)$. So the total weight of these edges and of the vertices $v>k$, as a function of
+$\varphi_k$, is
+\[
+  \delta_0+\sum_{n\ge1}(\kappa D_BK)^{n-1}(\kappa D_B-q\,\delta_0\delta_0^{\top})K\delta_0
+  =\delta_0+(I-\kappa D_BK)^{-1}(\kappa D_BK\delta_0-q\delta_0)=\beta .
+\]
+By reflection the edges on the left give $\beta$ as a function of $\varphi_{-1}$. Since $\sum_\psi\beta(\psi)K(\psi+1,\varphi)=(S\gamma)(\varphi)$ and
+$\sum_\psi K(\varphi-\theta,\psi)\beta(\psi)=(S^\theta\gamma)(\varphi)$, the sum over $\theta\in\{0,1\}$ and all $k\ge1$ is
+$W_+=\langle S\gamma,\mathsf Hb\rangle$ with $\mathsf H=(I-\kappa D_TK)^{-1}\kappa D_T$. Let $(\Pi f)(\varphi)=f(1-\varphi)$. It commutes with $K$ and $D_T$. As $\gamma$ is even,
+$\Pi S\gamma=\gamma$ and $\Pi b=b$. So $W_+=\langle\gamma,\mathsf Hb\rangle$ too, and $W_+=\frac12\langle b,\mathsf Hb\rangle$. The map
+$(\mathsf s,k,\varphi_j,h_j)\mapsto(\mathsf s,-k,-\varphi_{-1-j},h_{-1-j})$ reflects the line, sends $x$ to $-x$ edgewise and preserves the vertex terms, hence
+the length; so the sum over $k\le-1$ is also $W_+$. For $k=0$ the only special vertex is $0$, with factor
+$K(\varphi_{-1}+1-\theta,\varphi_0)$, and the sum is $\langle\beta,\gamma\rangle+\langle\beta,S^{-1}\gamma\rangle$.
+\end{proof}
+
+\subsection{Closed form}\label{sec:closed}
+
+Put
+\[
+  \tau_n=\frac{(-1)^n(1-q)^{n+1}q^{n(n+1)/2}}{(q;q)_n(q;q)_{n+1}},\qquad f(z)=\sum_{n\ge0}\tau_nz^n,\qquad
+  \rho(z)=\frac{f(qz)}{f(z)}=\sum_{j\ge0}\rho_jz^j .
+\]
+From $\tau_n(1-q^n)(1-q^{n+1})=-(1-q)q^n\tau_{n-1}$ we get
+\begin{equation}\label{eq:f}
+  f(z/q)+q\,f(qz)=\bigl(1+q-(1-q)z\bigr)f(z),
+\end{equation}
+and, writing \eqref{eq:f} at $qz$ and dividing by $f(qz)$,
+\begin{equation}\label{eq:rho}
+  \rho(z)\bigl[1+q-(1-q)qz-q\rho(qz)\bigr]=1 ,
+\end{equation}
+that is, $\rho_0=1$ and for $j\ge1$
+\begin{equation}\label{eq:rhorec}
+  (1-q^{j+1})\rho_j=(1-q)q\,\rho_{j-1}+q\sum_{\substack{i+i'=j\\ i,i'\ge1}}q^{i'}\rho_i\rho_{i'} .
+\end{equation}
+Let $\phi_m=f(\kappa x^m)$. For $m\ge-1$ it is a power series in $x$ with coefficients in $\Z[\kappa]$ and constant term $1$. Put
+\[
+  r=\rho(\kappa)=\phi_2/\phi_0,\qquad o=\rho(\kappa/x)=\phi_1/\phi_{-1};
+\]
+both are in $1+x\Z[\kappa][[x]]$. For indeterminates $r,o$ let
+\begin{gather*}
+  \Delta=1+q-(1-q)\kappa q-2qr,\qquad c_\kappa=x+(1+x)\kappa,\\
+\begin{aligned}
+  \mathcal N={}&\kappa\Bigl(q-2+\frac2{1-x}\Bigr)-\kappa(1-q)xr+\frac{x(1+x)^2}{(1-q)^2}\bigl[1+qr^2-(1+q-(1-q)\kappa)r\bigr]\\
+  &-\frac{2x^2(c_\kappa-xr)}{(1-q)(1-x)(1-xo)}\bigl[(r-1)+o\,(q-(1-q)\kappa-qr)\bigr],
+\end{aligned}\\
+  \mathcal X(r,o;\kappa,x)=\frac{(1-q)^4\mathcal N}{\Delta^2}+\frac{(1-q)^3(1+xr)}{\Delta}.
+\end{gather*}
+
+\begin{theorem}\label{thm:closed}
+In $\Z[\kappa][[x]]$, $\ \UU_\kappa(x)=\mathcal X\bigl(\rho(\kappa),\rho(\kappa/x);\kappa,x\bigr)$.
+\end{theorem}
+\begin{proof}
+Both sides are in $\Z[\kappa][[x]]$: on the right, $\Delta$, $1-xo$, $1-x$ and $1-q$ have constant term $1$. So it is enough to prove equality for
+every fixed integer $\kappa\ge1$ and all sufficiently small real $x>0$. For such $x$ the operators $\kappa D_BK$ and $\kappa D_TK$ have norm less than $1$ on $\ell^2(\Z)$. Apart from the
+factors $1-q$, all matrix entries in the Neumann series of \eqref{eq:UU} are power series in $x$ with nonnegative coefficients, and the sums converge; so they converge absolutely as double series, and
+the value at $x$ of the formal series $\UU_\kappa$ is given by \eqref{eq:UU} read in $\ell^2(\Z)$. The right side is likewise the value of a power series convergent near $0$. Let
+$\mathbf e(z)=z^{1/2}f(z)$ and $\mathbf e_m=\mathbf e(\kappa x^m)$, $m\in\Z$. By \eqref{eq:f},
+\begin{equation}\label{eq:em}
+  x\,\mathbf e_{m-2}-(1+q)\,\mathbf e_m+x\,\mathbf e_{m+2}=-(1-q)\,\kappa x^m\,\mathbf e_m .
+\end{equation}
+The inverse of $K$ is $\mathsf L=(1-q)^{-1}\operatorname{tridiag}(-x,1+q,-x)$; we also apply $\mathsf L$ as a difference operator to bounded sequences.
+
+(a) \emph{The vector $\gamma$.} We have $\beta=\kappa D_B\gamma+(1-q)\delta_0$ and $\mathsf L\gamma=\beta$. Let $g_p=\mathbf e_{2|p|}$. By \eqref{eq:em},
+$(\mathsf Lg)_p=\kappa q^{|p|}g_p$ for $p\ne0$, and $(\mathsf Lg)_0-\kappa qg_0=\Delta_0/(1-q)$ with
+$\Delta_0=(1+q-(1-q)\kappa q)\mathbf e_0-2x\mathbf e_2$. For small $x$ we have $\Delta_0\ne0$, and the equation $\mathsf L\gamma-\kappa D_B\gamma=(1-q)\delta_0$ has only one solution in $\ell^2$. So
+$\gamma=c\,g$ with $c=(1-q)^2/\Delta_0$. With $b'=g+Sg$ this gives
+\begin{gather*}
+   \UU_\kappa=c^2(\mathcal A+\mathcal B)+c\,(1-q)(\mathbf e_0+\mathbf e_2),\\
+   \mathcal A=\langle\kappa D_Bg,g+S^{-1}g\rangle,\qquad \mathcal B=\bigl\langle b',(I-\kappa D_TK)^{-1}\kappa D_Tb'\bigr\rangle .
+\end{gather*}
+
+(b) \emph{The resolvent.} The vector $y=(I-\kappa D_TK)^{-1}\kappa D_Tb'$ is the unique $\ell^2$ solution of $y=\kappa D_T(Ky+b')$. If $u=Ky+b'$, then $y=\kappa D_Tu$ and
+\begin{equation}\label{eq:inhom}
+  (\mathsf L-\kappa D_T)u=\mathsf Lb'.
+\end{equation}
+Conversely let $u$ be a bounded solution of \eqref{eq:inhom} and $y=\kappa D_Tu\in\ell^2$. Then $u-b'-Ky$ is a bounded sequence killed by $\mathsf L$, that is, a bounded combination
+of $x^p$ and $x^{-p}$, so it is $0$, and $y$ is the solution above. Therefore $\mathcal B=\langle b',\kappa D_Tu\rangle$ for the
+unique bounded solution $u$ of \eqref{eq:inhom}. By symmetry $u_{1-p}=u_p$. We claim that for $j\ge1$
+\begin{equation}\label{eq:u}
+  u_j=\frac{\mathbf e_{2j-2}-x\mathbf e_{2j}}{1-x}+\alpha\,\mathbf e_{2j-1},\qquad
+  \alpha=\frac{c_\kappa\mathbf e_0-\mathbf e_2}{\mathbf e_{-1}-\mathbf e_1}.
+\end{equation}
+Let $\tilde u_j$ and $\tilde b_j=\mathbf e_{2j}+\mathbf e_{2j-2}$ be defined for all $j\ge0$ by the formula in \eqref{eq:u} and by this formula; then $b'_j=\tilde b_j$ for $j\ge1$.
+By \eqref{eq:em}, for $j\ge1$
+\[
+  \bigl((\mathsf L-\kappa D_T)\tilde u\bigr)_j=\kappa\bigl(x^{2j-2}\mathbf e_{2j-2}+x^{2j}\mathbf e_{2j}\bigr)=(\mathsf L\tilde b)_j ,
+\]
+because $(\mathbf e_{2j-1})_j$ solves the homogeneous equation. So \eqref{eq:inhom} holds for $j\ge2$. For $j=1$ the actual sequences have $u_0=u_1$ and
+$b'_0=b'_1$, so the equation holds if and only if $\tilde u_1-\tilde u_0=\tilde b_1-\tilde b_0=\mathbf e_2-\mathbf e_{-2}$. Inserting the formula for
+$\tilde u$, this is
+\[
+  \alpha(\mathbf e_1-\mathbf e_{-1})=\frac{\mathbf e_2+x\mathbf e_{-2}-(1+x)\mathbf e_0}{1-x},
+\]
+and by \eqref{eq:em} with $m=0$, $x\mathbf e_{-2}=(1+q-(1-q)\kappa)\mathbf e_0-x\mathbf e_2$, so the right side is $\mathbf e_2-c_\kappa\mathbf e_0$. This is the value of $\alpha$ in \eqref{eq:u}. The denominator
+$\mathbf e_{-1}-\mathbf e_1=(\kappa/x)^{1/2}(\phi_{-1}-x\phi_1)$ is not $0$ for small $x$. This proves \eqref{eq:u}. Put
+\begin{gather*}
+  Q_0=\sum_{j\ge0}\kappa q^j\mathbf e_{2j}^2,\qquad \mathcal M=\sum_{j\ge1}\kappa x^{2j-1}\mathbf e_{2j}\mathbf e_{2j-2},\qquad
+  \mathcal Q=\sum_{j\ge1}\kappa x^{2j-1}\mathbf e_{2j-1}(\mathbf e_{2j}+\mathbf e_{2j-2}).
+\end{gather*}
+By symmetry $\mathcal B=2\sum_{j\ge1}\kappa x^{2j-1}(\mathbf e_{2j}+\mathbf e_{2j-2})u_j$, and expanding the product,
+\[
+  \mathcal B=2\Bigl[-Q_0+\frac{\kappa\mathbf e_0^2}{1-x}+\mathcal M+\alpha\mathcal Q\Bigr].
+\]
+
+(c) Splitting the sum over $p$ in $\mathcal A$ into $p=0$, $p\ge1$ and $p\le-1$,
+\[
+  \mathcal A=\kappa q\,\mathbf e_0(\mathbf e_0+\mathbf e_2)+2(Q_0-\kappa\mathbf e_0^2)+(\mathcal M/x-\kappa\mathbf e_0\mathbf e_2)+x\mathcal M .
+\]
+So $Q_0$ cancels, and
+\[
+  \mathcal A+\mathcal B=\kappa\mathbf e_0^2\Bigl(q-2+\frac2{1-x}\Bigr)-\kappa(1-q)\mathbf e_0\mathbf e_2+\frac{(1+x)^2}{x}\mathcal M+2\alpha\mathcal Q .
+\]
+
+(d) \emph{Evaluation of $\mathcal M$.} Let $u_n=\mathbf e_{2n}$ and $c_n=(1+q-(1-q)\kappa q^n)/x$ (in this step only). Then \eqref{eq:em} is $u_{n+1}+u_{n-1}=c_nu_n$. Hence
+$I_n:=u_n^2+u_{n+1}^2-c_nu_nu_{n+1}=u_n^2+u_{n-1}^2-c_nu_nu_{n-1}$, and
+$I_n-I_{n-1}=(c_{n-1}-c_n)u_{n-1}u_n=-\frac{(1-q)^2\kappa}xq^{n-1}u_{n-1}u_n$. As $I_n\to0$, summing over $n\ge1$ gives
+\[
+  \mathcal M=\frac{q\,I_0}{(1-q)^2}=\frac{q(\mathbf e_0^2+\mathbf e_2^2)-x(1+q-(1-q)\kappa)\mathbf e_0\mathbf e_2}{(1-q)^2}.
+\]
+
+(e) \emph{Evaluation of $\mathcal Q$.} Let $\mathsf W(z)=x[\mathbf e(z)\mathbf e(qxz)-\mathbf e(qz)\mathbf e(xz)]$. Using \eqref{eq:f} at $z$ and at $xz$ one finds
+$\mathsf W(z)-\mathsf W(z/q)=(1-q)(1-x)\,z\,\mathbf e(z)\mathbf e(xz)$, and $\mathsf W(z)\to0$ as $z\to0^+$. Summing over $z=\kappa x^{2j-1}$ and over $z=\kappa x^{2j-2}$, $j\ge1$,
+\[
+  \mathcal Q=-\frac{\mathsf W(\kappa/x)+x\mathsf W(\kappa/q)}{(1-q)(1-x)}
+  =-\frac{x\bigl[\mathbf e_{-1}(\mathbf e_2-x\mathbf e_0)+\mathbf e_1(x\mathbf e_{-2}-\mathbf e_0)\bigr]}{(1-q)(1-x)} .
+\]
+
+(f) Now $\mathbf e_0=\kappa^{1/2}\phi_0$, $\mathbf e_2=xr\,\mathbf e_0$, $\mathbf e_1=xo\,\mathbf e_{-1}$, $\Delta_0=\mathbf e_0\Delta$, and
+$x\mathbf e_{-2}-\mathbf e_0=(q-(1-q)\kappa-qr)\mathbf e_0$. Insert this in (c), (d) and (e) and divide by $\mathbf e_0^2$. The result is $(\mathcal A+\mathcal B)/\mathbf e_0^2=\mathcal N$, and
+$\UU_\kappa=(1-q)^4\mathcal N/\Delta^2+(1-q)^3(1+xr)/\Delta$.
+\end{proof}
+
+We need the first terms of $\mathcal X$ at $(r,o,\kappa)=(1,1,0)$. Subscripts denote partial derivatives.
+
+\begin{lemma}\label{lem:X}
+$\mathcal X$ is a power series in $r-1$, $o-1$, $\kappa$ with coefficients in $\Z[x,\frac1{1-q}]$. Moreover
+\[
+   \mathcal X_o=\frac{2(1-q)^3x^2\bigl(x(1-r)+(1+x)\kappa\bigr)^2}{\Delta^2(1-xo)^2},
+\]
+and at $(1,1,0)$: $\ \mathcal X_r=0$, $\ \mathcal X_{rr}=2x^3(1+x)^2$, $\ \mathcal X_{r\kappa}=2x^3+8x^4+6x^5-4x^6-4x^7$.
+\end{lemma}
+\begin{proof}
+At $(1,1,0)$ we have $\Delta=1-q$ and $1-xo=1-x$, and $\frac1{1-x}=\frac{1+x}{1-q}$. This gives the first statement. For the second put
+$T=q-(1-q)\kappa-qr$. Then $\frac{\partial}{\partial o}\frac{(r-1)+oT}{1-xo}=\frac{T+x(r-1)}{(1-xo)^2}$, and
+$T+x(r-1)=-(1-x)(x(1-r)+(1+x)\kappa)$, while $c_\kappa-xr=x(1-r)+(1+x)\kappa$. 
+
+For the last statement put $o=1$, $r=1+\varepsilon$, $\eta=1-q$. Then
+\begin{gather*}
+ 1+qr^2-(1+q-\eta\kappa)r=-\eta\varepsilon+q\varepsilon^2+\eta\kappa(1+\varepsilon),\qquad
+ (r-1)+(q-\eta\kappa-qr)=\eta(\varepsilon-\kappa),\\
+ c_\kappa-xr=(1+x)\kappa-x\varepsilon,\qquad\Delta=\eta-2q\varepsilon-\eta q\kappa .
+\end{gather*}
+With $\frac{1}{(1-x)^2}=\frac{(1+x)^2}{\eta^2}$ and $\frac{\eta}{1-x}=1+x$ the definition of $\mathcal N$ becomes the exact formula
+\begin{align*}
+ \eta\mathcal N={}&\kappa\bigl[\eta(q-2)+2(1+x)\bigr]-\eta^2x\kappa(1+\varepsilon)+x(1+x)^2\Bigl[-\varepsilon+\frac q\eta\varepsilon^2+\kappa+\varepsilon\kappa\Bigr]\\
+ &-\frac{2x^2(1+x)^2}{\eta}\bigl[(1+x)\kappa-x\varepsilon\bigr](\varepsilon-\kappa).
+\end{align*}
+So, modulo $\kappa^2$, $\eta\mathcal N\equiv n_1\varepsilon+n_2\varepsilon^2+n_3\kappa+n_4\varepsilon\kappa$ with
+\begin{gather*}
+ n_1=-x(1+x)^2,\qquad n_2=\frac{3x^3(1+x)^2}\eta,\qquad n_3=x(1+x)^3(2-x),\\
+ n_4=x(1+x)^2-\eta^2x-\frac{2x^2(1+x)^2(1+2x)}{\eta};
+\end{gather*}
+for $n_3$ note that $(x^2-2)(1-x^2)+2(1+x)-x(1-x^2)^2+x(1+x)^2=2x+5x^2+3x^3-x^4-x^5$. Put $u=\frac{2q}\eta\varepsilon+q\kappa$, so that $\Delta=\eta(1-u)$ and
+\[
+ \mathcal X=\eta\,(\eta\mathcal N)(1+2u+3u^2+\cdots)+\eta^2(1+x+x\varepsilon)(1+u+u^2+\cdots).
+\]
+The coefficient of $\varepsilon$ is
+\[
+ \eta n_1+\eta^2x+2\eta q(1+x)=\eta x\bigl[-(1+x)^2+(1-x^2)+2x(1+x)\bigr]=0,
+\]
+that of $\varepsilon^2$ is
+\begin{align*}
+ \eta n_2+4qn_1+2\eta qx+4q^2(1+x)&=-x^3(1+x)^2+2x^3(1-x^2)+4x^4(1+x)\\
+ &=x^3(1+x)^2,
+\end{align*}
+and that of $\varepsilon\kappa$ is
+\begin{align*}
+ &\eta n_4+2\eta qn_1+4qn_3+\eta^2qx+4\eta q^2(1+x)\\
+ &\quad=\eta x(1+x)^2-\eta^3x-2x^2(1+x)^2(1+2x)-2\eta x^3(1+x)^2\\
+ &\qquad+4x^3(1+x)^3(2-x)+\eta^2x^3+4\eta x^4(1+x)\\
+ &\quad=2x^3+8x^4+6x^5-4x^6-4x^7 .
+\end{align*}
+These are $\mathcal X_r$, $\frac12\mathcal X_{rr}$ and $\mathcal X_{r\kappa}$ at $(1,1,0)$.
+\end{proof}
+
+By \eqref{eq:rhorec}, $\rho_j\in\Z[q][\frac1{1-q^m}:m\le j+1]$. With Theorem~\ref{thm:closed} and Lemma~\ref{lem:X} we get
+\begin{equation}\label{eq:Uj}
+  \UU_\kappa(x)=\sum_{j\ge0}\kappa^jU_j(x),\qquad U_j\in\Z\bigl[x^{\pm1},\tfrac1{1-q^m}:1\le m\le j+1\bigr]\cap\Z[[x]].
+\end{equation}
+Write $U_j=U_{j,0}(q)+xU_{j,1}(q)$. The denominators are functions of $q$, so $U_{j,0}\in\Z[q^{\pm1},\frac1{1-q^m}:m\le j+1]\cap\Z[[q]]$.
+
+\subsection{The poles at roots of unity}
+
+Let $N\ge3$ be odd, $\zeta$ a primitive $N$-th root of unity in a field of characteristic $0$, $\xi=\zeta^{(N+1)/2}$, so that $\xi^2=\zeta$ and $\xi^N=1$, and $s=q-\zeta$. Everything in this subsection takes place over $\Q(\zeta)$, so it applies to roots of unity in $\C$ and in extensions of $\Q_p$ alike.
+
+\begin{lemma}\label{lem:rhopoles}
+$\rho_j$ is regular at $q=\zeta$ for $j\le N-2$ and has at most a simple pole there for $N-1\le j\le2N-3$. Let $\pi_j=\Res_{q=\zeta}\rho_j$ and
+$\pi(z)=\sum_{j=N-1}^{2N-3}\pi_jz^j$. Then
+\[
+  \pi_{N-1}=-\frac{(1-\zeta)^{N+1}}{N^3},\qquad \pi(z)\equiv\frac{\pi_{N-1}z^{N-1}}{f_\zeta(z)^2}\pmod{z^{2N-2}},\qquad
+  f_\zeta(z)=\sum_{n\le N-2}\tau_n(\zeta)z^n .
+\]
+\end{lemma}
+\begin{proof}
+Let $o_j$ be the pole order of $\rho_j$ at $\zeta$. By \eqref{eq:rhorec}, $o_j\le[N\mid j+1]+\max(o_{j-1},o_i+o_{i'})$, the maximum being also over $i+i'=j$ with $i,i'\ge1$. So $o_j=0$ for
+$j\le N-2$ and $o_{N-1}\le1$. For $N\le j\le2N-3$ we have $N\nmid j+1$, and $i+i'=j$ excludes $i,i'\ge N-1$; by induction $o_j\le1$.
+
+Let $\mathsf B(z)=1+q-(1-q)qz-q\rho(qz)$, so that $\rho\mathsf B=1$ by \eqref{eq:rho}. In the coefficient of $z^j$, $1\le j\le2N-3$, each product has at most one factor with a pole, and the other
+factor then has index at most $N-2$. Taking residues, and using $\Res\mathsf B_i=-\zeta^{i+1}\pi_i$ for $i\ge N-1\geq2$, we get
+$\pi(z)b(z)\equiv\zeta\,\varrho(z)\,\pi(\zeta z)$ modulo $z^{2N-2}$, where $\varrho(z)=\sum_{i\le N-2}\rho_i(\zeta)z^i$, $b(z)=\sum_{i\le N-2}\mathsf B_i(\zeta)z^i$, and
+$\varrho b\equiv1$ modulo $z^{N-1}$. Since $\pi(z)$ is divisible by $z^{N-1}$,
+\begin{equation}\label{eq:pieq}
+  \pi(z)\equiv\zeta\,\varrho(z)^2\,\pi(\zeta z)\pmod{z^{2N-2}} .
+\end{equation}
+The coefficient of $z^{N-1}$ in $\rho(z)f(z)=f(qz)$ gives $\pi_{N-1}=(\zeta^{N-1}-1)\Res_\zeta\tau_{N-1}$. We have
+$\tau_{N-1}=(1-q)^Nq^{N(N-1)/2}/((q;q)_{N-1}^2(1-q^N))$, $\prod_{i<N}(1-\zeta^i)=N$, $\zeta^{N(N-1)/2}=1$ and $\Res_\zeta(1-q^N)^{-1}=-\zeta/N$. So
+$\Res_\zeta\tau_{N-1}=-(1-\zeta)^N\zeta/N^3$, and $\pi_{N-1}$ is as stated; in particular $\pi_{N-1}\neq0$. Write $\pi(z)=\pi_{N-1}z^{N-1}\mathsf h(z)$ with $\mathsf h(0)=1$. Then \eqref{eq:pieq} says
+$\mathsf h(z)\equiv\varrho(z)^2\,\mathsf h(\zeta z)$ modulo $z^{N-1}$. This determines the coefficients of $\mathsf h$ of index $1\le i\le N-2$, because $1-\zeta^i\ne0$. Since
+$\varrho(z)\equiv f_\zeta(\zeta z)/f_\zeta(z)$ modulo $z^{N-1}$, the solution is $1/f_\zeta(z)^2$.
+\end{proof}
+
+In $\Z[\kappa][[x]]$ put, evaluating at $r=\rho(\kappa)$, $o=\rho(\kappa/x)$,
+\begin{equation}\label{eq:Xi}
+  \Xi=\frac{\mathcal X_r}{\phi_0^2},\qquad \Xi'=\frac{\mathcal X_o}{\phi_{-1}^2},\qquad
+  \kappa\,g_\kappa(x):=\Xi^{\ev}+x\,(\Xi')^{\ev},\qquad g_\kappa=\sum_{i\ge0}\kappa^i\Theta_i(x),
+\end{equation}
+where $^{\ev}$ is the even part in $x$. By Lemma~\ref{lem:X} the coefficients of $\kappa^0$ in $\Xi$ and $\Xi'$ vanish, so $g_\kappa\in\Z[\kappa][[x]]$, and
+$\Theta_i\in\Z[x^{\pm1},\frac1{1-q^m}:m\le i+2]\cap\Z[[x]]$.
+
+\begin{lemma}\label{lem:Theta}
+$\displaystyle\Theta_0=-\frac{4q^2(q^2-2q-2)}{1+q}$, and the coefficient of $x^3$ in $g_\kappa$ is $2\kappa$. In particular $g_\kappa\ne0$ for every nonzero integer $\kappa$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:X}, $\Xi'=O(\kappa^2)$ and $\mathcal X_{ro}=0$ at $(1,1,0)$. As $r=1+\frac q{1+q}\kappa+O(\kappa^2)$ and $\phi_0=1+O(\kappa)$, $\Theta_0$ is the even part of
+$\frac q{1+q}\mathcal X_{rr}+\mathcal X_{r\kappa}$, that is $\frac{4q^3}{1+q}+8q^2-4q^3$. The odd part of $\kappa g_\kappa$ is
+$x(\Xi')^{\ev}$, and $\Xi'\equiv2x^2\kappa^2$ modulo $x^3$ by the formula for $\mathcal X_o$. So the coefficient of $x^3$ in $\kappa g_\kappa$ is $2\kappa^2$.
+\end{proof}
+
+\begin{proposition}\label{prop:residue}
+$U_{j,0}$ is regular at $q=\zeta$ for $j\le N-1$. For $N\le j\le2N-3$ it has at most a simple pole there, with residue $\pi_{N-1}\Theta_{j-N}(\xi)$.
+\end{proposition}
+\begin{proof}
+Let $x_0\in\{\xi,-\xi\}$, let $x\in\Q(\zeta)[[s]]$ be the square root of $\zeta+s$ with $x(0)=x_0$, and work in $\Q(\zeta)((s))[[\kappa]]$. By Lemma~\ref{lem:rhopoles}, modulo $\kappa^{2N-2}$,
+\[
+  r=r_++\frac{\pi(\kappa)}s,\qquad o=o_++\frac{\pi(\kappa/x)}s,
+\]
+where $r_+$ and $o_+$ have coefficients in $\Q(\zeta)[[s]]$. Both polar terms are $O(\kappa^{N-1})$, so products of two of them vanish modulo $\kappa^{2N-2}$. By Lemma~\ref{lem:X} and Taylor's formula
+\[
+  \UU_\kappa\equiv\mathcal X(r_+,o_+)+\frac1s\bigl[\mathcal X_r(r_+,o_+)\,\pi(\kappa)+\mathcal X_o(r_+,o_+)\,\pi(\kappa/x)\bigr]\pmod{\kappa^{2N-2}} .
+\]
+So for $j\le2N-3$ the function $U_j$ has at most a simple pole at $x=x_0$. In the residue, only the coefficients of $\kappa^i$ with $i\le N-2$ of $\mathcal X_r(r_+,o_+)$ and $\mathcal X_o(r_+,o_+)$ at $s=0$ matter, and these are the
+values at $x=x_0$ of the corresponding coefficients of $\mathcal X_r$ and $\mathcal X_o$ in \eqref{eq:Xi}. Lemma~\ref{lem:rhopoles} gives $\pi(\kappa)\equiv\pi_{N-1}\kappa^{N-1}/f_\zeta(\kappa)^2$ and
+$\pi(\kappa/x_0)\equiv\pi_{N-1}\kappa^{N-1}x_0^{-(N-1)}/f_\zeta(\kappa/x_0)^2$. Finally $x_0^{-(N-1)}=x_0/x_0^N=\xi$ for both signs. Hence
+\[
+  \Res_{s=0}\UU_\kappa\big|_{x(0)=x_0}\equiv\pi_{N-1}\kappa^{N-1}\bigl[\Xi(x_0)+\xi\,\Xi'(x_0)\bigr]\pmod{\kappa^{2N-2}} ,
+\]
+where $\Xi$ and $\Xi'$ are evaluated coefficientwise. Now $U_{j,0}$ is half the sum of the values of $U_j$ on the two branches. Averaging over $x_0=\pm\xi$ gives
+$\pi_{N-1}\kappa^{N-1}\cdot\kappa g_\kappa(\xi)$ for the residue of $\sum_j\kappa^jU_{j,0}$, modulo $\kappa^{2N-2}$.
+\end{proof}
+
+\subsection{Differential transcendence of \texorpdfstring{$\UU_\kappa$}{U\_kappa}}
+
+\begin{theorem}\label{thm:UU}
+Let $\kappa\ge2$ be an integer. Then the even section $\sigma_\kappa(q)=\sum_n[x^{2n}]\UU_\kappa(x)\,q^n$ satisfies no algebraic
+differential equation over $\C(q)$, and $\UU_\kappa(x)$ satisfies none over $\C(x)$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:DA}(b) it is enough to treat $\sigma_\kappa$. Let $p$ be a prime dividing $\kappa$, $\OO=\Z_p$, and $e=v_p(\kappa)\ge1$.
+
+(i) $\sigma_\kappa=\sum_j\kappa^jU_{j,0}$. By \eqref{eq:Uj} we can write $U_{j,0}=n/(q^ld)$ with $n\in\Z[q]$ and $d$ a product of factors $1-q^m$, and since $U_{j,0}\in\Z[[q]]$, $q^l$ divides $n$. So $U_{j,0}\in\OO[q]_\Sigma$ and
+$\sigma_\kappa\in\RR$.
+
+(ii) Let $N\ge3$ be odd and prime to $p$, and $c=\zeta$ a primitive $N$-th root of unity in an extension of $\Q_p$, $\OO'=\Z_p[\zeta]$. For $j\le2N-3$ the denominator of $U_{j,0}$ is a product of factors
+$1-q^m$ with $m\le2N-2$; so it is a power of $s$ times a unit of $\OO'[[s]]$ (see the proof of Corollary~\ref{cor:Phi}), and $\iota_\zeta(U_{j,0})$ is the Laurent expansion at
+$\zeta$. The terms with $j\ge2N-2$ are in $\EE_\zeta^{\ge(2N-2)e}$. By Proposition~\ref{prop:residue}, with $\iota_\zeta(\sigma_\kappa)=\sum a_is^i$,
+\[
+  v(a_{-i})\ge(2N-2)e\quad(i\ge2),\qquad a_{-1}\equiv\pi_{N-1}\,\kappa^N\sum_{i=0}^{N-3}\kappa^i\,\Theta_i(\xi)\pmod{p^{(2N-2)e}} .
+\]
+
+(iii) By Lemma~\ref{lem:Theta}, $g_\kappa$ is a nonzero element of $\Z[[x]]$. Let $\alpha$ be the minimal $p$-adic valuation of its coefficients, and $I=\alpha+1$. The rational function
+$\Psi=\sum_{i<I}\kappa^i\Theta_i$ is congruent to $g_\kappa$ modulo $p^{Ie}\Z[[x]]$, and $Ie>\alpha$, so its expansion has minimal valuation $\alpha$ as well. Write $\Psi=n/(x^ld)$ with $n\in\Z[x]$, $l\ge0$ and $d$ a product of factors
+$1-q^m$, $m\le I+1$. Then $n=p^\alpha n_1$ with $n_1\in\Z[x]$ not divisible by $p$. Let $N>I+1$. The reduction of $\xi$ has exact order $N$. So for all but finitely many $N$ we have $\bar n_1(\bar\xi)\ne0$, and then $v(\Psi(\xi))=\alpha$, because
+$\xi$ and $d(\xi)$ are units. For $I\le i\le N-3$, $\Theta_i(\xi)\in\OO'$, so $\kappa^i\Theta_i(\xi)$ has valuation at least $Ie>\alpha$. Hence the sum in (ii) has valuation $\alpha$.
+
+(iv) $\pi_{N-1}=-(1-\zeta)^{N+1}/N^3$ is a unit of $\OO'$. So for all sufficiently large odd $N$ prime to $p$, $v(a_{-1})=Ne+\alpha=n_\zeta(\sigma_\kappa)$. With $M_\zeta=(2N-2)e$ and $D=1$,
+\[
+  \min\bigl(M_\zeta,2n_\zeta\bigr)-n_\zeta\ge\min\bigl((N-2)e-\alpha,\,Ne+\alpha\bigr)\longrightarrow\infty ,
+\]
+and Theorem~\ref{thm:Aprime} applies.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{main:wreath}}
+
+\begin{lemma}\label{lem:evengroup}
+Let $\mathcal P^{\ev}\subset\mathcal P_F$ be the set of elements of even length with respect to $\Slab$. It is a subgroup of index $2$, generated by
+$\mathcal Y=\Slab\cdot\Slab\smallsetminus\{1\}$, and $|\cdot|_{\mathcal Y}=\frac12|\cdot|_{\Slab}$ on $\mathcal P^{\ev}$. There is an isomorphism
+$W=(\Z\times F)\wr\Z\to\mathcal P^{\ev}$ that maps $X_F$ onto $\mathcal Y$.
+\end{lemma}
+\begin{proof}
+The map $(g,h)\mapsto k+[\mathsf s=-1]$ modulo $2$ is a homomorphism $\mathcal P_F\to\Z/2$ with value $1$ on every element of $\Slab$. So $\mathcal P^{\ev}$ is its kernel. A geodesic word of even length can be cut into
+pairs of consecutive letters, none of which is trivial; so $|\cdot|_{\mathcal Y}\le\frac12|\cdot|_{\Slab}$, and the converse inequality is clear.
+
+Let $T_R$ denote the translation $z\mapsto z+R$. The translations in $\Gamma$ are the $T_{2(1-t)R}$, $R\in\Z[t^{\pm1}]$: they are the elements with $\mathsf s=+1$, $k=0$, and for these the parity condition of Theorem~\ref{thm:metric} says that the lamp configuration is even. Put
+$\mathbf c=a\nu$, that is $\mathbf c(z)=-tz+1-t$. It has $\mathsf s=-1$, $k=1$, and $\mathbf cT_R\mathbf c^{-1}=T_{-tR}$. The elements $(\mathsf s,k)$ with $k+[\mathsf s=-1]$ even form the infinite cyclic group generated by $(-1,1)$. So
+$\mathcal P^{\ev}$ is the semidirect product of $\{T_{2(1-t)R}\}\times F^{(\Z)}$ with the infinite cyclic group generated by $\boldsymbol\tau=(\mathbf c,\mathsf b)$. Conjugation by $\boldsymbol\tau$ acts on the first factor, a free module of rank one over $\Z[(-t)^{\pm1}]=\Z[t^{\pm1}]$ with
+generator $\boldsymbol\sigma=T_{-2(1-t)}$, as multiplication by $-t$, and on $F^{(\Z)}$ as the shift. So $\mathsf z\mapsto(\boldsymbol\sigma,1)$, $f\mapsto(1,f)$, $\mathsf b\mapsto\boldsymbol\tau$ defines an isomorphism from
+$(\Z\times F)\wr\Z$.
+
+Identify $W$ with $\mathcal P^{\ev}$. Then $(a,f\mathsf b)(\nu,1)=f\mathsf b$. From $\nu a(z)=-tz-1+t=\mathbf c(z)-2(1-t)$ we get $(\nu,1)(a,f\mathsf b)=\mathsf zf\mathsf b$. Since $(\nu,1)^2=1$,
+\[
+  (a,f\mathsf b)(a,f'\mathsf b)=(a,f\mathsf b)(\nu,1)\cdot(\nu,1)(a,f'\mathsf b)=f\mathsf b\mathsf zf'\mathsf b .
+\]
+Moreover $(a,f\mathsf b)(a,f'\mathsf b)^{-1}=ff'^{-1}$ and $(a,f\mathsf b)^{-1}(a,f'\mathsf b)=\mathsf b^{-1}f^{-1}f'\mathsf b$. These elements and their inverses are all products of two elements of $\Slab$, so $\mathcal Y$ is the image of $X_F$.
+\end{proof}
+
+The products $f\mathsf b\mathsf zf'\mathsf b$ have $k=2$ and are determined by the labels of the edges $0$ and $1$; the elements $f\mathsf b$ and $\mathsf zf\mathsf b$ have $k=1$ and $x_0=1$, $x_0=-1$ respectively; the elements $f$ and $\mathsf b^{-1}f\mathsf b$ with $f\ne1$ carry a label on the edge $0$ and
+on the edge $-1$ respectively. So $|X_F|=2|F|^2+4|F|+2(|F|-1)$.
+
+\begin{proof}[Proof of Theorem~\ref{main:wreath}]
+(ii) By Proposition~\ref{prop:assembly} and Lemma~\ref{lem:evengroup} the growth series of $W$ with respect to $X_F$ is the even section $\sigma_\kappa$ of $\UU_\kappa$ with $\kappa=|F|\ge2$. Use Theorem~\ref{thm:UU}.
+
+(i) More generally let $\Lambda$ be a group with finite symmetric generating set $Y$ and growth series $\ell(x)$. For an element of $\Lambda\wr\Z$ with lamps $(\lambda_j)$ and marker position $m$, let $[l,r]$ be the smallest interval containing
+$0$, $m$ and the support of $\lambda$. A walk on $\Z$ from $0$ to $m$ that visits $l$ and $r$ has length at least $2(r-l)-|m|$, and this is attained. So the length with respect to $Y\cup\{\mathsf b^{\pm1}\}$, with $\mathsf b$ the generator of the top group, is
+$\sum_j|\lambda_j|_Y+2(r-l)-|m|$. The vertices from $0$ to $m$ and the edges between them contribute $\ell\sum_{m\in\Z}(x\ell)^{|m|}=\ell\,\frac{1+x\ell}{1-x\ell}$ after summation over $m$. On each side the interval extends by $n\ge0$ further
+vertices, with nontrivial lamp at the last one if $n\geq1$, and this contributes $1+\sum_{n\ge1}x^{2n}\ell^{n-1}(\ell-1)=\frac{1-x^2}{1-x^2\ell}$. Thus the growth series is
+\begin{equation}\label{eq:parry}
+  \frac{\ell\,(1-x^2)^2\,(1+x\ell)}{(1-x^2\ell)^2\,(1-x\ell)},
+\end{equation}
+which is \cite[Cor.~3.3, $m=2$]{Parry1992}. For $\Lambda=\Z\times F$ and $Y=\{\mathsf z^{\pm1}\}\cup(F\smallsetminus1)$ we have
+$\ell=\frac{1+x}{1-x}\,(1+(|F|-1)x)$, so \eqref{eq:parry} is rational.
+\end{proof}
+
+By Proposition~\ref{prop:assembly} and Theorem~\ref{thm:UU} the growth series of $\mathcal P_F$ with respect to the $2|F|+1$ elements of $\Slab$ is differentially transcendental as well. All
+these series depend on $F$ only through $|F|$. The smallest case is $F=\Z/2$, where $|X_F|=18$ and the series begins
+\[
+   1+18x+181x^2+1612x^3+13428x^4+107904x^5+\cdots .
+\]
+As a check, a breadth-first search in $\mathcal P_F$ for $F$ of order $2$ and $3$, for both groups of order $4$ and for the symmetric group of degree $3$ agreed with Proposition~\ref{prop:label} on all elements
+reached (about $1.1\cdot10^7$), and the sphere sizes agreed with \eqref{eq:UU}.
+
+\begin{corollary}[uses Theorems~\ref{thm:model} and~\ref{thm:metric}]\label{cor:Gamma5}
+Take the same number $t$ in \S\ref{sec:input} and in \S\ref{sec:metric}. Then $\Gamma=\langle a,\nu\rangle$ is the
+group of orientation-preserving elements of the triangle group $G$, and the growth series of $\Gamma$ with
+respect to the five elements $a^{\pm1}$, $\nu$, $(a\nu)^{\pm1}$ is the even section
+\[
+   \sum_{n\ge0}u_{2n}q^n=1+5q+13q^2+34q^3+89q^4+225q^5+\cdots
+\]
+of the growth series of $G$. Assuming Theorem~\ref{thm:model}, it satisfies no algebraic differential equation
+over $\C(q)$. Assuming the description of $\Gamma$ in Theorem~\ref{thm:metric}, the group $\Gamma$ contains $\Z\wr\Z$ as a subgroup of index $2$.
+\end{corollary}
+\begin{proof}
+Let $r_1(z)=\bar z$, $r_2(z)=-\bar z$, $r_3(z)=t\bar z+1-t$ and $R=\{r_1,r_2,r_3\}$. Then $r_3r_1=a$,
+$r_1r_2=r_2r_1=\nu$ and $r_3r_2=a\nu$, so $R\cdot R\smallsetminus\{1\}=\{a^{\pm1},\nu,(a\nu)^{\pm1}\}$. Every $r_i$
+reverses orientation. So an element of $G$ preserves orientation if and only if its length with respect to $R$
+is even, and these elements form the subgroup generated by $R\cdot R$, which is $\Gamma$. As in the proof of
+Lemma~\ref{lem:evengroup}, on this subgroup the length with respect to $R\cdot R\smallsetminus\{1\}$ is half the
+length with respect to $R$. Hence the growth series is the even section of that of $G$. By
+Theorem~\ref{thm:model} this is the series $H_0$ for $H=\WW(x,x^2)$, which is hypertranscendental over $\C(q)$ by
+the proof of Theorem~\ref{thm:U}. For the trivial group $F$ we have $\mathcal P_F=\Gamma$, and the last statement is
+Lemma~\ref{lem:evengroup}, whose proof uses Theorem~\ref{thm:metric}.
+\end{proof}
+
+The differential transcendence of the even section is not stated separately in Lean. As a check, a breadth-first search in $\Gamma$ with these five generators gave $u_0,u_2,\dots,u_{22}$.
+
+\begin{remark}\label{rem:kappaone}
+For $\kappa=1$ the series $\UU_1$ is the growth series of $\Gamma$ with respect to $\{a^{\pm1},\nu\}$. It is not
+$D$-finite \cite{gamma}. The argument of Theorem~\ref{thm:UU} needs a prime dividing $\kappa$ and gives nothing for
+$\kappa=1$, and Corollary~\ref{cor:Gamma5} concerns another generating set; so Question~\ref{q:Gamma} remains open. We
+do not know a finite generating set of $\Z\wr\Z$ itself whose growth series is differentially transcendental.
+\end{remark}
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}\label{q:unit}
+Let $a$ be an algebraic unit, $a\ne\pm1$. Is $\prod_{n\ge1}(1-aq^n)$ differentially algebraic over $\C(q)$? By Lemma~\ref{lem:theta} the answer is the same for $a$ and $1/a$.
+\end{question}
+
+\begin{question}\label{q:Gamma}
+Is the growth series of $\Gamma$ with respect to $\{a^{\pm1},\nu\}$ differentially algebraic?
+\end{question}
+
+\begin{question}\label{q:area}
+Is the area generating function $G(1;q)$ of staircase polygons differentially algebraic over $\C(q)$?
+\end{question}
+
+\appendix
+
+\section{Proof of the closed form}\label{app:scalar}
+
+We prove Theorem~\ref{thm:scalar}. The notation is that of \S\ref{sec:input}, and $\eta=1-q$. The only input is the definition \eqref{eq:M3} of $\WW$.
+
+\subsection{Notation}
+
+Put
+\[
+ c(u)=\sum_{j\ge0}\frac{(-1)^jq^{j^2+j}u^{2j}}{(q;q)_{2j}},\qquad s(u)=\sum_{j\ge0}\frac{(-1)^jq^{j^2+j}u^{2j+1}}{(q;q)_{2j+1}} .
+\]
+All computations take place in $\Q[y]((x))[z_0]$ with $z_0^2=2\eta$, a free module with basis $1$, $z_0$ over $\Q[y]((x))$; note that $z_0$ is invertible. Put $Z=z_0/x$. The quantities that occur in the statements below are even in $z_0$, so they
+lie in $\Q[y]((x))$. In particular, by \eqref{eq:Fm},
+\[
+   A=c(z_0)=c(xZ),\qquad C=c(Z),\qquad E=c(qZ),\qquad B=c(Z/x)=c(z_0/q).
+\]
+We use vectors $v=(v_s)_{s\ge0}$ whose entries have $x$-order bounded below; call them \emph{bounded}. In all infinite sums below the orders of the terms tend to infinity, so the sums converge and may be rearranged.
+
+Comparing coefficients of powers of $u$ gives
+\begin{equation}\label{eq:trig}
+   c(qu)-c(u)=qu\,s(qu),\qquad s(u)-s(qu)=u\,c(u),
+\end{equation}
+and from these two rules at $u$ and at $u/q$
+\begin{equation}\label{eq:three}
+   s(qu)+q\,s(u/q)=(1+q-u^2)\,s(u).
+\end{equation}
+
+\subsection{The bulk vector}
+
+\begin{lemma}\label{lem:bulk}
+Put $\Phi_s=\frac\eta{z_0}s(z_0q^s)$ for $s\ge0$, $\psi_0=A$ and $\psi_b=2q^b\Phi_b$ for $b\ge1$. Then
+\begin{equation}\label{eq:F}
+  \Phi=\mathsf K\psi,\qquad \Phi_0=A+P,\qquad \Phi_1=qA+P,\qquad \sum_{b\ge1}q^b\psi_b=P,
+\end{equation}
+the solution of \eqref{eq:bulk} is $P_b=\psi_b/D_y$, and
+\begin{equation}\label{eq:B0}
+  \g\mathcal S=\frac{\g P}{D_y},\qquad B_0=\frac A{D_y},\qquad B_{0z}=\frac{A+\sigma}{D_y}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $2\eta/z_0=z_0$, we have $\psi_b=z_0q^bs(z_0q^b)$ for $b\ge1$, of order at least $4b$ in $x$. Let $L_s=\sum_{t\le s}\psi_t$. Then $L_s=c(z_0q^s)$: this holds for $s=0$, and $c(z_0q^s)-c(z_0q^{s-1})=\psi_s$ by
+\eqref{eq:trig}. Also by \eqref{eq:trig}, $\Phi_s-\Phi_{s+1}=\eta q^sc(z_0q^s)=\eta q^sL_s$, and
+$(\mathsf K\psi)_s-(\mathsf K\psi)_{s+1}=\sum_{t\le s}(q^s-q^{s+1})\psi_t=\eta q^sL_s$. Both $\Phi_s$ and $(\mathsf K\psi)_s$ tend to $0$, so $\Phi=\mathsf K\psi$. Next, $\Phi_0=\frac{z_0}2s(z_0)=\frac12(c(z_0)-c(z_0/q))=\frac12(A-B)=A+P$ and
+$\Phi_1=\Phi_0-\eta A$. The last formula of \eqref{eq:F} follows from $\Phi_0=(\mathsf K\psi)_0=A+\sum_{b\ge1}q^b\psi_b$. In particular $P$ has positive order, so $D_y=A-\g P$ is invertible.
+
+Insert $P_b=\psi_b/D_y$ in the right side of \eqref{eq:bulk} and multiply by $D_y$. The result is
+\[
+  2q^b\Bigl(q^b(A-\g P)+\sum_{a\ge1}q^{\max(a,b)}\psi_a+\g q^bP\Bigr)=2q^b(\mathsf K\psi)_b=\psi_b ,
+\]
+as required. The solution of \eqref{eq:bulk} is unique, because the difference of two solutions has arbitrarily high order. Then $\mathcal S=P/D_y$, and \eqref{eq:B0} follows from $D_y+\g P=A$ and $D_y+y\g P=A-(1-y)\g P=A+\sigma$.
+\end{proof}
+
+Put $k=\frac12A+P$, $\delta_0=(1,0,0,\dots)$, $\psi'_s=\psi_{s+1}$ and $H_s=q^{-1}\Phi_{s+1}$. Then
+\begin{equation}\label{eq:FH}
+  \Phi=q\,\mathsf D^{-1}\psi+k\delta_0,\qquad H=q^{-1}\mathsf D^{-1}\psi',\qquad H=\mathsf K\psi'+A\,\mathsf K\delta_0,\qquad \psi_1=2q(qA+P).
+\end{equation}
+Indeed $q\mathsf D^{-1}\psi$ has the entries $\psi_s/(2q^s)$, that is $\Phi_s$ for $s\ge1$ and $\frac12A=\Phi_0-k$ for $s=0$; $\psi_{s+1}=2q^{s+1}\Phi_{s+1}$; and
+$H_s=q^{-1}\sum_{a\ge0}q^{\max(a,s+1)}\psi_a=q^sA+\sum_{a\ge0}q^{\max(a,s)}\psi_{a+1}$.
+
+\begin{lemma}\label{lem:lambda}
+$\tilde\lambda:=D_y\lambda=(1+x)(\Phi+xH)+\sigma\delta_0$.
+\end{lemma}
+\begin{proof}
+For $b\ge1$ the coefficient of $P_b$ in \eqref{eq:lambda} is $(1+x)q^{\max(s,b)}+(q+x)q^{\max(s,b-1)}$. The terms with $B_0$ are $B_0q^s(1+q+2x)$, which is the same expression for $b=0$, and for $s=0$ there is the correction $B_{0z}-B_0=\sigma/D_y$. Now multiply by
+$D_y$ and use \eqref{eq:B0}, $\Phi=\mathsf K\psi$, $\sum_{b\ge0}\psi_bq^{\max(s,b-1)}=q^{-1}\sum_{b\ge0}\psi_bq^{\max(s+1,b)}=H_s$ and $q+x=x(1+x)$.
+\end{proof}
+
+\subsection{The travel resolvent}
+
+Put $\mathsf T=(I-\mathsf D\mathsf K)^{-1}\mathsf D=\sum_n(\mathsf D\mathsf K)^n\mathsf D$. Each factor $\mathsf D\mathsf K$ raises the order by at least $2$, so $\mathsf T$ is well defined on bounded vectors. It is symmetric, because every $(\mathsf D\mathsf K)^n\mathsf D$ is. If
+$\mathsf D^{-1}v$ is bounded, then
+\begin{equation}\label{eq:G}
+  \mathsf T(\mathsf D^{-1}v-\mathsf Kv)=(I-\mathsf D\mathsf K)^{-1}(v-\mathsf D\mathsf Kv)=v .
+\end{equation}
+Let $\zeta=\mathsf T\delta_0$ (in this appendix $\zeta$ is a vector) and $\varrho=\zeta_0=\langle\delta_0,\mathsf T\delta_0\rangle$.
+
+\begin{lemma}\label{lem:rho0}
+$\varrho=2qE/C$.
+\end{lemma}
+\begin{proof}
+Put $X_s=\frac{2\eta}{ZC}\,s(q^{s+1}Z)$ and $\zeta_s=2q^{s+1}(\delta_{s0}+X_s)$. We show that this vector satisfies $\mathsf K\zeta=X$; then $\zeta=\mathsf D\delta_0+\mathsf D\mathsf K\zeta$, so it is $\mathsf T\delta_0$. Let $L_s=\sum_{t\le s}\zeta_t$. As in the proof of
+Lemma~\ref{lem:bulk} it suffices that $\eta q^sL_s=X_s-X_{s+1}$ for all $s\ge0$. For $s=0$: by \eqref{eq:trig}, $X_0-X_1=\frac{2\eta}{ZC}qZ\,c(qZ)=2q\eta E/C$, and $qZ\,s(qZ)=E-C$, $qZ^2=2\eta$ give $1+X_0=1+\frac{E-C}C=\frac EC$. So $\zeta_0=2qE/C=(X_0-X_1)/\eta$. This also
+shows the value of $\varrho$. For $s\ge1$ we need
+$2q^{s+1}X_s=\frac{X_s-X_{s+1}}{\eta q^s}-\frac{X_{s-1}-X_s}{\eta q^{s-1}}$, that is $X_{s+1}+qX_{s-1}=(1+q-2\eta q^{2s+1})X_s$. This is \eqref{eq:three} at $u=q^{s+1}Z$, since $u^2=2\eta q^{2s+1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:TPhi}
+$\displaystyle \mathsf T\Phi=\frac{q\psi+k\zeta}\eta$ and $\displaystyle\mathsf TH=\frac1\eta\Bigl(\frac A{2q}\zeta-A\delta_0-\psi'\Bigr)$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:FH}, $\mathsf D^{-1}\psi-\mathsf K\psi=\frac{\Phi-k\delta_0}q-\Phi=\frac\eta q\Phi-\frac kq\delta_0$. Apply $\mathsf T$ and \eqref{eq:G}: $\psi=\frac\eta q\mathsf T\Phi-\frac kq\zeta$. Likewise $\mathsf D^{-1}\psi'-\mathsf K\psi'=qH-(H-A\mathsf K\delta_0)=-\eta H+A\mathsf K\delta_0$, so
+$\psi'=-\eta\mathsf TH+A\,\mathsf T\mathsf K\delta_0$; and \eqref{eq:G} with $v=\delta_0$ gives $\delta_0=\frac1{2q}\zeta-\mathsf T\mathsf K\delta_0$.
+\end{proof}
+
+Put $N_1=\sum_{s\ge0}q^{-s}\psi_s^2$ and $N_2=\sum_{s\ge0}q^{-s}\psi_s\psi_{s+1}$. From $\Phi_s=\frac{\psi_s}{2q^s}+k\delta_{s0}$ and $H_s=\frac{\psi_{s+1}}{2q^{s+2}}$ we get the scalar products
+\begin{equation}\label{eq:table}
+\begin{array}{c|ccc}
+ & \psi & \psi' & \delta_0\\ \hline
+ \Phi & \frac12N_1+kA & \frac12N_2+k\psi_1 & A+P\\[2pt]
+ H & \frac1{2q^2}N_2 & \frac1{2q}(N_1-A^2) & \frac1{2q^2}\psi_1
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{lem:N2}
+$\displaystyle N_2=\frac{2q^2}{1-q^2}\bigl(A(A+P)+k\psi_1\bigr)$.
+\end{lemma}
+\begin{proof}
+Evaluate $\eta\langle \Phi,\mathsf TH\rangle=\eta\langle\mathsf T\Phi,H\rangle$. Here $\langle \Phi,\zeta\rangle=(\mathsf T\Phi)_0=(qA+k\varrho)/\eta$ and $\langle H,\zeta\rangle=(\mathsf TH)_0=(\frac{A\varrho}{2q}-A-\psi_1)/\eta$. So
+\[
+  \frac{A(qA+k\varrho)}{2q\eta}-A(A+P)-\frac{N_2}2-k\psi_1=\frac{N_2}{2q}+\frac k\eta\Bigl(\frac{A\varrho}{2q}-A-\psi_1\Bigr).
+\]
+The terms with $\varrho$ cancel. Since $\frac12A^2+kA=A(A+P)$ and $\frac1\eta-1=\frac q\eta$, what remains is $\frac{1+q}{2q}N_2=\frac q\eta(A(A+P)+k\psi_1)$.
+\end{proof}
+
+With $\frac{1+x}\eta=\frac1{1-x}$ the last three lemmas give
+\[
+  \mathsf T\tilde\lambda=\frac{q\psi-x\psi'-xA\delta_0}{1-x}+\varkappa\,\zeta,\qquad
+  \varkappa=\frac1{1-x}\Bigl(k+\frac A{2x}\Bigr)+\sigma=\frac{\Lambda_y}{2x(1-x)} .
+\]
+Put $\vartheta=qA-xA-x\psi_1$. Then $\langle\tilde\lambda,\zeta\rangle=(\mathsf T\tilde\lambda)_0=\frac\vartheta{1-x}+\varkappa\varrho$, and
+\[
+  \langle\tilde\lambda,\mathsf T\tilde\lambda\rangle=\frac{1+x}{1-x}J+\frac{(\sigma+\varkappa)\vartheta}{1-x}+\varkappa^2\varrho,\qquad J=\langle \Phi+xH,\;q\psi-x\psi'-xA\delta_0\rangle .
+\]
+By Lemma~\ref{lem:rho0}, $2(1-x)^2\varkappa^2\varrho=\Lambda_y^2E/C$. Hence
+\begin{gather}
+  2(1-x)^2\langle\tilde\lambda,\mathsf T\tilde\lambda\rangle=\Lambda_y^2\frac EC+T_1,\qquad
+  T_1=2\eta J+2\vartheta\Bigl(\frac{(1+x)A}{2x}+P+2(1-x)\sigma\Bigr),\label{eq:T1}\\
+  J=-\frac\eta2N_1+\frac{x\eta}{2q}N_2+qkA+\frac{A^2}2-xk\psi_1-xA(A+P)-\frac{A\psi_1}{2q}.\notag
+\end{gather}
+
+\subsection{The branch sum}
+
+Multiply \eqref{eq:W0} by $D_y^2$, one factor $D_y$ for each weight. By Lemma~\ref{lem:bulk} the weights become $D_y$, $\g P$ and $\frac12\psi_b$. The kinds $\mathsf E$ and $\mathsf Z$ give the same $j$, so, except for $y^\chi$, they merge into one kind $u=0$ of weight
+$D_y+\g P=A=\psi_0$. The factor $y^\chi$ adds $(y-1)\g P=\sigma$ to the right weight in the terms with $\chi=1$. So $D_y^2\WW_0$ is the sum of four contributions.
+
+(i) $\delta=0$, $\varepsilon=+1$: $j=\max(|u|,|u'|)$, and $u=\pm2a$ together have weight $\psi_a$. The sum is $\sum_{a,b\ge0}\psi_a\psi_bq^{\max(a,b)}=\langle\psi,\Phi\rangle$.
+
+(ii) $\delta=0$, $\varepsilon=-1$: $j=\max(|u-2|,|u'|)$. A left kind with $|u-2|=2m$ contributes its weight times $\Phi_m$. Here $m=1$ for $u=0$, $m=a-1$ for $u=2a$ and $m=a+1$ for $u=-2a$, $a\ge1$. The sum is
+\[
+  \psi_0\Phi_1+\tfrac12\sum_{a\ge1}\psi_a(\Phi_{a-1}+\Phi_{a+1})=\tfrac12\bigl(\langle\psi',\Phi\rangle+q\langle\psi,H\rangle+qAH_0\bigr).
+\]
+
+(iii) $\delta=1$: $j=\max(|u-1|,|u'\mp1|)$. The list is invariant under $u'\mapsto-u'$, so the two signs give equal sums. The value $|u-1|=2m+1$ has total weight $\omega_m=\frac12(\psi+\psi'+A\delta_0)_m$: it is taken by $u=2(m+1)$, by $u=-2m$ if $m\ge1$, and by
+$u=0$ if $m=0$. Both signs together give $2x\langle\omega,\mathsf K\omega\rangle=\frac x2\langle\psi+\psi'+A\delta_0,\Phi+H\rangle$, by $\mathsf K\psi=\Phi$ and \eqref{eq:FH}.
+
+(iv) $\chi=1$: the extra right weight $\sigma$ occurs for $\delta=0$, $u'=0$, $u=1-\varepsilon$, where $j=0$. The left weight is $A$ for $\varepsilon=+1$ and $\frac12\psi_1$ for $\varepsilon=-1$. The sum is $\sigma(A+\frac12\psi_1)$.
+
+With \eqref{eq:table} and $qAH_0=\frac{A\psi_1}{2q}$ we obtain
+\begin{gather}
+  D_y^2\WW_0=\tfrac12N_1+kA+\tfrac12\Bigl(\tfrac{1+q}{2q}N_2+k\psi_1+\tfrac{A\psi_1}{2q}\Bigr)+\tfrac x2\mathsf Q+\sigma\bigl(A+\tfrac12\psi_1\bigr),\label{eq:W0b}\\
+  \mathsf Q=\tfrac{1+q}{2q}N_1+\tfrac{1+q^2}{2q^2}N_2+kA+k\psi_1+A(A+P)-\tfrac{A^2}{2q}+\tfrac{A\psi_1}{2q^2}.\notag
+\end{gather}
+
+\subsection{Collection}\label{app:collect}
+
+Let $T_0=4x(1-x)^2D_y^2\WW_0$. By \eqref{eq:M3} and \eqref{eq:T1},
+\[
+  4x(1-x)^2D_y^2\WW=2(1-x)^2\langle\tilde\lambda,\mathsf T\tilde\lambda\rangle+T_0=\Lambda_y^2\frac EC+T_1+T_0 ,
+\]
+and it remains to see that $T_1+T_0=-R_y$. The coefficient of $N_1$ is $-\eta^2$ in $T_1$ and $4x(1-x)^2\bigl(\frac12+\frac{x(1+q)}{4q}\bigr)=(1-x)^2(1+x)^2=\eta^2$ in $T_0$, so $N_1$ cancels. Now substitute $k=\frac12A+P$ and $\psi_1=2q(qA+P)$. Then
+\[
+  k\psi_1=q\bigl(qA^2+(1+2q)AP+2P^2\bigr),\qquad
+  N_2=\frac{2q^2}{1-q^2}\bigl((1+q^2)A^2+(1+q+2q^2)AP+2qP^2\bigr)
+\]
+by Lemma~\ref{lem:N2}, and collecting terms in \eqref{eq:T1} gives $\vartheta=(q-x-2xq^2)A-2xqP$ and
+\[
+  (1+q)\bigl(J+\tfrac\eta2N_1\bigr)=\bigl(\tfrac{1-q^2}2-x(1+q^2)\bigr)A^2-\bigl(1-q^2+x(1+q+2q^2)\bigr)AP-2xqP^2 .
+\]
+In \eqref{eq:W0b} the same substitution gives
+\begin{align*}
+  D_y^2\WW_0&=\tfrac12N_1+\frac{(1+q)A^2+(3-q+2q^2)AP+2qP^2}{2(1-q)}+\tfrac x2\mathsf Q+\sigma\bigl((1+q^2)A+qP\bigr),\\
+  \mathsf Q&=\frac{1+q}{2q}N_1+\frac{(-1+7q+q^2+q^3)A^2+2(1+3q)(1+q^2)AP+8q^2P^2}{2q(1-q^2)} .
+\end{align*}
+Multiply by $4x(1-x)^2(1+q)$ and use $\frac{(1-x)^2}{1-q}=\frac{1-x}{1+x}$. The part of $(1+q)T_0$ without $N_1$ and $\sigma$ is $\frac{1-x}{1+x}$ times
+\begin{multline*}
+  2x(1+q)\bigl[(1+q)A^2+(3-q+2q^2)AP+2qP^2\bigr]+(-1+7q+q^2+q^3)A^2+2(1+3q)(1+q^2)AP+8q^2P^2\\
+  =(1+x)\bigl[(-1+3x+4x^2+x^4+x^5)A^2+(2+4x+2x^2+2x^3+2x^5+4x^6)AP+4x^3(1+x)P^2\bigr].
+\end{multline*}
+So $T_1$ and $T_0$ are quadratic forms in $A,P$ plus $\sigma$ times linear forms, with the following coefficients. In the first three rows all entries have been multiplied by $1+x^2$.
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+ & $T_1$ & $T_0$ & $-R_y$\\
+\midrule
+$A^2$ & $-2x-x^2+2x^3-2x^4-4x^5-x^6$ & $-1+4x+x^2-4x^3+x^4-x^6$ & $(1+x^2)(-1+2x+x^2-4x^3-2x^4)$\\
+$AP$ & $-2-4x+2x^2-4x^3+2x^4-8x^5-2x^6$ & $2+2x-2x^2-2x^4+2x^5+2x^6-4x^7$ & $(1+x^2)(-2x-2x^3-4x^5)$\\
+$P^2$ & $-8x^3$ & $4x^3-4x^5$ & $(1+x^2)(-4x^3)$\\
+$\sigma A$ & $-4x+8x^2-4x^3-8x^5+8x^6$ & $4x-8x^2+4x^3+4x^5-8x^6+4x^7$ & $-4x^5+4x^7$\\
+$\sigma P$ & $-8x^3+8x^4$ & $4x^3-8x^4+4x^5$ & $-4x^3+4x^5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $T_0$ column is read off from the last display and the $\sigma$-term of $D_y^2\WW_0$, and the $T_1$ column from \eqref{eq:T1} and the formulas for $\vartheta$ and $J$. In every row the entries for $T_1$ and $T_0$ add up to the entry for $-R_y$. This is \eqref{eq:scalar}; both sides are in $\Q[y][[x]]$. \qed
+
+The formulas of this subsection were also verified with a computer algebra system.
+
+\section{The Lean formalisation}\label{app:lean}
+
+The files are in \file{lean/hypertrans/} of \cite{lean}. They use Lean v4.30.0 and Mathlib, and import the files \file{lean/with_mathlib/M3Port/} of the same repository, which contain the
+formal proof of the transfer model. Names below are in the namespace \lean{HT} unless another one is given. For the main theorems the command \texttt{\#print axioms}, which takes the imported files into account,
+reports only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+\paragraph{The main theorem.} The statement in \file{SF11.lean} is
+\begin{verbatim}
+theorem growthSeriesC_hypertranscendental {ζ : ℂ} (hn : ‖ζ‖ = 1)
+    (ht : Transcendental ℤ ζ) :
+    Hypertranscendental (PowerSeries.map (Int.castRingHom ℂ)
+      (M3Port.EvalZeta.growthSeriesC ζ))
+\end{verbatim}
+Here \lean{growthSeriesC} is the series whose $n$-th coefficient is the number of maps of $\C$ that are products of the three reflections and have least word length $n$, and
+\texttt{Hypertranscendental f} says that no nonzero polynomial in finitely many of $f,f',f'',\dots$ with coefficients in the polynomial ring vanishes; order $0$ is included. By
+\lean{Hypertranscendental.ratFunc} one may take coefficients in the field of rational functions. The series $V$ is defined in Lean as $\sum x^{\ell_R}$ over the elements of the group, that is, as the value at $y=1$ of the series
+of step (3) in \S\ref{sec:input}.
+
+\paragraph{The criterion.} The ring $\RR$, the rings $\EE_c$ and the maps $\iota_c$ of \S\ref{sec:criterion} are not constructed. In their place the predicate \lean{ExpandsMod} says that $f$ is
+congruent, modulo a power $\pi^k$ with $k\ge\mu$, to a rational function $P/Q$ with $Q(0)$ a unit, and that a given two-sided sequence is, modulo elements of valuation at least $\mu$, the coefficient sequence of the expansion of $P(c+s)/Q(c+s)$. The
+theorems ask for this with $\mu=\min(M_c,2n_c)$, which is all the proof uses. That $\iota_c(f)$ has this property follows from Lemma~\ref{lem:iota}: if $v(f-\varrho)\ge k\ge\mu$ with $\varrho=P/Q$, then
+$\iota_c(f)\equiv\iota_c(\varrho)$ modulo $\EE_c^{\ge\mu}$, and $Q(c+s)\,\iota_c(\varrho)=P(c+s)$. This step is on paper only, as is the standard fact that the integers of an algebraic closure of $K$ have the
+properties required in Lean of the ring that contains the points. In the applications listed below the hypotheses are verified in Lean, so those results do not depend on these two remarks.
+
+\paragraph{Parameters.} In the table a number $a$ is called \emph{good} if it is transcendental over $\Q$, or rational, nonzero and with numerator different from $\pm1$ (\lean{GoodParam}).
+
+\paragraph{The table.} ``Yes'' means that the statement is proved in Lean, up to the encoding just described; ``partly'' that only what is listed is proved; ``other route'' that the Lean proof of Theorem~\ref{thm:scalar} replaces the statement by a different argument.
+
+{\small\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+\caption{The numbered statements and their formal counterparts.}\label{tab:lean}\\
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endfirsthead
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\emph{continued}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\emph{Introduction}}\\*
+Thm.~\ref{main:P} & partly & \lean{prodS_hypertranscendental}, \lean{lambert_hypertranscendental'}: for good $a$. Missing: $a=1/n$ and irrational algebraic $a$\\
+Thm.~\ref{main:U} & yes & \lean{growthSeriesC_hypertranscendental}; the transfer model is not assumed\\
+Thm.~\ref{main:wreath}(i) & no & \\
+Thm.~\ref{main:wreath}(ii) & no & only the closed form, see Thm.~\ref{thm:UU}; not linked to the group\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:criterion}}}\\*
+Lem.~\ref{lem:DA}(a) & no & only for constant factors: \lean{Hypertranscendental.of_smul}\\
+Lem.~\ref{lem:DA}(b) & yes & \lean{Hypertranscendental.of_evenPart}\\
+Def.~\ref{def:R}, Lem.~\ref{lem:R}, \ref{lem:iota}, Def.~\ref{def:polar} & no & $\RR$, $\EE_c$ and $\iota_c$ are not constructed; \lean{ExpandsMod}, with \lean{Rel.dvd}, \lean{isUnit_xpand}, \lean{ExpandsMod.unique}, replaces them\\
+Lem.~\ref{lem:generic} & partly & \lean{exists_content}, \lean{eventually_unit_value}: in the form used in the proof\\
+Rem.~\ref{rem:laurent}, \ref{rem:termwise} & no & \\
+Thm.~\ref{thm:A} & yes & \lean{theoremA}, \lean{theoremA_general}; passage to $\C$: \lean{Hypertranscendental.transfer}\\
+Thm.~\ref{thm:Aprime} & yes & \lean{theoremA'}, \lean{theoremA'_general}; for $D=1$ also \lean{criterion_simple}\\
+Thm.~\ref{thm:D} & yes & \lean{theoremD}; passage to $\C$: \lean{DiffIndep.transfer}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:qseries}}}\\*
+Prop.~\ref{prop:B} & partly & \lean{propB}: over $\OO$, and only for points that are roots of unity of odd order\\
+Cor.~\ref{cor:Phi} & partly & \lean{phi_hypertranscendental}: for good $\lambda$. Missing: irrational algebraic $\lambda$\\
+Lem.~\ref{lem:theta} & no & this is why $a=1/n$ is missing above\\
+Thm.~\ref{thm:Pa}(i) & no & \\
+Thm.~\ref{thm:Pa}(ii) & partly & \lean{prodS_hypertranscendental}, \lean{prodS_inv_hypertranscendental}: for good $a$\\
+Cor.~\ref{cor:lambert} & partly & \lean{lambert_hypertranscendental'}: $j=0$ and good $a$\\
+Cor.~\ref{cor:classes}(i) & no & \\
+Cor.~\ref{cor:classes}(ii) & partly & \lean{prodS_inv_pow_indep}, \lean{lambert_pow_indep}: $a_i=b^{e_i}$ with $b$ good and $1\le e_1<e_2<\cdots$. Missing: general valuations, algebraically independent $a_i$, class numbers\\
+Lem.~\ref{lem:staircase}, Cor.~\ref{cor:staircase} & no & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:triangle}}}\\*
+Thm.~\ref{thm:model} & yes, for $\WW^{\mathrm{Lean}}$ & \lean{M3Port.EvalZeta.growthSeriesC_eq} (earlier files of the repository). That $\WW^{\mathrm{Lean}}$ is \eqref{eq:M3} is not a Lean statement, see \S\ref{sec:input}\\
+Thm.~\ref{thm:scalar} & yes, for $\WW^{\mathrm{Lean}}$ & \lean{Tr.scalar}, \lean{Tr.master}; for $y=x^2$ and $y=1$: \lean{closedU_arr}, \lean{closedV_arr}\\
+Lem.~\ref{lem:Fm} & yes & \lean{FP_place}, in the variables $F'$ with $F_m=1+2F'$\\
+Cor.~\ref{cor:Fm} & yes & \lean{Fm_hypertranscendental}\\
+Lem.~\ref{lem:mod2} & partly & \lean{XV_eq}, \lean{XU_eq}: the polynomial identities behind it\\
+Lem.~\ref{lem:resU} & partly & inside the proof of \lean{PhiS_place}: the pole is simple modulo the stated power of $2$ and its residue has the stated valuation; the printed residue is not a separate statement\\
+Thm.~\ref{thm:U} & yes, for $\WW^{\mathrm{Lean}}$ & \lean{U_arr_hypertranscendental}, \lean{V_arr_hypertranscendental}, \lean{companion_hypertranscendental}; for any series with the closed form \eqref{eq:UV}: \lean{U_hypertranscendental}, \lean{V_hypertranscendental}\\
+Rem.~\ref{rem:generic} & no & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:wreath}}}\\*
+Thm.~\ref{thm:metric} & no & quoted; the Lean proof mentioned in \cite{gamma} is neither used nor checked here\\
+Lem.~\ref{lem:lower}, Prop.~\ref{prop:label}, \ref{prop:assembly} & no & \\
+Thm.~\ref{thm:closed} & no & its right side is defined in Lean (\lean{UUcl}); the equality with $\UU_\kappa$ is not proved there\\
+Lem.~\ref{lem:X} & partly & \lean{taylor_X}, \lean{Xi1_coeff}: what the residue computation uses\\
+Lem.~\ref{lem:rhopoles} & partly & \lean{rp_pole}, \lean{rho_local}: all but the value of $\pi_{N-1}$, which is only shown to be a unit\\
+Lem.~\ref{lem:Theta} & partly & \lean{Xi1_coeff}, \lean{Xi1_ne}: the coefficient of $x^3$, hence $g_\kappa\ne0$; not the formula for $\Theta_0$\\
+Prop.~\ref{prop:residue} & partly & \lean{loc_reg}, \lean{residue_value}: summed over $j$, as used\\
+Thm.~\ref{thm:UU} & partly & \lean{wreath_even_hypertranscendental}, \lean{wreath_hypertranscendental}, \lean{wreath_nat}: for the right side of Thm.~\ref{thm:closed}, not for the resolvent $\UU_\kappa$\\
+Lem.~\ref{lem:evengroup} & no & \\
+Cor.~\ref{cor:Gamma5}, Rem.~\ref{rem:kappaone} & no & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:open} and Appendix~\ref{app:scalar}}}\\*
+Questions~\ref{q:unit}, \ref{q:Gamma}, \ref{q:area} & -- & \\
+Lem.~\ref{lem:bulk} & yes & \lean{Tr.bulk_sol}, \lean{Tr.S1_sol}, \lean{Tr.B0_sol}, \lean{Tr.B0z_sol}\\
+Lem.~\ref{lem:lambda} & yes & \lean{Tr.lamV_sol}\\
+Lem.~\ref{lem:rho0}, \ref{lem:TPhi} & other route & \lean{Tr.GV_eq}, \lean{Tr.GV_sol}: an explicit solution of the linear system\\
+Lem.~\ref{lem:N2} and \S\ref{app:collect} & other route & \lean{Tr.W0_sol}, \lean{Tr.VV_step}, \lean{Tr.VV_zero}: a telescoping certificate\\
+\end{longtable}}
+
+\bigskip
+\noindent\textbf{Use of AI tools.} An AI system (Claude, by Anthropic) was used in obtaining the
+results, in drafting, in computation and in writing the Lean files; the questions, prompts and
+research directions came from the author, who takes responsibility for the content. No
+proof in this version has been checked by a human reader.
+
+\begin{thebibliography}{99}\small
+\bibitem{AdamczewskiDreyfusHardouin2021} B.~Adamczewski, T.~Dreyfus and C.~Hardouin, \emph{Hypertranscendence and
+linear difference equations}, J.\ Amer.\ Math.\ Soc.\ \textbf{34} (2021), 475--503.
+\bibitem{Bartholdi2017} L.~Bartholdi, \emph{Growth of groups and wreath products}, in: \emph{Groups, Graphs and Random
+Walks}, Cambridge Univ.\ Press, 2017, 1--76; arXiv:1512.07044.
+\bibitem{Bodart2025} C.~Bodart, \emph{On finite extensions of lamplighter groups}, arXiv:2507.13203 (2025).
+\bibitem{gamma} V.~Bonfioli, \emph{A virtually $\Z\wr\Z$ group with a two-element generating set whose growth series is
+not $D$-finite}, preprint (2026), file \file{paper/journal/gamma.tex} of
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.10.8, commit \texttt{c709bd6}. The repository is archived on Zenodo under the concept DOI
+\href{https://doi.org/10.5281/zenodo.20370090}{10.5281/zenodo.20370090}, which resolves to the latest version.
+\bibitem{paper1} V.~Bonfioli, \emph{The universal right-triangle reflection sequence: a word-length metric, effective universality, and the
+lamplighter structure of A396406}, preprint (2026), file \file{paper/journal/paper1.tex} of the same repository and release.
+\bibitem{paper2a} V.~Bonfioli, \emph{The growth series of the generic right-triangle reflection group is not
+$D$-finite}, preprint (2026), file \file{paper/journal/paper2a.tex} of the same repository and release.
+\bibitem{paper2b} V.~Bonfioli, \emph{The growth series of the generic right-triangle reflection group: block assembly,
+analytic estimates and certificates}, preprint (2026), file \file{paper/journal/paper2b.tex} of the same repository and release.
+\bibitem{lean} V.~Bonfioli, Lean~4 files for the present paper, directory \file{lean/hypertrans/} of
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.11.0 (2026).
+\bibitem{BoukraaMaillard2016} S.~Boukraa and J.-M.~Maillard, \emph{Selected non-holonomic functions in lattice
+statistical mechanics and enumerative combinatorics}, J.\ Phys.\ A \textbf{49} (2016), 074001; arXiv:1510.04651.
+\bibitem{BousquetMelouViennot1992} M.~Bousquet-M\'elou and X.~G.~Viennot, \emph{Empilements de segments et
+$q$-\'enum\'eration de polyominos convexes dirig\'es}, J.\ Combin.\ Theory Ser.\ A \textbf{60} (1992), 196--224.
+\bibitem{Cannon1980} J.~W.~Cannon, \emph{The growth of the closed surface groups and the compact hyperbolic Coxeter
+groups}, unpublished manuscript (1980).
+\bibitem{DenefLipshitz1984} J.~Denef and L.~Lipshitz, \emph{Power series solutions of algebraic differential equations},
+Math.\ Ann.\ \textbf{267} (1984), 213--238.
+\bibitem{DiVizioHardouin2012} L.~Di~Vizio and C.~Hardouin, \emph{Descent for differential Galois theory of difference
+equations: confluence and $q$-dependence}, Pacific J.\ Math.\ \textbf{256} (2012), 79--104; arXiv:1103.5067.
+\bibitem{DuchinShapiro2019} M.~Duchin and M.~Shapiro, \emph{The Heisenberg group is pan-rational}, Adv.\ Math.\
+\textbf{346} (2019), 219--263; arXiv:1411.4201 (there under the title \emph{Rational growth in the Heisenberg group}).
+\bibitem{FeitFine1960} W.~Feit and N.~J.~Fine, \emph{Pairs of commuting matrices over a finite field}, Duke Math.\ J.\
+\textbf{27} (1960), 91--94.
+\bibitem{FulmanGuralnick2012} J.~Fulman and R.~Guralnick, \emph{Bounds on the number and sizes of conjugacy classes in
+finite Chevalley groups with applications to derangements}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{364} (2012),
+3023--3070; arXiv:0902.2238 (section number as in the arXiv version).
+\bibitem{GasperRahman2004} G.~Gasper and M.~Rahman, \emph{Basic Hypergeometric Series}, 2nd ed., Cambridge Univ.\
+Press, 2004.
+\bibitem{GrigorchukHarpe1997} R.~Grigorchuk and P.~de la Harpe, \emph{On problems related to growth, entropy, and
+spectrum in group theory}, J.\ Dynam.\ Control Systems \textbf{3} (1997), 51--89.
+\bibitem{GuttmannEtAl2016} A.~J.~Guttmann, I.~Jensen, J.-M.~Maillard and J.~Pantone, \emph{Is the full susceptibility
+of the square-lattice Ising model a differentially algebraic function?}, J.\ Phys.\ A \textbf{49} (2016), 504002;
+arXiv:1607.04168.
+\bibitem{GuttmannMaillard2015} A.~J.~Guttmann and J.-M.~Maillard, \emph{Automata and the susceptibility of the square
+lattice Ising model modulo powers of primes}, J.\ Phys.\ A \textbf{48} (2015), 474001; arXiv:1507.02872.
+\bibitem{HardouinSinger2008} C.~Hardouin and M.~F.~Singer, \emph{Differential Galois theory of linear difference
+equations}, Math.\ Ann.\ \textbf{342} (2008), 333--377.
+\bibitem{Johnson1991} D.~L.~Johnson, \emph{Rational growth of wreath products}, in: \emph{Groups St Andrews 1989},
+Vol.~2, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{160}, Cambridge Univ.\ Press, 1991, 309--315.
+\bibitem{Kolchin1973} E.~R.~Kolchin, \emph{Differential Algebra and Algebraic Groups}, Pure and Applied Mathematics
+\textbf{54}, Academic Press, 1973.
+\bibitem{KrattenthalerRivoal2025} C.~Krattenthaler and T.~Rivoal, \emph{Arithmetic properties of the Taylor
+coefficients of differentially algebraic power series}, arXiv:2502.09259 (2025).
+\bibitem{Macdonald1981} I.~G.~Macdonald, \emph{Numbers of conjugacy classes in some finite classical groups}, Bull.\
+Austral.\ Math.\ Soc.\ \textbf{23} (1981), 23--48.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A396406,
+\url{https://oeis.org/A396406}.
+\bibitem{Parry1992} W.~Parry, \emph{Growth series of some wreath products}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{331}
+(1992), 751--759.
+\bibitem{Ramanujan1916} S.~Ramanujan, \emph{On certain arithmetical functions}, Trans.\ Cambridge Philos.\ Soc.\
+\textbf{22} (1916), no.~9, 159--184.
+\bibitem{SibuyaSperber1981} Y.~Sibuya and S.~Sperber, \emph{Arithmetic properties of power series solutions of
+algebraic differential equations}, Ann.\ of Math.\ \textbf{113} (1981), 111--157.
+\bibitem{Stoll1996} M.~Stoll, \emph{Rational and transcendental growth series for the higher Heisenberg groups},
+Invent.\ Math.\ \textbf{126} (1996), 85--109.
+\bibitem{VargasMontoya2025} D.~Vargas-Montoya, \emph{On the algebraic independence of $E$- and $G$-functions, I: a
+$p$-adic criterion}, arXiv:2502.00768 (2025).
+\bibitem{Wall1963} G.~E.~Wall, \emph{On the conjugacy classes in the unitary, symplectic and orthogonal groups},
+J.\ Austral.\ Math.\ Soc.\ \textbf{3} (1963), 1--62.
+\bibitem{WhittakerWatson} E.~T.~Whittaker and G.~N.~Watson, \emph{A Course of Modern Analysis}, 4th ed., Cambridge Univ.\
+Press; reissued 1996.
+\end{thebibliography}
+\end{document}

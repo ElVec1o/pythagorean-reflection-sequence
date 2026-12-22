@@ -1,6 +1,14 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.10.8, 2026-12-22.
+Version 12.11.0, 2026-12-22.
+
+**New in 12.11.0: differential transcendence.** New paper `paper/journal/hypertrans.tex`. The growth series of the
+generic right-triangle reflection group satisfies no algebraic differential equation of any order. This is checked in
+Lean 4 (`lean/hypertrans/`, `HT.growthSeriesC_hypertranscendental`; standard axioms only), with no transfer-model
+hypothesis; so is the general 2-adic criterion it rests on. The paper also gives, for finite nontrivial `F`, a rational
+and a differentially transcendental generating set of `(Z x F) wr Z`; that result is a hand proof, and in Lean only its
+closed formula is covered, not the link to the group. `lean/hypertrans/NOTES.md` lists what is and is not formalised.
+AI-reviewed only, not refereed by a person. Also: stale statements about the Lean link in paper 2 are corrected.
 
 **New in 12.10.8 (corrections).** Four errors fixed. In `gamma`, a priority sentence in the abstract was false (H5(Z) x F2 is a counterexample) and is removed. In `paper1`: pure-travel elements can collide in W_T (the old sentence said they stay distinct); a regime boundary is 56.0 degrees, not 56.3; the example values of zeta_T now are roots of the printed polynomials (legs (2,1), (4,3)). No theorem changes.
 
@@ -316,8 +324,8 @@ were carried as hypotheses by earlier versions. All three are now theorems:
 - **(M)**, the strand-walk transfer model, is `thm:model`. The metric identity
   `wordLength = l_R + 2c` for every element (`metricAll`) and the faithfulness
   of the model to the affine group `W_gen` over `Z[t^{+-1}]` (`RJPhi.lean`) are
-  formalised in Lean; the passage to `W_univ` (evaluation at the transcendental
-  `zeta_T`, paper1 `thm:deviation-general`) is a hand step. The assembly
+  formalised in Lean, as is the passage to `W_univ` (evaluation at a transcendental
+  `zeta` with `|zeta| = 1`, `M3Port/EvalZeta.lean`). The assembly
   step (M3'), in corrected form, has a hand proof in Appendix `app:M3prime` and
   is checked in Lean 4 for the definitions in `lean/M3Defs.lean` (formally linked to the Mathlib definitions by `M3Port.M3prime_exists_correctedSpan`), reviewed for faithfulness by an AI referee, not by a person; the 29 Mathlib-free files `lean/M3*.lean` prove it (`M3prime` in
   `lean/M3Prime.lean`) for their own transcription of the definitions.
@@ -515,9 +523,9 @@ cited by paper 1 as a tier-(i) result. The remaining files use only Lean's stand
 **What is not formalised.** Paper 2's combinatorial layer is formalised and its
 analytic layer is not. The paper lists, per analytic statement, the missing
 Mathlib object that blocks it (`sec:leanboundary`). For `thm:V` and `thm:U` the
-inputs not formalised in the Mathlib development are the assembly (M3') (a hand
-proof, checked in Lean 4 for the definitions in `lean/M3Defs.lean` (formally linked to the Mathlib definitions by `M3Port.M3prime_exists_correctedSpan`), reviewed for faithfulness by an AI referee, not by a person) and the analytic
-steps of `thm:realpoles` (the local form, the shift identities and the
+inputs not formalised are the analytic
+steps below; the assembly (M3') has a hand proof and is checked in Lean 4 for the definitions in `lean/M3Defs.lean` (formally linked to the Mathlib definitions by `M3Port.M3prime_exists_correctedSpan`), reviewed for faithfulness by an AI referee, not by a person. The missing analytic
+steps are those of `thm:realpoles` (the local form, the shift identities and the
 separation of the zeros of the q-cosine), all hand proofs; the gate `thm:star`
 and the interval certificates are no longer inputs. The analytic atoms are blocked
 by Mathlib's current contents, which has no q-Pochhammer, no Jacobi triple
@@ -742,7 +750,7 @@ enter as hypotheses.
 **Open.** `(M2)`'s reverse shield inequality, which `thm:model` no longer needs;
 for the assembly (M3'), now formally linked to `CorrectedSpan` by `M3Port.M3prime_exists_correctedSpan`
 (hand proof in paper 2's Appendix `app:M3prime`), the coefficient series are now Mathlib power series identities (`M3Port.elementSeries_eq_m3Series`, and `M3Port.uSeries_eq`: U = W(x,x²) for the model's word length); the old forced-edge-0 span of `Realisation`
-(`PathData.A/B/lR`) is not linked; the link to plane isometries is a hand step; and `lem:noab`. (The formalised metric identity's own
+(`PathData.A/B/lR`) is not linked; the link to plane isometries is in `M3Port/EvalZetaIsom.lean`; and `lem:noab`. (The formalised metric identity's own
 lower bound, listed as open in v10.0.0, was closed in v10.3.0.)
 
 ## On the use of AI
