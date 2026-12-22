@@ -1,6 +1,12 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.11.1, 2026-12-22.
+Version 12.12.0, 2026-12-22.
+
+**New in 12.12.0.** Two theorems on the growth series `U` of the generic right-triangle group (and on `V`), both
+checked in Lean (standard axioms): `U(x^k)`, `U(-x^k)`, `k` odd, and all their derivatives are algebraically
+independent over `C(x)`; and the coefficients of `U` satisfy no polynomial recurrence
+`P(n,u_n,...,u_{n+r})=0`, linear or nonlinear. Lean uses a different proof of the second from the printed one.
+AI-reviewed only. The last Lean files need close to 3000 MB, so `build_all.sh` may retry them.
 
 **New in 12.11.1.** `paper/journal/hypertrans.tex`: corrects a sentence on specialising a free argument; compares with two
 December 2026 preprints, one of which uses the same proof scheme as the criterion in a two-variable setting; adds a

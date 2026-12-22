@@ -71,6 +71,8 @@ are differentially transcendental, and for $\GL_n$ those attached to $Q=p,p^2,p^
 then treat two growth series of groups. First, we derive a closed form in terms of four $q$-series for the growth series of the reflection group of a right triangle with
 generic angle (OEIS A396406), and deduce that this growth series is differentially transcendental. The derivation printed here starts from a
 transfer model quoted from unrefereed preprints of the author; the final statement is also a theorem in Lean~4, proved there from the definition of word length without assuming the model.
+We prove two further statements about this series $U$, both also theorems in Lean~4: the series $U(x^k)$ and $U(-x^k)$, $k$ odd and positive, and all their derivatives are algebraically
+independent over $\C(x)$; and the coefficients $u_n$ satisfy no polynomial recurrence $P(n,u_n,\dots,u_{n+r})=0$, linear or not.
 Second, for every nontrivial finite
 group $F$ the wreath product $(\Z\times F)\wr\Z$ has a rational growth series for its standard generators and a
 differentially transcendental one for an explicit finite generating set. This second result is not formalised.
@@ -84,15 +86,18 @@ the remark after Theorem~\ref{thm:U}, the proof of the word metric (Theorem~\ref
 Remark~\ref{rem:isosceles}. Each was checked in one further AI pass only; the final wording of Remark~\ref{rem:isosceles} is later than that pass. The comparisons with the literature of 2026 in the introduction and in \S\ref{sec:open} were also written after
 the two passes. The description of the
 formalisation, in the introduction and in Appendix~\ref{app:lean}, is later still.
+The latest additions are Theorems~\ref{main:indep} and~\ref{main:rec} with \S\S\ref{sec:oddsec}--\ref{sec:rec}. The hand proofs of these two theorems were re-derived in one AI pass each; the text printed here was
+adapted from them afterwards and has not been reviewed.
 
-Machine-checked in Lean~4 are Theorem~\ref{main:U}, without the transfer model as a hypothesis; the same statement for the companion series $V$; the criterion
+Machine-checked in Lean~4 are Theorem~\ref{main:U}, without the transfer model as a hypothesis; the same statement for the companion series $V$; Theorems~\ref{main:indep} and~\ref{main:rec}, for $U$ and for $V$ (for
+Theorem~\ref{main:rec} by a proof different from the printed one, see the end of \S\ref{sec:rec}); the criterion
 (Theorems~\ref{thm:A}, \ref{thm:Aprime} and~\ref{thm:D}, in the encoding described in Appendix~\ref{app:lean}); and Theorem~\ref{main:P} for part of the parameters $a$.
-Not machine-checked are the remaining cases of Theorem~\ref{main:P}, the results on class numbers and staircase polygons, except for some differential independence statements on products
+Not machine-checked are the remaining cases of Theorem~\ref{main:P}, Remark~\ref{rem:recother}, the results on class numbers and staircase polygons, except for some differential independence statements on products
 and Lambert series, and Theorem~\ref{main:wreath}: for its part (ii) only the differential transcendence of the closed form is
 checked, not its link to the group. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI
 system and not by a person. Table~\ref{tab:lean} lists every numbered statement.
 
-The printed proof of Theorem~\ref{main:U} depends on a transfer model quoted from the
+The printed proofs of Theorems~\ref{main:U}, \ref{main:indep} and~\ref{main:rec} depend, for the growth series, on a transfer model quoted from the
 preprints \cite{paper1,paper2a,paper2b} of the author, which are not refereed either; what is quoted, and how it also follows from the Lean development together with
 Appendix~\ref{app:scalar}, is stated in \S\ref{sec:input}. The differential transcendence in Corollary~\ref{cor:Gamma5} depends on two Lean theorems named in its proof. Theorem~\ref{main:wreath}
 does not depend on quoted preprints: the word metric it uses is proved in \S\ref{sec:metric}. Apart from the use of Lean just mentioned, no printed proof relies on a computer calculation. The two longest
@@ -179,6 +184,24 @@ a set of $2|F|^2+6|F|-2$ elements, satisfies no algebraic differential equation 
 Part (i) is the case $m=2$ of \cite[Cor.~3.3]{Parry1992}; we include a short proof. Part (ii) uses the word metric of a group $\Gamma$ studied in
 the unrefereed preprint \cite{gamma}; we prove the formula for it in \S\ref{sec:metric}, independently of that preprint. Neither part is formalised.
 
+\paragraph{Two further statements on $U$.} Let $U$ be the series of Theorem~\ref{main:U} and $V$ its companion, defined in \S\ref{sec:input}.
+
+\begin{maintheorem}\label{main:indep}
+The series $U(x^k)$ and $U(-x^k)$, where $k$ runs over the odd positive integers, and all their derivatives are algebraically independent over $\C(x)$. The
+same holds for $V$.
+\end{maintheorem}
+
+In particular $U(x),U(x^3),U(x^5),\dots$ are differentially independent. The case of one series, $k=1$, contains Theorem~\ref{main:U}.
+
+\begin{maintheorem}\label{main:rec}
+Let $u_n$ be the coefficients of $U$, let $r\ge0$, and let $P\in\C[X,Y_0,\dots,Y_r]$ be nonzero. Then $P(n,u_n,\dots,u_{n+r})\ne0$ for all $n$ in some infinite arithmetic
+progression $\{c+dk:k\ge0\}$, and there is no arithmetic progression such that $P(n,u_n,\dots,u_{n+r})=0$ for all its large members $n$. The same holds for the coefficients of $V$.
+\end{maintheorem}
+
+So the sequence A396406 satisfies no recurrence of any order, linear or not, that is polynomial in $n$ and in the terms. This is not a consequence of Theorem~\ref{main:U}; see the beginning of \S\ref{sec:rec}.
+Both theorems use the poles of the even and of the odd section of $U$ at the same roots of unity, and the ratio of their residues modulo $2$ (Lemma~\ref{lem:resodd}). They are proved in
+\S\ref{sec:subst} and \S\ref{sec:rec}, from the closed form of $U$ as in the case of Theorem~\ref{main:U}, and are also theorems in Lean~4.
+
 \paragraph{Context and limits of the claims.} Differentially transcendental growth series are known to exist for a
 different reason. By an observation of Thurston (see Cannon \cite{Cannon1980} and Grigorchuk and de la Harpe \cite{GrigorchukHarpe1997}; a proof is
 written out in \cite[Prop.~3.1]{Bodart2025}), a recursively presented group with undecidable word problem has a
@@ -215,7 +238,9 @@ the following. For $\zeta\in\C$ transcendental with $|\zeta|=1$, let $u_n$ be th
 \]
 Then no nonzero polynomial with coefficients in $\C[x]$ in $f=\sum u_nx^n$ and its derivatives vanishes (\lean{growthSeriesC_hypertranscendental}). With $t=\zeta^{-1}$ these are the reflections of
 \S\ref{sec:input}, and coefficients in $\C(x)$ instead of $\C[x]$ give the same notion, so this is Theorem~\ref{main:U}. The transfer model is not a hypothesis: the Lean proof uses the
-formal proof of it in the same repository. Also formalised are the corresponding statement for $V$ (\lean{companion_hypertranscendental}), Theorems~\ref{thm:A}, \ref{thm:Aprime}
+formal proof of it in the same repository. Under the same hypotheses on $\zeta$, and for the same series, Theorem~\ref{main:indep} is \lean{growthSeriesC_powIndep} and Theorem~\ref{main:rec} is
+\lean{growthSeriesC_no_recurrence}; for $V$ see \lean{companion_powIndep} and \lean{companion_noRec}.
+Also formalised are the statement corresponding to Theorem~\ref{main:U} for $V$ (\lean{companion_hypertranscendental}), Theorems~\ref{thm:A}, \ref{thm:Aprime}
 and~\ref{thm:D}, Corollary~\ref{cor:Fm}, and special cases of the results of \S\ref{sec:qseries}. In particular the two series of Theorem~\ref{main:P} are covered if $a$ is
 transcendental, or rational, nonzero and with numerator different from $\pm1$; the numbers $a=1/n$ and the irrational algebraic numbers are not.
 
@@ -773,11 +798,11 @@ $\WW=\WW^{\mathrm{Lean}}$, and with \lean{growthSeriesC_eq} this gives Theorem~\
 given the Lean development and Appendix~\ref{app:scalar}; the hand proof in \cite{paper1,paper2a,paper2b} is not used. The statements
 on the growth series of $G$ below need less: Lean proves the closed form \eqref{eq:UV} for the growth series itself
 (\lean{isClosedU_growth} with \lean{growthSeriesC_eq}), and the proofs of Lemmas~\ref{lem:mod2}, \ref{lem:resU} and of
-Theorem~\ref{thm:U} use no other property of $U$. The formal proof of Theorem~\ref{main:U} works with $\WW^{\mathrm{Lean}}$ throughout and does not need the comparison.
+Theorem~\ref{thm:U} use no other property of $U$. The same is true of \S\S\ref{sec:oddsec}--\ref{sec:rec}. The formal proofs of Theorems~\ref{main:U}, \ref{main:indep} and~\ref{main:rec} work with $\WW^{\mathrm{Lean}}$ throughout and do not need the comparison.
 
 That $\WW(x,y)$ is a well-defined element of $\Z[y][[x]]$ can be seen directly: $P_b$ is divisible by $2x^{4b}$, and $(I-\mathsf D\mathsf K)^{-1}\mathsf D=\sum_n(\mathsf D\mathsf K)^n\mathsf D$ is divisible by $2x^2$.
-In the rest of this section $U(x)$ and $V(x)$ denote the series $\WW(x,x^2)$ and $\WW(x,1)$, so that nothing up to and including Theorem~\ref{thm:U}
-depends on Theorem~\ref{thm:model}; in the printed proof only the identification of $U$ with the growth series of $G$ does. The series $V$ is the generating function of $\ell_R$, called the relaxed companion of $U$ in \cite{paper2b}.
+In the rest of this section $U(x)$ and $V(x)$ denote the series $\WW(x,x^2)$ and $\WW(x,1)$, so that Theorems~\ref{thm:U}, \ref{thm:subst} and~\ref{thm:rec} and their proofs
+do not depend on Theorem~\ref{thm:model}; in the printed proofs only the identification of $U$ with the growth series of $G$ does. The series $V$ is the generating function of $\ell_R$, called the relaxed companion of $U$ in \cite{paper2b}.
 
 \subsection{The closed form}
 
@@ -939,6 +964,220 @@ differential polynomial over $\Q[x]$ that vanishes at $V$.
 Together with Theorem~\ref{thm:model} this proves Theorem~\ref{main:U}. The formal proof has the same structure, with the formal version of the model in place of the quotation. As a check, the closed form \eqref{eq:UV} was compared with the known values of
 $u_n$, and with \eqref{eq:M3} up to $x^{150}$, and the predicted poles of $H_0$, $H=U$, modulo $2^M$ were found in the expansion for $M\le10$, all in exact
 arithmetic.
+
+\subsection{The odd section}\label{sec:oddsec}
+
+The theorems of the next two subsections need both sections of $H=U$, $V$. Keep the notation of the proof of Theorem~\ref{thm:U}. The odd part of
+$(1+x)^2\mathsf N/x=(1+q+2x)(\mathsf N_0+x\mathsf N_1)/x$ is $\widetilde X/x$ with $\widetilde X=(1+q)\mathsf N_0+2q\mathsf N_1$. Put
+\[
+  f_0=f=4H_0=\frac{X}{C\mathsf G^2},\qquad f_1=4H_1=\frac{\widetilde X}{q\,C\mathsf G^2}.
+\]
+
+\begin{lemma}\label{lem:resodd}
+We have $f_1\in\RR$. Let $N=2J-1$ with $J\ge3$, $\zeta$ a primitive $N$-th root of unity and $\xi=\zeta^J$. For $i=0,1$ the polar
+coefficients of $f_i$ at $\zeta$ of order at least $2$ have valuation at least $2J-2$, and the coefficients $a^{(i)}=a^{(i)}(\zeta)$ of $s^{-1}$ satisfy
+\begin{equation}\label{eq:twores}
+  a^{(0)}\equiv2^J\rho\,\frac{1+\zeta}{\xi},\qquad a^{(1)}\equiv2^J\rho\,\frac{1+\zeta}{\zeta}\pmod{2^{J+1}} .
+\end{equation}
+So $a^{(i)}=2^Jb^{(i)}$ with units $b^{(0)}$, $b^{(1)}$ of $\OO'$, and $b^{(0)}\equiv\xi\,b^{(1)}\pmod2$.
+\end{lemma}
+\begin{proof}
+For $i=0$ this is Lemma~\ref{lem:resU}. The formula for $d\mathsf N$ in the proof of Lemma~\ref{lem:mod2} gives
+$d\mathsf N_0(v)\equiv(1+q)^\epsilon(v_C+v_E)$ modulo $2$, and $\mathsf N_0$, $\mathsf N_1$ vanish at $(1,1,1,1)$ modulo $2$. Hence
+$\widetilde X(1,1,1,1)\equiv0$ and $d\widetilde X(v)\equiv(1+q)^{\epsilon+1}(v_C+v_E)$ modulo $2$. The proof of Lemma~\ref{lem:resU} with
+$\widetilde X$ in place of $X$ shows that $\widetilde X/(C\mathsf G^2)$ has a simple pole modulo $2^{2J-2}$; its residue is, modulo $2^{J+1}$,
+\[
+  2^J\rho\,(1+\zeta)^{\epsilon+1}(1+\zeta)\big/(1+\zeta)^{\epsilon+1}=2^J\rho\,(1+\zeta).
+\]
+This series is $4qH_1$. It lies in $\RR$ and has constant term $0$, so it is $q$ times an element of $\RR$: in an approximant $n/d$ the constant term of $n$
+is small and can be removed. Finally $q=\zeta+s$ is a unit of $\OO'[[s]]$ with constant term $\zeta$. The last statement follows from $\xi^2=\zeta$.
+\end{proof}
+
+\subsection{Substitutions \texorpdfstring{$x\mapsto\pm x^k$}{x to a power}}\label{sec:subst}
+
+For $k\ge1$ write $\sigma_kg(q)=g(q^k)$.
+
+\begin{lemma}\label{lem:subst}
+Let $\OO$ be as in \S\ref{sec:criterion}, let $k\ge1$ be a unit of $\OO$, $c$ a unit of $\OO'$ and $b=c^k$. If $g\in\RR$, then $\sigma_kg\in\RR$.
+If $a\in\OO'$ and $\iota_b(g)\in\OO'[[s]]+\frac as+\EE_b^{\ge M}$, then
+\[
+  \iota_c(\sigma_kg)\in\OO'[[s]]+\frac{a}{kc^{k-1}}\cdot\frac1s+\EE_c^{\ge M}.
+\]
+\end{lemma}
+\begin{proof}
+The map $\sigma_k$ sends $\OO[q]_\Sigma$ to itself and preserves the Gauss norm; pass to the closure. Put
+$t=(c+s)^k-c^k$. Then $t=kc^{k-1}s\,e(s)$ with $e\in1+s\OO'[s]$. Modulo elements of valuation at least $M$ the rings $\EE_b$ and $\EE_c$ are rings of Laurent series with
+finitely many negative powers, and substituting $t$ for the coordinate $s$ defines a ring homomorphism from the first to the second.
+Its composition with $\iota_b$ and the map $\iota_c\circ\sigma_k$ agree on $\OO$ and send $q$ to $b+t=(c+s)^k$; so they agree on $\OO[q]_\Sigma$,
+and hence on $\RR$, modulo valuation $M$. Now $t^{-1}\in(kc^{k-1})^{-1}s^{-1}+\OO'[[s]]$.
+\end{proof}
+
+\begin{theorem}\label{thm:subst}
+Let $H$ be $U$ or $V$. The series $H(x^k)$ and $H(-x^k)$, $k$ odd and positive, and all their derivatives are algebraically
+independent over $\C(x)$.
+\end{theorem}
+\begin{proof}
+\emph{Set-up.} Let $S$ be a finite nonempty set of odd positive integers, $l$ its least common multiple, and
+$g_{i,k}=\sigma_kf_i$ for $i\in\{0,1\}$, $k\in S$. We show first that these series are differentially independent over $\C(q)$. They have rational coefficients, so as in the
+proof of Theorem~\ref{thm:A} it is enough to do this over $\Q_2(q)$. Suppose that they are dependent, and let $\Omega\ne0$ be a differential polynomial with
+coefficients in $\Z_2[q]$, of minimal total degree, with $\Omega(g)=0$. Let $k^*$ be the largest $k$ such that a derivative of $Y_{0,k}$
+or $Y_{1,k}$ occurs in $\Omega$, let $d$ be the highest order of a derivative of $Y_{0,k^*}$ or $Y_{1,k^*}$ that occurs, and put $S_i=\partial\Omega/\partial Y_{i,k^*}^{(d)}$ and $W_i=S_i(g)\in\RR$.
+One of $S_0$, $S_1$ is not zero, and if $S_i\ne0$, then $W_i\ne0$ by minimality. Let $a=\min(v(W_0),v(W_1))$ and
+$w_i=2^{-a}W_i\in\RR$. The reductions $\bar w_0,\bar w_1\in\mathbb F_2(q)$ are not both zero.
+
+\emph{One point.} Let $\ell\ge5$ be a prime not dividing $2l$ and $c$ a primitive $l\ell$-th root of unity such that $\bar c$ is not a pole of $\bar w_0$ or $\bar w_1$. For $k\in S$
+the point $c^k$ has odd order $l\ell/k=2J_k-1\ge5$. Write $J=J_{k^*}$ and $b=c^{k^*}$. If $k<k^*$, then
+$J_k-J=\frac{l\ell(k^*-k)}{2kk^*}\ge\frac \ell2$, because $l$ is divisible by $kk^*/\gcd(k,k^*)$ and $k^*-k$ by $\gcd(k,k^*)$. By
+Lemmas~\ref{lem:resodd} and~\ref{lem:subst}, $\iota_c(g_{i,k})=g_{i,k,+}+h_{i,k}$ with $g_{i,k,+}\in\OO'[[s]]$ and $h_{i,k}\in\EE_c^{\ge J_k}$ a series in negative powers of $s$, and
+\[
+  h_{i,k^*}\equiv\frac{\eta_i}{s}\pmod{2^{2J-2}},\qquad\eta_i=\frac{a^{(i)}(b)}{k^*c^{k^*-1}} .
+\]
+Put $\mu=\min(2J-2,\,J+\ell/2)$. The $h_{i,k}$ with $k<k^*$ and their derivatives lie in $\EE_c^{\ge\mu}$, the variables with $k>k^*$ do not occur in $\Omega$, and products of two polar terms lie in
+$\EE_c^{\ge2J}$. So Taylor's formula at $g_+$ gives, as in the proof of Theorem~\ref{thm:A},
+\[
+  0\equiv\Omega(g_+)+\sum_{i=0,1}\sum_{j\le d}c_{i,j}\,(-1)^jj!\,\eta_i\,s^{-j-1}\pmod{\EE_c^{\ge\mu}},\qquad
+  c_{i,j}=\frac{\partial\Omega}{\partial Y_{i,k^*}^{(j)}}(g_+)\in\OO'[[s]].
+\]
+In the coefficient of $s^{-d-1}$ only the constant terms of $c_{0,d}$ and $c_{1,d}$ occur. Since $c_{i,d}\equiv\iota_c(W_i)$ modulo $\EE_c^{\ge J}$, we get
+\begin{equation}\label{eq:pairpole}
+  v\bigl(\eta_0W_0(c)+\eta_1W_1(c)\bigr)\ge\min\bigl(\mu-v(d!),\,2J\bigr),
+\end{equation}
+where $W_i(c)$ is the constant term of $\iota_c(W_i)$.
+
+\emph{Reduction.} We have $W_i(c)=2^aw_i(c)$, where $w_i(c)\in\OO'$ is the constant term of $\iota_c(w_i)$ and has reduction $\bar w_i(\bar c)$, as in the proof of Lemma~\ref{lem:generic}. Let $\xi=b^J$, so
+$\xi^2=b$. By \eqref{eq:twores}, $\eta_0=2^Ju(1+2\alpha)/\xi$ and $\eta_1=2^Ju(1+2\beta)/b$ with the same unit $u$ and with
+$\alpha,\beta\in\OO'$. Divide \eqref{eq:pairpole} by $2^{J+a}u$ and multiply by $b$:
+\[
+  v\bigl(\xi\,(1+2\alpha)\,w_0(c)+(1+2\beta)\,w_1(c)\bigr)\ge\min\bigl(\mu-v(d!),2J\bigr)-J-a .
+\]
+The right side tends to infinity with $\ell$. So $\bar\xi\,\bar w_0(\bar c)+\bar w_1(\bar c)=0$ for all large $\ell$.
+
+\emph{The square root.} Let $e=c^{(l\ell+1)/2}$, a primitive $l\ell$-th root of unity with $e^2=c$. Then $\xi$ and $e^{k^*}$ are $l\ell$-th roots of
+unity with the same square $b$, and $l\ell$ is odd, so $\xi=e^{k^*}$. Hence $\bar e^{k^*}\bar w_0(\bar e^2)+\bar w_1(\bar e^2)=0$. The points $\bar e$ have exact
+order $l\ell$, so there are infinitely many of them, and $T^{k^*}\bar w_0(T^2)+\bar w_1(T^2)=0$ in $\mathbb F_2(T)$. Since $k^*$ is odd and $1,T$ is
+a basis of $\mathbb F_2(T)$ over $\mathbb F_2(T^2)$, we get $\bar w_0=\bar w_1=0$, a contradiction.
+
+\emph{From $q$ to $x$.} Let $n\ge0$. Since $\C(x)$ is algebraic over $\C(q)$ and $d/dx=2x\,d/dq$, the $x$-derivatives of order at most $n$ of the $2|S|$ series
+$H_i(x^{2k})$ generate over $\C(x)$ a field of transcendence degree $2|S|(n+1)$. As
+$H(\pm x^k)=H_0(x^{2k})\pm x^kH_1(x^{2k})$, the same field is generated by the $2|S|(n+1)$ derivatives of order at most $n$ of
+the series $H(x^k)$, $H(-x^k)$, $k\in S$. So these are algebraically independent over $\C(x)$.
+\end{proof}
+
+With Theorem~\ref{thm:model} this proves Theorem~\ref{main:indep}. The oddness of $k$ is used in the square root step, and in Lemma~\ref{lem:subst} at the prime $2$. We do not know whether the
+series $U(x^k)$, $k\ge1$, are differentially independent. The formal proof (\lean{growthSeriesC_powIndep}, \lean{companion_powIndep}) follows the same argument with some differences: it uses $2H_0$ and
+$2qH_1$ in place of $f_0$ and $f_1$; the orders of the points $c$ are odd multiples of a common multiple of the exponents, not necessarily by a prime; and at each point the pole of one series of the pair with exponent $k^*$ is removed by subtracting a
+multiple of the other.
+
+\subsection{Algebraic difference equations}\label{sec:rec}
+
+An \emph{algebraic difference equation} for a sequence $(h_n)$ is a relation $P(n,h_n,\dots,h_{n+r})=0$ for all large $n$, with $r\ge0$ and
+$P\in\C[X,Y_0,\dots,Y_r]$ nonzero; compare \cite{Teguia}. Differential transcendence of $\sum h_nx^n$ does not exclude such an equation: the
+indicator function of the powers of $2$ satisfies $h_n^2=h_n$, and $\sum_nx^{2^n}$ is hypertranscendental (see \cite{AdamczewskiDreyfusHardouin2021}).
+
+\begin{theorem}\label{thm:rec}
+Let $(h_n)_{n\ge0}$ be the sequence of coefficients of $U$ or of $V$, let $r\ge0$ and let $P\in\C[X,Y_0,\dots,Y_r]$ be nonzero. Write $P[n]=P(n,h_n,\dots,h_{n+r})$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item For every $m\ge1$ there are integers $c\ge0$ and $d\ge1$ such that $P[c+dk+j]\ne0$ for all $k\ge0$ and $0\le j<m$.
+\item There are no integers $a\ge0$, $m\ge1$ such that $P[a+mk]=0$ for all large $k$.
+\end{enumerate}
+\end{theorem}
+
+So $(h_n)$ satisfies no algebraic difference equation. In particular it is not $P$-recursive, and it is not
+polynomial recursive in the sense of \cite[Def.~3]{CMPPS}, because a polynomial recursive sequence satisfies $P(h_n,\dots,h_{n+r})=0$ for all $n$, for some $r$ and some nonzero
+$P\in\Q[Y_0,\dots,Y_r]$ \cite[Thm.~11]{CMPPS}. The theorem does not say that a given $P[n]$ has only finitely many zeros.
+
+For the proof let $N$ be an odd prime. Call $g\in\RR_{\Z_2}$ \emph{$N$-clean modulo $2^M$} if $g\equiv n/D\pmod{2^M}$ with $n,D\in\Z_2[q]$, $D(0)$ a unit, and every root of
+$\bar D$ in $\overline{\mathbb F}_2$ of multiplicative order equal to $N$ or prime to $N$. Such series form a ring.
+
+\begin{lemma}\label{lem:clean}
+Let $N=2J-1\ge5$ be a prime. Then $f_0$ and $f_1$ are $N$-clean modulo $2^{2J-2}$.
+\end{lemma}
+\begin{proof}
+Modulo $2^{2J-1}$ the series $F_m$ is the sum of its terms with $k\le2J-2=N-1$, and their denominators $(q;q)_{2k}$ are products of factors $1-q^i$ with $i\le2N-2$. A root of $1-q^i$ modulo $2$ has
+order dividing $i$, and the only multiple of $N$ among these $i$ is $N$. So $A,B,C,E$ are $N$-clean modulo $2^{2J-1}$. If $2\mathsf G\equiv n/D$ modulo $2^{2J-1}$, then $2$ divides $n$, so
+$\mathsf G$ is $N$-clean modulo $2^{2J-2}$. Let $C\mathsf G^2\equiv n/D$ modulo $2^{2J-2}$ with $D$ as in the definition. By
+Lemma~\ref{lem:mod2}(a), $n\equiv(1+q)^{2\epsilon'}D$ modulo $2$, so $n(0)$ is a unit and the roots of $\bar n$ are $1$ and roots of $\bar D$; thus $1/(C\mathsf G^2)\equiv D/n$ is $N$-clean. This
+proves the claim for $f_0$ and for $qf_1$. If $qf_1\equiv n/D$ modulo $2^{2J-2}$, then $n(0)\equiv0$, we may take $n(0)=0$, and $f_1\equiv(n/q)/D$.
+\end{proof}
+
+\begin{lemma}\label{lem:periods}
+Let $g\in\RR_{\Z_2}$ and $M\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item The coefficients of $g$ modulo $2^M$ are eventually periodic. If $N$ is an odd prime and $g\equiv n/D\pmod{2^M}$ with $n,D\in\Z_2[q]$, $D(0)$ a unit and all roots of $\bar D$ of order prime to $N$, then there is a
+period prime to $N$.
+\item If $g$ is $N$-clean modulo $2^M$ and $\iota_\zeta(g)\in\OO'[[s]]+\EE_\zeta^{\ge M}$ for every primitive $N$-th root of unity $\zeta$,
+then $g$ satisfies the hypothesis in the second sentence of \textup{(a)}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By definition of $\RR$, $g\equiv n/D$ modulo $2^M$ with $D(0)$ a unit. Let $T_0$ be the least common multiple of the orders of the roots of $\bar D$ and $2^k$ a bound for their multiplicities; $T_0$ is odd. Then
+$\bar D$ divides $(q^{T_0}-1)^{2^k}=q^{T_02^k}-1$, so $q^{T_02^k}$ is $1$ modulo the ideal $(2,D)$ of $\Z_2[q]$, and $q^T$ is $1$ modulo $(2^M,D)$ for
+$T=T_02^{k+M-1}$. Thus $q^T-1\equiv DE\pmod{2^M}$ for some $E\in\Z_2[q]$, and $g\equiv-nE/(1-q^T)$. If the orders are prime to $N$, so is $T$.
+
+(b) Let $M=1$. The reduction of $\iota_\zeta(g)$ is the Laurent expansion of $\bar g\in\mathbb F_2(q)$ at $\bar\zeta$, and it has no polar
+part. As the $\bar\zeta$ are all the elements of order $N$, the denominator of $\bar g$ in lowest terms, which divides $\bar D$, has no root of order $N$; lift numerator and denominator to $\Z_2[q]$. Let $M>1$. By induction
+$g\equiv n_1/D_1\pmod{2^{M-1}}$ with $D_1$ as in (a). Then $g_1=2^{-(M-1)}(g-n_1/D_1)\in\RR$ by Lemma~\ref{lem:R}. If $g\equiv n/D$ modulo $2^M$ with $D$ as in the definition, then
+$2^{M-1}$ divides the polynomial $nD_1-n_1D$, so $g_1$ is $N$-clean modulo $2$. As $D_1(\zeta)$ is a unit, $n_1/D_1$ is regular at $\zeta$ and
+$\iota_\zeta(g_1)\in\OO'[[s]]+\EE_\zeta^{\ge1}$. By the case $M=1$, $g_1\equiv n_2/D_2$ modulo $2$ with $D_2$ as in (a), and $g\equiv n_1/D_1+2^{M-1}n_2/D_2$ modulo $2^M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rec}]
+Put $x_n=4h_n$, so that $f_j=\sum_mx_{2m+j}q^m$ for $j=0,1$. For a polynomial $P$ with integer coefficients in $X,Y_0,\dots,Y_r$ write
+\[ P\{n\}=P(n,x_n,\dots,x_{n+r}). \]
+
+\emph{Claim.} If $P\in\Z[X,Y_0,\dots,Y_r]$ is nonzero, there is an $M$ such that $2^M$ does not divide $P\{n\}$ for infinitely many even $n$.
+
+We use induction on the degree of $P$ in $Y_0,\dots,Y_r$. If the degree is $0$, choose an even $n_0$ with $P(n_0)\ne0$ and $M\ge1$ such that $2^M$ does not divide $P(n_0)$; then $2^M$ does not
+divide $P(n)$ for $n\equiv n_0$ modulo $2^M$. Let the degree be positive and $S_i=\partial P/\partial Y_i$. Some $S_i$ is nonzero, and its degree is
+smaller. By induction the lower limit $a$ of $\min_iv_2(S_i\{n\})$ over the even $n$ is finite. Choose a prime $N=2J-1$ with $N>r+1$ and $J\ge a+3$, and put
+$M=J+a+1\le2J-2$. We show that the claim holds with this $M$. Suppose that $2^M$ divides $P\{n\}$ for all large even $n$.
+
+Let $\zeta$ run over the primitive $N$-th roots of unity, let $b^{(j)}_\zeta$ be the units of Lemma~\ref{lem:resodd}, and for $j\in\{0,1\}$, $m\ge0$ put
+\[
+  w_{2m+j}=-\sum_\zeta b^{(j)}_\zeta\,\zeta^{-m-1},\qquad y_{2m+j}=x_{2m+j}-2^Jw_{2m+j} .
+\]
+By the uniqueness in Lemma~\ref{lem:iota}, $b^{(j)}_{\tau\zeta}=\tau(b^{(j)}_\zeta)$ for $\tau\in\operatorname{Gal}(\Q_2(\zeta)/\Q_2)$, so these are elements of $\Z_2$; and $w_{2m+j}$ depends only on $j$ and on $m$ modulo $N$. Since
+$\frac1{q-\zeta}=-\sum_m\zeta^{-m-1}q^m$,
+\[
+  \sum_my_{2m+j}\,q^m=f_j-\sum_\zeta\frac{2^Jb^{(j)}_\zeta}{q-\zeta}.
+\]
+The last sum is a polynomial over $\Z_2$ divided by $\prod_\zeta(q-\zeta)$, so with Lemma~\ref{lem:clean} the series is $N$-clean modulo $2^{2J-2}$. By Lemma~\ref{lem:resodd} it is regular at every $\zeta$ modulo $2^{2J-2}$, because
+$\zeta-\zeta'$ is a unit for $\zeta'\ne\zeta$. By Lemma~\ref{lem:periods} the sequences $m\mapsto y_{2m+j}$ modulo
+$2^M$ are eventually periodic with periods prime to $N$, and so is $m\mapsto2m$. Let $T$ be a common period prime to $N$.
+
+By Taylor's formula with divided derivatives, for large even $n$,
+\[
+  0\equiv P(n,y_n,\dots,y_{n+r})+2^J\sum_{i=0}^rS_i\{n\}\,w_{n+i}\pmod{2^M},
+\]
+since $2J\ge M$ and $S_i(n,y_n,\dots)\equiv S_i\{n\}$ modulo $2^J$. Hence
+\[ \sum_iS_i\{n\}\,w_{n+i}\equiv c_n\pmod{2^{a+1}},\qquad c_n=-2^{-J}P(n,y_n,\dots,y_{n+r}). \]
+For large even $n=2m$ the numbers $c_n$ and $S_i\{n\}$ modulo $2^{a+1}$ depend only on $m$ modulo $T$; for the second we use $J\ge a+1$. Choose a large
+$m_0$ such that $\min_iv_2(S_i\{2m_0\})=a$, and put $s_i=S_i\{2m_0\}$. As $m_0+kT$, $k\ge0$, runs over all classes modulo $N$,
+the $N$-periodic sequence $m\mapsto\sum_is_iw_{2m+i}$ is constant modulo $2^{a+1}$. Multiply by $\zeta^{m+1}$ for one of the $\zeta$ and sum over $m$ modulo $N$. The constant contributes $0$, and after division by the unit $-N$
+\[
+  b^{(0)}_\zeta\sum_{2k\le r}s_{2k}\,\zeta^{-k}+b^{(1)}_\zeta\sum_{2k+1\le r}s_{2k+1}\,\zeta^{-k}\equiv0\pmod{2^{a+1}} .
+\]
+Divide by $2^ab^{(1)}_\zeta$, use $b^{(0)}_\zeta\equiv\xi b^{(1)}_\zeta$ modulo $2$, and multiply by $\xi^{-1}$. Let $\theta$ be the reduction of $\xi^{-1}$; then
+$\bar\zeta^{-1}=\theta^2$, and we get $\sum_{i\le r}\bar s_i\,\theta^i=0$, where $\bar s_i$ is the reduction of $2^{-a}s_i$. When $\zeta$ varies, $\theta$ runs over the
+$N-1>r$ elements of order $N$ of $\overline{\mathbb F}_2^\times$. So all $\bar s_i$ vanish, which contradicts the choice of $m_0$. This proves the claim.
+
+\emph{Proof of \textup{(i)} and \textup{(ii)}.} Let first $P\in\C[X,Y_0,\dots,Y_r]$ be nonzero and $m=1$. Write $P(X,Y)=\sum_kc_kP_k(X,4Y)$, a finite sum with $c_k\in\C$ linearly independent over $\Q$ and
+$P_k$ nonzero with rational coefficients. The numbers $x_n$ are integers, so $P[n]=0$ implies $P_k\{n\}=0$ for all $k$; it is enough to consider one $P_k$, and we may assume that its coefficients are integers. With $M$ as in the
+claim, the sequence $P_k\{n\}$ modulo $2^M$ is eventually periodic, because $f_0,f_1\in\RR$ (Lemma~\ref{lem:periods}(a)), and it is not eventually $0$. So it is nonzero on an arithmetic progression, which is (i) for $m=1$. For general $m$ apply this
+to the nonzero polynomial $\prod_{j<m}P(X+j,Y_j,\dots,Y_{j+r})$. For (ii), suppose that $P[a+mk]=0$ for all large $k$. Among any $m$ consecutive large integers there is one of the form $a+mk$, which contradicts (i) for this $m$.
+\end{proof}
+
+With Theorem~\ref{thm:model} this proves Theorem~\ref{main:rec}. The formal statements are \lean{growthSeriesC_no_recurrence} for $U$, which is (i) for $m=1$ together with (ii), and \lean{growthSeriesC_noRec} and
+\lean{companion_noRec}, which are (i) for $U$ and $V$. The formal proof is not the one printed here. The induction on the degree and the use of Taylor's formula are the same, but
+$P$ is compared at $n$ and at $n+T$, and everything takes place over $\Z$, without roots of unity: Lemmas~\ref{lem:resodd}, \ref{lem:clean} and~\ref{lem:periods}(b) are replaced by a decomposition
+$A+2^{J-1}B/(1-q^N)$ modulo $2^{2J-2}$ of $2H_0$ and $2qH_1$ and by a congruence modulo $2$ between the two series $B$. So Lean confirms the theorem, but not Lemmas~\ref{lem:clean} and~\ref{lem:periods}.
+
+\begin{remark}\label{rem:recother}
+The even section alone would not suffice for Theorem~\ref{thm:rec}: a sequence that vanishes at all odd $n$ satisfies $h_nh_{n+1}=0$. For a single series with the residues of one sequence the argument is
+shorter. It shows that the coefficients of $F_m$, $m\ge-1$, satisfy no algebraic difference equation (by Lemma~\ref{lem:Fm} and the first step of the proof of Lemma~\ref{lem:clean}). With a prime $p\mid a$ in place of $2$ and the roots of unity of
+prime order $N\ne p$ it shows the same for $\sum_{d\mid n}a^d$, $a$ an integer with $|a|\ge2$, since modulo $p^{2Nv_p(a)}$ only the term $k=N$ of $\sum_ka^kq^k/(1-q^k)$ has a pole at these points, and this pole is simple. These two statements were checked by hand, in one AI
+pass, and are not machine-checked.
+\end{remark}
 
 \section{Wreath products \texorpdfstring{$(\Z\times F)\wr\Z$}{(Z x F) wr Z}}\label{sec:wreath}
 
@@ -1729,6 +1968,24 @@ Here \lean{growthSeriesC} is the series whose $n$-th coefficient is the number o
 \lean{Hypertranscendental.ratFunc} one may take coefficients in the field of rational functions. The series $V$ is defined in Lean as $\sum x^{\ell_R}$ over the elements of the group, that is, as the value at $y=1$ of the series
 of step (3) in \S\ref{sec:input}.
 
+\paragraph{Theorems~\ref{main:indep} and~\ref{main:rec}.} The statements for the growth series are in \file{SF12.lean} and \file{SF13.lean}:
+\begin{verbatim}
+theorem growthSeriesC_powIndep {ζ : ℂ} (hn : ‖ζ‖ = 1)
+    (ht : Transcendental ℤ ζ) :
+    PowIndep (PowerSeries.map (Int.castRingHom ℂ)
+      (M3Port.EvalZeta.growthSeriesC ζ))
+theorem growthSeriesC_noRec {ζ : ℂ} (hn : ‖ζ‖ = 1)
+    (ht : Transcendental ℤ ζ) :
+    NoRec fun n => ((PowerSeries.coeff n
+      (M3Port.EvalZeta.growthSeriesC ζ) : ℤ) : ℂ)
+\end{verbatim}
+\texttt{PowIndep H} says that the derivatives of all orders $\ge0$ of the series $H(x^k)$ and $H(-x^k)$, $k$ odd and positive, form an algebraically independent family over the field of rational
+functions, inside the field of formal Laurent series. \texttt{NoRec u} is Theorem~\ref{thm:rec}(i) for the sequence $u$, with $P$ a polynomial in $Y_0,Y_1,\dots$ over $\C[X]$; the consequence stated in Theorem~\ref{main:rec}, for $P\in\C[X,Y_0,\dots,Y_r]$, is
+\lean{growthSeriesC_no_recurrence}, and for $V$ it follows from \lean{companion_noRec} by \lean{NoRec.window}.
+
+\paragraph{Building the files.} The script \file{build_all.sh} compiles the files one at a time with a limit of 3000~MB of memory. The last files of the three groups, \file{SF11.lean}, \file{SF12.lean} and \file{SF13.lean}, contain only short
+proof terms, but their imports alone take up to about 3000~MB. Under this limit they are sometimes stopped and need several attempts, which the script makes (up to eight for each); a stopped attempt is not an error in a proof.
+
 \paragraph{The criterion.} The ring $\RR$, the rings $\EE_c$ and the maps $\iota_c$ of \S\ref{sec:criterion} are not constructed. In their place the predicate \lean{ExpandsMod} says that $f$ is
 congruent, modulo a power $\pi^k$ with $k\ge\mu$, to a rational function $P/Q$ with $Q(0)$ a unit, and that a given two-sided sequence is, modulo elements of valuation at least $\mu$, the coefficient sequence of the expansion of $P(c+s)/Q(c+s)$. The
 theorems ask for this with $\mu=\min(M_c,2n_c)$, which is all the proof uses. That $\iota_c(f)$ has this property follows from Lemma~\ref{lem:iota}: if $v(f-\varrho)\ge k\ge\mu$ with $\varrho=P/Q$, then
@@ -1737,7 +1994,7 @@ properties required in Lean of the ring that contains the points. In the applica
 
 \paragraph{Parameters.} In the table a number $a$ is called \emph{good} if it is transcendental over $\Q$, or rational, nonzero and with numerator different from $\pm1$ (\lean{GoodParam}).
 
-\paragraph{The table.} ``Yes'' means that the statement is proved in Lean, up to the encoding just described; ``partly'' that only what is listed is proved; ``other route'' that the Lean proof of Theorem~\ref{thm:scalar} replaces the statement by a different argument.
+\paragraph{The table.} ``Yes'' means that the statement is proved in Lean, up to the encoding just described; ``partly'' that only what is listed is proved; ``other route'' that the Lean proof of the theorem in question (Theorem~\ref{thm:scalar} or~\ref{thm:rec}) replaces the statement by a different argument.
 
 {\small\setlength{\LTcapwidth}{\textwidth}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
@@ -1760,6 +2017,8 @@ Thm.~\ref{main:P} & partly & \lean{prodS_hypertranscendental}, \lean{lambert_hyp
 Thm.~\ref{main:U} & yes & \lean{growthSeriesC_hypertranscendental}; the transfer model is not assumed\\
 Thm.~\ref{main:wreath}(i) & no & \\
 Thm.~\ref{main:wreath}(ii) & no & only the closed form, see Thm.~\ref{thm:UU}; not linked to the group\\
+Thm.~\ref{main:indep} & yes & \lean{growthSeriesC_powIndep}, \lean{companion_powIndep}; the transfer model is not assumed\\
+Thm.~\ref{main:rec} & yes & \lean{growthSeriesC_no_recurrence}, \lean{companion_noRec} with \lean{NoRec.window}; the transfer model is not assumed; other proof\\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:criterion}}}\\*
 Lem.~\ref{lem:DA}(a) & no & only for constant factors: \lean{Hypertranscendental.of_smul}\\
@@ -1791,6 +2050,12 @@ Lem.~\ref{lem:mod2} & partly & \lean{XV_eq}, \lean{XU_eq}: the polynomial identi
 Lem.~\ref{lem:resU} & partly & inside the proof of \lean{PhiS_place}: the pole is simple modulo the stated power of $2$ and its residue has the stated valuation; the printed residue is not a separate statement\\
 Thm.~\ref{thm:U} & yes, for $\WW^{\mathrm{Lean}}$ & \lean{U_arr_hypertranscendental}, \lean{V_arr_hypertranscendental}, \lean{companion_hypertranscendental}; for any series with the closed form \eqref{eq:UV}: \lean{U_hypertranscendental}, \lean{V_hypertranscendental}\\
 Rem.~\ref{rem:generic} & no & \\
+Lem.~\ref{lem:resodd} & partly & \lean{pair_residues}: for $2H_0$ and $2qH_1$, the simple poles, the valuations and the ratio of the residues modulo $2$; not the printed residues\\
+Lem.~\ref{lem:subst} & partly & \lean{Rel.expand}, \lean{PoleAt.expand}: in the form used in the proof\\
+Thm.~\ref{thm:subst} & yes, for $\WW^{\mathrm{Lean}}$ & \lean{U_arr_powIndep}, \lean{V_arr_powIndep}; for any series with the closed form \eqref{eq:UV}: \lean{U_powIndep}, \lean{V_powIndep}\\
+Lem.~\ref{lem:clean}, \ref{lem:periods} & other route & \lean{FP_dec}, \lean{quot_dec}, \lean{recAt_of_pair}, \lean{nondeg}: a decomposition over $\Z$\\
+Thm.~\ref{thm:rec} & yes, for $\WW^{\mathrm{Lean}}$ & \lean{U_arr_noRec}, \lean{V_arr_noRec}, \lean{NoRec.not_ap}, \lean{NoRec.window}; for any series with the closed form \eqref{eq:UV}: \lean{U_noRec}, \lean{V_noRec}\\
+Rem.~\ref{rem:recother} & no & \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:wreath}}}\\*
 Thm.~\ref{thm:metric} & no & proved by hand in \S\ref{sec:metric}; a Lean proof of the same statement is \file{lean/GammaMetric.lean} (\lean{wordLength_eq_ell}, \lean{metric_affine}) in the repository of \cite{gamma}, not used here\\
@@ -1837,11 +2102,13 @@ $D$-finite}, preprint (2026), file \file{paper/journal/paper2a.tex} of the same 
 \bibitem{paper2b} V.~Bonfioli, \emph{The growth series of the generic right-triangle reflection group: block assembly,
 analytic estimates and certificates}, preprint (2026), file \file{paper/journal/paper2b.tex} of the same repository and release.
 \bibitem{lean} V.~Bonfioli, Lean~4 files for the present paper, directory \file{lean/hypertrans/} of
-\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.11.0 (2026).
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.12.0 (2026).
 \bibitem{BoukraaMaillard2016} S.~Boukraa and J.-M.~Maillard, \emph{Selected non-holonomic functions in lattice
 statistical mechanics and enumerative combinatorics}, J.\ Phys.\ A \textbf{49} (2016), 074001; arXiv:1510.04651.
 \bibitem{BousquetMelouViennot1992} M.~Bousquet-M\'elou and X.~G.~Viennot, \emph{Empilements de segments et
 $q$-\'enum\'eration de polyominos convexes dirig\'es}, J.\ Combin.\ Theory Ser.\ A \textbf{60} (1992), 196--224.
+\bibitem{CMPPS} M.~Cadilhac, F.~Mazowiecki, C.~Paperman, M.~Pilipczuk and G.~S\'enizergues, \emph{On polynomial recursive
+sequences}, arXiv:2002.08630 (2020).
 \bibitem{Cannon1980} J.~W.~Cannon, \emph{The growth of the closed surface groups and the compact hyperbolic Coxeter
 groups}, unpublished manuscript (1980).
 \bibitem{DenefLipshitz1984} J.~Denef and L.~Lipshitz, \emph{Power series solutions of algebraic differential equations},
@@ -1897,6 +2164,7 @@ D-finite}, J.\ Combin.\ Theory Ser.~A \textbf{113} (2006), 520--546.
 algebraic differential equations}, Ann.\ of Math.\ \textbf{113} (1981), 111--157.
 \bibitem{Stoll1996} M.~Stoll, \emph{Rational and transcendental growth series for the higher Heisenberg groups},
 Invent.\ Math.\ \textbf{126} (1996), 85--109.
+\bibitem{Teguia} B.~Teguia Tabuguia, \emph{Computing with D-algebraic sequences}, arXiv:2412.20630 (2024).
 \bibitem{Tu2026} Z.~C.~Tu, \emph{Cyclotomic resonances and generic non-D-finiteness of the three-dimensional Ising model},
 arXiv:2611.37518 (2026).
 \bibitem{VargasMontoya2025} D.~Vargas-Montoya, \emph{On the algebraic independence of $E$- and $G$-functions, I: a
