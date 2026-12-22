@@ -5,10 +5,14 @@ HTRho HTRhoLoc HTRhoRes HTNil HTClosed HTWreathLoc HTWreathPole HTWreathRes HTWr
 HTDual HTForms HTUVPlace HTUVField HTUV HTIndepCore HTIndep HTIndepTransfer HTIndepData HTIndepApp
 SF2 SF1 SF4 SF3 SF5 SF6 SF6b SF7 SF8 SF9 SF10 SF11a SF11
 HTPairs HTSubst HTOddForms HTPairRes HTPairPlace HTPairX HTRatFunc SF12a SF12
-HTRecCore HTRecPer HTRecPair HTRecForm HTRecField SF13a SF13"
+HTRecCore HTRecPer HTRecPair HTRecForm HTRecField SF13a SF13
+HKLin HKParity HKSection HKTree HKSol HKCount HKDefs HKBlocks HKFull HKAdm HKGadget HKQuad HKSet HKMain
+HKSLParity HKSLSeq HKSLCluster HKSLTop HKSLGeneric HKSLEll HKSLCrit HKSLCore HKSLGadget HKSLQuad HKSLCount HKSLRing HKSLGen HKSLMat HKSLRescale HKSLMulti HKSLSign HKSLSet HKSLRow HKSLMain
+HTBrWord HTBrGeom HTBrZeta HTBrTri HTBrEven HTBrEvenCl HTBrU HTBrIndep HTBrRec HTBrCog HTBrK HTBrSL
+HTGeoOgden HTGeoPot HTGeoWord HTGeoRel HTGeoAut HTGeoMain HTGeoLink HTGeoTri"
 # The imports of SF11, SF12 and SF13 alone take 2940 to 3030 MB, so the cap sometimes stops them: up to 8 attempts, same cap.
 for f in $F; do
-  n=1; case "$f" in SF11|SF12|SF13) n=8;; esac
+  n=1; case "$f" in SF11|SF12|SF13|HTBr*|HTGeo*) n=8;; esac
   until "$(dirname "$0")/build.sh" "$f.lean"; do n=$((n-1)); [ $n -le 0 ] && exit 1; done
 done
 echo "ALL BUILT"

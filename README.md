@@ -1,6 +1,14 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.12.0, 2026-12-22.
+Version 12.13.0, 2026-12-23.
+
+**New in 12.13.0.** New Lean-checked results (standard axioms only) in `lean/hypertrans/`, with the paper `paper/journal/hypertrans.tex`:
+an explicit symmetric set of 27 matrices in `GL(82,Z)` whose cogrowth series satisfies no algebraic differential equation;
+the same for finite symmetric generating multisets of `SL(n,Z)` and `GL(n,Z)`, `n >= 7` (sets for `n >= 11`; 27 matrices in `GL(8,Z)`);
+the main triangle theorems for any right triangle with transcendental leg ratio, and for the even subgroup; and the language of geodesic words of the
+triangle group is not context-free. The key gadget and parity idea come from Garrabrant, Pak and Soukup. Not formalised: the printed word-metric proof (now an
+appendix marked as such), the lamplighter cogrowth result, the cases `a = +-1/n`. AI-reviewed only; no person has read the proofs. The heaviest files need
+up to 3000 MB and are retried by `build_all.sh`.
 
 **New in 12.12.0.** Two theorems on the growth series `U` of the generic right-triangle group (and on `V`), both
 checked in Lean (standard axioms): `U(x^k)`, `U(-x^k)`, `k` odd, and all their derivatives are algebraically

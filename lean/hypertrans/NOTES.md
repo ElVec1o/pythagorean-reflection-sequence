@@ -21,6 +21,8 @@ No `sorry`, no `native_decide`, no added axioms. Every `#print axioms` gives
 - `HT.growthSeriesC_no_recurrence`, `HT.growthSeriesC_noRec` (SF13): for the same `zeta`, the coefficients `u_n` of the growth
   series satisfy no equation `P(n, u_n, ..., u_{n+r}) = 0`, `P` a nonzero complex polynomial. `HT.companion_noRec` (SF13): the
   same for `V`. See "Theorem R'" below; Theorem E of the paper.
+- `HK.theoremK` (HKMain): `HK.T` is a symmetric set of 27 elements of `GL(82, Z)`, and the series `sum a_n z^n` over C, `a_n` the number
+  of words of length `n` in `T` equal to 1, satisfies no algebraic differential equation. No hypothesis. See "Theorem K" below.
 - `HT.prodS_hypertranscendental`, `HT.lambert_hypertranscendental'`, `HT.Fm_hypertranscendental`, `HT.theoremD`,
   `HT.prodS_inv_pow_indep`, `HT.lambert_pow_indep`, `HT.wreath_nat` (closed form only, see below).
 
@@ -136,6 +138,36 @@ hand proof are not themselves checked by Lean. No step of the hand proof was fou
 Not formalised: Theorem R for a general prime `p` and hypothesis (H), and its applications to `F_m` and to `sum_{d|n} a^d`; the
 explicit bounds (R(ii), and the bound of the review, section 3.3); the example modulo 4; Theorem Q.
 
+## Theorem K (HKLin to HKMain)
+
+Statement and hand proof: an internal report (section 3) and its review. Not a statement of `hypertrans.tex`. The matrices are
+explicit and computable (`HK.mat82`); all nine undecorated generators were compared entry by entry with a separate construction
+from the text of the review: equal. `HK.cogrowth S n` is the number of maps `w : Fin n -> S` with product 1, for a finite subset `S` of
+any group. `HK.cogrowth_T_ht` is the statement over any field of characteristic 0.
+
+| File | Content |
+|---|---|
+| HKLin | the coefficients `q p nu` of a differential polynomial; sparse index sets |
+| HKParity | `parity_lemma` (Lemma 7) |
+| HKSection | `of_poly_mul`, `of_decimation`: closure properties, with HTParity |
+| HKTree | reduced words of `C2*C2*C2`, faithfulness of `mu` (`red_eq_of_mu`), word counts modulo 2 (Lemma 1, `Nw_eq`) |
+| HKSol | the equations (E), their solutions (Lemma 2, `Sol_iff`), lengths, gaps and residues (Lemma 3) |
+| HKCount | `count_mod` (Lemma 5): rotations, inversion, decorations |
+| HKDefs | the 27 matrices |
+| HKBlocks, HKFull, HKAdm, HKGadget | products in the blocks; `gadget` (Lemma 4) |
+| HKQuad | `EE_mod` (Lemma 6) |
+| HKSet | the set `T` in `GL(82, Z)`, `card_T`, `T_symm`; part (1): `cogrowth_mod` |
+| HKMain | part (2): `ht_of_odd`; part (3): `theoremK` |
+
+No step of the hand proof was found false. Differences: faithfulness by moving a positive definite form, not by Poincare's theorem; the
+solutions are indexed by `t` in N, with half length `t/2 + t(t+1) + F_(12t(t+1))`; Lemma 1 modulo 2 by recursion on the length and
+Lemma 6 by two involutions, not by generating functions; Lemma 7 without replacing the series by a tail (among the coefficients of least
+2-adic valuation one of maximal size is taken). HTLambert and Theorem A do not apply (parameter 1, no poles) and are not used; HTParity
+and HTTransfer are.
+
+Not formalised: the Corollary (overgroups, `SL(k, Z)`, `k >= 83`, generating multisets). `T` generates a proper subgroup of
+`GL(82, Z)`. The question answered, its attribution and earlier announcements: see the review.
+
 ## Theorem A, A' and D: names
 
 Labels of an internal working report.
@@ -177,3 +209,133 @@ points = Teichmuller lifts of primitive `N`-th roots of unity, `N = p(i+1)+1`, a
 The result for `sum_n (sum_{d|n} a^d) q^n` over any field of characteristic 0 has no hypotheses beyond
 `a != 0, 1, -1`. `theoremA'_general` is used for the products, for `F_m`, for `U`, `V` and for the wreath closed form; `theoremD`'s general form
 `indep_general` for the families `b^(e_i)`. `closedU_exists` and `closedV_exists` show that the closed forms define series.
+
+## Added 2026-12-23: SL(n,Z) cogrowth (HKSL*)
+
+Order: `build_list_sl.txt`; after HKParity, HKTree, HKSection, HKQuad, HKSet, HTParity. Peaks 2150 to 2850 MB (HKSLGeneric 2837, HKSLMain 2776,
+HKSLCrit 2753). Every `#print axioms` gives `propext, Classical.choice, Quot.sound`. No existing file was changed.
+
+### Main results (HKSLMain)
+
+`Hyper a d`: over every field `F : Type` of characteristic 0, both `sum a_n z^n` and `Green F a d = sum (a_n / d^n) z^n` are hypertranscendental.
+
+| Name | Statement |
+|---|---|
+| `SL_multiset`, `GL_multiset` | for n >= 7 there is a finite multiset `S`, equal to its inverse, that generates the group, with `Hyper (cogrowthM S) S.card` |
+| `SL_set`, `GL_set` | for n >= 11 the same with a finite set (`Finset`, `cogrowth` of HKSet) |
+| `GL8_27` | `T27` in GL(8, Z): 27 elements, symmetric, `Hyper (cogrowth T27) 27` |
+
+`cogrowthM S n` counts words of length n with product 1, equal elements of `S` being different letters. With `d = S.card`, `Green` is the
+generating function of the return probabilities, that is the Green function at the identity as a function of z.
+`multi_of_core` (HKSLMulti) is more general: any finitely generated group containing the core has such a multiset.
+
+### Files
+
+| File | Content |
+|---|---|
+| HKSLParity | parity lemma for a set of odd exponents that is `Generic` |
+| HKSLSeq, HKSLCluster, HKSLTop, HKSLGeneric | the exponents `p k`, with `4 p k = w k + 2 k - 1`, are generic (bounded ratios) |
+| HKSLEll, HKSLCrit | criterion: `a (8j+5) = 2^e cnt j` mod `2^(e+1)` implies hypertranscendence |
+| HKSLCore, HKSLGadget, HKSLQuad | the 7 x 7 core (blocks 1, 4, 2) and its solutions |
+| HKSLCount | five-letter count; `2^13 cnt j` mod `2^14` (four copies), `2^11 cnt j` mod `2^12` (decorated letters) |
+| HKSLRing | group ring: M copies of other letters change nothing mod M; free double cosets of K change nothing mod \|K\|^2 |
+| HKSLGen | elementary matrices generate SL(n, Z); with one matrix of determinant -1, GL(n, Z) (not in this Mathlib) |
+| HKSLMat | the core in SL(7+m), GL(7+m); `T27` |
+| HKSLMulti | multisets |
+| HKSLSign, HKSLSet, HKSLRow | sets: K = signed permutations of 4 coordinates; good first rows |
+| HKSLRescale | `f (c z)` is hypertranscendental if `f` is, c nonzero |
+
+### Check of the hand argument
+
+No false step found beyond the gap in S(b) that REVIEW.md already repairs. The Lean proof differs in these places:
+
+* Parity lemma: the indices are chosen one at a time and only the top cluster is analysed; no count of tuples, no low clusters.
+* No division by `1 + s^3`: the odd part of a product is taken.
+* The set version does not use Zariski density. K is the group of all signed permutations of 4 coordinates (order 384, 2^12 divides 384^2), not
+  D4 x D4. The extra letters are the double cosets of `zz` and `zz g`, g a generator, where `zz = 1 + 3e_{0,7} + 9e_{0,8} + 27e_{0,9} + 81e_{0,10}`,
+  and their inverses; freeness is read off the first row.
+
+### Wording
+
+"For every n >= 7, SL(n, Z) and GL(n, Z) have a finite symmetric generating multiset whose cogrowth series is not D-algebraic; for n >= 11 it can be
+taken to be a set. There is also an explicit symmetric set of 27 matrices in GL(8, Z), generating a proper subgroup, with the same property. The
+generating sets are artificial; for 3 <= n <= 6 we know nothing."
+
+Not formalised: that `T27` generates a proper subgroup; anything on the Green function away from the identity.
+
+## Added 2026-12-23: bridges (HTBr*)
+
+Order: `build_list_br.txt`; after SF11, SF12, SF13, HKMain and `M3Port/EvalZetaIsom`. HTBrTri, HTBrEven, HTBrU, HTBrIndep and HTBrRec have the
+memory problem of SF11 (peak 2977 to 2997 MB when they pass): the 3000 MB cap sometimes stops them, so give them 8 attempts in
+`build_all.sh`. The others stay below 2800 MB. Every `#print axioms` gives `propext, Classical.choice, Quot.sound`.
+
+### Main results
+
+Triangle `A B C` in the plane C: `Br.RightAt A B C` (right angle at C), `Br.legRatio A B C = |BC|/|AC|`, `Br.triGen A B C` the reflections in
+CA, CB, AB, `Br.growthOf s` the growth series by least word length in the maps `s`. Hypotheses of the triangle theorems: `RightAt A B C` and
+`Transcendental Z (legRatio A B C)`; nothing else.
+
+- `HT.triangle_hypertranscendental` (HTBrU), `HT.triangle_powIndep` (HTBrIndep), `HT.triangle_no_recurrence` (HTBrRec): SF11, SF12, SF13 for
+  the triangle.
+- `HT.triangle_even_hypertranscendental` (HTBrU): the growth series for the five products `ab, ac, ca, bc, cb` of side reflections (`c` = hypotenuse).
+  `HT.Br.triangle_even` (HTBrEven): these generate exactly the orientation-preserving elements, and the series is `sum u_(2n) q^n`.
+- `HK.theoremK_overgroup` (HTBrK): a finitely generated group with an injective homomorphism from `<T>` has a finite symmetric generating
+  multiset with hypertranscendental cogrowth series over C (`HK.HasHTCogrowth`).
+- `HK.theoremK_SL` (`SL(k, Z)`, `k >= 83`), `HK.theoremK_GL` (`GL(82, Z)`) (HTBrSL): finite generation is an explicit hypothesis `Group.FG`, not proved
+  (classical, not in Mathlib at this commit). The embedding `g -> diag(g, det g^-1, 1, ..., 1)` is proved (`toSL`, `toSL_injective`).
+
+| File | Content |
+|---|---|
+| HTBrWord | `growthOf`, invariance under conjugation, `genBy_eq_closure`, `refl`, `RightAt`, `legRatio`. No M3 import |
+| HTBrGeom | check of definitions: `refl P Q` is `EuclideanGeometry.reflection line[R, P, Q]`; `RightAt` is `angle A C B = pi/2`; `legRatio` by distances |
+| HTBrZeta | `zeta = (1 + rho i)/(1 - rho i)`: norm 1, transcendental; the similarity `z -> C + (A - C) z` |
+| HTBrTri | `exists_zeta` (bridge 1); `genBy_triGen`: the products are the group generated by the three reflections; `growthOf_genC` |
+| HTBrEven | parity, pairs of letters, `length_even` (half the length), `coeff_even`, `triangle_even` |
+| HTBrEvenCl | `evenPart_ht_of_closedU` |
+| HTBrU, HTBrIndep, HTBrRec | proof terms only |
+| HTBrCog | `cogF` (cogrowth of a finite family), `cogF_copies` (congruence modulo N), `cogF_map` |
+| HTBrK, HTBrSL | `ht_of_mod`, the Corollary |
+
+### The hand arguments
+
+- `growthOf_triGen` as printed in W_lean_bridges/REPORT.md, 1a, is false for `rho = 0` (then `B = C` and `refl C B` is not a reflection). The hypothesis
+  `rho != 0` was added; it follows from transcendence, so the theorems for the triangle are unaffected.
+- No other step was found false. `|zeta| = 1` suffices for the even subgroup; transcendence is not used there.
+- The Corollary of Theorem K is for generating multisets (repetitions), not sets. The series is over C.
+
+Now obsolete in NOTES.md: "cor:Gamma5: no" becomes part (the even subgroup; not the identification of Z wr Z inside it); "Not formalised: the
+Corollary" under Theorem K.
+Not done: finite generation of `SL(k, Z)`; uniqueness of the closed form (`closedU_unique`), which is not one of the three bridges.
+
+## Added 2026-12-23: geodesic language (HTGeo*)
+
+`HTGeo.triangle_geo_not_contextFree`: let `C, A, B` be a triangle in `ℂ` with right angle at `C` (`B - C = ρ i (A - C)`, `ρ`
+real, `A ≠ C`) and `ρ` transcendental. The words in the three side reflections that are shortest for their map do not form a
+context-free language (`Language.IsContextFree` of Mathlib). `HTGeo.geo_not_contextFree`: the same for the reflections
+`genC ζ`, `ζ` transcendental, `‖ζ‖ = 1`; `geo_not_contextFree'` states it with `cayleyLengthC`, the length that defines
+`growthSeriesC`.
+
+| File | Content |
+|---|---|
+| HTGeoOgden | `ogden_weak`: weak Ogden lemma for any context-free language and any finite automaton. Mathlib files only |
+| HTGeoPot | `pot_step`, `geod_of_pot`: a potential that a letter changes by at most 2 (Lemma A) |
+| HTGeoWord | the words `W r`; `geod_W` (Lemma B) |
+| HTGeoRel | `relation`: `S^p R^(p+q) S^q = R^q S^(p+q) R^p`; `not_geod_W` (Lemma C) |
+| HTGeoAut | automaton for the words `W r`; `pump_W` |
+| HTGeoMain | `geo_not_contextFree` |
+| HTGeoLink | `isGeod_iff`, `Geo_eq`, `geo_not_contextFree'` |
+| HTGeoTri | conjugation to a triangle; `triangle_geo_not_contextFree` |
+
+Letters: `x`, `y` are the reflections in the legs, `h` the one in the hypotenuse (`α`, `β`, `γ` in the report), and
+`W r = (hx)^(r 0) y (hx)^(r 1) y ... y (hx)^(r 6)`.
+
+The proof is the one of the report W_lean_bridges, part 3, not the printed proof of the flagship, section 8 (no word metric, no
+theorem of Ginsburg and Spanier). No step was found false. Differences: in Lemma A the norm `||g(1) - 1||` is replaced by a
+linear functional with coefficients of absolute value at most 1, which is what Lemma B uses; so Lemma A with the norm is not a
+statement here. No intersection with a regular language is formed: `ogden_weak` carries the automaton. The bound of Ogden's lemma
+on the marked letters of `v x y` is not stated; the proof only needs that block 3 has `n` letters `h`.
+
+The remark at the end of section 8 of the flagship ("if and only if") is false for r = (1,1,2,1,1,2,1) and is not formalised.
+
+Memory: the files that import `M3Port.EvalZeta` peak at 2920 to 3000 MB, nearly all of it imports, so the 3000 MB cap may stop
+one now and then; run it again. All built in this way. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
