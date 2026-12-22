@@ -86,9 +86,9 @@ the series $U(\pm x^k)$, $k$ odd and positive, and all their derivatives are alg
 independent over $\C(x)$; and the coefficients $u_n$ satisfy no polynomial recurrence $P(n,u_n,\dots,u_{n+r})=0$, linear or not.
 We also show that the language of geodesic words of $G$ is not context-free. By a different method, whose main ideas are due to Garrabrant, Pak and Soukup, we give an explicit symmetric set of $27$ matrices in $\GL(82,\Z)$, and another one
 in $\GL(8,\Z)$, whose cogrowth series are not differentially algebraic; for $n\ge7$ the groups $\operatorname{SL}(n,\Z)$ and $\GL(n,\Z)$ have finite symmetric generating multisets,
-and for $n\ge11$ generating sets, with this property. These statements on $G$ and on cogrowth are theorems in Lean~4, proved there from the definitions of word length and of cogrowth. Finally, for every nontrivial finite
+and for $n\ge11$ generating sets, with this property. These statements on $G$ and on cogrowth are theorems in Lean~4, proved there from the definitions of word length and of cogrowth. The same holds for the series in the base $q$ for all rational $a\notin\{0,\pm1\}$ and all transcendental $a$, for the three class-number products for every integer $Q\ge2$, and for their differential independence; in Lean, the word metric of $G$ in the form used in the supplement and a transfer formula for its growth series are also proved. Finally, for every nontrivial finite
 group $F$ the wreath product $(\Z\times F)\wr\Z$ has a rational growth series for its standard generators and a
-differentially transcendental one for an explicit finite generating set; this last result is not formalised, and the statements on products and class numbers are formalised only in part or not at all.
+differentially transcendental one for an explicit finite generating set; this last result is not formalised, and neither are the irrational algebraic $a$, the counting of conjugacy classes by the class-number products, or the word metric of $\Gamma$ of \S\ref{sec:wreath}.
 \end{abstract}
 
 \paragraph{Status.} This preprint has not been refereed, and no human has checked the proofs. The checking it has had was done by AI systems and by the Lean proof assistant.
@@ -96,10 +96,9 @@ differentially transcendental one for an explicit finite generating set; this la
 \emph{Machine-checked in Lean~4}, with the standard axioms only:
 Theorem~\ref{main:U}, for every right triangle with transcendental leg ratio and for the even subgroup; Theorems~\ref{main:indep} and~\ref{main:rec}, for $U$ and for the companion series $V$ (for
 Theorem~\ref{main:rec} by a proof different from the printed one, see the end of \S\ref{sec:rec}); Theorem~\ref{main:cog}, except for the remark that the $27$ matrices in $\GL(8,\Z)$ generate a proper subgroup; Theorem~\ref{main:geo}; the closed form of $U$ and $V$ (Theorem~\ref{thm:closedU}); the criterion
-(Theorems~\ref{thm:A}, \ref{thm:Aprime} and~\ref{thm:D}, in the encoding described in Appendix~\ref{app:lean}); and Theorem~\ref{main:P} for part of the parameters $a$.
+(Theorems~\ref{thm:A}, \ref{thm:Aprime} and~\ref{thm:D}, in the encoding described in Appendix~\ref{app:lean}); and Theorem~\ref{main:P} for every rational $a\notin\{0,\pm1\}$ and every transcendental $a$, for the product, its inverse and the Lambert series, and Corollary~\ref{cor:lambert} for every $j\ge0$ and a single such $a$. Also machine-checked: Corollary~\ref{cor:classes}(i), as a statement on the three series \eqref{eq:classes}, for every integer $Q\ge2$; and Corollary~\ref{cor:classes}(ii) for the three class-number families $m/P_{Q^{e_i}}$, $m\in\{1,\prod(1-q^n),\prod(1+q^n)\}$, for every integer $Q\ge2$ and strictly increasing exponents $e_i\ge1$. In the supplement, Lean proves a word metric for $G$ in the form $\ell_R+2c$, in the printed form with the minimum of local costs, and a transfer formula for the growth series of $G$ (Appendix~\ref{app:lean}); this is not the word metric of $\Gamma$ in Theorem~\ref{thm:metric}.
 
-\emph{Not machine-checked}: the remaining cases of Theorem~\ref{main:P}; Remark~\ref{rem:recother}; the results on class numbers and staircase polygons, except for some differential independence statements on products
-and Lambert series; the subgroup $\Z\wr\Z$ in Corollary~\ref{cor:Gamma5}; the supplement (\S\ref{sec:supp}); and Theorem~\ref{main:wreath}: for its part (ii) only the differential transcendence of the closed form is
+\emph{Not machine-checked}: Theorem~\ref{main:P} for irrational algebraic $a$; Remark~\ref{rem:recother}; that the class-number products count conjugacy classes (the identities \eqref{eq:classes} are quoted); the independence of the Lambert series $\mathcal L^{(j)}_a$ for several $j$ or several parameters (it is not claimed here); the results on staircase polygons; the subgroup $\Z\wr\Z$ in Corollary~\ref{cor:Gamma5}; the rest of the supplement (\S\ref{sec:supp}), in particular the proof of Theorem~\ref{thm:metric} for $\Gamma$; and Theorem~\ref{main:wreath}: for its part (ii) only the differential transcendence of the closed form is
 checked, not its link to the group. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI
 system and not by a person. Table~\ref{tab:lean} lists every numbered statement.
 
@@ -111,7 +110,7 @@ formalisation are later than all these passes.
 
 \emph{Dependence on other sources.} The printed proofs of Theorems~\ref{main:U}, \ref{main:indep} and~\ref{main:rec} start from the closed form, Theorem~\ref{thm:closedU}. This theorem has a formal proof and, in the main text, no printed proof; from there on every step is printed.
 The supplement contains a second derivation of the closed form, by hand, from a transfer formula quoted from the unrefereed preprints
-\cite{paper1,paper2a,paper2b} of the author. Theorems~\ref{main:P}, \ref{main:U}, \ref{main:indep}, \ref{main:rec}, \ref{main:cog} and~\ref{main:geo} do not depend on the supplement. Theorem~\ref{main:wreath}(ii), which is not formalised, uses the word metric proved there in \S\ref{sec:metricproof}.
+\cite{paper1,paper2a,paper2b} of the author. Theorems~\ref{main:P}, \ref{main:U}, \ref{main:indep}, \ref{main:rec}, \ref{main:cog} and~\ref{main:geo} do not depend on the supplement. Theorem~\ref{main:wreath}(ii), which is not formalised, uses the word metric of $\Gamma$ proved there in \S\ref{sec:metricproof}.
 Apart from the use of Lean just mentioned, no printed proof relies on a computer calculation. The two longest
 polynomial calculations, in Lemma~\ref{lem:X} and in \S\ref{app:collect}, are printed with intermediate steps that can be checked by hand, and
 were also verified by computer algebra; other computations are mentioned only as checks.
@@ -283,8 +282,8 @@ formal proof of one in the same repository. Part (ii) is \lean{triangle_even_hyp
 \lean{triangle_no_recurrence}, and Theorem~\ref{main:geo} is \lean{HTGeo.triangle_geo_not_contextFree}; for $V$ see \lean{companion_hypertranscendental}, \lean{companion_powIndep} and \lean{companion_noRec}. Theorem~\ref{main:cog} is \lean{HK.theoremK} for (i), \lean{HS.SL_multiset}, \lean{HS.GL_multiset}, \lean{HS.SL_set}, \lean{HS.GL_set} for (ii)
 and \lean{HS.GL8_27} for (iii); that the matrices in (iii) generate a proper subgroup is proved only here.
 Also formalised are Theorems~\ref{thm:A}, \ref{thm:Aprime}
-and~\ref{thm:D}, Corollary~\ref{cor:Fm}, and special cases of the results of \S\ref{sec:qseries}. In particular the two series of Theorem~\ref{main:P} are covered if $a$ is
-transcendental, or rational, nonzero and with numerator different from $\pm1$; the numbers $a=1/n$ and the irrational algebraic numbers are not.
+and~\ref{thm:D}, Corollary~\ref{cor:Fm}, and most of the results of \S\ref{sec:qseries}. In particular the two series of Theorem~\ref{main:P} are covered, over any field of characteristic $0$, if $a$ is
+transcendental, or rational and not in $\{0,1,-1\}$ (\lean{HT.UN.prodS_ht'}, \lean{HT.UN.prodS_inv_ht'}, \lean{HT.UN.lambert_ht'}); the irrational algebraic numbers are not. The $k^j$-weighted series of Corollary~\ref{cor:lambert} is covered for every $j\ge0$ and one such $a$ (\lean{HT.UN.lambertJ_ht'}). The three products of Corollary~\ref{cor:classes}(i) are covered for every integer $Q\ge2$ (\lean{HT.UN.class_products_ht}), and the families of Corollary~\ref{cor:classes}(ii) for every integer $Q\ge2$ and strictly increasing exponents (\lean{HT.UN.class_products_indep_exp}, \lean{HT.UN.class_products_indep_int}). That the products count conjugacy classes is not formalised.
 
 Formal proofs of differential transcendence exist for a series with irrational coefficients \cite{LiHeat2026}, and formal statements for
 series in two variables \cite{LiLiQiSun2026}. We are not aware of another formal proof for a series in one variable with integer coefficients.
@@ -305,7 +304,7 @@ $\Gamma$.
 
 \paragraph{Organisation.} Section~\ref{sec:criterion} contains the criterion, \S\ref{sec:qseries} the applications
 to $q$-series, \S\ref{sec:triangle} the triangle group with its geodesic words, \S\ref{sec:wreath} the wreath products and \S\ref{sec:cogrowth} the cogrowth series. Open questions
-are collected in \S\ref{sec:open}. Appendix~\ref{app:lean} describes the formalisation. The supplement, \S\ref{sec:supp}, contains the transfer formula, a second derivation of the closed form of \S\ref{sec:triangle}, and the proof of the word metric used in \S\ref{sec:wreath}; it is not formalised.
+are collected in \S\ref{sec:open}. Appendix~\ref{app:lean} describes the formalisation. The supplement, \S\ref{sec:supp}, contains the transfer formula, a second derivation of the closed form of \S\ref{sec:triangle}, and the proof of the word metric of $\Gamma$ used in \S\ref{sec:wreath}. Only part of it is formalised: for the triangle group $G$, Lean proves a word metric and a transfer formula (Appendix~\ref{app:lean}); the proof for $\Gamma$ is not formalised.
 
 \section{The criterion}\label{sec:criterion}
 
@@ -1241,7 +1240,7 @@ and both ends of every edge $j$ with $x_j\ne0$. Put $w(0)=2$, $w(m)=|m|$ for $m\
 Every triple $(\mathsf s,k,\varphi)$ with $\varphi:\Z\to\Z$ finitely supported belongs to $\Gamma$, and its word length with
 respect to $\{a^{\pm1},\nu\}$ is $\sum_{j}w(x_j)+\mathcal V(g)$, the first sum being over the edges of $\hull(g)$.
 \end{theorem}
-This is \cite[\texttt{thm:metric}]{gamma}. A proof that is different from the one given there and does not use it is in the supplement, \S\ref{sec:metricproof}, together with Lemma~\ref{lem:lower}, which is used below. So this section, and with it Theorem~\ref{main:wreath}(ii), depends on that part of the supplement; neither is formalised.
+This is \cite[\texttt{thm:metric}]{gamma}. A proof that is different from the one given there and does not use it is in the supplement, \S\ref{sec:metricproof}, together with Lemma~\ref{lem:lower}, which is used below. So this section, and with it Theorem~\ref{main:wreath}(ii), depends on that part of the supplement; neither is formalised. The Lean word metric of the triangle group (\lean{HTWM.word_metric}) is a different statement, about another group and generating set.
 
 \subsection{Adding labels}
 
@@ -2109,6 +2108,9 @@ theorem HTGeo.triangle_geo_not_contextFree {A B C : ℂ} {ρ : ℝ}
 \end{verbatim}
 \lean{Geo} is the language of the words that are shortest for their map, and \lean{IsContextFree} is the definition of Mathlib. The hypotheses say that the angle at $C$ is right and that the ratio $|\rho|$ of the legs is transcendental. \lean{HTGeo.geo_not_contextFree'} is the same statement with the word length used for the growth series.
 
+\paragraph{The word metric and the transfer formula of $G$ (files \file{HTWM*.lean}).} Here $\zeta$ is a complex number of modulus $1$ that is transcendental, \lean{cayleyLengthC} $\zeta$ is the least word length for the three generators $z\mapsto\bar z$, $z\mapsto-\bar z$, $z\mapsto\zeta^{-1}\bar z+1-\zeta^{-1}$, and a state \lean{St} is the data $(k,y,d,e)$ of an element (marker position, edge values $y$ with the parity condition, and two signs), which \lean{St.map} sends to a map of $\C$. For a state that is not the trivial one, \lean{HTWM.word_metric} says that there is $n$ such that $n$ is the least element of the set \lean{St.costs} of the printed local costs and that
+$\texttt{cayleyLengthC}\,\zeta\,(X.\texttt{map}\,\zeta^{-1})+[d=-1]=2\bigl(\sum_jX.\texttt{wt}\,j+n\bigr)$; \lean{HTWM.length_kappa} is the same with the table $\kappa$ in place of the minimum, and \lean{HTWM.length_trivial} gives the value for the trivial state. The proof is not the printed one. It goes from the formula $\ell_R+2c$ of \lean{metricAll} by a change of coordinates ($t=\zeta^{-1}$, $k$ replaced by $-k$, $y_j=d_{-j-1}$), one telescoping sum, and local identities at the two marked vertices; that the table $\kappa$ is the minimum of the local costs is proved case by case. The lemmas of the printed text on the lower bound are not used, and the files do not prove the word metric of $\Gamma$ of Theorem~\ref{thm:metric}. \lean{HT.transfer_formula} states, for every \lean{Disp}, an identity $2x\,U=\sum_s\texttt{lamD}_s\,v_s+2x\,\texttt{W0D}$ for the growth series of $G$ over $\C$, where \lean{Disp} is a structure of displacement data of which \lean{HT.dispM3} proves the existence; the identification of this identity with the printed series \eqref{eq:M3} is not a Lean statement. The files have no \lean{sorry}, no \lean{native_decide} and no added axiom; \texttt{\#print axioms} reports \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
+
 \paragraph{Building the files.} The script \file{build_all.sh} compiles the files one at a time with a limit of 3000~MB of memory. Several files, \file{SF11.lean}, \file{SF12.lean}, \file{SF13.lean} and some with names \file{HTBr*.lean} and \file{HTGeo*.lean}, need up to about 3000~MB, nearly all of it for their imports. Under this limit they are sometimes stopped and need several attempts, which the script makes (up to eight for each); a stopped attempt is not an error in a proof.
 
 \paragraph{The criterion.} The ring $\RR$, the rings $\EE_c$ and the maps $\iota_c$ of \S\ref{sec:criterion} are not constructed. In their place the predicate \lean{ExpandsMod} says that $f$ is
@@ -2138,7 +2140,7 @@ Statement & In Lean & Lean name, and what is missing\\
 \bottomrule
 \endlastfoot
 \multicolumn{3}{@{}l}{\emph{Introduction}}\\*
-Thm.~\ref{main:P} & partly & \lean{prodS_hypertranscendental}, \lean{lambert_hypertranscendental'}: for good $a$. Missing: $a=1/n$ and irrational algebraic $a$\\
+Thm.~\ref{main:P} & partly & \lean{HT.UN.prodS_ht'}, \lean{HT.UN.prodS_inv_ht'}, \lean{HT.UN.lambert_ht'}: for $a$ transcendental or rational, $a\notin\{0,1,-1\}$. Missing: irrational algebraic $a$\\
 Thm.~\ref{main:U} & yes & \lean{triangle_hypertranscendental}, \lean{triangle_even_hypertranscendental} with \lean{Br.triangle_even}\\
 Thm.~\ref{main:wreath}(i) & no & \\
 Thm.~\ref{main:wreath}(ii) & no & only the closed form, see Thm.~\ref{thm:UU}; not linked to the group\\
@@ -2160,12 +2162,12 @@ Thm.~\ref{thm:D} & yes & \lean{theoremD}; passage to $\C$: \lean{DiffIndep.trans
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:qseries}}}\\*
 Prop.~\ref{prop:B} & partly & \lean{propB}: over $\OO$, and only for points that are roots of unity of odd order\\
 Cor.~\ref{cor:Phi} & partly & \lean{phi_hypertranscendental}: for good $\lambda$. Missing: irrational algebraic $\lambda$\\
-Lem.~\ref{lem:theta} & no & this is why $a=1/n$ is missing above\\
+Lem.~\ref{lem:theta} & no & its content, that $P_aP_{1/a}$ is differentially algebraic, is \lean{HT.UN.DA_prodS_pair}, and for the Lambert series \lean{HT.UN.DA_lambertJ_sub}, in the field used there; the case of rational $a$ with $1/a$ a good parameter uses it\\
 Thm.~\ref{thm:Pa}(i) & no & \\
-Thm.~\ref{thm:Pa}(ii) & partly & \lean{prodS_hypertranscendental}, \lean{prodS_inv_hypertranscendental}: for good $a$\\
-Cor.~\ref{cor:lambert} & partly & \lean{lambert_hypertranscendental'}: $j=0$ and good $a$\\
-Cor.~\ref{cor:classes}(i) & no & \\
-Cor.~\ref{cor:classes}(ii) & partly & \lean{prodS_inv_pow_indep}, \lean{lambert_pow_indep}: $a_i=b^{e_i}$ with $b$ good and $1\le e_1<e_2<\cdots$. Missing: general valuations, algebraically independent $a_i$, class numbers\\
+Thm.~\ref{thm:Pa}(ii) & partly & \lean{HT.UN.prodS_ht'}, \lean{HT.UN.prodS_inv_ht'}: $a$ transcendental or rational, $a\notin\{0,1,-1\}$. Missing: irrational algebraic $a$\\
+Cor.~\ref{cor:lambert} & partly & \lean{HT.UN.lambertJ_ht'}: every $j\ge0$, one parameter $a$ transcendental or rational, $a\notin\{0,1,-1\}$ ($j=0$: \lean{HT.UN.lambert_ht'}). Missing: irrational algebraic $a$\\
+Cor.~\ref{cor:classes}(i) & yes, as a statement on the series & \lean{HT.UN.class_products_ht}: the three products of \eqref{eq:classes}, every integer $Q\ge2$. Not formalised: that they count conjugacy classes, i.e.\ \eqref{eq:classes} itself\\
+Cor.~\ref{cor:classes}(ii) & partly & \lean{prodS_inv_pow_indep}, \lean{lambert_pow_indep}: $a_i=b^{e_i}$ with $b$ good and $1\le e_1<e_2<\cdots$ (the Lambert series for $j=0$ only). Class-number families: \lean{HT.UN.class_products_indep_exp}, \lean{HT.UN.class_products_indep_int}: the series $m\,P_{Q^{e_i}}^{-1}$, $m\in\{1,P_1,P_{-1}\}$, every integer $Q\ge2$, strictly increasing $e_i\ge1$. Missing: general valuations, algebraically independent $a_i$, independence of $\mathcal L^{(j)}_a$ for several $j$ or several $a_i$, the counting\\
 Lem.~\ref{lem:staircase}, Cor.~\ref{cor:staircase} & no & \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:triangle}}}\\*
@@ -2187,7 +2189,7 @@ Lem.~\ref{lem:notgeod} & yes & \lean{HTGeo.relation}, \lean{HTGeo.not_geod_W}\\
 Rem.~\ref{rem:geoiff} & no & \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:wreath}}}\\*
-Thm.~\ref{thm:metric} & no & proved by hand in \S\ref{sec:metricproof}; a Lean proof of the same statement is \file{lean/GammaMetric.lean} (\lean{wordLength_eq_ell}, \lean{metric_affine}) in the repository of \cite{gamma}, not used here\\
+Thm.~\ref{thm:metric} & no & proved by hand in \S\ref{sec:metricproof}; a Lean proof of the same statement is \file{lean/GammaMetric.lean} (\lean{wordLength_eq_ell}, \lean{metric_affine}) in the repository of \cite{gamma}, not used here. The word metric of the triangle group $G$ (another group) is \lean{HTWM.word_metric}, see the row for step (2) below\\
 Prop.~\ref{prop:label}, \ref{prop:assembly} & no & \\
 Thm.~\ref{thm:closed} & no & its right side is defined in Lean (\lean{UUcl}); the equality with $\UU_\kappa$ is not proved there\\
 Lem.~\ref{lem:X} & partly & \lean{taylor_X}, \lean{Xi1_coeff}: what the residue computation uses\\
@@ -2227,17 +2229,19 @@ Lem.~\ref{lem:bulk} & yes, for $\WW^{\mathrm{Lean}}$ & \lean{Tr.bulk_sol}, \lean
 Lem.~\ref{lem:lambda} & yes, for $\WW^{\mathrm{Lean}}$ & \lean{Tr.lamV_sol}\\
 Lem.~\ref{lem:rho0}, \ref{lem:TPhi} & other route & \lean{Tr.GV_eq}, \lean{Tr.GV_sol}: an explicit solution of the linear system\\
 Lem.~\ref{lem:N2} and \S\ref{app:collect} & other route & \lean{Tr.W0_sol}, \lean{Tr.VV_step}, \lean{Tr.VV_zero}: a telescoping certificate\\
-Lem.~\ref{lem:lower} & no & \\
+Step (2) of the proof of Thm.~\ref{thm:model} (word length of $G$) & yes, for the specialisation $t=\zeta^{-1}$ & \lean{HTWM.word_metric}, \lean{HTWM.length_kappa}, \lean{HTWM.length_trivial}, with \lean{metricAll} (earlier files): the printed form of the metric of $G$, as the minimum of local costs. The printed proof is not followed, see Appendix~\ref{app:lean}\\
+Transfer formula for the growth series of $G$ & yes, for any \lean{Disp} & \lean{HT.transfer_formula}, with \lean{HT.transfer_disp}, \lean{HT.dispM3}. That its right side is the series $\WW$ of \eqref{eq:M3} is not a Lean statement\\
+Lem.~\ref{lem:lower}, \S\ref{sec:metricproof} & no & the word metric of $\Gamma$ is not formalised\\
 \end{longtable}}
 
 
 \section{Supplement: a derivation by hand of the closed form, and a word metric}\label{sec:supp}
 
 \begin{center}\fbox{\begin{minipage}{0.92\textwidth}
-\textbf{Status of this supplement.} It is not formalised in Lean; the main theorems do not depend on it. Here the main theorems are the formalised ones, Theorems~\ref{main:U}, \ref{main:indep}, \ref{main:rec}, \ref{main:cog} and~\ref{main:geo}; Theorem~\ref{main:P} does not depend on it either. The exception is Theorem~\ref{main:wreath}(ii), which is not formalised and uses \S\ref{sec:metricproof}.
+\textbf{Status of this supplement.} The printed text is the human-readable version. Lean proves, for the triangle group $G$ and a transcendental $\zeta$ of modulus $1$, the word metric in the form $\ell_R+2c$ and in the printed form with the minimum of local costs (\lean{HTWM.word_metric}, \lean{HTWM.length_kappa}, \lean{HTWM.length_trivial}), and a transfer formula for the growth series (\lean{HT.transfer_formula}), by routes that differ from the printed ones where Appendix~\ref{app:lean} says so. It is not stated in Lean that this transfer formula is the printed series \eqref{eq:M3}, and the sections \S\ref{app:scalar}--\ref{app:collect} and \S\ref{sec:metricproof} below are not formalised: in particular the word metric of $\Gamma$, Theorem~\ref{thm:metric}, is not a Lean statement of this paper. The main theorems do not depend on the supplement; they are Theorems~\ref{main:U}, \ref{main:indep}, \ref{main:rec}, \ref{main:cog} and~\ref{main:geo}, and Theorem~\ref{main:P} does not depend on it either. The exception is Theorem~\ref{main:wreath}(ii), which is not formalised and uses \S\ref{sec:metricproof}.
 \end{minipage}}\end{center}
 
-Sections~\ref{sec:input} to~\ref{app:collect} give a second derivation of Theorem~\ref{thm:closedU}: a transfer formula is quoted from preprints and evaluated by hand. The evaluation is the printed counterpart of a computation that Lean carries out for another definition of the same series. Section~\ref{sec:metricproof} proves the word metric of Theorem~\ref{thm:metric}.
+Sections~\ref{sec:input} to~\ref{app:collect} give a second derivation of Theorem~\ref{thm:closedU}: a transfer formula is quoted from preprints and evaluated by hand. The evaluation is the printed counterpart of a computation that Lean carries out for another definition of the same series. Section~\ref{sec:metricproof} proves the word metric of $\Gamma$, Theorem~\ref{thm:metric}; this proof is not formalised.
 
 \subsection{The transfer model}\label{sec:input}
 
@@ -2620,7 +2624,7 @@ $D$-finite}, preprint (2026), file \file{paper/journal/paper2a.tex} of the same 
 \bibitem{paper2b} V.~Bonfioli, \emph{The growth series of the generic right-triangle reflection group: block assembly,
 analytic estimates and certificates}, preprint (2026), file \file{paper/journal/paper2b.tex} of the same repository and release.
 \bibitem{lean} V.~Bonfioli, Lean~4 files for the present paper, directory \file{lean/hypertrans/} of
-\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.13.0 (2026).
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.14.0 (2026).
 \bibitem{BoukraaMaillard2016} S.~Boukraa and J.-M.~Maillard, \emph{Selected non-holonomic functions in lattice
 statistical mechanics and enumerative combinatorics}, J.\ Phys.\ A \textbf{49} (2016), 074001; arXiv:1510.04651.
 \bibitem{BousquetMelouViennot1992} M.~Bousquet-M\'elou and X.~G.~Viennot, \emph{Empilements de segments et

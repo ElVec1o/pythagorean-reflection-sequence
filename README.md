@@ -1,6 +1,12 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.13.0, 2026-12-23.
+Version 12.14.0, 2026-12-23.
+
+**New in 12.14.0.** More of `paper/journal/hypertrans.tex` is now checked in Lean 4 (`lean/hypertrans/`, standard axioms only):
+differential transcendence of `prod(1-aq^n)`, its inverse and the Lambert series for every rational `a` outside `{0,+-1}` and every transcendental `a`;
+the `k^j`-weighted Lambert series (single `a`); the three class-number products and their independence for any integer `Q >= 2`;
+and the word metric and transfer formula of the right-triangle group `G`. Not formalised: the metric of the wreath-related group `Gamma`, irrational
+algebraic `a`, independence of the `k^j` series for several `j` or `a`, and the lamplighter cogrowth result (not in the paper). AI-reviewed only.
 
 **New in 12.13.0.** New Lean-checked results (standard axioms only) in `lean/hypertrans/`, with the paper `paper/journal/hypertrans.tex`:
 an explicit symmetric set of 27 matrices in `GL(82,Z)` whose cogrowth series satisfies no algebraic differential equation;
