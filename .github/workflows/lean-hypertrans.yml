@@ -28,6 +28,9 @@ jobs:
         working-directory: lean/with_mathlib
         run: |
           lake exe cache get
+      - name: Build the libraries that hypertrans imports (M3Defs, M3Port.*, RJMetricAll)
+        working-directory: lean/with_mathlib
+        run: lake build M3Core M3Port RJMetricAll
       - name: Build lean/hypertrans
         working-directory: lean/hypertrans
         run: |
