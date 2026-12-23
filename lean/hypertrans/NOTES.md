@@ -25,6 +25,9 @@ No `sorry`, no `native_decide`, no added axioms. Every `#print axioms` gives
   of words of length `n` in `T` equal to 1, satisfies no algebraic differential equation. No hypothesis. See "Theorem K" below.
 - `HT.prodS_hypertranscendental`, `HT.lambert_hypertranscendental'`, `HT.Fm_hypertranscendental`, `HT.theoremD`,
   `HT.prodS_inv_pow_indep`, `HT.lambert_pow_indep`, `HT.wreath_nat` (closed form only, see below).
+- `HT.W.theoremW` (HTW14): for complex `a`, `0 < |a| < 1`, and every `D = kappa + 1 >= 1`, the series
+  `sum_{k>=1} a^k q^k/(1-q^k)^D` satisfies no algebraic differential equation (coefficients in `C[q]`). Archimedean proof,
+  independent of the criterion. See "Added 2026-12-23 (w)" at the end; paper Theorem `thm:W`.
 
 `Hypertranscendental f`: no nonzero polynomial in `f, f', f'', ...` with coefficients in `L[q]` vanishes. By
 `Hypertranscendental.ratFunc` this is the same with coefficients in `L(q)`.
@@ -32,53 +35,105 @@ No `sorry`, no `native_decide`, no added axioms. Every `#print axioms` gives
 
 ## Every numbered statement of the paper
 
-"yes" = proved as stated up to the encoding described below. "part" = the listed part only.
+"yes" = proved as stated up to the encoding described below. "part" = the listed part only. "other route" = the Lean proof replaces the printed argument by a different one. Numbers are those of the current paper (main theorems A to H; section 4 is the archimedean criterion; the supplement is lettered B).
 
 | Paper (label) | | Lean | Missing / remarks |
 |---|---|---|---|
-| Theorem 1 (`main:P`) | part | `prodS_hypertranscendental`, `lambert_hypertranscendental'` | `a` with `GoodParam a`. Not: `a = 1/n`, irrational algebraic non-units |
-| Theorem 2 (`main:U`) | yes | `growthSeriesC_hypertranscendental` | the transfer model is not assumed. Stated for the maps of C, see `Wuniv` |
-| Theorem 3 (`main:wreath`) (i) | no | | Parry formula: the wreath-product word length was not attempted |
-| Theorem 3 (ii) | no | `wreath_even_hypertranscendental` | proved for the closed form; not linked to the group |
-| Lemma `lem:DA` (a) | no | | only constant factors: `Hypertranscendental.of_smul` |
-| Lemma `lem:DA` (b) | yes | `Hypertranscendental.of_evenPart` | |
-| Lemma `lem:R`, Lemma `lem:iota`, two definitions | no | `Rel.dvd`, `isUnit_xpand`, `ExpandsMod.unique` | the rings R, E_c and the map iota_c are not built; `ExpandsMod` states their content modulo `pi^mu` |
-| Lemma `lem:generic` | part | `exists_content`, `eventually_unit_value` | in the form used by the proof |
-| Remarks `rem:laurent` (2.7), `rem:termwise` (2.11), `rem:generic` (4.8), `rem:kappaone` (5.13), `rem:isosceles` (6.3) | no | | |
-| Theorem `thm:A` | yes | `theoremA`, `theoremA_general`; passage to C: `Hypertranscendental.transfer` | |
-| Theorem `thm:Aprime` (2.9) | yes | `theoremA'`, `theoremA'_general`; for `D = 1`: `criterion_simple` | |
-| Theorem `thm:D` (2.10) | yes | `theoremD`; passage to C: `DiffIndep.transfer` | |
-| Proposition `prop:B` (3.1) | part | `propB` | over O (passage to C by `Hypertranscendental.transfer`), only for points that are roots of unity of odd order (`RootPlace`), which is all the paper uses |
-| Corollary `cor:Phi` (3.2) | part | `phi_hypertranscendental` | `GoodParam`; irrational algebraic `lambda` missing (at a place: `phi_place`) |
-| Lemma `lem:theta` | no | | theta function and Eisenstein equations; this is why `a = 1/n` is missing |
-| Theorem `thm:Pa` (3.4) (i) | no | | classical |
-| Theorem `thm:Pa` (3.4) (ii) | part | `prodS_hypertranscendental`, `prodS_inv_hypertranscendental`, `prod_two_complex` | `GoodParam` |
-| Corollary `cor:lambert` (3.5) | part | `lambert_hypertranscendental'`, `lambert_place` | `j = 0`, `GoodParam` |
-| Corollary `cor:classes` (3.6) (i) | no | | class-number generating functions; needs `lem:DA` (a) and eta-type equations |
-| Corollary `cor:classes` (3.6) (ii) | part | `phi_pow_indep`, `prodS_inv_pow_indep`, `lambert_pow_indep` | `a_i = b^(e_i)`, `GoodParam b`, `e_i >= 1` strictly increasing, any linearly ordered index set. Not: general valuations, algebraically independent `a_i`, class numbers |
-| Lemma `lem:staircase` (3.7), Corollary `cor:staircase` (3.8) | no | | not attempted |
-| Theorem `thm:model` (4.1) | yes, for M3's array | `M3Port.EvalZeta.growthSeriesC_eq` | earlier work, used here. The array is M3's `W_+ + W_- + W_0`; that it equals the displayed formula of the paper is not a Lean statement |
-| Theorem `thm:scalar` (4.2) | yes, for M3's array | `Tr.scalar`, `Tr.master` (any substitution `y`); `closedU_arr`, `closedV_arr` | for M3's array, same remark. `Tr.scalar` with `genTr` is generic `y` |
-| Lemma `lem:Fm` (4.3) | yes | `FP_place`, `FF_place` | |
-| Corollary `cor:Fm` (4.4) | yes | `Fm_hypertranscendental` | every `m >= -1` |
-| Lemma `lem:mod2` (4.5) | part | `XV_eq`, `XU_eq` | identities behind it, in the variables `F_m = 1 + 2 F'_m` |
-| Lemma `lem:resU` (4.6) | part | `PhiS_place` (inside the proof), `pair_residues` | the pole is simple modulo the stated power of 2 and its residue has the stated valuation; the printed residue is not a separate statement |
-| Theorem `thm:U` (4.7) | yes, for M3's array | `U_arr_hypertranscendental`, `V_arr_hypertranscendental`; for any series with the closed form: `U_hypertranscendental`, `V_hypertranscendental` | |
-| Theorem `thm:metric` (5.1) | no | | proved by hand in section 5.1 of the paper; a Lean proof of the same statement is `lean/GammaMetric.lean` (`wordLength_eq_ell`, `metric_affine`) in the repository right-triangle-growth-nondfinite, not used here |
-| Lemma `lem:lower` (5.2), Propositions `prop:label` (5.3), `prop:assembly` (5.4) | no | | group side of the wreath product, not started |
-| Theorem `thm:closed` (5.5) | no | | that the resolvent `UU_kappa` equals the closed form. The closed form is `UUcl` |
-| Lemma `lem:X` (5.6) | part | `taylor_X`, `Xi1_coeff` | what the residue computation uses |
-| Lemma `lem:rhopoles` (5.7) | part | `rp_pole`, `rho_local` | all but the value of `pi_{N-1}`, which is only shown to be a unit |
-| Lemma `lem:Theta` (5.8) | part | `Xi1_coeff`, `Xi1_ne` | the coefficient of `x^3`, hence `g_kappa != 0`; not the formula for `Theta_0` |
-| Proposition `prop:residue` (5.9) | part | `loc_reg`, `residue_value` | summed over `j`, as used |
-| Theorem `thm:UU` (5.10) | part | `wreath_even_hypertranscendental`, `wreath_hypertranscendental`, `wreath_nat` | for `UUcl`, not for the resolvent |
-| Lemma `lem:evengroup` (5.11) | no | | |
-| Corollary `cor:Gamma5` (5.12) | no | | its proof uses `isClosedU_growth` and `growthSeriesC_eq` |
-| Questions | - | | |
-| Appendix `lem:bulk` (A.1) | yes | `Tr.bulk_sol`, `Tr.S1_sol`, `Tr.B0_sol`, `Tr.B0z_sol` | |
-| Appendix `lem:lambda` (A.2) | yes | `Tr.lamV_sol` | |
-| Appendix `lem:rho0` (A.3), `lem:TPhi` (A.4) | other | `Tr.GV_eq`, `Tr.GV_sol` | replaced by the explicit solution of the travel system |
-| Appendix `lem:N2` (A.5) and the final sums | other | `Tr.W0_sol`, `Tr.VV_step`, `Tr.VV_zero` | replaced by a telescoping certificate |
+| Theorem A (`main:P`) | yes | `HT.PL.prodS_ht_good`, `HT.PL.prodS_inv_ht_alg`, `HT.PL.lambert_ht_alg` | `a` transcendental or a non-unit; for rational `a` also `HT.UN.prodS_ht'`, `HT.UN.prodS_inv_ht'`, `HT.UN.lambert_ht'`. Algebraic units are not part of the theorem; for those of infinite order see Cor. 4.5 (hand proof), for roots of unity Question 9.1 |
+| Theorem G (`main:lamp`) | yes | `LL.cogrowth_ht`, `LL.lamplighter_ht` | the Lean proof uses another route, see section 8 |
+| Theorem B (`main:U`) | yes | `triangle_hypertranscendental`, `triangle_even_hypertranscendental` with `Br.triangle_even` | |
+| Theorem C (`main:wreath`) (i) | no | | |
+| Theorem C (ii) | no | | only the closed form, see Thm. 6.9; not linked to the group |
+| Theorem D (`main:indep`) | yes | `triangle_powIndep`, `companion_powIndep` | |
+| Theorem E (`main:rec`) | yes | `triangle_no_recurrence`, `companion_noRec` with `NoRec.window` | other proof |
+| Theorem F (`main:cog`) | yes, but one remark | `HK.theoremK`, `HS.SL_multiset`, `HS.GL_multiset`, `HS.SL_set`, `HS.GL_set`, `HS.GL8_27` | that the set in `GL(8,Z)` generates a proper subgroup |
+| Theorem H (`main:geo`) | yes | `HTGeo.triangle_geo_not_contextFree` | |
+| Lemma 2.1 (`lem:DA`) (a) | no | `Hypertranscendental.of_smul` | only for constant factors |
+| Lemma 2.1 (b) | yes | `Hypertranscendental.of_evenPart` | |
+| Def. 2.2 (`def:R`), Lemmas 2.3 (`lem:R`), 2.4 (`lem:iota`), Def. 2.6 (`def:polar`) | no | `Rel.dvd`, `isUnit_xpand`, `ExpandsMod.unique` | the rings R, E_c and the map iota_c are not built; `ExpandsMod` replaces them |
+| Lemma 2.5 (`lem:generic`) | part | `exists_content`, `eventually_unit_value` | in the form used in the proof |
+| Remarks 2.7 (`rem:laurent`), 2.11 (`rem:termwise`) | no | | |
+| Theorem 2.8 (`thm:A`) | yes | `theoremA`, `theoremA_general`; passage to C: `Hypertranscendental.transfer` | |
+| Theorem 2.9 (`thm:Aprime`) | yes | `theoremA'`, `theoremA'_general`; for `D = 1` also `criterion_simple` | |
+| Theorem 2.10 (`thm:D`) | yes | `theoremD`; passage to C: `DiffIndep.transfer` | |
+| Proposition 3.1 (`prop:B`) | part | `propB` | over O, only for points that are roots of unity of odd order |
+| Corollary 3.2 (`cor:Phi`) | yes | `phi_hypertranscendental` (good `lambda`); `HT.PL.phi_ht_alg` (algebraic `lambda` with `lambda^-1` not integral over Z, any base field of characteristic 0) | |
+| Lemma 3.3 (`lem:theta`) | no | `HT.UN.DA_prodS_pair`, `HT.UN.DA_lambertJ_sub` | its content (`P_a P_{1/a}` differentially algebraic) is in Lean in the field used there; the case of rational `a` with `1/a` good uses it |
+| Theorem 3.4 (`thm:Pa`) (i) | part | `HT.UN.DA_prodS_one`, `HT.UN.DA_prodS_neg_one` | `a = +-1`, with `DA` the negation of `Hypertranscendental`. The case `a = 0` is not stated |
+| Theorem 3.4 (ii) | yes | `HT.PL.prodS_ht_alg`, `HT.PL.prodS_inv_ht_alg`, `HT.PL.prodS_ht_good` | |
+| Theorem 3.5 (`thm:dichotomy`) | part | "only if": `HT.UN.prodS_ht'`, `HT.UN.prodS_inv_ht'` (rational `a` not in {0,1,-1}); "if": `a = +-1` as in the row of Thm. 3.4(i) | the equivalence is not one Lean statement |
+| Corollary 3.6 (`cor:lambert`) | yes | `HT.PL.lambertJ_ht_alg`, `HT.PL.lambertJ_ht_good` (every `j >= 0`, one parameter `a` transcendental or a non-unit; `j = 0`: `HT.PL.lambert_ht_alg`) | |
+| Theorem 3.7 (`thm:lamindep`) | yes | `HT.LJ.lambertJ_block_indep` | |
+| Remark 3.8 (`rem:lamdep`) | part | `HT.UN.DA_lambertJ_sub` | the difference is differentially algebraic; the dependence is not a Lean statement |
+| Remark 3.9 (`rem:radical`) | yes | `HT.UN.prodS_ht_pow2`, `HT.UN.lambert_ht_pow2` | |
+| Corollary 3.10 (`cor:classes`) (i) | yes, as a statement on the series | `HT.UN.class_products_ht` | the three products of (3.3), every integer `Q >= 2`. Not formalised: that they count conjugacy classes |
+| Corollary 3.10 (ii) | part | `prodS_inv_pow_indep`, `lambert_pow_indep` (`a_i = b^(e_i)`, `b` good, `1 <= e_1 < e_2 < ...`, Lambert for `j = 0` only); class-number families `HT.UN.class_products_indep_exp`, `HT.UN.class_products_indep_int` (series `m P_{Q^{e_i}}^-1`, `m` in {1, P_1, P_{-1}}, every integer `Q >= 2`, strictly increasing `e_i >= 1`) | several parameters with the same `j`: Thm. 3.7. Missing: general valuations, algebraically independent `a_i`, independence for several different `j`, the counting |
+| Lemma 3.11 (`lem:staircase`), Corollary 3.12 (`cor:staircase`) | no | | |
+| Theorem 4.1 (`thm:W`) | yes, over C[q] | `HT.W.theoremW` (every `D >= 1`), `HT.W.theoremW_D1`, `HT.W.theoremW_D2`; predicate `HT.W.HyperT`, equal to `HT.Hypertranscendental` by `HT.W.hyperT_iff` | the form over C(q) is not built as one Lean theorem. The printed proof is a sketch of the Lean proof |
+| Corollary 4.2 (`cor:W1`) | no | | hand proof. Lean has only the series of Thm. 4.1 for `D = 2` (`HT.W.theoremW_D2`), not its link with `HT.prodS` |
+| Lemmas 4.3 (`lem:kronecker`), 4.4 (`lem:twist`) | no | | |
+| Corollary 4.5 (`cor:W2`) | part | Cases 3 and 1 are Thm. A: `HT.PL.prodS_ht_good`, `HT.PL.lambert_ht_alg`, `HT.UN.lambert_ht'` | Case 2, the algebraic units of infinite order, is not formalised |
+| Remarks 4.6 (`rem:W2dep`), 4.7 (`rem:Wstatus`) | - | | |
+| Theorem 5.1 (`thm:closedU`) | yes | `isClosedU_growth` with `M3Port.EvalZeta.growthSeriesC_eq` and `Br.exists_zeta`; `closedV_arr` with `Vser_eq` | no printed proof in the main text. That the equations determine `U` and `V` is not a Lean statement |
+| Lemma 5.2 (`lem:Fm`) | yes | `FP_place`, in the variables `F'` with `F_m = 1 + 2F'` | |
+| Corollary 5.3 (`cor:Fm`) | yes | `Fm_hypertranscendental` | |
+| Lemma 5.4 (`lem:mod2`) | part | `XV_eq`, `XU_eq` | the polynomial identities behind it |
+| Lemma 5.5 (`lem:resU`) | part | inside the proof of `PhiS_place` | the pole is simple modulo the stated power of 2 and its residue has the stated valuation; the printed residue is not a separate statement |
+| Theorem 5.6 (`thm:U`) | yes | `U_arr_hypertranscendental`, `V_arr_hypertranscendental`, `companion_hypertranscendental`; for any series with the closed form (UV): `U_hypertranscendental`, `V_hypertranscendental` | |
+| Theorem 5.7 (`thm:quasimod`) | part | only its input, Thm. 5.6 | the files contain no Eisenstein series; the statements on Q are not formalised |
+| Lemma 5.8 (`lem:resodd`) | part | `pair_residues` | for `2H_0` and `2qH_1`: the simple poles, the valuations and the ratio of the residues modulo 2; not the printed residues |
+| Lemma 5.9 (`lem:subst`) | part | `Rel.expand`, `PoleAt.expand` | in the form used in the proof |
+| Theorem 5.10 (`thm:subst`) | yes | `U_arr_powIndep`, `V_arr_powIndep`; for any series with the closed form (UV): `U_powIndep`, `V_powIndep` | |
+| Lemmas 5.12 (`lem:clean`), 5.13 (`lem:periods`) | other route | `FP_dec`, `quot_dec`, `recAt_of_pair`, `nondeg` | a decomposition over Z |
+| Theorem 5.11 (`thm:rec`) | yes | `U_arr_noRec`, `V_arr_noRec`, `NoRec.not_ap`, `NoRec.window`; for any series with the closed form (UV): `U_noRec`, `V_noRec` | |
+| Remark 5.14 (`rem:recother`) | no | | |
+| Lemma 5.15 (`lem:pot`) | part | `HTGeo.pot_step`, `HTGeo.geod_of_pot` | with a linear functional instead of the norm, as used |
+| Lemma 5.16 (`lem:geodW`) | yes | `HTGeo.geod_W` | |
+| Lemma 5.17 (`lem:notgeod`) | yes | `HTGeo.relation`, `HTGeo.not_geod_W` | |
+| Remark 5.18 (`rem:geoiff`) | no | | |
+| Theorem 6.1 (`thm:metric`) | yes, for the concrete maps | `HTGM3.evalC_eq`, `HTGM3.gmap_injective`, `HTGM3.metric_maps`, `HTGM3.wordLenC_eq`, `HTGM3.word_is_triple`, with `t` transcendental (not necessarily of modulus 1) | another proof than the printed one (section B.8): a copy of `wordLength_eq_ell` of `lean/GammaMetric.lean` in the repository right-triangle-growth-nondfinite. The word metric of the triangle group G (another group) is `HTWM.word_metric`, see the step (2) row below |
+| Propositions 6.2 (`prop:label`), 6.3 (`prop:assembly`) | no | | not formalised (the labelling was checked by breadth-first search for `F = Z/2` to radius 10) |
+| Theorem 6.4 (`thm:closed`) | no | `UUcl` | its right side is defined in Lean; the equality with the resolvent `UU_kappa` is not proved there |
+| Lemma 6.5 (`lem:X`) | part | `taylor_X`, `Xi1_coeff` | what the residue computation uses |
+| Lemma 6.6 (`lem:rhopoles`) | part | `rp_pole`, `rho_local` | all but the value of `pi_{N-1}`, which is only shown to be a unit |
+| Lemma 6.7 (`lem:Theta`) | part | `Xi1_coeff`, `Xi1_ne` | the coefficient of `x^3`, hence `g_kappa != 0`; not the formula for `Theta_0` |
+| Proposition 6.8 (`prop:residue`) | part | `loc_reg`, `residue_value` | summed over `j`, as used |
+| Theorem 6.9 (`thm:UU`) | part | `wreath_even_hypertranscendental`, `wreath_hypertranscendental`, `wreath_nat` | for the right side of Thm. 6.4, not for the resolvent |
+| Lemma 6.10 (`lem:evengroup`) | no | | |
+| Corollary 6.11 (`cor:Gamma5`) | part | `Br.triangle_even`, `triangle_even_hypertranscendental` | the even subgroup, its generators and its growth series. Missing: the subgroup `Z wr Z` |
+| Remark 6.12 (`rem:kappaone`) | no | | |
+| Lemma 7.1 (`lem:tree`) | part | `HK.red_eq_of_mu` (`mu` is faithful), `HK.Nw_eq` (the count modulo 2, as used) | not the formula for G, F |
+| Lemma 7.2 (`lem:sol`) | yes | `HK.Sol_iff` | |
+| Lemma 7.3 (`lem:len`) | part | `HK.red_gs`, `HK.ell_strictMono`, `HK.ell_gap`, `HK.ell_residue` | as used |
+| Lemma 7.4 (`lem:gadget`) | part | `HK.gadget` | for the word with a letter R in front and all blocks, as used |
+| Lemmas 7.5 (`lem:count`), 7.6 (`lem:kmod2`) | part | `HK.cogrowth_mod` | the resulting congruence modulo 2^12 |
+| Lemma 7.7 (`lem:parity`) | yes | `HK.parity_lemma` | |
+| Theorem 7.8 (`thm:K`) | yes | `HK.theoremK`, `HK.cogrowth_T_ht` | not that T generates a proper subgroup |
+| Corollary 7.9 (`cor:over`) | yes | `HK.theoremK_overgroup` | |
+| Lemmas 7.10 (`lem:core`), 7.11 (`lem:five`) | part | `HS.gadget_mp`, `HS.gadget_mpr`, `HS.Sol7_iff`, `HS.card_five7` | as used |
+| Lemma 7.12 (`lem:ell`) | part | `HS.ell_even`, `HS.ell_odd`, `HS.p_residue` | not the generating function |
+| Lemma 7.13 (`lem:parity2`) | yes | `HS.parity_generic`, `HS.ht_of_p` | the indices are chosen one at a time |
+| Proposition 7.14 (`prop:criterion`) | yes | `HS.criterion` | with `c_{n-1}` replaced by its value modulo 2 |
+| Theorem 7.15 (`thm:sln`) | yes, but one remark | as for Thm. F; more generally `HS.multi_of_core`, `HS.set_of_core` | the free action in (2) is replaced by a computation in the group ring. Missing: the last sentence of (3) |
+| Remark 7.16 (`rem:cog`) | part | `HS.multi_of_core` | the first sentence, without the example Sp |
+| Lemmas 8.1 (`lem:lcount`), 8.2 (`lem:lformula`), Proposition 8.3 (`prop:lgen`) | other route | | identity (8.1) is proved in Lean in the form `A(Y/m)(1-q) = ...` by a strip recursion and an Abel step (files HTLL2 to HTLL14); the printed spectral proof is not formalised |
+| Remark 8.4 (`rem:sws`) | no | | |
+| Proposition 8.5 (`prop:wp`) (a) | yes | `LL.wordProblem_linearTime`, `LL.wordProblem_elementaryOps` | own counter of elementary statements |
+| Proposition 8.5 (b) | yes, with Mathlib's input convention | `LL.wordProblem_oneTape_quadratic`, `LL.wordTrivial_reverse` | |
+| Proposition 8.5 (c) | part | `LL.wordProblem_anyGenerators` | reduction and bound, with the substitution in the input encoding; no machine for the substitution |
+| Remark 8.6 (`rem:pak`) | no | | the computability argument is not formalised |
+| Questions 9.1 (`q:unit`), 9.2 (`q:Gamma`), 9.4 (`q:lamstd`, `q:area`) | - | | |
+| Remark 9.3 (`rem:isosceles`) | no | | |
+| Supplement Theorem B.1 (`thm:model`) | yes, for M3's array | `M3Port.EvalZeta.growthSeriesC_eq` | earlier files, used here. That the array is the printed formula (M3) is not a Lean statement |
+| Theorem B.2 (`thm:scalar`) | yes, for M3's array | `Tr.scalar`, `Tr.master`; for `y = x^2` and `y = 1`: `closedU_arr`, `closedV_arr` | |
+| Remark B.3 (`rem:generic`) | no | | |
+| Lemma B.4 (`lem:bulk`) | yes, for M3's array | `Tr.bulk_sol`, `Tr.S1_sol`, `Tr.B0_sol`, `Tr.B0z_sol` | |
+| Lemma B.5 (`lem:lambda`) | yes, for M3's array | `Tr.lamV_sol` | |
+| Lemmas B.6 (`lem:rho0`), B.7 (`lem:TPhi`) | other route | `Tr.GV_eq`, `Tr.GV_sol` | an explicit solution of the linear system |
+| Lemma B.8 (`lem:N2`) and section B.7 | other route | `Tr.W0_sol`, `Tr.VV_step`, `Tr.VV_zero` | a telescoping certificate |
+| Step (2) of the proof of Thm. B.1 (word length of G) | yes, for the specialisation `t = zeta^-1` | `HTWM.word_metric`, `HTWM.length_kappa`, `HTWM.length_trivial`, with `metricAll` (earlier files) | the printed form of the metric of G, as the minimum of local costs. The printed proof is not followed |
+| Transfer formula for the growth series of G | yes, for any `Disp` | `HT.transfer_formula`, with `HT.transfer_disp`, `HT.dispM3` | that its right side is the series of (M3) is not a Lean statement |
+| Lemma B.9 (`lem:lower`) and section B.8 | yes, for the concrete maps | `HTGM2.lem_lower` | the rest of section B.8 (arcs and pairings) is not formalised |
 
 ## The scalar formula (SF1 to SF11)
 
@@ -811,3 +866,102 @@ A finitely supported single-tape Post-Turing machine over a finite alphabet, sta
 - Constants come from crude height bound (true heights <= n+1 would give about 36n^2 with a run invariant). Not optimised.
 - Generating-set change / in-machine substitution not done.
 - No false steps found in the REPORT's plan; its line estimate (600-950) was high.
+
+## Added 2026-12-23 (w): Theorem W (HTW1 - HTW15); paper: Theorem `thm:W`, section `sec:arch`
+
+Status: PROVED in Lean 4 / Mathlib (toolchain and Mathlib of ../with_mathlib), for every exponent D = kappa + 1 >= 1.
+No sorry, no native_decide, no axiom. Every file ends with `#print axioms`; all print
+`[propext, Classical.choice, Quot.sound]`.
+
+Build: `./build_all.sh` compiles them last (HTW1, HTW2, ..., HTW15, in this order, up to 8 attempts each). Alone:
+`./build_par.sh HTW1.lean HTW2.lean HTW3.lean HTW4.lean HTW5.lean HTW6.lean HTW7.lean HTW8.lean HTW9.lean HTW10.lean HTW11.lean HTW12.lean HTW13.lean HTW14.lean HTW15.lean`
+(order matters; about 1 minute; peak RSS 2874 MB under the 3000 MB cap).
+
+### Final statement (HTW14.lean, definitions in HTW1.lean)
+
+    def evalD (f : PowerSeries R) (P : MvPolynomial ℕ R[X]) : PowerSeries R :=
+      MvPolynomial.eval₂ Polynomial.coeToPowerSeries.ringHom (fun j => (PowerSeries.derivative R)^[j] f) P
+    def HyperT (f : PowerSeries R) : Prop := ∀ P : MvPolynomial ℕ R[X], P ≠ 0 → evalD f P ≠ 0
+    def coefW (κ : ℕ) (a : ℂ) (n : ℕ) : ℂ := ∑ d ∈ n.divisors, (((n / d - 1 + κ).choose κ : ℕ) : ℂ) * a ^ d
+    def serW (κ : ℕ) (a : ℂ) : PowerSeries ℂ := PowerSeries.mk (coefW κ a)
+    def StatementW (κ : ℕ) : Prop := ∀ a : ℂ, a ≠ 0 → ‖a‖ < 1 → HyperT (serW κ a)
+
+    theorem theoremW (κ : ℕ) : StatementW κ
+    theorem theoremW_D1 (a : ℂ) (ha0 : a ≠ 0) (ha : ‖a‖ < 1) :
+        HyperT (PowerSeries.mk fun n : ℕ => ∑ d ∈ n.divisors, a ^ d)
+    theorem theoremW_D2 (a : ℂ) (ha0 : a ≠ 0) (ha : ‖a‖ < 1) :
+        HyperT (PowerSeries.mk fun n : ℕ => ∑ d ∈ n.divisors, ((n / d : ℕ) : ℂ) * a ^ d)
+
+serW κ a is the q-expansion of sum_{k>=1} a^k q^k / (1 - q^k)^(κ+1). HyperT: no nonzero polynomial with
+coefficients in C[q], in any finite number of the variables f, f', f'', ..., vanishes. (Coefficients in C(q): clear
+denominators; the project has HTTransfer.lean for that step, not re-done here.)
+
+### Limits of what is in Lean
+
+* `HyperT` / `evalD` are copies of `HT.Hypertranscendental` / `HT.evalADE`. HTW15 proves they are the same
+  (`Iff.rfl`, `rfl`). The single statement `HT.Hypertranscendental (serW κ a)` is NOT built as one theorem:
+  importing HTCriterion together with HTW14 needs 3009 MB at import time and is killed by the 3000 MB cap
+  (tried once). It follows from HTW14 + HTW15 by rewriting with `hyperT_iff`.
+* No link between `serW` and the series of the other files (`HT.lambert`, `HT.prodS`), or any series that occurs in
+  a group problem, is part of these files; they prove the analytic Theorem W only.
+* The paper's Corollaries `cor:W1` (the product `prod (1 - a q^n)`, `0 < |a| < 1`) and `cor:W2` (algebraic units of
+  infinite order, by Kronecker's theorem and a Galois twist) and Lemmas `lem:kronecker`, `lem:twist` are proved by hand
+  only. Nothing of them is in Lean.
+
+### The proof that was formalised (differs from the hand write-up, same theorem, more general D)
+
+The hand write-up (unpublished, D = 1, 2 only; "write-up" in the file headers) had sections 4 - 6 (truncation, explicit polar constants, two-constants lemma, Laurent extraction); these were
+replaced by a softer argument; section 7 (Hardy class) was kept but the kernel integral was replaced.
+
+1. Algebra (HTW2 `ht_of_sep`): if for all n and all P in the variables Y_0..Y_n, P(f) = 0 implies
+   (dP/dY_n)(f) = 0, then f is hypertranscendental (least total degree). No minimal order / separant bookkeeping.
+2. Fix P with P(f) = 0 and put S = dP/dY_n, h(q) = S(q, f(q), ..., f^(n)(q)), analytic in the disc (HTW5).
+3. Boundary values (HTW8, HTW9): for almost every theta the point w = e^{i theta} is `Good` (not a root of unity,
+   |1 - w^k| >= c/k^2, approximable by N-th roots of unity zeta within 8/N^2, infinitely many N), and
+   f^(j)(x w) -> phi_j(w) as x -> 1- (Tannery).
+4. Separant vanishes on the boundary (HTW10, HTW11, HTW12 `sep_boundary`): on the radius through zeta the terms
+   with N | k of f^(j) equal zeta^(-j) times a positive series, of size between (1/2)|a|^N T_{j,N}(x) and
+   (3/2)|a|^N T_{j,N}(x). Choose x_N with |a|^N T_{n,N}(x_N) = eps (intermediate value theorem). Then x_N -> 1,
+   the orders j < n tend to 0, the order n stays in the annulus [eps/2, 3 eps/2], the other terms tend to
+   phi_j(w). A limit point z gives P(w, phi_0, ..., phi_n + z) = 0 with eps/2 <= |z| <= 3 eps/2. This for
+   eps = 4^(-l) gives infinitely many zeros of a polynomial in z, so it is zero, so S(w, phi(w)) = 0.
+   Hence h(x w) -> 0 along almost every radius.
+5. Hardy bound (HTW4, HTW13 `hardy_bound`): |h|^p <= C (1 + sum_k c_k |1 - z^k|^(-1/2)) with sum c_k finite, and
+   |u|^(-1/2) <= sqrt 2 * Re u^(-1/2) for Re u > 0; the right side is the real part of an analytic function, so
+   its circle average is its value at 0 (mean value property). No kernel integral, no change of variables.
+6. Hardy uniqueness (HTW3, Jensen's formula): an analytic h with bounded means of |h|^p and radial limit 0 almost
+   everywhere is 0. Then `eq_zero_of_ev` gives S(f) = 0 as a formal series (HTW14).
+
+### Files
+
+| file | content | main names |
+|---|---|---|
+| HTW1 | definitions, final statement as a Prop | evalD, HyperT, coefW, serW, StatementW, coefW_zero, coefW_one |
+| HTW2 | separant criterion | ht_of_sep |
+| HTW3 | Hardy uniqueness via Jensen | hardy_uniqueness |
+| HTW4 | Hardy majorant, (sum x)^s <= sum x^s | kernel_re, hardy_majorant, rpow_tsum_le |
+| HTW5 | power series with polynomially bounded coefficients as analytic functions | PB, ev, ev_evalD, eq_zero_of_ev |
+| HTW6 | the terms q^k/(1-q^k)^(κ+1), Cauchy estimate | tser, G, Gd, norm_Gd_le |
+| HTW7 | serW as the sum of its terms, all derivatives | ev_tsum, serW_family, PB_serW |
+| HTW8 | Diophantine boundary points, almost every point is good | Good, ae_good |
+| HTW9 | boundary function, Tannery | phi, tendsto_terms, radial_tendsto |
+| HTW10 | positivity on a radius through a root of unity | TR, twist, TR_le_of_dvd, TR_le_add, TR_unbounded, polar_bounds |
+| HTW11 | polynomial lemmas | tendsto_eval₂, eval₂_congr_vars, lineHom, line_root_imp |
+| HTW12 | limit along roots of unity | polar_part, sep_bound, b_small, NP_tendsto, exists_root_annulus, sep_boundary |
+| HTW13 | Hardy bound for S(q, f, ..., f^(n)) | poly_bound, norm_Gd_le', hardy_bound |
+| HTW14 | Theorem W | theoremW, theoremW_D1, theoremW_D2 |
+| HTW15 | HyperT = HT.Hypertranscendental | hyperT_iff, evalD_eq |
+
+There is no pre-existing file changed. HTW1 - HTW14 do not import any other HT* file.
+
+### Six cosmetic remarks of the last review of the hand write-up
+
+They concern explicit constants and remarks in write-up sections 4 - 5 (e^2 versus e^(1/4) in Lemma 4.1, the
+threshold 900 -> 209, the range of C10 for real a only, the remark B_1 = [0,1], "S has degree <= d - 1", the double
+count of eta for D = 1 in Lemma 5.3). None of these constants or lemmas occurs in the Lean proof (sections 4 - 5
+are bypassed; the degree drop is `totalDegree_pderiv_lt` inside `ht_of_sep`). They concern the hand write-up only.
+
+### Remarks for later
+
+* Memory: analysis imports alone are 2740 - 2880 MB; keep new files small. HTCriterion + analysis does not fit.
+* The paper prints a sketch of the Lean proof (steps 1 - 6 above), valid for all D >= 1, not the hand write-up.

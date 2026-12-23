@@ -107,10 +107,26 @@ HTTM1
 HTTM2
 HTTM3
 HTTM4
-HTTM5"
+HTTM5
+HTW1
+HTW2
+HTW3
+HTW4
+HTW5
+HTW6
+HTW7
+HTW8
+HTW9
+HTW10
+HTW11
+HTW12
+HTW13
+HTW14
+HTW15"
 # The imports of SF11, SF12 and SF13 alone take 2940 to 3030 MB, so the cap sometimes stops them: up to 8 attempts, same cap.
+# HTW1 to HTW15 (Theorem W) come last, in this order; their analysis imports take 2740 to 2880 MB, same retry rule.
 for f in $F; do
-  n=1; case "$f" in SF11|SF12|SF13|HTBr*|HTGeo*|HTWM*|HTUN*|HTAL*|HTPL*|HTLJ*|HTLL*|HTGM*|HTTM*) n=8;; esac
+  n=1; case "$f" in SF11|SF12|SF13|HTBr*|HTGeo*|HTWM*|HTUN*|HTAL*|HTPL*|HTLJ*|HTLL*|HTGM*|HTTM*|HTW[0-9]*) n=8;; esac
   until "$(dirname "$0")/build.sh" "$f.lean"; do n=$((n-1)); [ $n -le 0 ] && exit 1; done
 done
 echo "ALL BUILT"
