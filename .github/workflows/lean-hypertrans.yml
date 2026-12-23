@@ -1,0 +1,41 @@
+name: Lean hypertrans
+
+# Compiles all files of lean/hypertrans from scratch and fails on any Lean error, sorry, sorryAx or Lean.ofReduceBool.
+# Mathlib comes from its public cache; the hypertrans files themselves are always rebuilt (no olean cache).
+on:
+  push:
+    branches: [main, master]
+    paths: ['lean/hypertrans/**', 'lean/with_mathlib/lean-toolchain', 'lean/with_mathlib/lake-manifest.json', '.github/workflows/lean-hypertrans.yml']
+  pull_request:
+    paths: ['lean/hypertrans/**', 'lean/with_mathlib/lean-toolchain', 'lean/with_mathlib/lake-manifest.json']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        working-directory: lean/with_mathlib
+        run: |
+          lake exe cache get
+      - name: Build lean/hypertrans
+        working-directory: lean/hypertrans
+        run: |
+          free -m
+          ./ci_build.sh
+      - name: Logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hypertrans-lean-logs
+          path: lean/hypertrans/.ci_logs

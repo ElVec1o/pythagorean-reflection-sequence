@@ -1,7 +1,8 @@
 # Lean formalisation of `paper/hypertrans.tex`
 
 Lean v4.30.0, Mathlib c5ea003 and the M3 files, all read-only from `certify_run/lean` (`with_mathlib`).
-Build everything: `./build_all.sh` (one Lean at a time, 3000 MB cap, about eight minutes). Single files:
+Build everything: `./build_all.sh` (one Lean at a time, 3000 MB cap; four files, HTW16, HTW20, HTW21 and
+HTQuasimodMain, are compiled with a 3400 MB cap by `build_w2.sh`, because their imports alone take 3.0 GB). Single files:
 `./build.sh File.lean`; `./show.sh` is the same with filtered output. `.olean/` can be deleted.
 
 No `sorry`, no `native_decide`, no added axioms. Every `#print axioms` gives
@@ -24,10 +25,23 @@ No `sorry`, no `native_decide`, no added axioms. Every `#print axioms` gives
 - `HK.theoremK` (HKMain): `HK.T` is a symmetric set of 27 elements of `GL(82, Z)`, and the series `sum a_n z^n` over C, `a_n` the number
   of words of length `n` in `T` equal to 1, satisfies no algebraic differential equation. No hypothesis. See "Theorem K" below.
 - `HT.prodS_hypertranscendental`, `HT.lambert_hypertranscendental'`, `HT.Fm_hypertranscendental`, `HT.theoremD`,
-  `HT.prodS_inv_pow_indep`, `HT.lambert_pow_indep`, `HT.wreath_nat` (closed form only, see below).
+  `HT.prodS_inv_pow_indep`, `HT.lambert_pow_indep`, `HT.wreath_nat` (the closed form; linked to the group by
+  `HTGM13.main_wreath_ii`, see below).
 - `HT.W.theoremW` (HTW14): for complex `a`, `0 < |a| < 1`, and every `D = kappa + 1 >= 1`, the series
   `sum_{k>=1} a^k q^k/(1-q^k)^D` satisfies no algebraic differential equation (coefficients in `C[q]`). Archimedean proof,
-  independent of the criterion. See "Added 2026-12-23 (w)" at the end; paper Theorem `thm:W`.
+  independent of the criterion. See "Added 2026-12-23 (w)"; paper Theorem `thm:W`. In the vocabulary of the other files:
+  `HT.W.serW_hypertranscendental` (HTW16); with coefficients in `C(q)`: `HT.W.serW_ratFunc` (HTW20).
+- `HT.W.corollaryW2` (HTW21): for every complex `a != 0` that is not a root of unity, `prod (1 - a q^n)`, its inverse and
+  `sum a^k q^k/(1-q^k)` are hypertranscendental; `HT.W.prodS_ht_all`, `HT.W.prodS_inv_ht_all`, `HT.W.lambert_ht_all`: the same
+  over every field of characteristic 0. `HT.W.prodS_ht_disc`, `HT.W.prodS_inv_ht_disc` (HTW20): the product for `0 < |a| < 1`.
+  See "Added 2026-12-23 (w2)"; paper Corollaries `cor:W1`, `cor:W2`.
+- `HT.triangle_not_algebraic_fieldQ`, `HT.companion_not_algebraic_fieldQ` (HTQuasimodMain), `HT.UN.fieldQ_stable`,
+  `HT.UN.DA_of_isAlgebraic_fieldQ`, `HT.UN.ramanujan_E2`, `ramanujan_E4`, `ramanujan_E6`: Theorem `thm:quasimod`, for
+  `E2, E4, E6` defined as formal power series by divisor sums (not identified with Mathlib's analytic Eisenstein series).
+  See "Added 2026-12-23 (eis)".
+- `HTGM13.main_wreath_ii`: for every finite group `F` with at least two elements, the growth series of the wreath product
+  `(Z x F) wr Z` (a Lean group) for the generating set `X_F` is hypertranscendental; Theorem C(ii) of the paper. With
+  `HTGM6.label_metric` (`prop:label`) and `HTGMc.growth_eq_UUcl`. See "Added 2026-12-23 (gm2)" for what is and what is not formal.
 
 `Hypertranscendental f`: no nonzero polynomial in `f, f', f'', ...` with coefficients in `L[q]` vanishes. By
 `Hypertranscendental.ratFunc` this is the same with coefficients in `L(q)`.
@@ -35,15 +49,15 @@ No `sorry`, no `native_decide`, no added axioms. Every `#print axioms` gives
 
 ## Every numbered statement of the paper
 
-"yes" = proved as stated up to the encoding described below. "part" = the listed part only. "other route" = the Lean proof replaces the printed argument by a different one. Numbers are those of the current paper (main theorems A to H; section 4 is the archimedean criterion; the supplement is lettered B).
+"yes" = proved as stated up to the encoding described below. "part" = the listed part only. "other route" = the Lean proof replaces the printed argument by a different one. Numbers are those of the current paper (main theorems A to H; section 4 is the archimedean criterion, where the printed proof of Theorem 4.1 takes the numbers 4.2 to 4.15; the supplement is lettered B).
 
 | Paper (label) | | Lean | Missing / remarks |
 |---|---|---|---|
-| Theorem A (`main:P`) | yes | `HT.PL.prodS_ht_good`, `HT.PL.prodS_inv_ht_alg`, `HT.PL.lambert_ht_alg` | `a` transcendental or a non-unit; for rational `a` also `HT.UN.prodS_ht'`, `HT.UN.prodS_inv_ht'`, `HT.UN.lambert_ht'`. Algebraic units are not part of the theorem; for those of infinite order see Cor. 4.5 (hand proof), for roots of unity Question 9.1 |
+| Theorem A (`main:P`) | yes | `HT.PL.prodS_ht_good`, `HT.PL.prodS_inv_ht_alg`, `HT.PL.lambert_ht_alg` | `a` transcendental or a non-unit; for rational `a` also `HT.UN.prodS_ht'`, `HT.UN.prodS_inv_ht'`, `HT.UN.lambert_ht'`. Algebraic units are not part of the theorem; for those of infinite order see Cor. 4.19, for roots of unity Question 9.1 |
 | Theorem G (`main:lamp`) | yes | `LL.cogrowth_ht`, `LL.lamplighter_ht` | the Lean proof uses another route, see section 8 |
 | Theorem B (`main:U`) | yes | `triangle_hypertranscendental`, `triangle_even_hypertranscendental` with `Br.triangle_even` | |
-| Theorem C (`main:wreath`) (i) | no | | |
-| Theorem C (ii) | no | | only the closed form, see Thm. 6.9; not linked to the group |
+| Theorem C (`main:wreath`) (i) | no | | the rational growth series is not formalised |
+| Theorem C (ii) | yes | `HTGM13.main_wreath_ii`, with `HTGM12.XF_generates`, `HTGM13.sphere_finite` | every finite `F` with `|F| >= 2`, the Lean group `LL.Wr (Multiplicative Z x F)`, the set `HTGM12.XF F`, word length `HTGM12.IsLen`. The proof does not follow the printed one at Prop. 6.3 and Thm. 6.4 (see those rows). Missing: `|X_F| = 2|F|^2 + 6|F| - 2` |
 | Theorem D (`main:indep`) | yes | `triangle_powIndep`, `companion_powIndep` | |
 | Theorem E (`main:rec`) | yes | `triangle_no_recurrence`, `companion_noRec` with `NoRec.window` | other proof |
 | Theorem F (`main:cog`) | yes, but one remark | `HK.theoremK`, `HS.SL_multiset`, `HS.GL_multiset`, `HS.SL_set`, `HS.GL_set`, `HS.GL8_27` | that the set in `GL(8,Z)` generates a proper subgroup |
@@ -69,18 +83,20 @@ No `sorry`, no `native_decide`, no added axioms. Every `#print axioms` gives
 | Corollary 3.10 (`cor:classes`) (i) | yes, as a statement on the series | `HT.UN.class_products_ht` | the three products of (3.3), every integer `Q >= 2`. Not formalised: that they count conjugacy classes |
 | Corollary 3.10 (ii) | part | `prodS_inv_pow_indep`, `lambert_pow_indep` (`a_i = b^(e_i)`, `b` good, `1 <= e_1 < e_2 < ...`, Lambert for `j = 0` only); class-number families `HT.UN.class_products_indep_exp`, `HT.UN.class_products_indep_int` (series `m P_{Q^{e_i}}^-1`, `m` in {1, P_1, P_{-1}}, every integer `Q >= 2`, strictly increasing `e_i >= 1`) | several parameters with the same `j`: Thm. 3.7. Missing: general valuations, algebraically independent `a_i`, independence for several different `j`, the counting |
 | Lemma 3.11 (`lem:staircase`), Corollary 3.12 (`cor:staircase`) | no | | |
-| Theorem 4.1 (`thm:W`) | yes, over C[q] | `HT.W.theoremW` (every `D >= 1`), `HT.W.theoremW_D1`, `HT.W.theoremW_D2`; predicate `HT.W.HyperT`, equal to `HT.Hypertranscendental` by `HT.W.hyperT_iff` | the form over C(q) is not built as one Lean theorem. The printed proof is a sketch of the Lean proof |
-| Corollary 4.2 (`cor:W1`) | no | | hand proof. Lean has only the series of Thm. 4.1 for `D = 2` (`HT.W.theoremW_D2`), not its link with `HT.prodS` |
-| Lemmas 4.3 (`lem:kronecker`), 4.4 (`lem:twist`) | no | | |
-| Corollary 4.5 (`cor:W2`) | part | Cases 3 and 1 are Thm. A: `HT.PL.prodS_ht_good`, `HT.PL.lambert_ht_alg`, `HT.UN.lambert_ht'` | Case 2, the algebraic units of infinite order, is not formalised |
-| Remarks 4.6 (`rem:W2dep`), 4.7 (`rem:Wstatus`) | - | | |
+| Theorem 4.1 (`thm:W`) | yes | `HT.W.theoremW` (every `D >= 1`), `HT.W.theoremW_D1`, `HT.W.theoremW_D2`, with the predicate `HT.W.HyperT`; for `HT.Hypertranscendental`: `HT.W.serW_hypertranscendental`; over C(q): `HT.W.serW_ratFunc` | |
+| Lemmas 4.2 to 4.4, Def. 4.5, Lemmas 4.6 to 4.11, Prop. 4.12, Lemma 4.13, Props. 4.14, 4.15 (labels `W:sep`, `W:cauchy`, `W:half`, `W:good`, `W:aegood`, `W:tannery`, `W:radial`, `W:TR`, `W:polar`, `W:sepbound`, `W:boundary`, `W:majorant`, `W:hardy`, `W:unique`) | yes, in the forms used | `ht_of_sep`, `norm_Gd_le`, `norm_one_sub_le`, `Good`, `ae_good`, `tendsto_terms`, `radial_tendsto`, `twist` / `TR_le_of_dvd` / `TR_le_add` / `TR_zero_arg` / `TR_unbounded`, `polar_bounds` / `polar_part`, `sep_bound`, `sep_boundary`, `hardy_majorant`, `hardy_bound`, `hardy_uniqueness` (all in `HT.W`) | the printed proof of Thm. 4.1, written from the Lean files. Of Lemma 4.9(iv) only the unboundedness is proved. Some printed justifications differ from the formal ones (convergent series instead of polynomially bounded coefficients; Borel-Cantelli instead of Mathlib's `ae_not_liouvilleWith`; mean value theorem instead of coefficient comparison) |
+| Corollary 4.16 (`cor:W1`) | yes | `HT.W.prodS_ht_disc`, `HT.W.prodS_inv_ht_disc`; the identity of the proof: `HT.W.Dq_prodS'`, `HT.W.prodS_ht_iff` | |
+| Lemma 4.17 (`lem:kronecker`) | yes | `HT.W.exists_embedding_norm_lt_one` | for `a != 0`, not a root of unity, with `a^-1` integral over Z (weaker hypothesis than the printed one); an embedding of Q(a) in C is given |
+| Lemma 4.18 (`lem:twist`) | part | (a): `HT.W.of_embedding` | for a family of series defined over every commutative ring and compatible with ring homomorphisms. (b) is not formalised and not used in Lean |
+| Corollary 4.19 (`cor:W2`) | yes | `HT.W.corollaryW2` (complex `a`); `HT.W.prodS_ht_all`, `HT.W.prodS_inv_ht_all`, `HT.W.lambert_ht_all` (any field of characteristic 0) | the cases are not the printed ones: `a^-1` integral (Theorem W, Kronecker, twist); `a` algebraic with `a^-1` not integral (`HT.PL.*_alg`); `a` transcendental (`HT.UN.prodS_ht'`, `HT.UN.lambert_ht'`) |
+| Remarks 4.20 (`rem:W2dep`), 4.21 (`rem:Wstatus`) | - | | |
 | Theorem 5.1 (`thm:closedU`) | yes | `isClosedU_growth` with `M3Port.EvalZeta.growthSeriesC_eq` and `Br.exists_zeta`; `closedV_arr` with `Vser_eq` | no printed proof in the main text. That the equations determine `U` and `V` is not a Lean statement |
 | Lemma 5.2 (`lem:Fm`) | yes | `FP_place`, in the variables `F'` with `F_m = 1 + 2F'` | |
 | Corollary 5.3 (`cor:Fm`) | yes | `Fm_hypertranscendental` | |
 | Lemma 5.4 (`lem:mod2`) | part | `XV_eq`, `XU_eq` | the polynomial identities behind it |
 | Lemma 5.5 (`lem:resU`) | part | inside the proof of `PhiS_place` | the pole is simple modulo the stated power of 2 and its residue has the stated valuation; the printed residue is not a separate statement |
 | Theorem 5.6 (`thm:U`) | yes | `U_arr_hypertranscendental`, `V_arr_hypertranscendental`, `companion_hypertranscendental`; for any series with the closed form (UV): `U_hypertranscendental`, `V_hypertranscendental` | |
-| Theorem 5.7 (`thm:quasimod`) | part | only its input, Thm. 5.6 | the files contain no Eisenstein series; the statements on Q are not formalised |
+| Theorem 5.7 (`thm:quasimod`) | yes, for formal `E2, E4, E6` | `HT.UN.fieldQ_stable`; `HT.UN.DA_of_isAlgebraic_fieldQ`, `HT.UN.DA_of_isAlgebraic_fieldQ_laurent`; `triangle_not_algebraic_fieldQ`, `companion_not_algebraic_fieldQ`, `triangle_even_not_algebraic_fieldQ`; Ramanujan: `HT.UN.ramanujan_E2`, `ramanujan_E4`, `ramanujan_E6` | `E2, E4, E6` are defined by divisor sums (HTEisDefs) and are not identified with Mathlib's analytic Eisenstein series; nothing on modularity. For a Laurent series the second claim is about `x^n z`. The sentence "In particular" has no statement of its own |
 | Lemma 5.8 (`lem:resodd`) | part | `pair_residues` | for `2H_0` and `2qH_1`: the simple poles, the valuations and the ratio of the residues modulo 2; not the printed residues |
 | Lemma 5.9 (`lem:subst`) | part | `Rel.expand`, `PoleAt.expand` | in the form used in the proof |
 | Theorem 5.10 (`thm:subst`) | yes | `U_arr_powIndep`, `V_arr_powIndep`; for any series with the closed form (UV): `U_powIndep`, `V_powIndep` | |
@@ -92,14 +108,15 @@ No `sorry`, no `native_decide`, no added axioms. Every `#print axioms` gives
 | Lemma 5.17 (`lem:notgeod`) | yes | `HTGeo.relation`, `HTGeo.not_geod_W` | |
 | Remark 5.18 (`rem:geoiff`) | no | | |
 | Theorem 6.1 (`thm:metric`) | yes, for the concrete maps | `HTGM3.evalC_eq`, `HTGM3.gmap_injective`, `HTGM3.metric_maps`, `HTGM3.wordLenC_eq`, `HTGM3.word_is_triple`, with `t` transcendental (not necessarily of modulus 1) | another proof than the printed one (section B.8): a copy of `wordLength_eq_ell` of `lean/GammaMetric.lean` in the repository right-triangle-growth-nondfinite. The word metric of the triangle group G (another group) is `HTWM.word_metric`, see the step (2) row below |
-| Propositions 6.2 (`prop:label`), 6.3 (`prop:assembly`) | no | | not formalised (the labelling was checked by breadth-first search for `F = Z/2` to radius 10) |
-| Theorem 6.4 (`thm:closed`) | no | `UUcl` | its right side is defined in Lean; the equality with the resolvent `UU_kappa` is not proved there |
+| Proposition 6.2 (`prop:label`) | yes, for a model of `P_F` | `HTGM6.label_metric`; link with the model of Gamma: `HTGM6.evalL_g`, `HTGM6.ellL_triv` | `P_F` is the set `PL F` with the action `actL` of the letters of `S_lab`, without group structure. Another proof than the printed one (Lipschitz and descent) |
+| Proposition 6.3 (`prop:assembly`) | no | | the resolvent `UU_kappa` is not defined in Lean. Together with Thm. 6.4 it is replaced by `HTGMc.growth_eq_UUcl` |
+| Theorem 6.4 (`thm:closed`) | no | `UUcl` | its right side is defined in Lean; the equality with the resolvent `UU_kappa` is not proved there. Proved instead, for `kappa = |F|` and by another proof (peeling, x-adic uniqueness, telescoping; no operators): the growth series of the model of `P_F` is `UUcl |F|` (`HTGMc.growth_eq_UUcl`) |
 | Lemma 6.5 (`lem:X`) | part | `taylor_X`, `Xi1_coeff` | what the residue computation uses |
 | Lemma 6.6 (`lem:rhopoles`) | part | `rp_pole`, `rho_local` | all but the value of `pi_{N-1}`, which is only shown to be a unit |
 | Lemma 6.7 (`lem:Theta`) | part | `Xi1_coeff`, `Xi1_ne` | the coefficient of `x^3`, hence `g_kappa != 0`; not the formula for `Theta_0` |
 | Proposition 6.8 (`prop:residue`) | part | `loc_reg`, `residue_value` | summed over `j`, as used |
 | Theorem 6.9 (`thm:UU`) | part | `wreath_even_hypertranscendental`, `wreath_hypertranscendental`, `wreath_nat` | for the right side of Thm. 6.4, not for the resolvent |
-| Lemma 6.10 (`lem:evengroup`) | no | | |
+| Lemma 6.10 (`lem:evengroup`) | part | `HTGM12.card_sphere`, `HTGM12.XF_generates`, with `HTGM12.pair_mem`, `HTGM12.mem_pair`, `HTGM12.hat_inj`, `HTGM12.hat_surj` | what Theorem C(ii) uses (bijection of spheres, generation). Not the subgroup of index 2 and the isomorphism |
 | Corollary 6.11 (`cor:Gamma5`) | part | `Br.triangle_even`, `triangle_even_hypertranscendental` | the even subgroup, its generators and its growth series. Missing: the subgroup `Z wr Z` |
 | Remark 6.12 (`rem:kappaone`) | no | | |
 | Lemma 7.1 (`lem:tree`) | part | `HK.red_eq_of_mu` (`mu` is faithful), `HK.Nw_eq` (the count modulo 2, as used) | not the formula for G, F |
@@ -435,7 +452,7 @@ Build order: build_list_un3.txt (HTUN15), with ./build_par.sh after build_list_u
 Files HTWM*.lean, build with `./build_par.sh $(cat build_list_wm.txt)`. No sorry, native_decide or added axiom
 (`#print axioms`: propext, Classical.choice, Quot.sound only). No existing file or statement was changed.
 
-Route (blueprint Y_blueprint/metric/BLUEPRINT.md): printed formula = `metricAll` (lRTrue + 2 cTrue) after a change of
+Route (internal notes): printed formula = `metricAll` (lRTrue + 2 cTrue) after a change of
 coordinates (t = zeta^-1, k = -kstar, y_j = d(-j-1)), one telescoping sum, and local identities at the two marked vertices.
 
 | file | content | blueprint |
@@ -532,9 +549,10 @@ P_F, F=Z/2, generators (a,f b)^{+-1}, nu: radius 10, 166576 elements, formula of
 spheres 1,5,18,58,181,545,1612,4672,13428,38152,107904. Also checked by hand: right multiplication rules (ga etc.) and xf changes by sg(s) at one edge for each generator (these are `xf_actA`, `xf_actAi`).
 
 ## Printed proof of thm:metric (arcs, pairings)
-Not formalised. No false step found in what was read; the lines marked CHECK in CHECK.md 3.2 were not mechanised. Replaced by the Lipschitz/descent proof, which proves the same theorem.
+Not formalised. No false step found in what was read; the lines marked for checking in the internal notes were not mechanised. Replaced by the Lipschitz/descent proof, which proves the same theorem.
 
 ## Not done (outside the lane / not attempted)
+(Superseded: prop:label and the growth series of P_F are now in Lean, see "Added 2026-12-23 (gm2)". The two items below are kept as written at the time.)
 * prop:label (Gamma x_Z (F wr Z), generators S_lab): not formalised. Would need a lower bound via crossing counts of labelled edges (lem_lower plus visited interval) and an upper bound by detours inserted in a geodesic word, est. 700-1200 lines. Verified by BFS only.
 * prop:assembly (growth series = resolvent U_kappa): not formalised; power-series/resolvent identity, est. > 3000 lines.
 * Not linked to `HTWM`/`metricAll`; Gamma^ev = Z wr Z (lem:index) not done.
@@ -873,7 +891,7 @@ Status: PROVED in Lean 4 / Mathlib (toolchain and Mathlib of ../with_mathlib), f
 No sorry, no native_decide, no axiom. Every file ends with `#print axioms`; all print
 `[propext, Classical.choice, Quot.sound]`.
 
-Build: `./build_all.sh` compiles them last (HTW1, HTW2, ..., HTW15, in this order, up to 8 attempts each). Alone:
+Build: `./build_all.sh` compiles them (HTW1, HTW2, ..., HTW15, in this order, up to 8 attempts each). Alone:
 `./build_par.sh HTW1.lean HTW2.lean HTW3.lean HTW4.lean HTW5.lean HTW6.lean HTW7.lean HTW8.lean HTW9.lean HTW10.lean HTW11.lean HTW12.lean HTW13.lean HTW14.lean HTW15.lean`
 (order matters; about 1 minute; peak RSS 2874 MB under the 3000 MB cap).
 
@@ -899,14 +917,12 @@ denominators; the project has HTTransfer.lean for that step, not re-done here.)
 ### Limits of what is in Lean
 
 * `HyperT` / `evalD` are copies of `HT.Hypertranscendental` / `HT.evalADE`. HTW15 proves they are the same
-  (`Iff.rfl`, `rfl`). The single statement `HT.Hypertranscendental (serW κ a)` is NOT built as one theorem:
-  importing HTCriterion together with HTW14 needs 3009 MB at import time and is killed by the 3000 MB cap
-  (tried once). It follows from HTW14 + HTW15 by rewriting with `hyperT_iff`.
-* No link between `serW` and the series of the other files (`HT.lambert`, `HT.prodS`), or any series that occurs in
-  a group problem, is part of these files; they prove the analytic Theorem W only.
-* The paper's Corollaries `cor:W1` (the product `prod (1 - a q^n)`, `0 < |a| < 1`) and `cor:W2` (algebraic units of
-  infinite order, by Kronecker's theorem and a Galois twist) and Lemmas `lem:kronecker`, `lem:twist` are proved by hand
-  only. Nothing of them is in Lean.
+  (`Iff.rfl`, `rfl`). HTW1 - HTW15 do not contain the single statement `HT.Hypertranscendental (serW κ a)`:
+  importing HTCriterion together with HTW14 needs more than 3000 MB at import time. It is now `serW_hypertranscendental`
+  in HTW16, built with a 3400 MB cap; see "Added 2026-12-23 (w2)".
+* HTW1 - HTW15 contain no link between `serW` and the series of the other files (`HT.lambert`, `HT.prodS`). The link,
+  the paper's Corollaries `cor:W1` and `cor:W2`, Lemma `lem:kronecker` and Lemma `lem:twist`(a) are in HTW16 - HTW21;
+  see "Added 2026-12-23 (w2)". Lemma `lem:twist`(b) is not formalised.
 
 ### The proof that was formalised (differs from the hand write-up, same theorem, more general D)
 
@@ -964,4 +980,342 @@ are bypassed; the degree drop is `totalDegree_pderiv_lt` inside `ht_of_sep`). Th
 ### Remarks for later
 
 * Memory: analysis imports alone are 2740 - 2880 MB; keep new files small. HTCriterion + analysis does not fit.
-* The paper prints a sketch of the Lean proof (steps 1 - 6 above), valid for all D >= 1, not the hand write-up.
+* The paper prints a complete proof that follows the Lean proof (steps 1 - 6 above; paper section 4.2, Lemma 4.2 to
+  Proposition 4.15), valid for all D >= 1, not the hand write-up. The printed proof has had one AI pass (its author's) and no
+  independent review.
+
+## Added 2026-12-23 (w2): Theorem W in the project vocabulary, Corollaries `cor:W1`, `cor:W2` (HTW16 - HTW21)
+
+Date 2026-12-23. Lean v4.30.0, Mathlib of `../with_mathlib` (read-only). No `sorry`, no `native_decide`, no added
+axiom. Every file ends with `#print axioms`; every line printed is `[propext, Classical.choice, Quot.sound]`.
+No earlier file was changed.
+
+### Memory, and the one deviation from the 3000 MB cap
+
+A Lean process that imports `HTCriterion` (where `HT.Hypertranscendental` is defined) together with the analysis
+files behind `HTW14` needs more than 3000 MB for the import alone: four runs under `build_par.sh` were killed at
+3009 - 3038 MB (also with `LEAN_NUM_THREADS=1`); the true peak is 3045 MB. This cannot be avoided by a bridge file:
+a non-`module` Lean file loads the full transitive closure of its imports, and any environment that contains the
+theorem `HT.Hypertranscendental (serW κ a)` contains both closures.
+
+So the three files that state results in `HT.Hypertranscendental` AND depend on Theorem W (HTW16, HTW20, HTW21) were
+built with `build_w2.sh`: identical to `build_par.sh` except cap 3400 MB, one Lean at a time, start only at >= 55%
+free memory (measured at start: 62%, 57%, 66%). Peaks: 3045, 3130, 3096 MB. Everything else (all real proof work:
+HTW17, HTW18, HTW19) is under the 3000 MB cap. `build_all.sh` uses `build_w2.sh` for these three files and for
+HTQuasimodMain.
+
+Build order and measured peaks (2026-12-23):
+
+| file | cap | peak RSS | imports |
+|---|---|---|---|
+| HTW17 | 3000 | 2842 MB | HTUN8, HTW1 |
+| HTW18 | 3000 | 2703 MB | Mathlib only (NumberField embeddings, IntermediateField.Adjoin) |
+| HTW19 | 3000 | 1600 MB | HTTransfer, Mathlib.Analysis.Complex.Basic |
+| HTW16 | 3400 | 3045 MB | HTCriterion, HTW14 |
+| HTW20 | 3400 | 3130 MB | HTW16, HTW17, HTW18, HTW19 |
+| HTW21 | 3400 | 3096 MB | HTW20, HTPL7 |
+
+### Files
+
+| file | content | main names | cap |
+|---|---|---|---|
+| HTW16 | Theorem W as `HT.Hypertranscendental` | `serW_hypertranscendental` | 3400 |
+| HTW17 | `serR` (the series over any ring), link with `HT.lambert`, `HT.prodS`; log-derivative step | `serR`, `serR_complex`, `map_serR`, `serR_zero`, `serR_one`, `Dq_prodS'`, `DA_logDeriv`, `prodS_ht_of_serR`, `serR_ht_of_prodS`, `prodS_ht_iff`, `prodS_inv_ht_of_serR` | 3000 |
+| HTW18 | Kronecker consequence (paper Lemma `lem:kronecker`) | `exists_embedding_norm_lt_one` | 3000 |
+| HTW19 | Galois twist (paper Lemma `lem:twist`(a)) | `of_embedding` | 3000 |
+| HTW20 | Corollary W1; Corollary W2 Case 2; form over C(q) | `serR_ht_disc`, `lambert_ht_disc`, `prodS_ht_disc`, `prodS_inv_ht_disc`, `serW_ratFunc`, `serR_ht_of_inv_integral`, `lambert_ht_of_inv_integral`, `prodS_ht_of_inv_integral`, `prodS_inv_ht_of_inv_integral`, `prodS_ht_unit`, `lambert_ht_unit` | 3400 |
+| HTW21 | Corollary W2, all cases | `prodS_ht_all`, `prodS_inv_ht_all`, `lambert_ht_all`, `serR_one_ht_all`, `corollaryW2` | 3400 |
+
+All names are in the namespace `HT.W`.
+
+### Statements as proved
+
+Vocabulary: `HT.Hypertranscendental f` (HTCriterion): no nonzero `P : MvPolynomial ℕ R[X]` has `HT.evalADE f P = 0`
+(coefficients in `R[q]`). `HT.prodS a` = prod_{n>=1} (1 - a q^n) (HTProd). `HT.lambert a` = sum_n (sum_{d|n} a^d) q^n
+(HTLambert). `serW κ a` (HTW1) and `serR κ a` (HTW17, any commutative ring; `serR κ a = serW κ a` over C by `rfl`)
+= sum_{k>=1} a^k q^k/(1-q^k)^(κ+1).
+
+Step 1 (HTW16, HTW20):
+
+    theorem serW_hypertranscendental (κ : ℕ) (a : ℂ) (ha0 : a ≠ 0) (ha : ‖a‖ < 1) :
+        HT.Hypertranscendental (serW κ a)
+    theorem serW_ratFunc (κ : ℕ) (a : ℂ) (ha0 : a ≠ 0) (ha : ‖a‖ < 1) {𝓚 : Type*} [Field 𝓚]
+        [Algebra ℂ[X] 𝓚] [IsFractionRing ℂ[X] 𝓚] (φ : 𝓚 →+* ℂ⸨X⸩)
+        (hφ : ∀ p : ℂ[X], φ (algebraMap ℂ[X] 𝓚 p) = HahnSeries.ofPowerSeries ℤ ℂ (p : PowerSeries ℂ))
+        (P : MvPolynomial ℕ 𝓚) (hP : P ≠ 0) :
+        MvPolynomial.eval₂ φ (fun j => D^[j] (HahnSeries.ofPowerSeries ℤ ℂ (serW κ a))) P ≠ 0
+
+The project's definition has coefficients in C[q]; no lift is needed for it. `serW_ratFunc` is the form over C(q)
+(the existing `Hypertranscendental.ratFunc`; such a `φ` exists by `HT.exists_ratFunc_hom`).
+
+Step 2, Corollary W1 (HTW17, HTW20):
+
+    theorem Dq_prodS' (a : R) : HT.UN.Dq (HT.prodS a) = -(serR 1 a) * HT.prodS a        -- any commutative ring
+    theorem prodS_ht_iff (a : K) :                                                       -- any field, char 0
+        HT.Hypertranscendental (HT.prodS a) ↔ HT.Hypertranscendental (serR 1 a)
+    theorem lambert_ht_disc (a : ℂ) (ha0 : a ≠ 0) (ha : ‖a‖ < 1) : HT.Hypertranscendental (HT.lambert a)
+    theorem prodS_ht_disc (a : ℂ) (ha0 : a ≠ 0) (ha : ‖a‖ < 1) : HT.Hypertranscendental (HT.prodS a)
+    theorem prodS_inv_ht_disc (a : ℂ) (ha0 : a ≠ 0) (ha : ‖a‖ < 1) : HT.Hypertranscendental (HT.prodS a)⁻¹
+
+Step 3, Corollary W2 (HTW18 - HTW21); `K : Type`, `[Field K] [CharZero K]`:
+
+    theorem exists_embedding_norm_lt_one (a : K) (h0 : a ≠ 0) (ha' : IsIntegral ℤ a⁻¹)
+        (hru : ∀ n : ℕ, 0 < n → a ^ n ≠ 1) :
+        ∃ φ : ℚ⟮a⟯ →+* ℂ, φ (IntermediateField.AdjoinSimple.gen ℚ a) ≠ 0 ∧
+          ‖φ (IntermediateField.AdjoinSimple.gen ℚ a)‖ < 1
+    theorem of_embedding (S : ∀ {R : Type} [CommRing R], R → PowerSeries R)
+        (hS : ∀ {R R' : Type} [CommRing R] [CommRing R'] (i : R →+* R') (a : R),
+          PowerSeries.map i (S a) = S (i a))
+        {F K L : Type} [Field F] [Field K] [Field L] [Algebra F K] (x : F) (φ : F →+* L)
+        (H : Hypertranscendental (S (φ x))) : Hypertranscendental (S (algebraMap F K x))
+    theorem serR_ht_of_inv_integral (κ : ℕ) (a : K) (h0 : a ≠ 0) (ha' : IsIntegral ℤ a⁻¹)
+        (hru : ∀ n : ℕ, 0 < n → a ^ n ≠ 1) : HT.Hypertranscendental (serR κ a)
+    -- same hypotheses: lambert_ht_of_inv_integral, prodS_ht_of_inv_integral, prodS_inv_ht_of_inv_integral
+    theorem prodS_ht_unit (a : K) (h0 : a ≠ 0) (_ha : IsIntegral ℤ a) (ha' : IsIntegral ℤ a⁻¹)
+        (hru : ∀ n : ℕ, 0 < n → a ^ n ≠ 1) : HT.Hypertranscendental (HT.prodS a)
+    theorem lambert_ht_unit   -- same hypotheses, HT.lambert a
+
+    theorem prodS_ht_all (a : K) (h0 : a ≠ 0) (hru : ∀ n : ℕ, 0 < n → a ^ n ≠ 1) :
+        HT.Hypertranscendental (HT.prodS a)
+    theorem prodS_inv_ht_all   -- same hypotheses, (HT.prodS a)⁻¹
+    theorem lambert_ht_all     -- same hypotheses, HT.lambert a
+    theorem serR_one_ht_all    -- same hypotheses, serR 1 a
+    theorem corollaryW2 (a : ℂ) (h0 : a ≠ 0) (hru : ∀ n : ℕ, 0 < n → a ^ n ≠ 1) :
+        HT.Hypertranscendental (HT.prodS a) ∧ HT.Hypertranscendental (HT.prodS a)⁻¹ ∧
+          HT.Hypertranscendental (HT.lambert a)
+
+Which `a` are covered: every `a ≠ 0` that is not a root of unity, in every field of characteristic 0 (in universe
+`Type`), for the product, its inverse, the Lambert series and `sum a^k q^k/(1-q^k)^2`. (`a = 1, -1` are roots of unity,
+so they are excluded by `hru`.) The case split in `prodS_ht_all`, `lambert_ht_all`:
+1. `a⁻¹` integral over Z (contains all algebraic units): Theorem W + Kronecker + twist (new).
+2. `a` algebraic, `a⁻¹` not integral: `HT.PL.prodS_ht_alg`, `HT.PL.lambert_ht_alg` (earlier files, p-adic).
+3. `a` transcendental: `HT.UN.prodS_ht'`, `HT.UN.lambert_ht'` (earlier files).
+
+### Differences from the hand write-up (internal notes) and from the paper
+
+* Lemma `lem:kronecker` is proved with a weaker hypothesis: only `a⁻¹` integral, not `a`. Kronecker (Mathlib
+  `NumberField.Embeddings.pow_eq_one_of_norm_le_one`) is applied to `a⁻¹` in `ℚ(a)`: some embedding has
+  `‖φ a⁻¹‖ > 1`. The product of the conjugates (norm ±1) is not used.
+* The descent to a subfield and the twist (paper Lemma `lem:twist`(a)) are the existing `Hypertranscendental.extend` and
+  `Hypertranscendental.of_map` (HTTransfer). Lemma `lem:twist`(b) (specialisation of a transcendental parameter) is NOT
+  formalised and not used: the transcendental case comes from the earlier p-adic files.
+* Corollary W1 uses the existing `HT.UN.Dq_prodS` and the closed-set calculus of HTUN5; new is `DA_logDeriv`
+  (`f` DA, `f ≠ 0`, `q f' = x f` gives `x` DA), the converse of the existing `DA.of_logDeriv`.
+
+### What remains (not in Lean, not claimed)
+
+* `a` a root of unity: nothing new. (`a = ±1` for the product are DA: `HT.UN.DA_prodS_one`, `DA_prodS_neg_one`;
+  product at roots of unity of order >= 3 and Lambert series at every root of unity are open, Question 9.1.)
+* `a = 0`: not stated (the series are the constants 1 and 0).
+* The weighted Lambert series `HT.UN.lambertJ j a`, `j >= 1`, for `a` with `a⁻¹` integral (units): not covered
+  (Theorem W has no weights `k^j`). For transcendental `a` and `a⁻¹` non-integral it was
+  already in Lean (`HT.PL.lambertJ_ht_good`).
+* `serR κ a` for `κ >= 2` outside the case `a⁻¹` integral: not covered (no p-adic statement for these series).
+* The single-statement form needs the 3400 MB cap (above).
+* Paper Lemma `lem:twist`(b).
+* The source comments of HTW16 and HTW20 still mention a file `NOTES_W2.md`; that file is this section.
+
+## Added 2026-12-23 (eis): the Eisenstein part of Theorem `thm:quasimod` (paper Thm. 5.7)
+
+Date 2026-12-23. Plan: internal notes.
+13 new files, 1565 lines, no `sorry`, no `native_decide`, no new axiom. Every file ends with `#print axioms`; all
+answers are `[propext, Classical.choice, Quot.sound]`. Build: `build_all.sh`, in the order of the table "Files" below.
+Nothing existing was edited.
+
+### What is proved (statements as in the files)
+
+All three claims of `thm:quasimod`, in the field form printed in the paper, and Ramanujan's three equations.
+
+`E2, E4, E6` are defined by divisor sums (HTEisDefs): `Fs R r = dsum fun k _ => k^r` (`= sum sigma_r(N) q^N`,
+`coeff_Fs_sigma` with Mathlib's `ArithmeticFunction.sigma`), `E2 = 1 - 24 Fs 1`, `E4 = 1 + 240 Fs 3`, `E6 = 1 - 504 Fs 5`;
+`coeff_E2/4/6` give the coefficients. No link to Mathlib's analytic `EisensteinSeries.E` is made (it would need the
+modular-forms import and gives nothing for a statement about formal series).
+
+- Ramanujan (HTRamanujan), for every commutative `ℚ`-algebra `R`, as identities in `R⟦X⟧`, `Dq = q d/dq`:
+  `ramanujan_E2 : 12 * Dq (E2 R) = E2 R ^ 2 - E4 R`
+  `ramanujan_E4 : 3 * Dq (E4 R) = E2 R * E4 R - E6 R`
+  `ramanujan_E6 : 2 * Dq (E6 R) = E2 R * E6 R - E4 R ^ 2`
+  and the convolution identities `conv3`, `conv5`, `conv7a`, `conv7b` (`conv7b : Fs ℚ 7 = Fs ℚ 3 + 120 * (Fs ℚ 3 * Fs ℚ 3)`
+  is `E8 = E4^2`).
+- General closure (HTDAClosure, HTDAExpand), `K : Type` a field of characteristic 0:
+  `DA.of_cl : (∀ x ∈ S, DA x) → HT.Cl S y → DA y` for ANY set `S`;
+  `DAalg K : Subalgebra K[X] K⟦X⟧` (the DA series), `DA.of_isAlgebraic_DAalg : IsAlgebraic (DAalg K) y → DA y`;
+  `DA.dq`, `DA.Dq`, `DA.expand : DA f → DA (PowerSeries.expand m hm f)`, `DA.add`, `DA.pow`, `DA.poly`.
+- The field `𝔔` (HTQuasimodQ): `SQ K` = the set of all `expand m hm (E2 K)`, `expand m hm (E4 K)`, `expand m hm (E6 K)`,
+  `m ≠ 0`; `fieldQ K : IntermediateField (RatFunc K) (LaurentSeries K) := genField (SQ K)`
+  `= IntermediateField.adjoin (RatFunc K) (coe '' SQ K)`.
+- Claim 1 (HTQuasimodD): `fieldQ_stable : z ∈ fieldQ K → ld z ∈ fieldQ K`, `ld = LaurentSeries.hasseDeriv K 1 = d/dx`.
+  Ring form (HTQuasimod): `SQ_stable : y ∈ Algebra.adjoin K[X] (SQ K) → Dq y ∈ Algebra.adjoin K[X] (SQ K)`.
+- Claim 2 (HTQuasimodQ): `DA_of_isAlgebraic_fieldQ : IsAlgebraic (fieldQ K) (y : LaurentSeries K) → DA y` (`y` a power
+  series); for a Laurent series `z`: `DA_of_isAlgebraic_fieldQ_laurent : IsAlgebraic (fieldQ K) z →
+  ∃ n y, (y : LaurentSeries K) = (algebraMap (RatFunc K) _ RatFunc.X)^n * z ∧ DA y`.
+  Ring form: `DA_of_cl_SQ`. Also `isAlgebraic_fieldQ_iff : IsAlgebraic (fieldQ K) ↑y ↔ HT.Cl (SQ K) y`.
+- Claim 3 (HTQuasimodMain), with `U = PowerSeries.map (Int.castRingHom ℂ) (Br.growthOf (Br.triGen A B C))`,
+  `V = PowerSeries.map (Int.castRingHom ℂ) (PowerSeries.map (Polynomial.evalRingHom 1) M3Port.elementSeries)`:
+  `triangle_not_algebraic_fieldQ (hR : Br.RightAt A B C) (ht : Transcendental ℤ (Br.legRatio A B C)) :
+     ¬ IsAlgebraic (UN.fieldQ ℂ) ((U : PowerSeries ℂ) : LaurentSeries ℂ)`
+  `companion_not_algebraic_fieldQ : ¬ IsAlgebraic (UN.fieldQ ℂ) ((V : PowerSeries ℂ) : LaurentSeries ℂ)`
+  `triangle_even_not_algebraic_fieldQ` (the series `sum u_{2n} x^n`, generators `Br.even5`),
+  ring forms `triangle_not_quasimodular`, `companion_not_quasimodular`, `triangle_even_not_quasimodular`
+  (`¬ HT.Cl (UN.SQ ℂ) _`), and the general forms `triangle_not_algebraic_of_DA`, `companion_not_algebraic_of_DA`:
+  not algebraic over `genField S` for ANY set `S` of DA power series.
+
+### What was simplified relative to the plan (internal notes)
+
+1. File 1 (G). `Cl.trans` and `Cl.exists_finite` were planned as 40-60 lines each of subalgebra coercions. Instead:
+   `HT.Cl s` IS the closure operator of Mathlib's algebraic-independence matroid (`Cl_iff_closure`, 3 lines), so
+   transitivity is `Matroid.closure_subset_closure_of_subset_closure` and finiteness is
+   `Matroid.exists_mem_finite_closure_of_mem_closure` (the matroid is finitary). 6 lines in all. Added `DAalg` (the
+   DA series as a subalgebra that is algebraically closed in `K⟦X⟧`).
+2. File 2. Only `Dq_expand` is needed for closedness (`Cl.dq_of_Dq`); `dq_expand` is a corollary, kept for reference.
+3. File 4 (`HTQuasimodE2`, `S2`, strategy C) was NOT written. It is superseded twice: by the full theorem, and by
+   `triangle_not_algebraic_of_DA` / `not_isAlgebraic_genField_of_DA` (any set of DA generators: all derivatives of
+   `E2(x^m)`, the Euler products `expand m (prodS 1)` via `DA_prodS_one`, ...). No `S2` definition is needed.
+4. `DA E2` no longer goes through HTUN3-HTUN7 (`DA_Gs`, the five-series system at `a = 2`): by R1-R3 the set
+   `{E2, E4, E6}` is a finite closed set (`SE_closed`), which gives `DA_E2`, `DA_E4`, `DA_E6` at once. `HTQuasimod` imports only HTUN5 (through HTDAClosure) and the Ramanujan chain.
+5. Files 5-6. No Laurent series in `t` and no `Par (ℚ((t)))`. HTEisJ proves (J1), (J2) for ANY domain `R` of
+   characteristic 0, `a b = 1`, `a ≠ 1`, and multipliers `x, β, κ` with `β (a-1) = x (1+a)`, `κ (a-1)^2 = x^2 a`
+   (the pole of `I1`, `I2'` at `a = 1` is cleared inside `FractionRing R`). This is a reusable denominator-free form
+   of `I1`, `I2'`; `R = ℚ⟦t⟧`, `a = e^t`, `x = t` is one instance.
+6. File 5, Bernoulli side. `bt2 := β + β⁺` (Mathlib's two Bernoulli series), so `bt2 (e^t - 1) = t (1 + e^t)` is the sum
+   of two Mathlib lemmas, with no `C (1/2)`. `kap := β - t β'`, so `kap (e^t-1)^2 = t^2 e^t` is one
+   `linear_combination` from `β (e^t-1) = t` and its derivative, and `[t^n] kap = (1-n) B_n/n!` in closed form
+   (the plan had seven antidiagonal sums for `β β⁺`). Only `bernoulli' 6 = 1/42` had to be added.
+7. File 7. The evaluations are uniform in `j`: `tau j S = C ((1 - (-1)^j)/j!) * Fs j`, etc.; no separate odd/even
+   lemmas. `tau_J1 m`, `tau_J2 m` are the general `t`-coefficients of (J1), (J2).
+8. File 8. Each `conv*` is: specialise `tau_J1`/`tau_J2`, expand the antidiagonal, pass to the coefficient of `q^N`
+   (so the rational constants live in `ℚ`, where `linear_combination` works), one `linear_combination`.
+   The three equations are stated for every commutative `ℚ`-algebra, not only fields.
+9. File 10 (field form) was split so that the instance-heavy part is pure Mathlib and independent of everything else:
+   `HTQuasimodField` proves, for any field `K` and any set `S` of power series,
+   `IsAlgebraic (genField S) ↑y ↔ IsAlgebraic (Algebra.adjoin K[X] S) y`. The transitivity step uses
+   `Subalgebra.algebraicClosure` and `IsAlgebraic.restrictScalars`, no hand-made tower.
+10. Two risks of the plan (claim 1 only in ring form, claim 2 only for power series) are removed:
+    `HTLaurentDeriv` proves that `hasseDeriv 1` on `K((x))` extends `PowerSeries.derivative` and satisfies the Leibniz and
+    inverse rules (Mathlib has the Hasse derivatives as linear maps only), which gives `fieldQ_stable`;
+    `DA_of_isAlgebraic_fieldQ_laurent` treats Laurent series.
+
+### Files
+
+| File | Lines | Content | peak RSS, imports |
+|---|---|---|---|
+| HTDAClosure | 148 | `Cl_iff_closure`, `Cl.trans`, `Cl.exists_finite`, `DA.of_cl`, `DAalg`, `DA.dq`, `DA.Dq` | 2780-2833 MB; HTUN5 |
+| HTDAExpand | 107 | `Dq_expand`, `dq_expand`, `Cl.expand`, `DA.expand` | 2759-2836 MB; HTDAClosure, Mathlib.RingTheory.PowerSeries.Expand |
+| HTEisDefs | 91 | `Fs`, `E2`, `E4`, `E6`, coefficients, `map_E*` | 2260-2280 MB; HTUN4, Mathlib.NumberTheory.ArithmeticFunction.Misc |
+| HTEisJ | 132 | (J1), (J2) over any char-0 domain | 2292 MB; HTUN4, Mathlib.RingTheory.Localization.FractionRing |
+| HTEisT | 126 | `et`, `ent`, `bt2`, `kap`, their coefficients, `J1t`, `J2t` | 2410-2424 MB; HTEisJ, Mathlib PowerSeries.Exp, NumberTheory.Bernoulli |
+| HTEisTau | 168 | `tau`, `tau_mul`, evaluations, `tau_J1`, `tau_J2` | 2429-2493 MB; HTEisT, HTEisDefs |
+| HTRamanujan | 145 | `conv3`, `conv5`, `conv7a`, `conv7b`, `ramanujan_E2/E4/E6` | 2456-2507 MB; HTEisTau |
+| HTQuasimod | 153 | `SE_closed`, `DA_E2/4/6`, `SQ`, `DA_of_cl_SQ`, `SQ_stable` | 2788-2791 MB; HTDAExpand, HTRamanujan |
+| HTQuasimodField | 144 | `genField`, `isAlgebraic_genField_iff`, Laurent version (pure Mathlib) | 2587-2693 MB; Mathlib only |
+| HTQuasimodQ | 77 | `fieldQ`, claims 2 and 3 in general form | 2766-2848 MB; HTQuasimod, HTQuasimodField |
+| HTLaurentDeriv | 110 | `ld`, `ld_coe`, `ld_mul`, `ld_inv` (pure Mathlib) | 2586-2678 MB; Mathlib only |
+| HTQuasimodD | 83 | `fieldQ_stable` (claim 1) | 2736-2755 MB; HTQuasimodQ, HTLaurentDeriv |
+| HTQuasimodMain | 81 | claim 3 for `U`, `V`, the even series (proof terms) | 2980 MB, stopped at the 3000 MB cap, so built with the 3400 MB cap; HTQuasimodQ, HTBrU |
+
+### Limits, plainly
+
+- `E2, E4, E6` are the formal `q`-expansions by divisor sums; they are not identified with Mathlib's analytic
+  Eisenstein series, and nothing about modularity is used or proved.
+- "Differentially algebraic" is `HT.UN.DA = ¬ HT.Hypertranscendental` (no nonzero differential polynomial over `K[x]`),
+  defined for power series. For a Laurent series the statement is about `x^n z`.
+- `d/dx` on `K((x))` is `LaurentSeries.hasseDeriv K 1`; `ld_coe` shows it restricts to `PowerSeries.derivative`.
+- The last sentence of the printed theorem ("U does not lie in the differential field generated by the quasimodular
+  forms of level 1 in the variables x^m") is the special case "not algebraic over 𝔔" together with `fieldQ_stable`;
+  no separate Lean statement.
+- `HTQuasimodMain` needs 2980 MB for its imports (HTBrU); of these 13 files it is the only one built with `build_w2.sh`.
+
+## Added 2026-12-23 (gm2): chain to `main:wreath`(ii), Theorem C(ii) (HTGM4 - HTGM13)
+
+Plan: internal notes (two versions).
+Build: `build_all.sh`, in the order of the table below (cap 3000 MB; no file needs `build_w2.sh`). Prerequisite oleans outside the list:
+HTGM1, HTClosed, SF3, HTLL1, and HTWreathLoc, HTWreathPole, HTWreathRes, HTWreathVal, HTWreathLim, HTWreath (the last six were
+absent from `.olean` on 2026-12-23 and were rebuilt with `build_par.sh`, files unchanged).
+No `sorry`, no `native_decide`, no `axiom`. All 54 `#print axioms` lines: `[propext, Classical.choice, Quot.sound]` or a subset.
+18 files, 3720 lines, each at most 316 lines. Whole list rebuilds in about 1 minute.
+
+### Status
+
+| file | content | paper | peak RSS |
+|---|---|---|---|
+| HTGM4 | marked hull `InHullE`, `ellE`, exact steps `stepAE/stepAiE/stepNuE`, Lipschitz | proof of Prop. 6.2 | 426 MB |
+| HTGM5 | `descentE` (one of nu, a, a^-1 with the crossed mark cleared lowers `ellE` by 1) | proof of Prop. 6.2 | 887 MB |
+| HTGM6 | `PL F`, `GenL`, `actL`, `ellL`; `label_metric`; `ellL_refl`; `ball_finite` | **Prop. 6.2 (`prop:label`)** | 1608 MB |
+| HTGM6b | `evalL_g` (first component is Gamma), `ellL_triv` (no labels: `ellL = HTGM1.ell`) | link to Thm. 6.1 (`thm:metric`) | 1568 MB |
+| HTGM7 | `psum` (locally finite sums over any index type), Fubini, `psum_emb`, `coeff_psum_pow`, `Kloc` | tool | 2015 MB |
+| HTGM8 | half sequences `Hs F`, `B`, `R`, `Bcons_ne`, `R_succ`, `build`, `build_inj`, `build_surj` | new | 1709 MB |
+| HTGM8b | `ellL_build`: length = left weight + junction + right weight | new | 1710 MB |
+| HTGM9 | `Gs`, `Us`, `Pv`; `peelB`; `G_eq_K`; `E1` | new (replaces Prop. 6.3) | 2019 MB |
+| HTGM9b | `psum_two`, `U_peel`, `E2` | new | 2021 MB |
+| HTGM9c | `growth_sum`: growth of `P_F` = sum (S) | new | 1996 MB |
+| HTGM10 | `S_rec` (the paper's equation `eq:f` for `f(kappa x^e)`), `g_rec`, `h_rec`, `g_one`, `h_one`, `local_unique` | `eq:f`, uniqueness | 2877 MB |
+| HTGM11 | generic ring: `ut_rec`, `tele`, `final_alg` | algebra of Thm. 6.4 | 2010 MB |
+| HTGM11b | `closed_sum`: (E1), (E2) imply sum (S) = `UUcl kappa` | proof of Thm. 6.4 | 2923 MB |
+| HTGM11c | `growth_psum`, **`growth_eq_UUcl`** | **conclusion of Prop. 6.3 + Thm. 6.4** | 2819 MB |
+| HTGM12 | `Phi : P_F -> W`, `Phi_up`, `Phi_dn`, `Phi_nu`, `hat_inj`, `hat_surj` | Lemma 6.10 (coordinates) | 1687 MB |
+| HTGM12b | `bW`, `zW`, `fW`, `XF`, `step`, `hat_act`, parity | Lemma 6.10 | 1688 MB |
+| HTGM12c | `pair_mem`, `mem_pair`, `len_even`, `len_exists`, `card_sphere`, `XF_generates` | **Lemma 6.10 (`lem:evengroup`)**, used part | 1737 MB |
+| HTGM13 | `growthW_eq`, **`main_wreath_ii`**, `sphere_finite`, `PF_hypertranscendental` | **Theorem C(ii) (`main:wreath`(ii))** | 2800 MB |
+
+### What is proved, and what is not
+
+Paper numbers: Prop. 6.2 = `prop:label`, Prop. 6.3 = `prop:assembly`, Thm. 6.4 = `thm:closed`, Thm. 6.9 = `thm:UU`,
+Lemma 6.10 = `lem:evengroup`. The doc comments in the Lean files HTGM12, HTGM12c and HTGM13 say "Lemma 6.9" for `lem:evengroup`
+and "Thm. 6.6" for `thm:UU`; the labels are the reference. The theorem `growth_eq_UUcl` of the file HTGM11c is in the namespace
+`HTGMc`.
+
+Proved: Theorem C(ii) for the group `LL.Wr (Multiplicative Z x F)` (a `Group` instance from HTLL1) and the explicit set `HTGM12.XF F`,
+with word length `HTGM12.IsLen`. `XF` generates, spheres are finite.
+
+Not formalised:
+1. Theorem C(i) (rational growth for the standard generators; Parry). Independent of this chain.
+2. Prop. 6.3 (`prop:assembly`) and Thm. 6.4 (`thm:closed`) as printed, i.e. with the resolvent expression `UU_kappa` of `eq:UU`.
+   Proved instead: their composite at `kappa = |F|`, "growth series of `P_F` = `UUcl |F|`" (`growth_eq_UUcl`), by a different proof
+   (peeling + x-adic uniqueness + telescoping; no operators, no convergence). The resolvent `UU_kappa` is not defined in Lean.
+   A possible further file (define `UU` from `beta = (1-q) delta_0 + kappa D_B K beta`, `y = kappa D_T (K y + b)`) was not written.
+3. `P_F` is a model: a set `PL F` with the right action `actL` of the letters of `S_lab`. It is not given a group structure, and it is not
+   identified with the fibre product `Gamma x_Z (F wr Z)` as a group. What links it to honest groups: `evalL_g` (first component = `HTGM1.eval`
+   in the model of Gamma, which HTGM1 identifies with affine maps), and `hat_inj`/`hat_surj`/`hat_act` (the model is `W x Bool` with the
+   letters acting by right multiplication in `W`). The final theorem does not depend on this point: it is a statement about `W` only.
+4. Lemma 6.10 (`lem:evengroup`) in the form "index-2 subgroup, isomorphism": proved is what the theorem uses (bijection of spheres, generation).
+5. `|X_F| = 2|F|^2 + 6|F| - 2` is not formalised.
+6. The identification of `HT.UUcl` with the printed `X(r, o; kappa, x)` is that of HTClosed (existing file, not re-checked here).
+
+### Simplifications and corrections against the plan (internal notes)
+
+1. (HTGM10/11) A gap of the plan, "cancellation of X", is not needed. The two Wronskian identities are used only in the forms
+   `x (N_{a+1} - N_a) = ...` and `x (N'_{a+1} - N'_a) = ...`, which follow from the two recurrences by `linear_combination`
+   without dividing by `x`; `V_a` contains `x N_a + x^2 N'_a`. Similarly `J_1` is rewritten through the recurrence at `a = 0`.
+2. (HTGM11) The certificate and the final algebra are proved in an ARBITRARY commutative ring (`structure Dat`), with light imports:
+   2.0 GB instead of 2.9 GB, and `ring` never sees a power series.
+3. (HTGM11) A gap of the plan, "coefficients of the final linear_combination": computed. `total - X = (1-q)^3 d^2 Phi - (1-q)^3 d E'' (Delta d - 1)`,
+   and `Phi = 0` has an explicit certificate in `(1-x)u = 1`, `(1-q)w = 1`, `(1-xo)m = 1` (sympy printed the coefficients; Lean checks them
+   with `ring`). `grind` did not prove it.
+4. (HTGM11b) One index function `idx p = |2p-1| / 2` gives `U_p = C u~_{idx p}` for all `p in Z` (covers `U_{1-p} = U_p`).
+5. (HTGM10) `serK_mul`: a product lemma missing in the plan; it is `qsum_mul_qsum` (Cauchy product) plus `dbl_mul` of SF3.
+6. (HTGM4-6) `descentE` is a 3-way disjunction (no `Gen`, no `Option`). The step formulas allow ANY change of the mark of the crossed edge,
+   so Lipschitz needs no case split on labels. `isOneE` needs only `s = true`, `k = 0` and the two `not InHullE`.
+7. (HTGM7) `Kloc` needs NO divisibility hypothesis on `v` (the plan had `X^|a| | v a`): `a -> X^|p-a| v_a` is always locally finite.
+   `psum_emb` (reindex along an injection whose range contains the support) replaces most equivalences; `psum_two` replaces sum types.
+8. (HTGM8) `B` and `R` are `finsum`s of termwise weights `bt`, `rt` with a "live" predicate (some later entry nontrivial), not recursions
+   with fuel; no independence-of-N lemma. One lemma `two_sided` splits `fsum f + fsum g` at the vertex 0. `build` + `build_inj` + `build_surj`
+   replace the `halfEquiv` of the plan.
+9. (HTGM9) One lemma `peelB` with an arbitrary cofactor `c(l_0)` serves three times: (E1) (`c = x^|phi - a|`), the sum over `k >= 0`
+   (`c = U_{a+1}`), the sum over `k = 0` (`c = G_{a+1} + G_a`). Local finiteness of the cofactor families comes from `LF.curry_outer`.
+   All finiteness comes from `ball_finite` through `FB.of_le` (inject the index set into `P_F`).
+10. (HTGM12) Plan: nine pair cases in coordinates. Done instead: ONE-letter rules. `Phi` does not depend on the mode `s`, and with
+   `eps = (k + [s=-1]) mod 2`: `(a, f b)` multiplies by `sigma(eps, f)`, `(a, f b)^-1` by `sigma(1-eps, f)^-1`, `nu` by `1`
+   (`sigma(0,f) = f b`, `sigma(1,f) = z f b`). So only two coordinate computations; the nine pairs are algebra in `W` (`group`).
+   `P_F` is in bijection with `W x Bool` (not only the even part with `W`).
+11. File split differs from the plan: HTGM8/8b, HTGM9/9b/9c, HTGM11/11b/11c, HTGM12/12b/12c, plus HTGM6b. 18 files instead of 10,
+   3720 lines instead of the estimated 1670-2340. No file imports more than fits in 3000 MB.
+12. Errors found in the plan: none in the mathematics. The two GAPs and the missing product lemma are closed as in 1, 3, 5.
+
+## (wr) Theorem main:wreath(i) and the size of X_F (files HTGM14, HTWR1 to HTWR5)
+
+- `HTGM14.card_XF`: the set X_F has exactly 2|F|^2 + 6|F| - 2 elements, for every finite group F.
+- `HTWR1`/`HTWR2`: word length of the wreath product (Z x F) wr Z for Y_F = {z^{+-1}} u (F minus 1) u {b^{+-1}}: `lower`, `upper`, `isLen_iff`.
+- `HTWR3`: finite spheres and the series identities behind Parry's formula. `HTWR4.main_wreath_i`: the growth series is rational (explicit numerator and denominator, `growthY_eq`; the hypothesis F nontrivial is not needed). `HTWR5.parry_general`: the formula for any lamp group Lambda with a finite generating set.
+- Only the standard axioms (propext, Classical.choice, Quot.sound) occur in the printed lists.
+
+Continuous integration: `.github/workflows/lean-hypertrans.yml` runs `ci_build.sh`, which rebuilds every file in the order of `build_all.sh` from Mathlib's cache and fails on any error, sorry, sorryAx or ofReduceBool. Its first run is the first test of that workflow.
