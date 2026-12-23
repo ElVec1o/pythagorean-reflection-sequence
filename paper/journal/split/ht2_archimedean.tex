@@ -1,0 +1,664 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\WW}{\mathcal{W}}
+\newcommand{\UU}{\mathcal{U}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\hull}{\operatorname{hull}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\trdeg}{\operatorname{tr.deg}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Un}{\operatorname{U}}
+\newcommand{\Slab}{S_{\mathrm{lab}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\C}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\Z}}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb Q}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\Vert}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{22A4}{\ensuremath{\top}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{{}^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{{}^{1}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb R}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{{}_{2}}}
+
+
+\title{An archimedean criterion for differential transcendence\\[2pt]
+\large preprint}
+\author{Vico Bonfioli\\ \small\texttt{vicobonfioli@gmail.com}}
+\date{24 December 2026}
+
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent For every complex number $a$ with $0<|a|<1$ and every integer $D\ge1$ the series
+$\sum_{k\ge1}a^kq^k/(1-q^k)^D$ satisfies no algebraic differential equation over $\C(q)$ (Theorem~\ref{thm:W}). The argument is archimedean: the
+terms with $N\mid k$ give, near a root of unity of order $N$, contributions of size $|a|^N$, and a holomorphic function in the unit disc with bounded
+integral means and radial limit $0$ almost everywhere vanishes. We deduce that $\prod_{n\ge1}(1-aq^n)$ and its inverse are differentially
+transcendental for $0<|a|<1$, and, by Kronecker's theorem and a Galois twist, that $\prod_{n\ge1}(1-aq^n)$ and the Lambert series
+$\sum_ka^kq^k/(1-q^k)$ are differentially transcendental for every $a\ne0$ that is not a root of unity; for algebraic numbers that are not
+algebraic units this case is taken from a valuation criterion proved elsewhere. We also record that for rational $a$ the product is
+differentially algebraic if and only if $a\in\{0,1,-1\}$. These statements are theorems in Lean~4, with the exceptions listed in the text
+(the case $a=0$ of the last statement, which is also not one Lean statement as an equivalence, and one form of the change of parameter); roots of unity remain open.
+\end{abstract}
+
+\paragraph{Status.} This preprint has not been refereed, and no human has checked the proofs. The checking it has had was done by AI systems and by the Lean proof assistant.
+
+\emph{Machine-checked in Lean~4}, with the standard axioms only: Theorem~\ref{thm:W}, for every $D\ge1$, with coefficients in $\C[q]$ and in $\C(q)$; Corollary~\ref{cor:W1}; Lemma~\ref{lem:kronecker} and Lemma~\ref{lem:twist}(a), in the forms that are used; and Corollary~\ref{cor:W2}, for every $a\ne0$ that is not a root of unity, in every field of characteristic $0$ (see Remarks~\ref{rem:W2dep} and~\ref{rem:Wstatus} for the exact forms). For Theorem~\ref{thm:dichotomy} see \S\ref{sec:dichotomy}.
+
+\emph{Not machine-checked}: the statements on the product and the Lambert series for roots of unity $a$, which are open (Question~\ref{q:unit}); Lemma~\ref{lem:twist}(b), which the Lean proof of Corollary~\ref{cor:W2} does not use; the part of Theorem~\ref{thm:dichotomy} for $a=0$. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI
+system and not by a person. Table~\ref{tab:lean} lists every numbered statement.
+
+\emph{AI review of the printed text.} A hand proof of Theorem~\ref{thm:W} for $D\in\{1,2\}$ and of Corollaries~\ref{cor:W1} and~\ref{cor:W2} had four AI passes (author, hostile reader, write-up, second hostile reader), all by the same family of models; the Lean proof was written afterwards and replaces the middle of that hand proof by another argument. The proof of Theorem~\ref{thm:W} printed in \S\ref{W:proof} was written from the Lean files; it has had one AI pass, that of its author, and no independent review. The rest of the text of \S\ref{sec:arch}, Theorem~\ref{thm:dichotomy}, and the descriptions of the Lean statements added on 23 December 2026 for Corollaries~\ref{cor:W1} and~\ref{cor:W2} have had no pass of their own. The present text was split off from the combined version on 24 December 2026; the split itself (new introduction, abstract and references) has had no review. No human has refereed any of it.
+
+\emph{Dependence on other sources.} Apart from the use of Lean, no printed proof relies on a computer calculation. Case~3 of Corollary~\ref{cor:W2} and Theorem~\ref{thm:dichotomy} use results of \cite{ht-valuation}, quoted in \S\ref{sec:defs}; Theorem~\ref{thm:W} and Corollary~\ref{cor:W1} do not.
+
+\section{Introduction}
+
+A power series $f\in\C[[q]]$ is \emph{differentially algebraic} over $\C(q)$ if $\Omega(f,f',\dots,f^{(N)})=0$ for some
+$N\ge0$ and some nonzero polynomial $\Omega\in\C(q)[Y_0,\dots,Y_N]$; otherwise it is \emph{differentially transcendental},
+or \emph{hypertranscendental}. This paper is one of several parts into which the combined version \cite{combined} has been split; its content is
+\S4 of that version, together with the statement there on rational parameters.
+
+A valuation criterion for differential transcendence of $q$-series is proved in \cite{ht-valuation}. It needs a valuation for which the parameter is small. For a complex parameter that is small
+in absolute value there is an argument of the same shape with the absolute value of $\C$ in place of $v$.
+In \S\ref{sec:arch} we prove:
+
+\begin{maintheorem}[$=$ Theorem~\ref{thm:W}]
+For every complex number $a$ with $0<|a|<1$ and every integer $D\ge1$ the series $\sum_{k\ge1}a^kq^k/(1-q^k)^D$
+satisfies no algebraic differential equation over $\C(q)$.
+\end{maintheorem}
+
+The poles at the roots of unity are small but not too small,
+of size $|a|^N$ at a root of order $N$; what replaces the generic-value lemma of \cite{ht-valuation} is the fact that a holomorphic function in the unit disc
+with bounded integral means and radial limit $0$ almost everywhere vanishes. This theorem is formalised in Lean (\lean{HT.W.theoremW}); the proof printed
+in \S\ref{W:proof} is complete and follows the formal one. Two consequences are formalised as well: $\prod_{n\ge1}(1-aq^n)$ is differentially transcendental for $0<|a|<1$
+(Corollary~\ref{cor:W1}), and, by Kronecker's theorem and a Galois twist, the product and the Lambert series are differentially transcendental for
+every nonzero complex number $a$ that is not a root of unity (Corollary~\ref{cor:W2}):
+
+\begin{maintheorem}[$=$ Corollary~\ref{cor:W2}]
+Let $a$ be a nonzero complex number that is not a root of unity. Then $\prod_{n\ge1}(1-aq^n)$ and $\sum_{k\ge1}a^kq^k/(1-q^k)$ satisfy no algebraic differential equation over $\C(q)$.
+\end{maintheorem}
+
+For algebraic non-units and transcendental $a$ this is Theorem~P of \cite{ht-valuation}, and the
+new case is that of algebraic units of infinite order, for example $a=1+\sqrt2$. We state no general criterion of this kind, and we do not claim that Theorem~\ref{thm:W} is new; see Remark~\ref{rem:Wstatus} for
+its status and for the literature we compared it with. For rational parameters the results give a complete answer for the product (Theorem~\ref{thm:dichotomy}): for rational $a$, $\prod_{n\ge1}(1-aq^n)$ is differentially algebraic if and only if $a\in\{0,1,-1\}$. The roots of unity are left open: for the product those of order at least $3$, and for the
+Lambert series all of them, the values $a=\pm1$ included (Question~\ref{q:unit}).
+
+\paragraph{Formalisation.} The results have been formalised in Lean~4 with Mathlib, without \texttt{sorry}, without \lean{native_decide} and with the
+standard axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} only. The files are in the directory \file{lean/hypertrans/} of the repository \cite{lean}. Theorem~\ref{thm:W} is \lean{HT.W.theoremW}, with \lean{HT.W.theoremW_D1} and \lean{HT.W.theoremW_D2} for $D=1,2$ (files \file{HTW1}--\file{HTW15}; complex $a$ with $0<|a|<1$, coefficients in $\C[q]$), and \lean{HT.W.serW_hypertranscendental}, \lean{HT.W.serW_ratFunc} in the vocabulary of the other files, the second with coefficients in $\C(q)$. Corollary~\ref{cor:W1} is \lean{HT.W.prodS_ht_disc} and \lean{HT.W.prodS_inv_ht_disc}. Corollary~\ref{cor:W2} is \lean{HT.W.corollaryW2}, and \lean{HT.W.prodS_ht_all}, \lean{HT.W.prodS_inv_ht_all}, \lean{HT.W.lambert_ht_all} over any field of characteristic $0$ (files \file{HTW16}--\file{HTW21}). Appendix~\ref{app:lean} describes the statements and lists, for every numbered statement of the paper, what is formalised.
+
+\paragraph{Notation.} In the Lean statements of Theorem~\ref{thm:W} $\kappa=D-1$. The letter $D$ is the exponent of $1-q^k$; $w$ is a point of the unit circle and $x$ a radius.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Differential algebra}\label{sec:diffalg}
+
+All fields have characteristic $0$. Let $k\subseteq L$ be differential fields and write $k\langle f\rangle$ for the
+differential field generated by $f$ over $k$. An element $f\in L$ is differentially algebraic over $k$ if and only if
+$\trdeg_kk\langle f\rangle<\infty$: if $\Omega(f,\dots,f^{(N)})=0$ with $\Omega\neq0$ of minimal order $N$ and, for that order,
+minimal degree, then $\partial \Omega/\partial Y_N$ does not vanish at $f$, and differentiating the relation gives
+$f^{(N+1)}\in k(f,\dots,f^{(N)})$; the converse is clear. It follows from the additivity of transcendence degrees that the elements of $L$ that are differentially algebraic over $k$ form a
+differential field, and that an element differentially algebraic over this field is differentially algebraic over $k$ (see Kolchin
+\cite{Kolchin1973}). The derivations $d/dq$ and $q\,d/dq$ give the same notion over $\C(q)$.
+
+\subsection{The series, and results quoted from \texorpdfstring{\cite{ht-valuation}}{the valuation paper}}\label{sec:defs}
+
+For $a\in\C$ let $P_a(q)=\prod_{n\ge1}(1-aq^n)$, and for an integer $j\ge0$ let
+\[
+  \mathcal L^{(j)}_a(q)=\sum_{k\ge1}\frac{k^ja^kq^k}{1-q^k}=\sum_{n\ge1}\Bigl(\sum_{d\mid n}d^ja^d\Bigr)q^n,\qquad \mathcal L_a=\mathcal L^{(0)}_a=\sum_{n\ge1}\frac{aq^n}{1-aq^n}.
+\]
+The following statements are proved in \cite{ht-valuation} with the valuation criterion there; they are not proved here.
+
+\emph{Theorem~P$_a$ of \cite{ht-valuation}} (the theorem on $\prod(1-aq^n)$ there). (i) For $a\in\{0,1,-1\}$, $P_a$ is differentially algebraic over $\C(q)$. (ii) If $a\neq0$ is transcendental, or algebraic and not an algebraic unit, then $P_a$ and $1/P_a$ satisfy no algebraic differential equation over $\C(q)$.
+
+\emph{The corollary on the Lambert series $\mathcal L^{(j)}_a$ in \cite{ht-valuation}.} For $a$ as in Theorem~P$_a$(ii) and every $j\ge0$, $\mathcal L^{(j)}_a$ satisfies no algebraic differential equation over $\C(q)$.
+
+\emph{Theorem~P of \cite{ht-valuation}} is the combination of these two statements for $P_a$ and $\mathcal L_a$.
+
+\emph{The lemma on theta functions at a fixed argument in \cite{ht-valuation}} gives, for $a\ne0,1$, that $P_aP_{1/a}$ is differentially algebraic.
+
+\section{An archimedean criterion}\label{sec:arch}
+
+In this section $a$ is a complex number with $0<|a|<1$ and $D\ge1$ is an integer. Put
+\[
+  R_k(q)=\frac{q^k}{(1-q^k)^D},\qquad
+  f(q)=f_{a,D}(q)=\sum_{k\ge1}a^kR_k(q)=\sum_{n\ge1}\Bigl(\sum_{d\mid n}\binom{n/d+D-2}{D-1}a^d\Bigr)q^n .
+\]
+The series converges in the unit disc $\{|q|<1\}$. For $D=1$ it is the Lambert series $\mathcal L_a=\mathcal L^{(0)}_a$ of \S\ref{sec:defs}, and for
+$D=2$ its coefficients are $\sum_{d\mid n}(n/d)a^d$. The valuation $v$ of the criterion of \cite{ht-valuation} is replaced by the absolute value of $\C$, and no ring like the ring $\RR$ of \cite{ht-valuation} is used.
+
+\subsection{The theorem}
+
+\begin{theorem}\label{thm:W}
+Let $a\in\C$ with $0<|a|<1$ and let $D\ge1$ be an integer. Then $\sum_{k\ge1}a^kq^k/(1-q^k)^D$ satisfies no algebraic differential equation over $\C(q)$.
+\end{theorem}
+
+The theorem is formalised in Lean (\lean{HT.W.theoremW}, files \file{HTW1}--\file{HTW14}; for the forms in the vocabulary of the other files and over $\C(q)$ see Remark~\ref{rem:Wstatus}). The proof printed in \S\ref{W:proof} is complete
+and follows the formal one statement by statement. It was written from the Lean files and has had one AI pass, that of its author, and no independent review; where a printed justification is shorter than, or different from, the formal one, a footnote says so, and the formal proof is the authoritative one. An earlier proof by hand, for $D\in\{1,2\}$ only, had the same
+beginning and the same end but treated the roots of unity differently (truncation of the series at $k\le N^{3/2}$, explicit polar parts, an estimate of two-constants type and
+the extraction of one Laurent coefficient); it is not printed here. See Remark~\ref{rem:Wstatus}.
+
+\subsection{Proof of Theorem~\ref{thm:W}}\label{W:proof}
+
+The proof follows the formal one (\lean{HT.W.theoremW}, files \file{HTW1}--\file{HTW14}); the footnotes give the names of the Lean statements, all in the namespace \lean{HT.W}.
+Throughout, $0<|a|<1$, $D\ge1$, $R_k(q)=q^k/(1-q^k)^D$ and $f=\sum_{k\ge1}a^kR_k$. A sum over $k$ runs over integers $k\ge1$.
+
+\paragraph{Conventions.} For $|q|\le\rho<1$ we have $|R_k(q)|\le\rho^k(1-\rho)^{-D}$, so the series $f$ converges locally uniformly in the disc $\{|q|<1\}$ and may be differentiated term by term:
+\begin{equation}\label{W:termwise}
+  f^{(j)}(q)=\sum_ka^kR_k^{(j)}(q)\qquad(|q|<1,\ j\ge0).
+\end{equation}
+Power series that converge in the disc form a differential ring containing $\C[q]$, and sending such a series to its sum is an injective homomorphism of differential $\C[q]$-algebras into the holomorphic functions on the disc. So a differential polynomial in $f$ is zero as a formal series if and only if it is zero as a function.%
+\footnote{\lean{serW_family}, \lean{ev_evalD}, \lean{eq_zero_of_ev}. Lean works with the smaller ring of series whose coefficients are bounded by a polynomial in the index.}
+For $\Omega\in\C[q][Y_0,\dots,Y_n]$ we write $\Omega(q,y_0,\dots,y_n)$ for its value at $q,y_0,\dots,y_n\in\C$ and $\Omega(f)$ for the series $\Omega(q,f,f',\dots,f^{(n)})$.
+
+\begin{lemma}[reduction to the separant]\label{W:sep}
+Let $g\in\C[[q]]$. Suppose that for every $n\ge0$ and every $\Omega\in\C[q][Y_0,\dots,Y_n]$ with $\Omega(g)=0$ one has $(\partial\Omega/\partial Y_n)(g)=0$. Then $\Omega(g)\ne0$ for every nonzero differential polynomial $\Omega$ over $\C[q]$.%
+\footnote{\lean{ht_of_sep}. In Lean $Y_n$ need not occur in $\Omega$; then the hypothesis is trivially satisfied.}
+\end{lemma}
+\begin{proof}
+Otherwise let $\Omega\ne0$ have least total degree in the $Y_j$ among the nonzero differential polynomials that vanish at $g$. It is not an element of $\C[q]$, since a nonzero polynomial is a nonzero power series. Let $Y_n$ be the variable of highest index that occurs in $\Omega$.
+Then $\partial\Omega/\partial Y_n$ is not zero, has smaller total degree, and vanishes at $g$ by hypothesis, a contradiction.
+\end{proof}
+
+\subsubsection*{The terms \texorpdfstring{$R_k$}{R\_k}}
+
+\begin{lemma}\label{W:cauchy}
+Let $k\ge1$, $j\ge0$, $|q|\le1$ and $q^k\ne1$. Then%
+\footnote{\lean{norm_Gd_le}.}
+\[
+  \bigl|R_k^{(j)}(q)\bigr|\le C_j\,k^j\,|1-q^k|^{-(D+j)},\qquad C_j=j!\,2^{D+1}4^j .
+\]
+\end{lemma}
+\begin{proof}
+Put $\Delta=|1-q^k|\in(0,2]$ and $\delta=\Delta/(4k)$, and let $|z-q|\le\delta$. As $k\delta=\Delta/4\le\frac12$, we have $(1+\delta)^k\le e^{1/2}\le2$. Hence $|z|^k\le2$ and
+$|z^k-q^k|\le k\,|z-q|\,(1+\delta)^k\le\Delta/2$, so $|1-z^k|\ge\Delta/2$. Thus $R_k$ is holomorphic on a neighbourhood of the closed disc $|z-q|\le\delta$ and is bounded there by $2(2/\Delta)^D$. Cauchy's estimate gives
+$|R_k^{(j)}(q)|\le j!\,\delta^{-j}\,2^{D+1}\Delta^{-D}$, which is the assertion.
+\end{proof}
+
+\begin{lemma}\label{W:half}
+If $|v|=1$ and $0\le R\le1$, then $|1-v|\le2\,|1-Rv|$.%
+\footnote{\lean{norm_one_sub_le}.}
+\end{lemma}
+\begin{proof}
+$|1-v|\le|1-Rv|+(1-R)$, and $1-R=1-|Rv|\le|1-Rv|$.
+\end{proof}
+
+\subsubsection*{Good points and boundary functions}
+
+\begin{definition}\label{W:good}
+A point $w$ with $|w|=1$ is \emph{good}\footnote{\lean{Good}.} if
+\begin{enumerate}[label=\textup{(G\arabic*)},itemsep=1pt]
+\item there is $c>0$ with $|1-w^k|\ge c\,k^{-2}$ for all $k\ge1$;
+\item for arbitrarily large integers $N\ge1$ there is $\zeta\in\C$ with $\zeta^N=1$, $|w-\zeta|\le8N^{-2}$ and $|1-\zeta^k|\ge4/N$ for every $k$ not divisible by $N$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{W:aegood}
+For almost every real $\theta$ the point $e^{i\theta}$ is good.%
+\footnote{\lean{ae_good}; the deterministic part is \lean{good_eC}. Lean takes the measure-theoretic input from Mathlib (\lean{ae_not_liouvilleWith}, for the exponent $3$) instead of repeating the Borel--Cantelli argument.}
+\end{lemma}
+\begin{proof}
+Write $\theta=2\pi\alpha$ and $e(t)=e^{2\pi it}$. We use that $|1-e(t)|=2|\sin\pi t|\ge4|t|$ for $|t|\le\frac12$, and that $|e(s)-e(t)|\le2\pi|s-t|$.
+
+The set of $\alpha\in[0,1]$ with $|\alpha-m/k|<k^{-3}$ for some integer $m$ has measure at most $2(k+1)k^{-3}$, and these numbers have a finite sum over $k$. By the Borel--Cantelli lemma and periodicity, for almost every $\alpha$ one has $|k\alpha-m|\ge k^{-2}$ for all integers $m$ and all but finitely many $k$. Almost every $\alpha$ is also irrational, and then the distance from $k\alpha$ to $\Z$ is positive
+for each of the remaining $k$. So for almost every $\alpha$ there is $c'>0$ such that $k\alpha$ has distance at least $c'k^{-2}$ from $\Z$ for every $k\ge1$. This gives (G1) with $c=4c'$.
+
+Let $\alpha$ be irrational. By Dirichlet's theorem there are reduced fractions $p/N$ with arbitrarily large $N$ and $|\alpha-p/N|\le N^{-2}$. Put $\zeta=e(p/N)$. Then $|w-\zeta|\le2\pi N^{-2}\le8N^{-2}$. If $N\nmid k$, then $\zeta^k=e(t)$ with $|t|\le\frac12$ and $Nt$ a nonzero integer, so $|1-\zeta^k|\ge4|t|\ge4/N$. This is (G2).
+\end{proof}
+
+If $w$ is good, then $w^k\neq1$ for all $k\ge1$, and we put%
+\footnote{\lean{phi}.}
+\[
+  \varphi_j(w)=\sum_ka^kR_k^{(j)}(w)\qquad(j\ge0).
+\]
+By Lemma~\ref{W:cauchy} and (G1) the terms are $O\bigl(|a|^kk^{j+2(D+j)}\bigr)$, so the series converges absolutely.
+
+\begin{lemma}\label{W:tannery}
+Let $w$ be good, $j\ge0$ and $c_1>0$. Let $q_i\to w$ be a sequence with $|q_i|\le1$, and let $K_i$ be sets of positive integers such that every $k\ge1$ belongs to $K_i$ for all large $i$, and $|1-q_i^k|\ge c_1k^{-3}$ for all $i$ and all $k\in K_i$. Then%
+\footnote{\lean{tendsto_terms}, for an arbitrary filter in place of a sequence.}
+\[
+  \sum_{k\in K_i}a^kR_k^{(j)}(q_i)\longrightarrow\varphi_j(w)\qquad(i\to\infty).
+\]
+\end{lemma}
+\begin{proof}
+For each fixed $k$ the $k$-th term is present for large $i$ and tends to $a^kR_k^{(j)}(w)$, since $w^k\ne1$ and $R_k^{(j)}$ is continuous at $w$. By Lemma~\ref{W:cauchy} the terms with $k\in K_i$ are at most $C_jc_1^{-(D+j)}\,|a|^k\,k^{j+3(D+j)}$ in absolute value. This bound does not depend on $i$ and is summable over $k$, so dominated convergence for series (Tannery's theorem) applies.
+\end{proof}
+
+\begin{lemma}\label{W:radial}
+If $w$ is good, then $f^{(j)}(xw)\to\varphi_j(w)$ as $x\to1^-$, for every $j\ge0$.%
+\footnote{\lean{radial_tendsto}.}
+\end{lemma}
+\begin{proof}
+For $0<x<1$, Lemma~\ref{W:half} with $v=w^k$, $R=x^k$ and (G1) give $|1-(xw)^k|\ge\frac c2k^{-2}\ge\frac c2k^{-3}$. Apply Lemma~\ref{W:tannery} to sequences $x_i\to1^-$, with $q_i=x_iw$ and $K_i$ the set of all positive integers, and use \eqref{W:termwise}.
+\end{proof}
+
+\subsubsection*{Radii through roots of unity}
+
+For real $x\in[0,1)$ put $T_{j,k}(x)=R_k^{(j)}(x)$. Since
+\begin{equation}\label{W:coeff}
+  R_k(q)=\sum_{m\ge1}\binom{m+D-2}{D-1}q^{km},
+\end{equation}
+$T_{j,k}$ is a power series in $x$ with nonnegative coefficients. In particular $T_{j,k}\ge0$, and $T_{j,k}$ is nondecreasing on $[0,1)$.
+
+\begin{lemma}\label{W:TR}
+Let $j\ge0$ and $k,N\ge1$.%
+\footnote{In this order: \lean{twist}, \lean{TR_le_of_dvd}, \lean{TR_le_add}, and \lean{TR_zero_arg} with \lean{TR_unbounded}. For (iii) and (iv) Lean compares coefficients instead of using the mean value theorem and the pole.}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item If $\zeta^k=1$, then $R_k^{(j)}(x\zeta)=\zeta^{-j}\,T_{j,k}(x)$ for $0\le x<1$.
+\item If $N\mid k$, then $T_{j,k}(x)\le T_{j,N}(x)$ for $0\le x<1$.
+\item $T_{j,k}(x)\le T_{j,k}(x_0)+(x-x_0)\,T_{j+1,k}(x)$ for $0\le x_0\le x<1$.
+\item If $j<N$, then $T_{j,N}(0)=0$ and $T_{j,N}(x)\to+\infty$ as $x\to1^-$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Differentiate $R_k(\zeta q)=R_k(q)$ $j$ times and put $q=x$.
+(ii) If $k\nmid l$ or $l=0$, the coefficient of $q^l$ in $R_k$ is $0$. If $k\mid l$ and $l\geq1$, it is $\binom{l/k+D-2}{D-1}\le\binom{l/N+D-2}{D-1}$, and this is the coefficient of $q^l$ in $R_N$. An inequality between coefficients is preserved by differentiation and by evaluation at $x\ge0$.
+(iii) By the mean value theorem $T_{j,k}(x)-T_{j,k}(x_0)=(x-x_0)T_{j+1,k}(x')$ with $x_0\le x'\le x$, and $T_{j+1,k}$ is nondecreasing.
+(iv) By \eqref{W:coeff} the series $T_{j,N}$ starts with a multiple of $x^{N-j}$. The rational function $R_N$ has a pole of order $D$ at $1$, so $R_N^{(j)}$ has a pole of order $D+j$ there, and it is nonnegative on $[0,1)$; so it tends to $+\infty$.
+\end{proof}
+
+\begin{lemma}\label{W:polar}
+Let $N\ge1$ with $|a|^N\le\frac13$, let $\zeta^N=1$, $0\le x<1$ and $j\ge0$. Then $b=\sum_{N\mid k}a^kR_k^{(j)}(x\zeta)$ satisfies%
+\footnote{\lean{polar_bounds}, \lean{polar_part}.}
+\[
+  \tfrac12\,|a|^N\,T_{j,N}(x)\le|b|\le\tfrac32\,|a|^N\,T_{j,N}(x).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{W:TR}(i) we have $|b|=\bigl|\sum_{m\ge1}a^{mN}T_{j,mN}(x)\bigr|$. The term $m=1$ has modulus $|a|^NT_{j,N}(x)$. By Lemma~\ref{W:TR}(ii) the other terms together have modulus at most
+$\sum_{m\ge2}|a|^{mN}\,T_{j,N}(x)=\frac{|a|^N}{1-|a|^N}\cdot|a|^NT_{j,N}(x)\le\frac12|a|^NT_{j,N}(x)$.
+\end{proof}
+
+\begin{lemma}\label{W:sepbound}
+Let $w$ be good, with $c$ as in \textup{(G1)}, and let $N,\zeta$ be as in \textup{(G2)}. If $0\le x\le1$ and $k\ge1$ is not divisible by $N$, then $|1-(x\zeta)^k|\ge\frac c{16}\,k^{-3}$.%
+\footnote{\lean{sep_bound}.}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{W:half} it suffices to show $|1-\zeta^k|\ge\frac c8k^{-3}$. Suppose first that $cN^2\ge16k^3$. Since $|w^k-\zeta^k|\le k|w-\zeta|\le8kN^{-2}\le\frac c2k^{-2}$, (G1) gives $|1-\zeta^k|\ge\frac c2k^{-2}$. Suppose now that $cN^2<16k^3$. Then $|1-\zeta^k|\ge4/N\ge4/N^2>\frac c4k^{-3}$.
+\end{proof}
+
+\subsubsection*{The separant vanishes on the boundary}
+
+\begin{proposition}\label{W:boundary}
+Let $\Omega\in\C[q][Y_0,\dots,Y_n]$ with $\Omega(f)=0$, let $S=\partial\Omega/\partial Y_n$, and let $w$ be good. Then%
+\footnote{\lean{sep_boundary}. The two halves of the proof are \lean{exists_root_annulus} (with \lean{tendsto_x}, \lean{b_small} and \lean{NP_tendsto}) and \lean{line_root_imp}.}
+\[
+  S\bigl(w,\varphi_0(w),\dots,\varphi_n(w)\bigr)=0 .
+\]
+\end{proposition}
+\begin{proof}
+We show that for every $\varepsilon>0$ there is $z\in\C$ with
+\begin{equation}\label{W:annulus}
+  \tfrac\varepsilon2\le|z|\le\tfrac{3\varepsilon}2\qquad\text{and}\qquad\Omega\bigl(w,\varphi_0(w),\dots,\varphi_{n-1}(w),\varphi_n(w)+z\bigr)=0 .
+\end{equation}
+This suffices: the polynomial $z\mapsto\Omega(w,\varphi_0(w),\dots,\varphi_{n-1}(w),\varphi_n(w)+z)$ then has infinitely many zeros, so it is the zero polynomial, and its derivative at $z=0$ is $S(w,\varphi_0(w),\dots,\varphi_n(w))$.
+
+\emph{Choice of the points.} Fix $\varepsilon>0$. By (G2) there are $N_i\to\infty$ and corresponding $\zeta_i$; we may assume $N_i>n$ and $|a|^{N_i}\le\frac13$ for all $i$. Then $\zeta_i\to w$. By Lemma~\ref{W:TR}(iv) and the intermediate value theorem there is $x_i\in[0,1)$ with
+\begin{equation}\label{W:xi}
+  |a|^{N_i}\,T_{n,N_i}(x_i)=\varepsilon .
+\end{equation}
+We have $x_i\to1$. Indeed, let $x'<1$. If $x_i\le x'$, then $\varepsilon\le|a|^{N_i}T_{n,N_i}(x')\le|a|^{N_i}T_{n,1}(x')$ by monotonicity and Lemma~\ref{W:TR}(ii), and the right side tends to $0$; so $x_i\le x'$ holds for only finitely many $i$. Put $q_i=x_i\zeta_i$. Then $|q_i|<1$ and $q_i\to w$. Split
+\[
+  f^{(j)}(q_i)=b_{i,j}+e_{i,j},\qquad b_{i,j}=\sum_{N_i\mid k}a^kR_k^{(j)}(q_i),\qquad e_{i,j}=\sum_{N_i\nmid k}a^kR_k^{(j)}(q_i).
+\]
+
+\emph{The terms with $N_i\nmid k$.} By Lemma~\ref{W:sepbound} the hypotheses of Lemma~\ref{W:tannery} hold with $K_i=\{k:N_i\nmid k\}$ and $c_1=c/16$; a given $k$ lies in $K_i$ as soon as $N_i>k$. Hence $e_{i,j}\to\varphi_j(w)$ for every $j$.
+
+\emph{The terms with $N_i\mid k$, order $n$.} By Lemma~\ref{W:polar} and \eqref{W:xi}, $\frac\varepsilon2\le|b_{i,n}|\le\frac{3\varepsilon}2$.
+
+\emph{The terms with $N_i\mid k$, orders $j<n$.} Put $A_{i,j}=|a|^{N_i}T_{j,N_i}(x_i)$. We claim that $A_{i,j}\to0$ as $i\to\infty$ for every $j<n$; then $b_{i,j}\to0$ by Lemma~\ref{W:polar}. We argue by descending induction on $j$. The sequence $(A_{i,j+1})_i$ is bounded, by $B$ say: for $j+1=n$ it is constant equal to $\varepsilon$, and for $j+1<n$ it tends to $0$.
+Let $0<\tau<1$. For large $i$ we have $x_i\ge1-\tau$, and parts (iii) and (ii) of Lemma~\ref{W:TR} give
+\[
+  A_{i,j}\le|a|^{N_i}\,T_{j,N_i}(1-\tau)+\tau A_{i,j+1}\le|a|^{N_i}\,T_{j,1}(1-\tau)+\tau B .
+\]
+So $\limsup_iA_{i,j}\le\tau B$ for every $\tau\in(0,1)$, which proves the claim.
+
+\emph{The limit.} After passing to a subsequence, $b_{i,n}\to z$ with $\frac\varepsilon2\le|z|\le\frac{3\varepsilon}2$. Then $f^{(j)}(q_i)\to\varphi_j(w)$ for $j<n$ and $f^{(n)}(q_i)\to\varphi_n(w)+z$. Since $\Omega\bigl(q_i,f(q_i),\dots,f^{(n)}(q_i)\bigr)=0$ for all $i$, continuity of $\Omega$ gives \eqref{W:annulus}.
+\end{proof}
+
+\subsubsection*{A Hardy bound}
+
+For a continuous function $H$ on the disc and $0\le r<1$ let $\mathsf M_r(H)=\frac1{2\pi}\int_0^{2\pi}H(re^{i\theta})\,d\theta$.
+
+\begin{lemma}\label{W:majorant}
+Let $c_k\ge0$ with $\sum_kc_k<\infty$, let $C\ge0$, and let $H$ be a continuous real function on the disc with
+$H(q)\le C\bigl(1+\sum_kc_k|1-q^k|^{-1/2}\bigr)$ for $|q|<1$. Then $\mathsf M_r(H)\le C\bigl(1+\sqrt2\sum_kc_k\bigr)$ for $0\le r<1$.%
+\footnote{\lean{kernel_re}, \lean{hardy_majorant}.}
+\end{lemma}
+\begin{proof}
+If $\operatorname{Re}u>0$, the principal value of $u^{-1/2}$ has argument in $(-\frac\pi4,\frac\pi4)$, so $|u|^{-1/2}\le\sqrt2\,\operatorname{Re}(u^{-1/2})$. For $|q|<1$ this applies to $u=1-q^k$. As $|1-q^k|\ge1-|q|$, the series $G(q)=1+\sqrt2\sum_kc_k(1-q^k)^{-1/2}$ converges locally uniformly in the disc.
+So $G$ is holomorphic, $H\le C\operatorname{Re}G$, and by the mean value property $\mathsf M_r(H)\le C\operatorname{Re}G(0)=C(1+\sqrt2\sum_kc_k)$.
+\end{proof}
+
+\begin{proposition}\label{W:hardy}
+Let $S\in\C[q][Y_0,\dots,Y_n]$ and $h(q)=S\bigl(q,f(q),\dots,f^{(n)}(q)\bigr)$ for $|q|<1$. There are $p>0$ and $M$ with $\mathsf M_r(|h|^p)\le M$ for all $0\le r<1$.%
+\footnote{\lean{hardy_bound}, with \lean{poly_bound}, \lean{norm_Gd_le'} and \lean{rpow_tsum_le}.}
+\end{proposition}
+\begin{proof}
+Put $m=D+n$ and $t_k(q)=|a|^kk^n|1-q^k|^{-m}$ for $|q|<1$. As $|1-q^k|\le2$, Lemma~\ref{W:cauchy} gives $|R_k^{(j)}(q)|\le C'k^n|1-q^k|^{-m}$ for all $j\le n$, with $C'=2^nC_n$. By \eqref{W:termwise}, $|f^{(j)}(q)|\le Y(q):=1+C'\sum_kt_k(q)$ for $j\le n$. The sum is finite because $|1-q^k|\ge1-|q|$.
+Since $S$ is a polynomial, $|q|<1$ and $Y\geq1$, there are $C''\ge0$ and an integer $d\ge1$ with $|h|\le C''Y^d$ in the disc.
+
+Let $s=\frac1{2m}$ and $p=\frac sd$. For $0<s\le1$ and $y_k\ge0$ one has $(\sum_ky_k)^s\le\sum_ky_k^s$. Therefore
+\[
+  |h(q)|^p\le C''^p\,Y(q)^s\le C''^p\Bigl(1+C'^s\sum_kt_k(q)^s\Bigr)=C''^p\Bigl(1+C'^s\sum_kc_k\,|1-q^k|^{-1/2}\Bigr),\qquad c_k=\bigl(|a|^kk^n\bigr)^s .
+\]
+As $|a|^s<1$, the sum $\sum_kc_k$ is finite. Lemma~\ref{W:majorant}, applied with $C'^sc_k$ in place of $c_k$, gives the bound.
+\end{proof}
+
+\begin{proposition}[uniqueness]\label{W:unique}
+Let $h$ be holomorphic in the unit disc. Suppose that for some $p>0$ the means $\mathsf M_r(|h|^p)$, $\frac12\le r<1$, are bounded by a number $M$, and that $h(re^{i\theta})\to0$ as $r\to1^-$ for almost every $\theta$. Then $h=0$.%
+\footnote{\lean{hardy_uniqueness}; the three steps are \lean{jensen_lower}, \lean{ca_tendsto_zero} and \lean{ca_log_le}.}
+\end{proposition}
+\begin{proof}
+Suppose $h\ne0$, and let $\beta q^\mu$, $\beta\ne0$, be the first nonzero term of its Taylor series at $0$. By Jensen's formula, for $\frac12\le r<1$,
+\[
+  \mathsf M_r(\log|h|)=\log|\beta|+\mu\log r+\sum_{0<|u|\le r,\ h(u)=0}\log\frac r{|u|}\ \ge\ \log|\beta|-\mu\log2 ,
+\]
+where zeros are counted with multiplicity. So $\mathsf M_r(\log|h|)$ is bounded from below.
+
+Let $r_i\to1^-$ with $r_i\ge\frac12$, and put $\psi_i(\theta)=|h(r_ie^{i\theta})|^{p/2}$. Then $\psi_i\to0$ almost everywhere, and the mean of $\psi_i^2$ over $[0,2\pi]$ is at most $M$. For $\lambda>0$ we have $\psi_i\le\min(\psi_i,\lambda)+\psi_i^2/\lambda$. By dominated convergence the mean of $\min(\psi_i,\lambda)$ tends to $0$.
+So the upper limit of the means of $\psi_i$ is at most $M/\lambda$ for every $\lambda>0$, and the mean $\eta_i$ of $\psi_i$ tends to $0$.
+
+For $y\ge0$ and $\gamma>0$ we have $\log y\le y/\gamma+\log\gamma-1$, where $\log0=-\infty$. With $y=\psi_i$ this gives
+$\mathsf M_{r_i}(\log|h|)\le\frac2p\bigl(\eta_i/\gamma+\log\gamma-1\bigr)$. Let $i\to\infty$: the upper limit of $\mathsf M_{r_i}(\log|h|)$ is at most $\frac2p(\log\gamma-1)$ for every $\gamma>0$, so it is $-\infty$. This contradicts the lower bound.
+\end{proof}
+
+\subsubsection*{End of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:W}]
+Clearing denominators, we may take the coefficients of the equation in $\C[q]$. By Lemma~\ref{W:sep} it is enough to show: if $\Omega\in\C[q][Y_0,\dots,Y_n]$ and $\Omega(f)=0$, then $S(f)=0$ for $S=\partial\Omega/\partial Y_n$.
+Let $h(q)=S\bigl(q,f(q),\dots,f^{(n)}(q)\bigr)$, a holomorphic function in the disc. By Proposition~\ref{W:hardy} some means $\mathsf M_r(|h|^p)$, $p>0$, are bounded for $0\le r<1$. If $w$ is good, then Lemma~\ref{W:radial} and Proposition~\ref{W:boundary} give
+\[
+  h(xw)\longrightarrow S\bigl(w,\varphi_0(w),\dots,\varphi_n(w)\bigr)=0\qquad(x\to1^-).
+\]
+By Lemma~\ref{W:aegood} this holds for $w=e^{i\theta}$ and almost every $\theta$. So $h=0$ by Proposition~\ref{W:unique}, and $S(f)=0$ as a formal power series.%
+\footnote{\lean{theoremW}, over $\C[q]$; over $\C(q)$, \lean{serW_ratFunc}. See Remark~\ref{rem:Wstatus}.}
+\end{proof}
+
+The hypothesis $|a|<1$ is used for the convergence of the series $\varphi_j(w)$ and in Lemma~\ref{W:tannery}, in Lemma~\ref{W:polar} and Proposition~\ref{W:boundary}, and in Proposition~\ref{W:hardy}. It cannot be replaced by $|a|\le1$: for $a=1$ and $D=2$ the series is $\sum_n\sigma(n)q^n=\frac1{24}(1-E_2)$, which is differentially algebraic. Nothing in the proof is uniform in $a$.
+
+\subsection{The product}
+
+\begin{corollary}\label{cor:W1}
+Let $0<|a|<1$. Then $P_a(q)=\prod_{n\ge1}(1-aq^n)$ and $1/P_a$ satisfy no algebraic differential equation over $\C(q)$.
+\end{corollary}
+\begin{proof}
+In $\C[[q]]$,
+\[
+  q\,\frac{P_a'}{P_a}=-\sum_{n\ge1}\frac{naq^n}{1-aq^n}=-\sum_{n\ge1}\sum_{k\ge1}na^kq^{nk}=-\sum_{k\ge1}\frac{a^kq^k}{(1-q^k)^2}=-f_{a,2} .
+\]
+If $P_a$ were differentially algebraic over $\C(q)$, so would be $qP_a'/P_a$ (\S\ref{sec:diffalg}), in contradiction with Theorem~\ref{thm:W} for $D=2$.
+\end{proof}
+
+In Lean the corollary is \lean{HT.W.prodS_ht_disc} and \lean{HT.W.prodS_inv_ht_disc}. The identity of the proof is \lean{HT.W.Dq_prodS'}, over any commutative ring, and \lean{HT.W.prodS_ht_iff} says that over a field of characteristic $0$ the product is hypertranscendental if and only if $f_{a,2}$ is.
+For rational $a$ with $0<|a|<1$, and more generally for algebraic non-units and transcendental $a$, the statement is also contained in Theorem~P$_a$(ii) of \cite{ht-valuation}.
+
+\subsection{Algebraic units of infinite order}
+
+\begin{lemma}\label{lem:kronecker}
+Let $a$ be an algebraic unit that is not a root of unity. Then $a$ has a conjugate $a'$ over $\Q$ with $0<|a'|<1$.
+\end{lemma}
+\begin{proof}
+By Kronecker's theorem \cite{Kronecker1857} a nonzero algebraic integer all of whose conjugates have modulus at most $1$ is a root of unity. So some conjugate of $a$ has modulus greater than $1$. The product of all conjugates is $\pm1$, so some
+conjugate has modulus less than $1$, and it is not $0$.
+\end{proof}
+
+\begin{lemma}[change of the parameter]\label{lem:twist}
+Let $y_X\in\Z[X][[q]]$ be a power series whose coefficients are polynomials in an indeterminate $X$, and for $b\in\C$ let $y_b\in\C[[q]]$ be its specialisation at $X=b$.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item Let $a$ be algebraic and $\sigma:\Q(a)\to\C$ a field embedding. If $y_a$ is differentially algebraic over $\C(q)$, so is $y_{\sigma(a)}$.
+\item Let $a$ be transcendental and $b$ algebraic. If $y_a$ is differentially algebraic over $\C(q)$, so is $y_b$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+As in the first paragraph of the proof of Theorem~A of \cite{ht-valuation}, the existence of a nonzero $\Omega$ of bounded order and bounded degrees with $\Omega(y_a,y_a',\dots)=0$ is the solvability of a homogeneous linear system with coefficients in $\Q(a)$, so there is such an $\Omega$ with
+coefficients in $\Q(a)[q]$. (a) The coefficients of the series $\Omega(y_a,y_a',\dots)$ are polynomial expressions with integer coefficients in $a$ and in the coefficients of $\Omega$. Applying $\sigma$ to the coefficients of $\Omega$ gives
+$\Omega^\sigma\ne0$ with $\Omega^\sigma(y_{\sigma(a)},\dots)=0$. No continuity of $\sigma$ is used. (b) Since $a$ is transcendental, $\Q(a)\cong\Q(X)$. After multiplication by a common denominator, $\Omega=\Omega_X$ has coefficients in $\Q[X][q]$ and
+$\Omega_X(y_X,\dots)=0$ in $\Q[X][[q]]$. Divide $\Omega_X$ by the highest power of the minimal polynomial of $b$ that divides all its coefficients. Its image under $X\mapsto b$ is then nonzero and vanishes at $y_b$.
+\end{proof}
+
+The series $P_X=\prod_n(1-Xq^n)$, $1/P_X$ and $\mathcal L_X=\sum_n\bigl(\sum_{d\mid n}X^d\bigr)q^n$ have coefficients in $\Z[X]$.
+
+\begin{corollary}\label{cor:W2}
+Let $a$ be a nonzero complex number that is not a root of unity. Then the formal power series
+\[
+  P_a(q)=\prod_{n\ge1}(1-aq^n)\qquad\text{and}\qquad\mathcal L_a(q)=\sum_{n\ge1}\Bigl(\sum_{d\mid n}a^d\Bigr)q^n=\sum_{k\ge1}\frac{a^kq^k}{1-q^k}
+\]
+satisfy no algebraic differential equation over $\C(q)$. The proof uses Theorem~\ref{thm:W} and Kronecker's theorem when $a$ is transcendental or an algebraic unit, and
+Theorem~P$_a$\textup{(ii)} of \cite{ht-valuation} and the corollary on the Lambert series $\mathcal L^{(j)}_a$ in \cite{ht-valuation} when $a$ is algebraic and not an algebraic unit.
+\end{corollary}
+\begin{proof}
+Let $y$ denote $P$ or $\mathcal L$. A nonzero complex number that is not a root of unity is in exactly one of the following cases.
+
+\emph{Case 1: $a$ is transcendental.} If $y_a$ were differentially algebraic, so would be $y_{1/2}$ by Lemma~\ref{lem:twist}(b), in contradiction with Theorem~\ref{thm:W} for $D=1$, respectively with Corollary~\ref{cor:W1}.
+
+\emph{Case 2: $a$ is an algebraic unit and not a root of unity.} The modulus of $a$ is arbitrary; units on the unit circle, such as the conjugates of modulus $1$ of a Salem number, are included. By Lemma~\ref{lem:kronecker} there is an embedding $\sigma$ of $\Q(a)$ with
+$0<|\sigma(a)|<1$. If $y_a$ were differentially algebraic, so would be $y_{\sigma(a)}$ by Lemma~\ref{lem:twist}(a), in contradiction with Theorem~\ref{thm:W}, respectively with Corollary~\ref{cor:W1}.
+
+\emph{Case 3: $a$ is algebraic and not an algebraic unit.} This is Theorem~P$_a$(ii) of \cite{ht-valuation} for $P_a$ and the corollary on the Lambert series $\mathcal L^{(j)}_a$ in \cite{ht-valuation} with $j=0$ for $\mathcal L_a$.
+\end{proof}
+
+\begin{remark}[dependencies of Corollary~\ref{cor:W2}]\label{rem:W2dep}
+Cases~1 and~2 use Theorem~\ref{thm:W}, Corollary~\ref{cor:W1}, Lemmas~\ref{lem:kronecker} and~\ref{lem:twist} and \S\ref{sec:diffalg}, and nothing else from this paper. Case~1 is also contained in Theorem~P of \cite{ht-valuation}.
+Case~3 is Theorem~P of \cite{ht-valuation} and depends on the criterion of \cite{ht-valuation} and, when no prime $\mathfrak p$ of $\Q(a)$ has $v_{\mathfrak p}(a)>0$, on the lemma on theta functions at a fixed argument in \cite{ht-valuation}. It was taken as an input: the AI passes that reviewed
+the argument of this section did not re-examine it. It is formalised (\lean{HT.PL.prodS_ht_alg}, \lean{HT.PL.lambert_ht_alg}).
+
+\emph{In Lean.} Corollary~\ref{cor:W2} is \lean{HT.W.corollaryW2} for complex $a$, and \lean{HT.W.prodS_ht_all}, \lean{HT.W.prodS_inv_ht_all}, \lean{HT.W.lambert_ht_all} for a nonzero element $a$, not a root of unity, of any field of characteristic $0$. The division into cases is not the printed one.
+If $a^{-1}$ is integral over $\Z$, which is the case for every algebraic unit, the proof uses Theorem~\ref{thm:W}, Corollary~\ref{cor:W1}, Kronecker's theorem and the twist: \lean{HT.W.exists_embedding_norm_lt_one} is Lemma~\ref{lem:kronecker} under the weaker hypothesis that $a^{-1}$ is integral
+(Kronecker's theorem, which is in Mathlib, is applied to $a^{-1}$, and the product of the conjugates is not used), and \lean{HT.W.of_embedding} is Lemma~\ref{lem:twist}(a), for a family of series that is defined over every commutative ring and is compatible with ring homomorphisms. If $a$ is algebraic and $a^{-1}$ is not integral, or if $a$ is transcendental,
+the proof uses the earlier statements obtained from the criterion of \cite{ht-valuation} (\lean{HT.PL.prodS_ht_alg}, \lean{HT.PL.lambert_ht_alg}, \lean{HT.UN.prodS_ht'}, \lean{HT.UN.lambert_ht'}). So Lemma~\ref{lem:twist}(b) is not used in Lean, and it is not formalised.
+
+For the product, Case~2 answers Question~\ref{q:unit} in the negative for the algebraic units of infinite order, for example $a=1+\sqrt2$. Together with Theorem~P$_a$(i) of \cite{ht-valuation} it gives: for a complex number $a$ that is not a root of unity of order at least $3$, the product $P_a$ is differentially algebraic if and only if $a\in\{0,1,-1\}$.
+Not covered: the product at roots of unity of order at least $3$; the Lambert series $\mathcal L_a$ at every root of unity, $a=\pm1$ included; and the weighted series $\mathcal L^{(j)}_a$, $j\ge1$, at algebraic units (the proof of Theorem~\ref{thm:W} was not written for the terms $k^ja^kq^k/(1-q^k)$).
+\end{remark}
+
+\begin{remark}[status of this section]\label{rem:Wstatus}
+\emph{What is in Lean.} Theorem~\ref{thm:W} for every $D\ge1$: \lean{HT.W.theoremW}, and \lean{HT.W.theoremW_D1}, \lean{HT.W.theoremW_D2} for $D=1,2$ with the coefficients written out (Appendix~\ref{app:lean}). The Lean statement says that no nonzero polynomial with coefficients in $\C[q]$, in finitely many of $f,f',f'',\dots$, vanishes (\lean{HT.W.HyperT}).
+By definition, \lean{HT.W.HyperT} is the same predicate as \lean{HT.Hypertranscendental} of the other files (\lean{HT.W.hyperT_iff}, proved by \lean{Iff.rfl} in \file{HTW15}), and \lean{HT.W.serW_hypertranscendental} (\file{HTW16}) is the theorem for the latter predicate. The passage from $\C[q]$ to $\C(q)$ is the clearing of denominators;
+\lean{HT.W.serW_ratFunc} (\file{HTW20}) is the theorem with coefficients in a field of fractions of $\C[q]$. Corollary~\ref{cor:W1} is \lean{HT.W.prodS_ht_disc} and \lean{HT.W.prodS_inv_ht_disc}, and \lean{HT.W.lambert_ht_disc} is the case $D=1$ of the theorem for the series \lean{HT.lambert} of the other files. Corollary~\ref{cor:W2}, Lemma~\ref{lem:kronecker} and Lemma~\ref{lem:twist}(a) are in Lean in the forms described in Remark~\ref{rem:W2dep}; Lemma~\ref{lem:twist}(b) is not.
+The statements of Corollary~\ref{cor:W2} are with coefficients in the polynomial ring; over a field of rational functions they follow by \lean{Hypertranscendental.ratFunc}. The files \file{HTW16}, \file{HTW20} and \file{HTW21} need a Lean process of about 3400~MB (Appendix~\ref{app:lean}).
+
+\emph{Review.} The results of this section have been checked by AI systems and by Lean only, and by no human referee. The hand proof mentioned after Theorem~\ref{thm:W}, with the corollaries, went through four AI passes (author, hostile reader, write-up, and a second hostile reader of the write-up); these passes were made by the same family of models and are not independent.
+The Lean proof was written after them, and the proof printed in \S\ref{W:proof} was written from the Lean files after that. The printed proof has had one AI pass, that of its author, and no independent review. Its statements are those of the Lean files, with these differences in the justifications, which are also noted in the footnotes: the printed proof works with series that converge in the disc, and Lean with the ring of series whose coefficients are bounded by a polynomial in the index;
+in Lemma~\ref{W:aegood} the Borel--Cantelli argument is printed, where Lean quotes a statement of Mathlib on Liouville numbers; in Lemma~\ref{W:TR} the printed proof uses the mean value theorem and the pole at $1$, where Lean compares coefficients and proves in (iv) only that $T_{j,N}$ is unbounded, which is what is used; and the clearing of denominators at the end is \lean{HT.W.serW_ratFunc}, a separate Lean statement.
+The comparison of the Lean statements of the corollaries with the printed ones was made by an AI system.
+
+\emph{Novelty.} It is not established, and we make no claim. The closest literature we know, Adamczewski, Dreyfus and Hardouin \cite{AdamczewskiDreyfusHardouin2021} and Adamczewski, Dreyfus, Hardouin and Wibmer \cite{AdamczewskiDreyfusHardouinWibmer2024}, treats a different setting:
+solutions of linear difference equations for the shift, for $z\mapsto qz$ with $q$ fixed, and for Mahler operators, with the derivation acting on the same variable as the difference operator. The series of Theorem~\ref{thm:W} is a function of the base $q$ for a fixed parameter $a$, and satisfies no such equation in $q$ that we know of.
+The arXiv versions of these two papers were read in full by an AI system, which found in them no statement on $\sum_ka^kq^k/(1-q^k)$ or on $\prod(1-aq^n)$ as functions of $q$. The search behind this comparison was by topic and without access to MathSciNet or zbMATH. Rubel's problem papers on algebraic differential equations \cite{Rubel1983}, which according to secondary sources discuss solutions with a natural boundary, were not opened.
+\end{remark}
+
+\section{Rational parameters}\label{sec:dichotomy}
+
+For rational parameters Theorem~P$_a$ of \cite{ht-valuation} is a complete answer. We state it separately.
+
+\begin{theorem}\label{thm:dichotomy}
+Let $a$ be a rational number. Then $\prod_{n\ge1}(1-aq^n)$ is differentially algebraic over $\C(q)$ if and only if $a\in\{0,1,-1\}$.
+The same holds for $1/\prod_{n\ge1}(1-aq^n)$.
+\end{theorem}
+\begin{proof}
+A rational number that is an algebraic unit is an integer with integral inverse, so it is $\pm1$. Hence a rational $a\notin\{0,1,-1\}$ is
+algebraic and not an algebraic unit, and Theorem~P$_a$(ii) of \cite{ht-valuation} applies. The converse is Theorem~P$_a$(i) of \cite{ht-valuation}.
+\end{proof}
+
+In Lean the direction ``only if'' is \lean{HT.UN.prodS_ht'} and \lean{HT.UN.prodS_inv_ht'} (every rational $a\notin\{0,1,-1\}$, over any field of characteristic $0$), a
+special case of \lean{HT.PL.prodS_ht_alg}. For the direction ``if'', the cases $a=\pm1$ are \lean{HT.UN.DA_prodS_one} and \lean{HT.UN.DA_prodS_neg_one}, where
+\lean{DA} is the negation of \lean{Hypertranscendental}; the case $a=0$, the constant $1$, is not a Lean statement, and neither is the equivalence as one theorem.
+For irrational algebraic units see Corollary~\ref{cor:W2} and Question~\ref{q:unit}.
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}\label{q:unit}
+Let $a$ be an algebraic unit, $a\ne\pm1$. Is $\prod_{n\ge1}(1-aq^n)$ differentially algebraic over $\C(q)$? By the lemma on theta functions at a fixed argument in \cite{ht-valuation} the answer is the same for $a$ and $1/a$.
+\end{question}
+
+For the units of infinite order the answer is no, by Corollary~\ref{cor:W2}, which is a theorem in Lean; it has been checked by AI systems and by Lean, and by no human referee. So the question stands for the roots of unity of order at least $3$. For the Lambert series $\sum_ka^kq^k/(1-q^k)$ the same question is open at every root of unity $a$, the values $a=\pm1$ included; for $a=1$ it is the generating function of the number of divisors.
+
+Luo and Tian \cite{LuoTian2026a,LuoTian2026b} prove differential transcendence of the Ising free energy in a nonzero field from
+denominators $B^{r^2}$ at order $2r$ for a fugacity $A/B$, and for algebraic integers from the size $|\beta|^{r^2}$ at a Galois conjugate
+$\beta$ of modulus greater than $1$. Neither argument applies to $\prod(1-aq^n)$: the coefficient of $q^n$ has degree $O(\sqrt n)$ in $a$,
+so its denominators and all its conjugates stay within the bounds of Sibuya--Sperber \cite{SibuyaSperber1981} and of Maillet \cite{Maillet1903}. In particular they give nothing for
+Question~\ref{q:unit}. The proof of Corollary~\ref{cor:W2} also passes to a Galois conjugate, but to one of modulus less than $1$, and uses the boundary behaviour of the series and not the size of its coefficients.
+
+\appendix
+
+\section{The Lean formalisation}\label{app:lean}
+
+The files are in \file{lean/hypertrans/} of \cite{lean}. They use Lean v4.30.0 and Mathlib. For the main theorems the command \texttt{\#print axioms}, which takes the imported files into account,
+reports only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI system and not by a person.
+
+The property \texttt{Hypertranscendental f} of the other files of the directory says that no nonzero polynomial in finitely many of $f,f',f'',\dots$ with coefficients in the polynomial ring vanishes; order $0$ is included. By
+\lean{Hypertranscendental.ratFunc} one may take coefficients in the field of rational functions.
+
+\paragraph{The archimedean theorem (files \file{HTW1}--\file{HTW21}, namespace \file{HT.W}).} The definitions and the statement of Theorem~\ref{thm:W} are, in \file{HTW1.lean} and \file{HTW14.lean},
+\begin{verbatim}
+def evalD (f : PowerSeries R) (P : MvPolynomial ℕ R[X]) : PowerSeries R :=
+  MvPolynomial.eval₂ Polynomial.coeToPowerSeries.ringHom
+    (fun j => (PowerSeries.derivative R)^[j] f) P
+def HyperT (f : PowerSeries R) : Prop :=
+  ∀ P : MvPolynomial ℕ R[X], P ≠ 0 → evalD f P ≠ 0
+def coefW (κ : ℕ) (a : ℂ) (n : ℕ) : ℂ :=
+  ∑ d ∈ n.divisors, (((n / d - 1 + κ).choose κ : ℕ) : ℂ) * a ^ d
+def serW (κ : ℕ) (a : ℂ) : PowerSeries ℂ := PowerSeries.mk (coefW κ a)
+def StatementW (κ : ℕ) : Prop :=
+  ∀ a : ℂ, a ≠ 0 → ‖a‖ < 1 → HyperT (serW κ a)
+
+theorem theoremW (κ : ℕ) : StatementW κ
+theorem theoremW_D1 (a : ℂ) (ha0 : a ≠ 0) (ha : ‖a‖ < 1) :
+    HyperT (PowerSeries.mk fun n : ℕ => ∑ d ∈ n.divisors, a ^ d)
+theorem theoremW_D2 (a : ℂ) (ha0 : a ≠ 0) (ha : ‖a‖ < 1) :
+    HyperT (PowerSeries.mk fun n : ℕ =>
+      ∑ d ∈ n.divisors, ((n / d : ℕ) : ℂ) * a ^ d)
+\end{verbatim}
+Here $\kappa=D-1$, and \lean{serW} $\kappa\,a$ is the expansion of $\sum_{k\ge1}a^kq^k/(1-q^k)^{\kappa+1}$; that the coefficients \lean{coefW} are those of this sum is used inside the proof (\lean{serW_family}) and is not part of the statement. \lean{evalD} and \lean{HyperT} are copies of \lean{HT.evalADE} and \lean{HT.Hypertranscendental}, and
+\file{HTW15.lean} proves \lean{HT.W.evalD_eq} and \lean{HT.W.hyperT_iff}, both by reflexivity. The copies exist because a Lean process that imports \file{HTCriterion.lean} together with the analysis files of Mathlib needs more than 3000~MB, the limit used for the other files. The files \file{HTW1}--\file{HTW14} import no other file of this directory. The statements of \S\ref{W:proof} are:
+\lean{ht_of_sep} (\file{HTW2}); \lean{hardy_uniqueness} (\file{HTW3}); \lean{kernel_re}, \lean{hardy_majorant} (\file{HTW4}); \lean{ev_evalD}, \lean{eq_zero_of_ev} (\file{HTW5}); \lean{norm_Gd_le} (\file{HTW6}); \lean{serW_family} (\file{HTW7}); \lean{Good}, \lean{ae_good} (\file{HTW8}); \lean{phi}, \lean{radial_tendsto} (\file{HTW9});
+\lean{twist}, \lean{polar_bounds} (\file{HTW10}); \lean{line_root_imp} (\file{HTW11}); \lean{exists_root_annulus}, \lean{sep_boundary} (\file{HTW12}); \lean{hardy_bound} (\file{HTW13}). The other names are in the footnotes of \S\ref{W:proof}.
+
+The statements in the vocabulary of the other files, and the corollaries, are in \file{HTW16}--\file{HTW21}:
+\begin{verbatim}
+theorem serW_hypertranscendental (κ : ℕ) (a : ℂ) (ha0 : a ≠ 0) (ha : ‖a‖ < 1) :
+    HT.Hypertranscendental (serW κ a)
+theorem prodS_ht_disc (a : ℂ) (ha0 : a ≠ 0) (ha : ‖a‖ < 1) :
+    HT.Hypertranscendental (HT.prodS a)
+theorem prodS_ht_all (a : K) (h0 : a ≠ 0) (hru : ∀ n : ℕ, 0 < n → a ^ n ≠ 1) :
+    HT.Hypertranscendental (HT.prodS a)
+theorem corollaryW2 (a : ℂ) (h0 : a ≠ 0) (hru : ∀ n : ℕ, 0 < n → a ^ n ≠ 1) :
+    HT.Hypertranscendental (HT.prodS a) ∧
+    HT.Hypertranscendental (HT.prodS a)⁻¹ ∧
+    HT.Hypertranscendental (HT.lambert a)
+\end{verbatim}
+Here $K$ is a field of characteristic $0$ in the universe \texttt{Type}, \lean{HT.prodS} $a$ is $\prod_{n\ge1}(1-aq^n)$ and \lean{HT.lambert} $a$ is $\sum_n(\sum_{d\mid n}a^d)q^n$. \file{HTW16}: \lean{serW_hypertranscendental}. \file{HTW17}: \lean{serR}, the series \lean{serW} over any commutative ring (\lean{serR_complex}), with \lean{serR_zero} (for $\kappa=0$ it is \lean{HT.lambert}), \lean{Dq_prodS'} (the logarithmic derivative of the product is $-\texttt{serR}\,1\,a$) and \lean{prodS_ht_iff}.
+\file{HTW18}: \lean{exists_embedding_norm_lt_one}, Lemma~\ref{lem:kronecker} for $a$ with $a^{-1}$ integral over $\Z$. \file{HTW19}: \lean{of_embedding}, Lemma~\ref{lem:twist}(a). \file{HTW20}: \lean{prodS_ht_disc}, \lean{prodS_inv_ht_disc}, \lean{lambert_ht_disc} (Corollary~\ref{cor:W1}), \lean{serW_ratFunc} (Theorem~\ref{thm:W} with coefficients in a field of fractions of $\C[q]$), and the case of Corollary~\ref{cor:W2} in which $a^{-1}$ is integral.
+\file{HTW21}: \lean{prodS_ht_all}, \lean{prodS_inv_ht_all}, \lean{lambert_ht_all}, \lean{corollaryW2}; the cases are those of Remark~\ref{rem:W2dep}. The three files \file{HTW16}, \file{HTW20} and \file{HTW21} state results for \lean{HT.Hypertranscendental} that depend on Theorem~\ref{thm:W}; their imports alone take about 3050~MB, and they were compiled with a limit of 3400~MB.
+Not formalised: Lemma~\ref{lem:twist}(b); the weighted series $\mathcal L^{(j)}_a$, $j\ge1$, for $a$ with $a^{-1}$ integral; the series of Theorem~\ref{thm:W} with $D\ge3$ outside the case that $a^{-1}$ is integral or $0<|a|<1$; anything at a root of unity $a$.
+The files have no \lean{sorry}, no \lean{native_decide} and no added axiom; \texttt{\#print axioms} reports \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
+
+\paragraph{Building the files.} The files \file{HTW1}--\file{HTW15} are compiled with a limit of 3000~MB of memory, with up to eight attempts each, since under this limit they are sometimes stopped; a stopped attempt is not an error in a proof. Their imports from the analysis part of Mathlib take about 2740 to 2880~MB. Three files, \file{HTW16}, \file{HTW20} and \file{HTW21}, do not fit under this limit: their imports alone take about 3000 to 3050~MB, and they are compiled with a limit of 3400~MB.
+
+\paragraph{The table.} ``Yes'' means that the statement is proved in Lean; ``partly'' that only what is listed is proved.
+
+{\small\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+\caption{The numbered statements and their formal counterparts.}\label{tab:lean}\\
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endfirsthead
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\emph{continued}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:arch}}}\\*
+Thm.~\ref{thm:W} & yes & \lean{HT.W.theoremW} (every $D\ge1$), \lean{HT.W.theoremW_D1}, \lean{HT.W.theoremW_D2}, with the predicate \lean{HT.W.HyperT}; for \lean{HT.Hypertranscendental}: \lean{HT.W.serW_hypertranscendental}; over $\C(q)$: \lean{HT.W.serW_ratFunc}\\
+Lem.~\ref{W:sep}, \ref{W:cauchy}, \ref{W:half}, Def.~\ref{W:good}, Lem.~\ref{W:aegood}, \ref{W:tannery}, \ref{W:radial}, \ref{W:TR}, \ref{W:polar}, \ref{W:sepbound}, Prop.~\ref{W:boundary}, Lem.~\ref{W:majorant}, Prop.~\ref{W:hardy}, \ref{W:unique} & yes, in the forms used & the names are in the footnotes of \S\ref{W:proof} (namespace \lean{HT.W}, files \file{HTW2}--\file{HTW13}). Of Lem.~\ref{W:TR}(iv) only the unboundedness is proved. Some printed justifications differ from the formal ones, see Rem.~\ref{rem:Wstatus}\\
+Cor.~\ref{cor:W1} & yes & \lean{HT.W.prodS_ht_disc}, \lean{HT.W.prodS_inv_ht_disc}; the identity of the proof: \lean{HT.W.Dq_prodS'}, \lean{HT.W.prodS_ht_iff}\\
+Lem.~\ref{lem:kronecker} & yes & \lean{HT.W.exists_embedding_norm_lt_one}: for $a\ne0$, not a root of unity, with $a^{-1}$ integral over $\Z$; an embedding of $\Q(a)$ in $\C$ is given\\
+Lem.~\ref{lem:twist} & partly & (a): \lean{HT.W.of_embedding}, for a family of series defined over every commutative ring and compatible with ring homomorphisms. (b) is not formalised and is not used in Lean\\
+Cor.~\ref{cor:W2} & yes & \lean{HT.W.corollaryW2} (complex $a$); \lean{HT.W.prodS_ht_all}, \lean{HT.W.prodS_inv_ht_all}, \lean{HT.W.lambert_ht_all} (any field of characteristic $0$). The cases are not the printed ones, see Rem.~\ref{rem:W2dep}\\
+Rem.~\ref{rem:W2dep}, \ref{rem:Wstatus} & -- & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:dichotomy}}}\\*
+Thm.~\ref{thm:dichotomy} & partly & ``only if'': \lean{HT.UN.prodS_ht'}, \lean{HT.UN.prodS_inv_ht'} (rational $a\notin\{0,1,-1\}$); ``if'': \lean{HT.UN.DA_prodS_one}, \lean{HT.UN.DA_prodS_neg_one} ($a=\pm1$, with \lean{DA} the negation of \lean{Hypertranscendental}). The case $a=0$ is not stated. The equivalence is not one Lean statement\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:open}}}\\*
+Question~\ref{q:unit} & -- & \\
+\end{longtable}}
+
+\begin{thebibliography}{99}\small
+\bibitem{AdamczewskiDreyfusHardouin2021} B.~Adamczewski, T.~Dreyfus and C.~Hardouin, \emph{Hypertranscendence and
+linear difference equations}, J.\ Amer.\ Math.\ Soc.\ \textbf{34} (2021), 475--503.
+\bibitem{AdamczewskiDreyfusHardouinWibmer2024} B.~Adamczewski, T.~Dreyfus, C.~Hardouin and M.~Wibmer, \emph{Algebraic independence and
+linear difference equations}, J.\ Eur.\ Math.\ Soc.\ \textbf{26} (2024), 1899--1932; arXiv:2010.09266.
+\bibitem{combined} V.~Bonfioli, \emph{Valuation and archimedean criteria for differential transcendence, with applications to growth and cogrowth series of groups}, v12.17.1, 2026 (combined version).
+\bibitem{ht-valuation} V.~Bonfioli, \emph{A valuation criterion for differential transcendence of $q$-series}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{lean} V.~Bonfioli, Lean~4 files for the present paper, directory \file{lean/hypertrans/} of
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.15.0 (2026).
+\bibitem{Kolchin1973} E.~R.~Kolchin, \emph{Differential Algebra and Algebraic Groups}, Pure and Applied Mathematics
+\textbf{54}, Academic Press, 1973.
+\bibitem{Kronecker1857} L.~Kronecker, \emph{Zwei S\"atze \"uber Gleichungen mit ganzzahligen Coefficienten}, J.\ reine angew.\ Math.\ \textbf{53} (1857), 173--175.
+\bibitem{LuoTian2026a} R.~Luo and J.~Tian, \emph{Droplets obstruct Onsager-type solutions of the Ising model in a magnetic
+field}, arXiv:2610.20569 (2026).
+\bibitem{LuoTian2026b} R.~Luo and J.~Tian, \emph{Galois conjugation, droplet growth, and the differential transcendence of the
+Ising model in nonzero field}, arXiv:2611.08033 (2026).
+\bibitem{Rubel1983} L.~A.~Rubel, \emph{Some research problems about algebraic differential equations}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{280} (1983), 43--52. Not seen by us.
+\bibitem{SibuyaSperber1981} Y.~Sibuya and S.~Sperber, \emph{Arithmetic properties of power series solutions of
+algebraic differential equations}, Ann.\ of Math.\ \textbf{113} (1981), 111--157.
+\bibitem{Maillet1903} E.~Maillet, Sur les s\'eries divergentes et les \'equations diff\'erentielles, Ann. Sci. \'Ecole Norm. Sup. (3) 20 (1903), 487--518.
+\end{thebibliography}
+\end{document}

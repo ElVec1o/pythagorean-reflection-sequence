@@ -1,0 +1,896 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\WW}{\mathcal{W}}
+\newcommand{\UU}{\mathcal{U}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\hull}{\operatorname{hull}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\trdeg}{\operatorname{tr.deg}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Un}{\operatorname{U}}
+\newcommand{\Slab}{S_{\mathrm{lab}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+
+\title{Growth of the wreath products $(\Z\times F)\wr\Z$:\\ rational and differentially transcendental\\[2pt]
+\large preprint}
+\author{Vico Bonfioli\\ \small\texttt{vicobonfioli@gmail.com}}
+\date{24 December 2026}
+
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\C}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\Z}}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb Q}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\Vert}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{22A4}{\ensuremath{\top}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{{}^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{{}^{1}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb R}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{{}_{2}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Let $F$ be a nontrivial finite group and $W=(\Z\times F)\wr\Z$. For the standard generators, the growth series of $W$ is
+rational; this is a case of a formula of Parry, of which we include a short proof. For an explicit symmetric generating set $X_F$ of
+$2|F|^2+6|F|-2$ elements the growth series of $W$ satisfies no algebraic differential equation over $\C(x)$. The proof identifies $W$ with a
+subgroup of index $2$ of a labelled extension of the group $\Gamma=\langle z\mapsto tz+1-t,\ z\mapsto-z\rangle$, $t$ transcendental of modulus
+$1$, uses a formula for the word metric of $\Gamma$ (proved in an appendix), writes the growth series in closed form through a $q$-series,
+and applies a valuation criterion at a prime dividing $|F|$ at roots of unity of odd order. As a consequence, the growth series of $\Gamma$
+for the five generators $a^{\pm1},\nu,(a\nu)^{\pm1}$ is the even section of the growth series of a right-triangle reflection group, and
+$\Gamma$ contains $\Z\wr\Z$ with index $2$. Both statements of the main theorem, and the number of elements of $X_F$, are theorems in Lean~4;
+the Lean proof of the second statement differs from the printed one at two steps, which are described.
+\end{abstract}
+
+\paragraph{Status.} This preprint has not been refereed, and no human has checked the proofs. The checking it has had was done by AI systems and by the Lean proof assistant.
+
+\emph{Machine-checked in Lean~4}, with the standard axioms only: Theorem~\ref{main:wreath}(ii), for every finite group $F$ with at least two elements, the wreath product $(\Z\times F)\wr\Z$ as a Lean group and the generating set $X_F$ (\lean{HTGM13.main_wreath_ii}); Theorem~\ref{main:wreath}(i), the rational growth series (\lean{HTWR4.main_wreath_i}); and the number of elements of $X_F$ (\lean{HTGM14.card_XF}). For $\Gamma$, Lean proves the word-metric formula for the concrete maps $z\mapsto\mathsf st^kz+(1-t)\sum_jx_jt^j$ with $t$ transcendental (the triples, their injectivity, the formula $\ell=E+\mathcal V$, and Lemma~\ref{lem:lower}); and the labelled word metric of Proposition~\ref{prop:label} (\lean{HTGM6.label_metric}), for a model of $\mathcal P_F$ as a set with the action of the letters of $\Slab$. In the Lean proof of Theorem~\ref{main:wreath}(ii), Proposition~\ref{prop:assembly} and Theorem~\ref{thm:closed} are not formalised as printed, since the resolvent $\UU_\kappa$ of \eqref{eq:UU} is not defined in Lean; they are replaced by their composite at $\kappa=|F|$, the equality of the growth series of $\mathcal P_F$ with the closed form (\lean{HTGMc.growth_eq_UUcl}), which has a different proof. The part of Corollary~\ref{cor:Gamma5} on the even subgroup and its growth series is formal through the Lean statements on the triangle group of \cite{ht-triangle}.
+
+\emph{Not machine-checked}: the subgroup $\Z\wr\Z$ in Corollary~\ref{cor:Gamma5}; the printed proof of Theorem~\ref{thm:metric} for $\Gamma$ (Appendix~\ref{sec:metricproof}); Proposition~\ref{prop:assembly} and Theorem~\ref{thm:closed} as printed, that is, with the resolvent $\UU_\kappa$; Lemma~\ref{lem:evengroup} beyond what the proof of Theorem~\ref{main:wreath}(ii) uses (formal are the bijection of spheres and that $X_F$ generates, not the subgroup of index $2$ and the isomorphism as stated); and the printed proof of Theorem~\ref{main:wreath}(i) (Lean proves the theorem by the word length of the wreath product). In the Lean proof of Theorem~\ref{main:wreath}(ii) the group $\mathcal P_F$ is a model, a set with an action of the letters, and is not given a group structure; the theorem itself is a statement on the Lean group $(\Z\times F)\wr\Z$ only. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI
+system and not by a person. Table~\ref{tab:lean} lists every numbered statement.
+
+\emph{AI review of the printed text.} The text of the combined version \cite{combined} on these wreath products and of its supplement, in the form it had on 22 December 2026, had two AI referee passes, which together re-derived its proofs; the corrections made after the second pass have not been refereed. The following parts are later than both passes. The proof of the word metric (Theorem~\ref{thm:metric}), Corollary~\ref{cor:Gamma5} and
+Remark~\ref{rem:isosceles} were checked in one further AI pass each; the final wording of Remark~\ref{rem:isosceles} and the present proof of Corollary~\ref{cor:Gamma5} are later than that pass. The arrangement of the supplement (here Appendix~\ref{sec:metricproof}) and the description of the
+formalisation are later than all these passes. The descriptions of the Lean statements added on 23 December 2026 (for Proposition~\ref{prop:label} and Theorem~\ref{main:wreath}(ii)) have had no pass of their own. The present text was split off from the combined version on 24 December 2026; the split itself (new introduction, abstract, preliminaries and references) has had no review. No human has refereed any of it.
+
+\emph{Dependence on other sources.} The printed proof of Theorem~\ref{main:wreath}(ii) uses the word metric of $\Gamma$ proved in Appendix~\ref{sec:metricproof}; its Lean proof does not use that appendix. It also uses the valuation criterion of \cite{ht-valuation}, quoted in \S\ref{sec:prelim}. Corollary~\ref{cor:Gamma5} uses the closed form of the growth series of the triangle group and its differential transcendence from \cite{ht-triangle}. Apart from the use of Lean, no printed proof relies on a computer calculation. The longest
+polynomial calculation, in Lemma~\ref{lem:X}, is printed with intermediate steps that can be checked by hand, and
+was also verified by computer algebra; other computations are mentioned only as checks.
+
+\section{Introduction}
+
+A power series $f\in\C[[x]]$ is \emph{differentially algebraic} over $\C(x)$ if $\Omega(f,f',\dots,f^{(N)})=0$ for some
+$N\ge0$ and some nonzero polynomial $\Omega\in\C(x)[Y_0,\dots,Y_N]$; otherwise it is \emph{differentially transcendental},
+or \emph{hypertranscendental}. The growth series of a group with respect to a finite generating set $S$ is
+$\sum_{g}x^{|g|_S}$. This paper is one of several parts into which the combined version \cite{combined} has been split; its content is
+the section of that version on the wreath products $(\Z\times F)\wr\Z$, with the proof of the word metric of $\Gamma$ from its supplement.
+
+\begin{maintheorem}\label{main:wreath}
+Let $F$ be a nontrivial finite group and $W=(\Z\times F)\wr\Z$, with $\mathsf b$ a generator of the top group and $\mathsf z$ a
+generator of the factor $\Z$ of the lamp group at the origin. Then
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item the growth series of $W$ with respect to $\{\mathsf z^{\pm1}\}\cup(F\smallsetminus1)\cup\{\mathsf b^{\pm1}\}$ is rational;
+\item the growth series of $W$ with respect to
+\[
+  X_F=\{\,f\mathsf b\mathsf zf'\mathsf b,\ f\mathsf b,\ \mathsf zf\mathsf b\;:\;f,f'\in F\,\}^{\pm1}\cup\{\,f,\ \mathsf b^{-1}f\mathsf b\;:\;f\in F\smallsetminus1\,\},
+\]
+a set of $2|F|^2+6|F|-2$ elements, satisfies no algebraic differential equation over $\C(x)$.
+\end{enumerate}
+\end{maintheorem}
+
+Part (i) is the case $m=2$ of \cite[Cor.~3.3]{Parry1992}; we include a short proof. Part (ii) uses the word metric of a group $\Gamma$ studied in
+the unrefereed preprint \cite{gamma}; we prove the formula for it in Appendix~\ref{sec:metricproof}, independently of that preprint. Part (ii) is a theorem in Lean (\lean{HTGM13.main_wreath_ii}; see \S\ref{sec:wreath}, after the proof of the theorem, for what exactly is formal). Part (i) is a theorem in Lean too (\lean{HTWR4.main_wreath_i}, with the formula \eqref{eq:parry} for a general lamp group as \lean{HTWR.parry_general}), proved from the definitions of word length and of the growth series, and so is the number of elements of $X_F$ (\lean{HTGM14.card_XF}).
+
+The proof of (ii) goes as follows. A labelled extension $\mathcal P_F$ of $\Gamma$ has a word metric given by an explicit formula (Proposition~\ref{prop:label}); its growth series is a resolvent $\UU_\kappa$, $\kappa=|F|$ (Proposition~\ref{prop:assembly}), which has a closed form in terms of a $q$-series $f$ (Theorem~\ref{thm:closed}); the even section of $\UU_\kappa$ has small polar parts at roots of unity of odd order for the $p$-adic valuation, $p\mid\kappa$, and the criterion of \cite{ht-valuation} applies (Theorem~\ref{thm:UU}); and $W$ is the subgroup of elements of even length of $\mathcal P_F$, with $X_F$ the products of two letters (Lemma~\ref{lem:evengroup}). The same method gives that $\Gamma$ contains $\Z\wr\Z$ with index $2$ and that its growth series for five natural generators is differentially transcendental (Corollary~\ref{cor:Gamma5}); for the two generators $\{a^{\pm1},\nu\}$ the question is open (Question~\ref{q:Gamma}).
+
+\paragraph{Context and limits of the claims.} Differentially transcendental growth series are known to exist for a
+different reason. By an observation of Thurston (see Cannon \cite{Cannon1980} and Grigorchuk and de la Harpe \cite{GrigorchukHarpe1997}; a proof is
+written out in \cite[Prop.~3.1]{Bodart2025}), a recursively presented group with undecidable word problem has a
+non-computable growth series for every finite generating set. Bodart also gives groups with a rational growth series for one generating set
+and a non-computable one for another \cite[Prop.~3.2 and~3.4]{Bodart2025}. A differentially algebraic series with rational coefficients is
+determined by a differential equation over $\Q(x)$ and finitely many coefficients, hence is computable (see Denef and Lipshitz
+\cite{DenefLipshitz1984} for algorithmic questions on such series). So the non-computable series among these are differentially transcendental; this inference is ours. The groups of Theorem~\ref{main:wreath}
+have solvable word problem and their series are explicit. For the growth series of the generic right-triangle reflection group, another explicit example, see \cite{ht-triangle}. That one group can have a rational
+and a transcendental growth series is due to Stoll \cite{Stoll1996}, for higher Heisenberg groups; see
+\cite{DuchinShapiro2019,Bodart2025} for later comments. For wreath products over finite sets, Johnson \cite{Johnson1991}
+obtained rationality for certain generating sets (see \cite[\S C.1]{Bartholdi2017}; we have not seen \cite{Johnson1991}
+itself); the top group $\Z$ considered here is infinite.
+
+\paragraph{Notation.} $\kappa$ is the order of $F$ (also used as an indeterminate), $q=x^2$, and $x$ is the
+variable of the growth series, while $x_j\in\Z$ is the value on the edge $j$ of the configuration of an element of
+$\Gamma$. The letter $t$ is a transcendental number of modulus $1$, and $s=q-c$ is the local coordinate at a point $c$. $N$ is the order of a root of unity, and $\pi_j$, $\pi(z)$ are residues.
+
+\paragraph{Organisation.} Section~\ref{sec:prelim} recalls differential algebra and the criterion of \cite{ht-valuation}. Section~\ref{sec:wreath} proves Theorem~\ref{main:wreath} and Corollary~\ref{cor:Gamma5}. Open questions are in \S\ref{sec:open}. Appendix~\ref{sec:metricproof} proves the word metric of $\Gamma$, and Appendix~\ref{app:lean} describes the formalisation.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Differential algebra}\label{sec:diffalg}
+
+All fields have characteristic $0$. Let $k\subseteq L$ be differential fields and write $k\langle f\rangle$ for the
+differential field generated by $f$ over $k$. An element $f\in L$ is differentially algebraic over $k$ if and only if
+$\trdeg_kk\langle f\rangle<\infty$: if $\Omega(f,\dots,f^{(N)})=0$ with $\Omega\neq0$ of minimal order $N$ and, for that order,
+minimal degree, then $\partial \Omega/\partial Y_N$ does not vanish at $f$, and differentiating the relation gives
+$f^{(N+1)}\in k(f,\dots,f^{(N)})$; the converse is clear. It follows from the additivity of transcendence degrees that the elements of $L$ that are differentially algebraic over $k$ form a
+differential field, and that an element differentially algebraic over this field is differentially algebraic over $k$ (see Kolchin
+\cite{Kolchin1973}). The derivations $d/dq$ and $q\,d/dq$ give the same notion over $\C(q)$.
+
+\begin{lemma}\label{lem:DA}
+Let $H\in\C[[x]]$ and $H(x)=H_0(x^2)+xH_1(x^2)$. If $H$ is differentially algebraic over $\C(x)$, then
+$H_0(q)$ is differentially algebraic over $\C(q)$.
+\end{lemma}
+\begin{proof}
+$H(-x)$ is differentially algebraic over $\C(x)$, hence so is $H_0(x^2)=\frac12(H(x)+H(-x))$. Since
+$d/dx=2x\,d/dq$ for $q=x^2$, the field $\C(x)\langle H_0(x^2)\rangle$ is the compositum of $\C(x)$ and $\C(q)\langle H_0(q)\rangle$, and
+$\C(x)$ is algebraic over $\C(q)$. So $\trdeg_{\C(q)}\C(q)\langle H_0\rangle<\infty$.
+\end{proof}
+
+\subsection{The criterion, quoted from \texorpdfstring{\cite{ht-valuation}}{the valuation paper}}\label{sec:crit}
+
+The following definitions and the theorem are from \cite{ht-valuation} (\S2 there), where the theorem is proved; it is not proved here. Let $\OO$ be a complete discrete valuation ring of characteristic $0$ with valuation $v$. A finite extension $K'$ of its fraction field is given the unique extension of $v$; $\OO'$ is its
+valuation ring. For a series $g$, $v(g)$ is the infimum of the valuations of its coefficients. Let $\Sigma=\{d\in\OO[q]:d(0)\in\OO^\times\}$, and let $\RR$ be the closure
+of $\OO[q]_\Sigma\subset\OO[[q]]$ for the Gauss norm. For $c\in\OO'$ and $s=q-c$ let
+\[
+  \EE_c=\Bigl\{\sum_{i\in\Z}a_is^i:\ a_i\in\OO',\ v(a_i)\to\infty\text{ as }i\to-\infty\Bigr\},\qquad
+  \EE_c^{\ge M}=\{g\in\EE_c:v(g)\ge M\}.
+\]
+There is a unique continuous ring homomorphism $\iota_c:\RR\to\EE_c$ extending $\OO\subseteq\OO'$ with $\iota_c(q)=c+s$; for a rational function whose denominator is a power of
+$s$ times a unit of $\OO'[[s]]$, $\iota_c$ gives the Laurent expansion at $c$. For $f\in\RR$ with $\iota_c(f)=\sum_ia_is^i$, the polar coefficients are the $a_{-i}$, $i\ge1$, and $n_c(f)=\min_{i\ge1}v(a_{-i})$.
+
+\begin{theorem}[{\cite{ht-valuation}, the criterion with bounded pole order}]\label{thm:Aprime}
+Let $f\in\RR$. Suppose that there are an integer $D\ge1$, an infinite sequence of points $c$, each in the valuation ring $\OO'$ of a finite extension, with pairwise distinct
+reductions, and numbers $M_c$ with $v(a_{-i})\ge M_c$ for all $i>D$, such that $n_c(f)<M_c$ and
+\[
+  \min\bigl(M_c,2n_c(f)\bigr)-n_c(f)\longrightarrow\infty .
+\]
+Then $f$ satisfies no algebraic differential equation over $K(q)$, $K$ the fraction field of $\OO$. If
+moreover the coefficients of $f$ lie in a subfield of $K$ embedded in $\C$, then $f$, read in
+$\C[[q]]$, is differentially transcendental over $\C(q)$.
+\end{theorem}
+
+This is a theorem in Lean (\lean{theoremA'}, \lean{theoremA'_general}), in the encoding described in \cite{ht-valuation} and recalled in Appendix~\ref{app:lean}.
+
+\section{Wreath products \texorpdfstring{$(\Z\times F)\wr\Z$}{(Z x F) wr Z}}\label{sec:wreath}
+
+\subsection{The group \texorpdfstring{$\Gamma$}{Gamma} and its word metric}\label{sec:metric}
+
+Let $t$ be transcendental with $|t|=1$, $a(z)=tz+1-t$, $\nu(z)=-z$ and $\Gamma=\langle a,\nu\rangle$. For
+$\mathsf s=\pm1$, $k\in\Z$ and $x:\Z\to\Z$ finitely supported let $(\mathsf s,k,x)$ denote the map
+$z\mapsto\mathsf st^kz+\sum_jx_j(t^j-t^{j+1})$. We think of $j$ as the edge between the vertices $j$ and $j+1$
+of the line $\Z$ and of $k$ as the position of a marker. For $g=(\mathsf s,k,x)$ and with $e_j$ the indicator of the edge $j$,
+composition gives
+\begin{equation}\label{eq:action}
+  ga=(\mathsf s,k+1,x+\mathsf s\,e_k),\qquad ga^{-1}=(\mathsf s,k-1,x-\mathsf s\,e_{k-1}),\qquad g\nu=(-\mathsf s,k,x),
+\end{equation}
+so every element of $\Gamma$ is of this form. The map determines the triple: its linear part is $\mathsf st^k$, and $t$ is
+not a root of unity; its constant term is $(1-t)\sum_jx_jt^j$, and $t$ is transcendental.
+Let $\tau_j=1$ for $0\le j<k$, $\tau_j=-1$ for $k\le j<0$ and $\tau_j=0$ otherwise. By \eqref{eq:action} a letter $a^{\pm1}$
+changes $x_j$ and $\tau_j$ by $\pm1$ for one and the same $j$, and $\nu$ changes neither. Hence $x_j\equiv\tau_j$ modulo $2$
+on $\Gamma$, and $\varphi_j=\frac12(x_j+\tau_j)$ is an integer; a letter $a^{\pm1}$ read in mode $\mathsf s=+1$ changes
+$\varphi_j$ by $\pm1$ according to the direction, and in mode $\mathsf s=-1$ it does not change $\varphi$.
+Let $\hull(g)$ be the smallest interval of vertices containing $0$, $k$
+and both ends of every edge $j$ with $x_j\ne0$. Put $w(0)=2$, $w(m)=|m|$ for $m\ne0$, and
+\[
+  \mathcal V(g)=\sum_{v\in\Z}\bigl|\varphi_v-\varphi_{v-1}-[v=0]+[v=k][\mathsf s=+1]\bigr| .
+\]
+
+\begin{theorem}\label{thm:metric}
+Every triple $(\mathsf s,k,\varphi)$ with $\varphi:\Z\to\Z$ finitely supported belongs to $\Gamma$, and its word length with
+respect to $\{a^{\pm1},\nu\}$ is $\sum_{j}w(x_j)+\mathcal V(g)$, the first sum being over the edges of $\hull(g)$.
+\end{theorem}
+This is \cite[\texttt{thm:metric}]{gamma}. A proof that is different from the one given there and does not use it is in Appendix~\ref{sec:metricproof}, together with Lemma~\ref{lem:lower}, which is used below. So this section, and with it Theorem~\ref{main:wreath}(ii), depends on that appendix; the printed proof is not formalised. Lean proves the same formula for the concrete maps $z\mapsto\mathsf st^kz+(1-t)\sum_jx_jt^j$ with $t$ transcendental (the condition $|t|=1$ is not used) by another proof, by showing that $\mathcal V$ plus the edge sum is $1$-Lipschitz and decreases along a generator at every element other than $1$; the lower bound of Lemma~\ref{lem:lower} is proved there too. Of the steps that follow in this section, the labelling (Proposition~\ref{prop:label}) is formalised, and the assembly (Proposition~\ref{prop:assembly}) is replaced in Lean by another argument; see the paragraph that follows the proof of Theorem~\ref{main:wreath}. The Lean word metric of the triangle group (\lean{HTWM.word_metric}) is a different statement, about another group and generating set.
+
+\subsection{Adding labels}
+
+Let $F$ be a finite group, $\kappa=|F|$, and let $F\wr\Z=F^{(\Z)}\rtimes\langle\mathsf b\rangle$; an element is a pair $(h,k)$ with
+$h=(h_j)_{j\in\Z}$ finitely supported and $k\in\Z$, right multiplication by $f\in F$ (the lamp group at $0$) multiplies $h_k$ by $f$ on the
+right, and right multiplication by $\mathsf b$ raises $k$ by $1$. Let
+\[
+  \mathcal P=\mathcal P_F=\Gamma\times_\Z(F\wr\Z)
+\]
+be the group of pairs with the same marker position $k$. Its elements are written $(g,h)$ with $g\in\Gamma$ and
+$h\in F^{(\Z)}$. Put
+\[
+   \Slab=\{(a,f\mathsf b)^{\pm1}:f\in F\}\cup\{(\nu,1)\}.
+\]
+Right multiplication by $(a,f\mathsf b)$ moves the marker across the edge $k$ upwards and multiplies $h_k$ by $f$; right multiplication by $(a,f\mathsf b)^{-1}$ moves it across the edge
+$k-1$ downwards and multiplies $h_{k-1}$ by $f^{-1}$. We therefore regard $h_j$ as a label of the edge $j$: every crossing of $j$
+multiplies $h_j$ on the right by an arbitrary element of $F$, and nothing else changes $h_j$. Let $\hull(g,h)$ be the
+smallest interval of vertices containing $\hull(g)$ and both ends of every edge $j$ with $h_j\ne1$.
+
+\begin{proposition}\label{prop:label}
+$\Slab$ generates $\mathcal P$, and for $(g,h)\in\mathcal P$
+\[
+   |(g,h)|_{\Slab}=\sum_{j\text{ edge of }\hull(g,h)}w(x_j)+\mathcal V(g).
+\]
+\end{proposition}
+\begin{proof}
+\emph{Lower bound.} A word of length $n$ for $(g,h)$ projects letter by letter to a word of length $n$ for $g$. With $m_j$
+as in Lemma~\ref{lem:lower}, $m_j\ge1$ whenever $h_j\ne1$. The visited vertices form an interval containing $0$, $k$ and both
+ends of every edge with $x_j\neq0$ or $h_j\ne1$, hence containing $\hull(g,h)$; so every edge of $\hull(g,h)$ is
+crossed. By parity $m_j\ge w(x_j)$ there. Together with the bound for the letters $\nu$ this gives $n\ge\sum w(x_j)+\mathcal V(g)$.
+
+\emph{Upper bound.} Take a geodesic word for $g$. By Theorem~\ref{thm:metric} its length is
+$\sum_{\hull(g)}w(x_j)+\mathcal V(g)$. By the lower bound (with $h=1$) equality holds everywhere, so $m_j=w(x_j)$ on
+the edges of $\hull(g)$ and $m_j=0$ elsewhere. So the walk stays in $\hull(g)$ and visits both its end vertices. Let $\hull(g,h)$ have $r$ edges to
+the right and $r'$ edges to the left of $\hull(g)$. At a moment when the marker is at the right end of $\hull(g)$ insert
+$a^ra^{-r}$, and at a moment when it is at the left end insert $a^{-r'}a^{r'}$. The word still represents $g$, and its
+length has grown by $2(r+r')$, which is the sum of $w(x_j)=w(0)=2$ over the new edges. Now every edge of $\hull(g,h)$ is crossed at least once and no
+other edge is crossed. Replace the letters $a^{\pm1}$ by letters $(a,f\mathsf b)^{\pm1}$, choosing $f$ at the first crossing of each edge $j$ so that the label becomes $h_j$, and $f=1$ at
+all other crossings. The result is a word of the required length for $(g,h)$. Since $(g,h)$ was arbitrary, $\Slab$ generates $\mathcal P$.
+\end{proof}
+
+In Lean the proposition is \lean{HTGM6.label_metric}: every element is the value of a word of the stated length, and of no shorter word. There $\mathcal P_F$ is a model: the set of pairs of a triple $(\mathsf s,k,\varphi)$ and a finitely supported labelling $h$, with the right action of the letters of $\Slab$ given by the formulas above; it is not given a group structure. The Lean proof is not the printed one: as for Theorem~\ref{thm:metric}, the right side is shown to be $1$-Lipschitz
+for the letters and to decrease along some letter at every element other than $1$.
+
+\subsection{The growth series as a resolvent}
+
+Let $q=x^2$. On functions on $\Z$ (index $\varphi$) let $K=[x^{|\varphi-\varphi'|}]$, $(Sf)(\varphi)=f(\varphi-1)$,
+$D_T=\diag(x^{|2\varphi-1|})$, and $D_B=\diag(x^{2|\varphi|})$ except that the entry at $\varphi=0$ is $x^2$. Let $\delta_0$ be the unit
+vector at $0$ and $\langle f,g\rangle=\sum_\varphi f(\varphi)g(\varphi)$. For a parameter $\kappa$ put
+\begin{gather}
+  \beta=(1-q)(I-\kappa D_BK)^{-1}\delta_0,\qquad\gamma=K\beta,\qquad b=\gamma+S\gamma,\notag\\
+  \UU_\kappa(x)=\langle\beta,\gamma+S^{-1}\gamma\rangle+\bigl\langle b,(I-\kappa D_TK)^{-1}\kappa D_Tb\bigr\rangle .\label{eq:UU}
+\end{gather}
+Since $D_T\equiv0$ modulo $x$ and $D_B\equiv0$ modulo $x^2$, this is a well-defined element of $\Z[\kappa][[x]]$.
+
+\begin{proposition}\label{prop:assembly}
+The growth series of $\mathcal P_F$ with respect to $\Slab$ is $\UU_\kappa(x)$ with $\kappa=|F|$.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:metric} the elements are the data $(\mathsf s,k,\varphi,h)$. Let $k\ge1$, $\hull(g,h)=[l,r]$ and $\theta=[\mathsf s=+1]$. On the travel edges
+$0\le j<k$ we have $x_j=2\varphi_j-1$, with weight $x^{w(x_j)}=D_T(\varphi_j)$, and on the other edges of the hull $x_j=2\varphi_j$, with weight
+$D_B(\varphi_j)$. Each edge carries one of $\kappa$ labels. The vertex terms give the factor $K(\varphi_{v-1},\varphi_v)$ at
+$v\ne0,k$ (also at the ends of the hull, where the value outside is $0$), $K(\varphi_{-1}+1,\varphi_0)$ at $v=0$, and
+$K(\varphi_{k-1}-\theta,\varphi_k)$ at $v=k$. Consider the edges $k,\dots,r-1$ on the right. Either there are none, and then $\varphi_k=0$, or
+$(\varphi_{r-1},h_{r-1})\neq(0,1)$. So the total weight of these edges and of the vertices $v>k$, as a function of
+$\varphi_k$, is
+\[
+  \delta_0+\sum_{n\ge1}(\kappa D_BK)^{n-1}(\kappa D_B-q\,\delta_0\delta_0^{\top})K\delta_0
+  =\delta_0+(I-\kappa D_BK)^{-1}(\kappa D_BK\delta_0-q\delta_0)=\beta .
+\]
+By reflection the edges on the left give $\beta$ as a function of $\varphi_{-1}$. Since $\sum_\psi\beta(\psi)K(\psi+1,\varphi)=(S\gamma)(\varphi)$ and
+$\sum_\psi K(\varphi-\theta,\psi)\beta(\psi)=(S^\theta\gamma)(\varphi)$, the sum over $\theta\in\{0,1\}$ and all $k\ge1$ is
+$W_+=\langle S\gamma,\mathsf Hb\rangle$ with $\mathsf H=(I-\kappa D_TK)^{-1}\kappa D_T$. Let $(\Pi f)(\varphi)=f(1-\varphi)$. It commutes with $K$ and $D_T$. As $\gamma$ is even,
+$\Pi S\gamma=\gamma$ and $\Pi b=b$. So $W_+=\langle\gamma,\mathsf Hb\rangle$ too, and $W_+=\frac12\langle b,\mathsf Hb\rangle$. The map
+$(\mathsf s,k,\varphi_j,h_j)\mapsto(\mathsf s,-k,-\varphi_{-1-j},h_{-1-j})$ reflects the line, sends $x$ to $-x$ edgewise and preserves the vertex terms, hence
+the length; so the sum over $k\le-1$ is also $W_+$. For $k=0$ the only special vertex is $0$, with factor
+$K(\varphi_{-1}+1-\theta,\varphi_0)$, and the sum is $\langle\beta,\gamma\rangle+\langle\beta,S^{-1}\gamma\rangle$.
+\end{proof}
+
+This proposition and Theorem~\ref{thm:closed} below are not formalised as printed, because $\UU_\kappa$ is not defined in Lean. What Lean proves instead is their composite for $\kappa=|F|$; see the paragraph that follows the proof of Theorem~\ref{main:wreath}.
+
+\subsection{Closed form}\label{sec:closed}
+
+Put
+\[
+  \tau_n=\frac{(-1)^n(1-q)^{n+1}q^{n(n+1)/2}}{(q;q)_n(q;q)_{n+1}},\qquad f(z)=\sum_{n\ge0}\tau_nz^n,\qquad
+  \rho(z)=\frac{f(qz)}{f(z)}=\sum_{j\ge0}\rho_jz^j .
+\]
+From $\tau_n(1-q^n)(1-q^{n+1})=-(1-q)q^n\tau_{n-1}$ we get
+\begin{equation}\label{eq:f}
+  f(z/q)+q\,f(qz)=\bigl(1+q-(1-q)z\bigr)f(z),
+\end{equation}
+and, writing \eqref{eq:f} at $qz$ and dividing by $f(qz)$,
+\begin{equation}\label{eq:rho}
+  \rho(z)\bigl[1+q-(1-q)qz-q\rho(qz)\bigr]=1 ,
+\end{equation}
+that is, $\rho_0=1$ and for $j\ge1$
+\begin{equation}\label{eq:rhorec}
+  (1-q^{j+1})\rho_j=(1-q)q\,\rho_{j-1}+q\sum_{\substack{i+i'=j\\ i,i'\ge1}}q^{i'}\rho_i\rho_{i'} .
+\end{equation}
+Let $\phi_m=f(\kappa x^m)$. For $m\ge-1$ it is a power series in $x$ with coefficients in $\Z[\kappa]$ and constant term $1$. Put
+\[
+  r=\rho(\kappa)=\phi_2/\phi_0,\qquad o=\rho(\kappa/x)=\phi_1/\phi_{-1};
+\]
+both are in $1+x\Z[\kappa][[x]]$. For indeterminates $r,o$ let
+\begin{gather*}
+  \Delta=1+q-(1-q)\kappa q-2qr,\qquad c_\kappa=x+(1+x)\kappa,\\
+\begin{aligned}
+  \mathcal N={}&\kappa\Bigl(q-2+\frac2{1-x}\Bigr)-\kappa(1-q)xr+\frac{x(1+x)^2}{(1-q)^2}\bigl[1+qr^2-(1+q-(1-q)\kappa)r\bigr]\\
+  &-\frac{2x^2(c_\kappa-xr)}{(1-q)(1-x)(1-xo)}\bigl[(r-1)+o\,(q-(1-q)\kappa-qr)\bigr],
+\end{aligned}\\
+  \mathcal X(r,o;\kappa,x)=\frac{(1-q)^4\mathcal N}{\Delta^2}+\frac{(1-q)^3(1+xr)}{\Delta}.
+\end{gather*}
+
+\begin{theorem}\label{thm:closed}
+In $\Z[\kappa][[x]]$, $\ \UU_\kappa(x)=\mathcal X\bigl(\rho(\kappa),\rho(\kappa/x);\kappa,x\bigr)$.
+\end{theorem}
+\begin{proof}
+Both sides are in $\Z[\kappa][[x]]$: on the right, $\Delta$, $1-xo$, $1-x$ and $1-q$ have constant term $1$. So it is enough to prove equality for
+every fixed integer $\kappa\ge1$ and all sufficiently small real $x>0$. For such $x$ the operators $\kappa D_BK$ and $\kappa D_TK$ have norm less than $1$ on $\ell^2(\Z)$. Apart from the
+factors $1-q$, all matrix entries in the Neumann series of \eqref{eq:UU} are power series in $x$ with nonnegative coefficients, and the sums converge; so they converge absolutely as double series, and
+the value at $x$ of the formal series $\UU_\kappa$ is given by \eqref{eq:UU} read in $\ell^2(\Z)$. The right side is likewise the value of a power series convergent near $0$. Let
+$\mathbf e(z)=z^{1/2}f(z)$ and $\mathbf e_m=\mathbf e(\kappa x^m)$, $m\in\Z$. By \eqref{eq:f},
+\begin{equation}\label{eq:em}
+  x\,\mathbf e_{m-2}-(1+q)\,\mathbf e_m+x\,\mathbf e_{m+2}=-(1-q)\,\kappa x^m\,\mathbf e_m .
+\end{equation}
+The inverse of $K$ is $\mathsf L=(1-q)^{-1}\operatorname{tridiag}(-x,1+q,-x)$; we also apply $\mathsf L$ as a difference operator to bounded sequences.
+
+(a) \emph{The vector $\gamma$.} We have $\beta=\kappa D_B\gamma+(1-q)\delta_0$ and $\mathsf L\gamma=\beta$. Let $g_p=\mathbf e_{2|p|}$. By \eqref{eq:em},
+$(\mathsf Lg)_p=\kappa q^{|p|}g_p$ for $p\ne0$, and $(\mathsf Lg)_0-\kappa qg_0=\Delta_0/(1-q)$ with
+$\Delta_0=(1+q-(1-q)\kappa q)\mathbf e_0-2x\mathbf e_2$. For small $x$ we have $\Delta_0\ne0$, and the equation $\mathsf L\gamma-\kappa D_B\gamma=(1-q)\delta_0$ has only one solution in $\ell^2$. So
+$\gamma=c\,g$ with $c=(1-q)^2/\Delta_0$. With $b'=g+Sg$ this gives
+\begin{gather*}
+   \UU_\kappa=c^2(\mathcal A+\mathcal B)+c\,(1-q)(\mathbf e_0+\mathbf e_2),\\
+   \mathcal A=\langle\kappa D_Bg,g+S^{-1}g\rangle,\qquad \mathcal B=\bigl\langle b',(I-\kappa D_TK)^{-1}\kappa D_Tb'\bigr\rangle .
+\end{gather*}
+
+(b) \emph{The resolvent.} The vector $y=(I-\kappa D_TK)^{-1}\kappa D_Tb'$ is the unique $\ell^2$ solution of $y=\kappa D_T(Ky+b')$. If $u=Ky+b'$, then $y=\kappa D_Tu$ and
+\begin{equation}\label{eq:inhom}
+  (\mathsf L-\kappa D_T)u=\mathsf Lb'.
+\end{equation}
+Conversely let $u$ be a bounded solution of \eqref{eq:inhom} and $y=\kappa D_Tu\in\ell^2$. Then $u-b'-Ky$ is a bounded sequence killed by $\mathsf L$, that is, a bounded combination
+of $x^p$ and $x^{-p}$, so it is $0$, and $y$ is the solution above. Therefore $\mathcal B=\langle b',\kappa D_Tu\rangle$ for the
+unique bounded solution $u$ of \eqref{eq:inhom}. By symmetry $u_{1-p}=u_p$. We claim that for $j\ge1$
+\begin{equation}\label{eq:u}
+  u_j=\frac{\mathbf e_{2j-2}-x\mathbf e_{2j}}{1-x}+\alpha\,\mathbf e_{2j-1},\qquad
+  \alpha=\frac{c_\kappa\mathbf e_0-\mathbf e_2}{\mathbf e_{-1}-\mathbf e_1}.
+\end{equation}
+Let $\tilde u_j$ and $\tilde b_j=\mathbf e_{2j}+\mathbf e_{2j-2}$ be defined for all $j\ge0$ by the formula in \eqref{eq:u} and by this formula; then $b'_j=\tilde b_j$ for $j\ge1$.
+By \eqref{eq:em}, for $j\ge1$
+\[
+  \bigl((\mathsf L-\kappa D_T)\tilde u\bigr)_j=\kappa\bigl(x^{2j-2}\mathbf e_{2j-2}+x^{2j}\mathbf e_{2j}\bigr)=(\mathsf L\tilde b)_j ,
+\]
+because $(\mathbf e_{2j-1})_j$ solves the homogeneous equation. So \eqref{eq:inhom} holds for $j\ge2$. For $j=1$ the actual sequences have $u_0=u_1$ and
+$b'_0=b'_1$, so the equation holds if and only if $\tilde u_1-\tilde u_0=\tilde b_1-\tilde b_0=\mathbf e_2-\mathbf e_{-2}$. Inserting the formula for
+$\tilde u$, this is
+\[
+  \alpha(\mathbf e_1-\mathbf e_{-1})=\frac{\mathbf e_2+x\mathbf e_{-2}-(1+x)\mathbf e_0}{1-x},
+\]
+and by \eqref{eq:em} with $m=0$, $x\mathbf e_{-2}=(1+q-(1-q)\kappa)\mathbf e_0-x\mathbf e_2$, so the right side is $\mathbf e_2-c_\kappa\mathbf e_0$. This is the value of $\alpha$ in \eqref{eq:u}. The denominator
+$\mathbf e_{-1}-\mathbf e_1=(\kappa/x)^{1/2}(\phi_{-1}-x\phi_1)$ is not $0$ for small $x$. This proves \eqref{eq:u}. Put
+\begin{gather*}
+  Q_0=\sum_{j\ge0}\kappa q^j\mathbf e_{2j}^2,\qquad \mathcal M=\sum_{j\ge1}\kappa x^{2j-1}\mathbf e_{2j}\mathbf e_{2j-2},\qquad
+  \mathcal Q=\sum_{j\ge1}\kappa x^{2j-1}\mathbf e_{2j-1}(\mathbf e_{2j}+\mathbf e_{2j-2}).
+\end{gather*}
+By symmetry $\mathcal B=2\sum_{j\ge1}\kappa x^{2j-1}(\mathbf e_{2j}+\mathbf e_{2j-2})u_j$, and expanding the product,
+\[
+  \mathcal B=2\Bigl[-Q_0+\frac{\kappa\mathbf e_0^2}{1-x}+\mathcal M+\alpha\mathcal Q\Bigr].
+\]
+
+(c) Splitting the sum over $p$ in $\mathcal A$ into $p=0$, $p\ge1$ and $p\le-1$,
+\[
+  \mathcal A=\kappa q\,\mathbf e_0(\mathbf e_0+\mathbf e_2)+2(Q_0-\kappa\mathbf e_0^2)+(\mathcal M/x-\kappa\mathbf e_0\mathbf e_2)+x\mathcal M .
+\]
+So $Q_0$ cancels, and
+\[
+  \mathcal A+\mathcal B=\kappa\mathbf e_0^2\Bigl(q-2+\frac2{1-x}\Bigr)-\kappa(1-q)\mathbf e_0\mathbf e_2+\frac{(1+x)^2}{x}\mathcal M+2\alpha\mathcal Q .
+\]
+
+(d) \emph{Evaluation of $\mathcal M$.} Let $u_n=\mathbf e_{2n}$ and $c_n=(1+q-(1-q)\kappa q^n)/x$ (in this step only). Then \eqref{eq:em} is $u_{n+1}+u_{n-1}=c_nu_n$. Hence
+$I_n:=u_n^2+u_{n+1}^2-c_nu_nu_{n+1}=u_n^2+u_{n-1}^2-c_nu_nu_{n-1}$, and
+$I_n-I_{n-1}=(c_{n-1}-c_n)u_{n-1}u_n=-\frac{(1-q)^2\kappa}xq^{n-1}u_{n-1}u_n$. As $I_n\to0$, summing over $n\ge1$ gives
+\[
+  \mathcal M=\frac{q\,I_0}{(1-q)^2}=\frac{q(\mathbf e_0^2+\mathbf e_2^2)-x(1+q-(1-q)\kappa)\mathbf e_0\mathbf e_2}{(1-q)^2}.
+\]
+
+(e) \emph{Evaluation of $\mathcal Q$.} Let $\mathsf W(z)=x[\mathbf e(z)\mathbf e(qxz)-\mathbf e(qz)\mathbf e(xz)]$. Using \eqref{eq:f} at $z$ and at $xz$ one finds
+$\mathsf W(z)-\mathsf W(z/q)=(1-q)(1-x)\,z\,\mathbf e(z)\mathbf e(xz)$, and $\mathsf W(z)\to0$ as $z\to0^+$. Summing over $z=\kappa x^{2j-1}$ and over $z=\kappa x^{2j-2}$, $j\ge1$,
+\[
+  \mathcal Q=-\frac{\mathsf W(\kappa/x)+x\mathsf W(\kappa/q)}{(1-q)(1-x)}
+  =-\frac{x\bigl[\mathbf e_{-1}(\mathbf e_2-x\mathbf e_0)+\mathbf e_1(x\mathbf e_{-2}-\mathbf e_0)\bigr]}{(1-q)(1-x)} .
+\]
+
+(f) Now $\mathbf e_0=\kappa^{1/2}\phi_0$, $\mathbf e_2=xr\,\mathbf e_0$, $\mathbf e_1=xo\,\mathbf e_{-1}$, $\Delta_0=\mathbf e_0\Delta$, and
+$x\mathbf e_{-2}-\mathbf e_0=(q-(1-q)\kappa-qr)\mathbf e_0$. Insert this in (c), (d) and (e) and divide by $\mathbf e_0^2$. The result is $(\mathcal A+\mathcal B)/\mathbf e_0^2=\mathcal N$, and
+$\UU_\kappa=(1-q)^4\mathcal N/\Delta^2+(1-q)^3(1+xr)/\Delta$.
+\end{proof}
+
+We need the first terms of $\mathcal X$ at $(r,o,\kappa)=(1,1,0)$. Subscripts denote partial derivatives.
+
+\begin{lemma}\label{lem:X}
+$\mathcal X$ is a power series in $r-1$, $o-1$, $\kappa$ with coefficients in $\Z[x,\frac1{1-q}]$. Moreover
+\[
+   \mathcal X_o=\frac{2(1-q)^3x^2\bigl(x(1-r)+(1+x)\kappa\bigr)^2}{\Delta^2(1-xo)^2},
+\]
+and at $(1,1,0)$: $\ \mathcal X_r=0$, $\ \mathcal X_{rr}=2x^3(1+x)^2$, $\ \mathcal X_{r\kappa}=2x^3+8x^4+6x^5-4x^6-4x^7$.
+\end{lemma}
+\begin{proof}
+At $(1,1,0)$ we have $\Delta=1-q$ and $1-xo=1-x$, and $\frac1{1-x}=\frac{1+x}{1-q}$. This gives the first statement. For the second put
+$T=q-(1-q)\kappa-qr$. Then $\frac{\partial}{\partial o}\frac{(r-1)+oT}{1-xo}=\frac{T+x(r-1)}{(1-xo)^2}$, and
+$T+x(r-1)=-(1-x)(x(1-r)+(1+x)\kappa)$, while $c_\kappa-xr=x(1-r)+(1+x)\kappa$. 
+
+For the last statement put $o=1$, $r=1+\varepsilon$, $\eta=1-q$. Then
+\begin{gather*}
+ 1+qr^2-(1+q-\eta\kappa)r=-\eta\varepsilon+q\varepsilon^2+\eta\kappa(1+\varepsilon),\qquad
+ (r-1)+(q-\eta\kappa-qr)=\eta(\varepsilon-\kappa),\\
+ c_\kappa-xr=(1+x)\kappa-x\varepsilon,\qquad\Delta=\eta-2q\varepsilon-\eta q\kappa .
+\end{gather*}
+With $\frac{1}{(1-x)^2}=\frac{(1+x)^2}{\eta^2}$ and $\frac{\eta}{1-x}=1+x$ the definition of $\mathcal N$ becomes the exact formula
+\begin{align*}
+ \eta\mathcal N={}&\kappa\bigl[\eta(q-2)+2(1+x)\bigr]-\eta^2x\kappa(1+\varepsilon)+x(1+x)^2\Bigl[-\varepsilon+\frac q\eta\varepsilon^2+\kappa+\varepsilon\kappa\Bigr]\\
+ &-\frac{2x^2(1+x)^2}{\eta}\bigl[(1+x)\kappa-x\varepsilon\bigr](\varepsilon-\kappa).
+\end{align*}
+So, modulo $\kappa^2$, $\eta\mathcal N\equiv n_1\varepsilon+n_2\varepsilon^2+n_3\kappa+n_4\varepsilon\kappa$ with
+\begin{gather*}
+ n_1=-x(1+x)^2,\qquad n_2=\frac{3x^3(1+x)^2}\eta,\qquad n_3=x(1+x)^3(2-x),\\
+ n_4=x(1+x)^2-\eta^2x-\frac{2x^2(1+x)^2(1+2x)}{\eta};
+\end{gather*}
+for $n_3$ note that $(x^2-2)(1-x^2)+2(1+x)-x(1-x^2)^2+x(1+x)^2=2x+5x^2+3x^3-x^4-x^5$. Put $u=\frac{2q}\eta\varepsilon+q\kappa$, so that $\Delta=\eta(1-u)$ and
+\[
+ \mathcal X=\eta\,(\eta\mathcal N)(1+2u+3u^2+\cdots)+\eta^2(1+x+x\varepsilon)(1+u+u^2+\cdots).
+\]
+The coefficient of $\varepsilon$ is
+\[
+ \eta n_1+\eta^2x+2\eta q(1+x)=\eta x\bigl[-(1+x)^2+(1-x^2)+2x(1+x)\bigr]=0,
+\]
+that of $\varepsilon^2$ is
+\begin{align*}
+ \eta n_2+4qn_1+2\eta qx+4q^2(1+x)&=-x^3(1+x)^2+2x^3(1-x^2)+4x^4(1+x)\\
+ &=x^3(1+x)^2,
+\end{align*}
+and that of $\varepsilon\kappa$ is
+\begin{align*}
+ &\eta n_4+2\eta qn_1+4qn_3+\eta^2qx+4\eta q^2(1+x)\\
+ &\quad=\eta x(1+x)^2-\eta^3x-2x^2(1+x)^2(1+2x)-2\eta x^3(1+x)^2\\
+ &\qquad+4x^3(1+x)^3(2-x)+\eta^2x^3+4\eta x^4(1+x)\\
+ &\quad=2x^3+8x^4+6x^5-4x^6-4x^7 .
+\end{align*}
+These are $\mathcal X_r$, $\frac12\mathcal X_{rr}$ and $\mathcal X_{r\kappa}$ at $(1,1,0)$.
+\end{proof}
+
+By \eqref{eq:rhorec}, $\rho_j\in\Z[q][\frac1{1-q^m}:m\le j+1]$. With Theorem~\ref{thm:closed} and Lemma~\ref{lem:X} we get
+\begin{equation}\label{eq:Uj}
+  \UU_\kappa(x)=\sum_{j\ge0}\kappa^jU_j(x),\qquad U_j\in\Z\bigl[x^{\pm1},\tfrac1{1-q^m}:1\le m\le j+1\bigr]\cap\Z[[x]].
+\end{equation}
+Write $U_j=U_{j,0}(q)+xU_{j,1}(q)$. The denominators are functions of $q$, so $U_{j,0}\in\Z[q^{\pm1},\frac1{1-q^m}:m\le j+1]\cap\Z[[q]]$.
+
+\subsection{The poles at roots of unity}
+
+Let $N\ge3$ be odd, $\zeta$ a primitive $N$-th root of unity in a field of characteristic $0$, $\xi=\zeta^{(N+1)/2}$, so that $\xi^2=\zeta$ and $\xi^N=1$, and $s=q-\zeta$. Everything in this subsection takes place over $\Q(\zeta)$, so it applies to roots of unity in $\C$ and in extensions of $\Q_p$ alike.
+
+\begin{lemma}\label{lem:rhopoles}
+$\rho_j$ is regular at $q=\zeta$ for $j\le N-2$ and has at most a simple pole there for $N-1\le j\le2N-3$. Let $\pi_j=\Res_{q=\zeta}\rho_j$ and
+$\pi(z)=\sum_{j=N-1}^{2N-3}\pi_jz^j$. Then
+\[
+  \pi_{N-1}=-\frac{(1-\zeta)^{N+1}}{N^3},\qquad \pi(z)\equiv\frac{\pi_{N-1}z^{N-1}}{f_\zeta(z)^2}\pmod{z^{2N-2}},\qquad
+  f_\zeta(z)=\sum_{n\le N-2}\tau_n(\zeta)z^n .
+\]
+\end{lemma}
+\begin{proof}
+Let $o_j$ be the pole order of $\rho_j$ at $\zeta$. By \eqref{eq:rhorec}, $o_j\le[N\mid j+1]+\max(o_{j-1},o_i+o_{i'})$, the maximum being also over $i+i'=j$ with $i,i'\ge1$. So $o_j=0$ for
+$j\le N-2$ and $o_{N-1}\le1$. For $N\le j\le2N-3$ we have $N\nmid j+1$, and $i+i'=j$ excludes $i,i'\ge N-1$; by induction $o_j\le1$.
+
+Let $\mathsf B(z)=1+q-(1-q)qz-q\rho(qz)$, so that $\rho\mathsf B=1$ by \eqref{eq:rho}. In the coefficient of $z^j$, $1\le j\le2N-3$, each product has at most one factor with a pole, and the other
+factor then has index at most $N-2$. Taking residues, and using $\Res\mathsf B_i=-\zeta^{i+1}\pi_i$ for $i\ge N-1\geq2$, we get
+$\pi(z)b(z)\equiv\zeta\,\varrho(z)\,\pi(\zeta z)$ modulo $z^{2N-2}$, where $\varrho(z)=\sum_{i\le N-2}\rho_i(\zeta)z^i$, $b(z)=\sum_{i\le N-2}\mathsf B_i(\zeta)z^i$, and
+$\varrho b\equiv1$ modulo $z^{N-1}$. Since $\pi(z)$ is divisible by $z^{N-1}$,
+\begin{equation}\label{eq:pieq}
+  \pi(z)\equiv\zeta\,\varrho(z)^2\,\pi(\zeta z)\pmod{z^{2N-2}} .
+\end{equation}
+The coefficient of $z^{N-1}$ in $\rho(z)f(z)=f(qz)$ gives $\pi_{N-1}=(\zeta^{N-1}-1)\Res_\zeta\tau_{N-1}$. We have
+$\tau_{N-1}=(1-q)^Nq^{N(N-1)/2}/((q;q)_{N-1}^2(1-q^N))$, $\prod_{i<N}(1-\zeta^i)=N$, $\zeta^{N(N-1)/2}=1$ and $\Res_\zeta(1-q^N)^{-1}=-\zeta/N$. So
+$\Res_\zeta\tau_{N-1}=-(1-\zeta)^N\zeta/N^3$, and $\pi_{N-1}$ is as stated; in particular $\pi_{N-1}\neq0$. Write $\pi(z)=\pi_{N-1}z^{N-1}\mathsf h(z)$ with $\mathsf h(0)=1$. Then \eqref{eq:pieq} says
+$\mathsf h(z)\equiv\varrho(z)^2\,\mathsf h(\zeta z)$ modulo $z^{N-1}$. This determines the coefficients of $\mathsf h$ of index $1\le i\le N-2$, because $1-\zeta^i\ne0$. Since
+$\varrho(z)\equiv f_\zeta(\zeta z)/f_\zeta(z)$ modulo $z^{N-1}$, the solution is $1/f_\zeta(z)^2$.
+\end{proof}
+
+In $\Z[\kappa][[x]]$ put, evaluating at $r=\rho(\kappa)$, $o=\rho(\kappa/x)$,
+\begin{equation}\label{eq:Xi}
+  \Xi=\frac{\mathcal X_r}{\phi_0^2},\qquad \Xi'=\frac{\mathcal X_o}{\phi_{-1}^2},\qquad
+  \kappa\,g_\kappa(x):=\Xi^{\ev}+x\,(\Xi')^{\ev},\qquad g_\kappa=\sum_{i\ge0}\kappa^i\Theta_i(x),
+\end{equation}
+where $^{\ev}$ is the even part in $x$. By Lemma~\ref{lem:X} the coefficients of $\kappa^0$ in $\Xi$ and $\Xi'$ vanish, so $g_\kappa\in\Z[\kappa][[x]]$, and
+$\Theta_i\in\Z[x^{\pm1},\frac1{1-q^m}:m\le i+2]\cap\Z[[x]]$.
+
+\begin{lemma}\label{lem:Theta}
+$\displaystyle\Theta_0=-\frac{4q^2(q^2-2q-2)}{1+q}$, and the coefficient of $x^3$ in $g_\kappa$ is $2\kappa$. In particular $g_\kappa\ne0$ for every nonzero integer $\kappa$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:X}, $\Xi'=O(\kappa^2)$ and $\mathcal X_{ro}=0$ at $(1,1,0)$. As $r=1+\frac q{1+q}\kappa+O(\kappa^2)$ and $\phi_0=1+O(\kappa)$, $\Theta_0$ is the even part of
+$\frac q{1+q}\mathcal X_{rr}+\mathcal X_{r\kappa}$, that is $\frac{4q^3}{1+q}+8q^2-4q^3$. The odd part of $\kappa g_\kappa$ is
+$x(\Xi')^{\ev}$, and $\Xi'\equiv2x^2\kappa^2$ modulo $x^3$ by the formula for $\mathcal X_o$. So the coefficient of $x^3$ in $\kappa g_\kappa$ is $2\kappa^2$.
+\end{proof}
+
+\begin{proposition}\label{prop:residue}
+$U_{j,0}$ is regular at $q=\zeta$ for $j\le N-1$. For $N\le j\le2N-3$ it has at most a simple pole there, with residue $\pi_{N-1}\Theta_{j-N}(\xi)$.
+\end{proposition}
+\begin{proof}
+Let $x_0\in\{\xi,-\xi\}$, let $x\in\Q(\zeta)[[s]]$ be the square root of $\zeta+s$ with $x(0)=x_0$, and work in $\Q(\zeta)((s))[[\kappa]]$. By Lemma~\ref{lem:rhopoles}, modulo $\kappa^{2N-2}$,
+\[
+  r=r_++\frac{\pi(\kappa)}s,\qquad o=o_++\frac{\pi(\kappa/x)}s,
+\]
+where $r_+$ and $o_+$ have coefficients in $\Q(\zeta)[[s]]$. Both polar terms are $O(\kappa^{N-1})$, so products of two of them vanish modulo $\kappa^{2N-2}$. By Lemma~\ref{lem:X} and Taylor's formula
+\[
+  \UU_\kappa\equiv\mathcal X(r_+,o_+)+\frac1s\bigl[\mathcal X_r(r_+,o_+)\,\pi(\kappa)+\mathcal X_o(r_+,o_+)\,\pi(\kappa/x)\bigr]\pmod{\kappa^{2N-2}} .
+\]
+So for $j\le2N-3$ the function $U_j$ has at most a simple pole at $x=x_0$. In the residue, only the coefficients of $\kappa^i$ with $i\le N-2$ of $\mathcal X_r(r_+,o_+)$ and $\mathcal X_o(r_+,o_+)$ at $s=0$ matter, and these are the
+values at $x=x_0$ of the corresponding coefficients of $\mathcal X_r$ and $\mathcal X_o$ in \eqref{eq:Xi}. Lemma~\ref{lem:rhopoles} gives $\pi(\kappa)\equiv\pi_{N-1}\kappa^{N-1}/f_\zeta(\kappa)^2$ and
+$\pi(\kappa/x_0)\equiv\pi_{N-1}\kappa^{N-1}x_0^{-(N-1)}/f_\zeta(\kappa/x_0)^2$. Finally $x_0^{-(N-1)}=x_0/x_0^N=\xi$ for both signs. Hence
+\[
+  \Res_{s=0}\UU_\kappa\big|_{x(0)=x_0}\equiv\pi_{N-1}\kappa^{N-1}\bigl[\Xi(x_0)+\xi\,\Xi'(x_0)\bigr]\pmod{\kappa^{2N-2}} ,
+\]
+where $\Xi$ and $\Xi'$ are evaluated coefficientwise. Now $U_{j,0}$ is half the sum of the values of $U_j$ on the two branches. Averaging over $x_0=\pm\xi$ gives
+$\pi_{N-1}\kappa^{N-1}\cdot\kappa g_\kappa(\xi)$ for the residue of $\sum_j\kappa^jU_{j,0}$, modulo $\kappa^{2N-2}$.
+\end{proof}
+
+\subsection{Differential transcendence of \texorpdfstring{$\UU_\kappa$}{U\_kappa}}
+
+\begin{theorem}\label{thm:UU}
+Let $\kappa\ge2$ be an integer. Then the even section $\sigma_\kappa(q)=\sum_n[x^{2n}]\UU_\kappa(x)\,q^n$ satisfies no algebraic
+differential equation over $\C(q)$, and $\UU_\kappa(x)$ satisfies none over $\C(x)$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:DA} it is enough to treat $\sigma_\kappa$. Let $p$ be a prime dividing $\kappa$, $\OO=\Z_p$, and $e=v_p(\kappa)\ge1$.
+
+(i) $\sigma_\kappa=\sum_j\kappa^jU_{j,0}$. By \eqref{eq:Uj} we can write $U_{j,0}=n/(q^ld)$ with $n\in\Z[q]$ and $d$ a product of factors $1-q^m$, and since $U_{j,0}\in\Z[[q]]$, $q^l$ divides $n$. So $U_{j,0}\in\OO[q]_\Sigma$ and
+$\sigma_\kappa\in\RR$.
+
+(ii) Let $N\ge3$ be odd and prime to $p$, and $c=\zeta$ a primitive $N$-th root of unity in an extension of $\Q_p$, $\OO'=\Z_p[\zeta]$. For $j\le2N-3$ the denominator of $U_{j,0}$ is a product of factors
+$1-q^m$ with $m\le2N-2$; so it is a power of $s$ times a unit of $\OO'[[s]]$ (if $N\nmid m$, then $\zeta^m\ne1$ is a root of unity of order prime to $p$, so $1-\zeta^m$ is a unit of $\OO'$ and $1-q^m$ is a unit of $\OO'[[s]]$; and $1-q^N$ is $s$ times a unit; compare the proof of the corollary on $\sum_k\lambda^kq^{e(k)}/(q;q)_k^m$ in \cite{ht-valuation}), and $\iota_\zeta(U_{j,0})$ is the Laurent expansion at
+$\zeta$. The terms with $j\ge2N-2$ are in $\EE_\zeta^{\ge(2N-2)e}$. By Proposition~\ref{prop:residue}, with $\iota_\zeta(\sigma_\kappa)=\sum a_is^i$,
+\[
+  v(a_{-i})\ge(2N-2)e\quad(i\ge2),\qquad a_{-1}\equiv\pi_{N-1}\,\kappa^N\sum_{i=0}^{N-3}\kappa^i\,\Theta_i(\xi)\pmod{p^{(2N-2)e}} .
+\]
+
+(iii) By Lemma~\ref{lem:Theta}, $g_\kappa$ is a nonzero element of $\Z[[x]]$. Let $\alpha$ be the minimal $p$-adic valuation of its coefficients, and $I=\alpha+1$. The rational function
+$\Psi=\sum_{i<I}\kappa^i\Theta_i$ is congruent to $g_\kappa$ modulo $p^{Ie}\Z[[x]]$, and $Ie>\alpha$, so its expansion has minimal valuation $\alpha$ as well. Write $\Psi=n/(x^ld)$ with $n\in\Z[x]$, $l\ge0$ and $d$ a product of factors
+$1-q^m$, $m\le I+1$. Then $n=p^\alpha n_1$ with $n_1\in\Z[x]$ not divisible by $p$. Let $N>I+1$. The reduction of $\xi$ has exact order $N$. So for all but finitely many $N$ we have $\bar n_1(\bar\xi)\ne0$, and then $v(\Psi(\xi))=\alpha$, because
+$\xi$ and $d(\xi)$ are units. For $I\le i\le N-3$, $\Theta_i(\xi)\in\OO'$, so $\kappa^i\Theta_i(\xi)$ has valuation at least $Ie>\alpha$. Hence the sum in (ii) has valuation $\alpha$.
+
+(iv) $\pi_{N-1}=-(1-\zeta)^{N+1}/N^3$ is a unit of $\OO'$. So for all sufficiently large odd $N$ prime to $p$, $v(a_{-1})=Ne+\alpha=n_\zeta(\sigma_\kappa)$. With $M_\zeta=(2N-2)e$ and $D=1$,
+\[
+  \min\bigl(M_\zeta,2n_\zeta\bigr)-n_\zeta\ge\min\bigl((N-2)e-\alpha,\,Ne+\alpha\bigr)\longrightarrow\infty ,
+\]
+and Theorem~\ref{thm:Aprime} applies.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{main:wreath}}
+
+\begin{lemma}\label{lem:evengroup}
+Let $\mathcal P^{\ev}\subset\mathcal P_F$ be the set of elements of even length with respect to $\Slab$. It is a subgroup of index $2$, generated by
+$\mathcal Y=\Slab\cdot\Slab\smallsetminus\{1\}$, and $|\cdot|_{\mathcal Y}=\frac12|\cdot|_{\Slab}$ on $\mathcal P^{\ev}$. There is an isomorphism
+$W=(\Z\times F)\wr\Z\to\mathcal P^{\ev}$ that maps $X_F$ onto $\mathcal Y$.
+\end{lemma}
+\begin{proof}
+The map $(g,h)\mapsto k+[\mathsf s=-1]$ modulo $2$ is a homomorphism $\mathcal P_F\to\Z/2$ with value $1$ on every element of $\Slab$. So $\mathcal P^{\ev}$ is its kernel. A geodesic word of even length can be cut into
+pairs of consecutive letters, none of which is trivial; so $|\cdot|_{\mathcal Y}\le\frac12|\cdot|_{\Slab}$, and the converse inequality is clear.
+
+Let $T_R$ denote the translation $z\mapsto z+R$. The translations in $\Gamma$ are the $T_{2(1-t)R}$, $R\in\Z[t^{\pm1}]$: they are the elements with $\mathsf s=+1$, $k=0$, and for these Theorem~\ref{thm:metric} and the parity condition before it say that the lamp configuration is even. Put
+$\mathbf c=a\nu$, that is $\mathbf c(z)=-tz+1-t$. It has $\mathsf s=-1$, $k=1$, and $\mathbf cT_R\mathbf c^{-1}=T_{-tR}$. The elements $(\mathsf s,k)$ with $k+[\mathsf s=-1]$ even form the infinite cyclic group generated by $(-1,1)$. So
+$\mathcal P^{\ev}$ is the semidirect product of $\{T_{2(1-t)R}\}\times F^{(\Z)}$ with the infinite cyclic group generated by $\boldsymbol\tau=(\mathbf c,\mathsf b)$. Conjugation by $\boldsymbol\tau$ acts on the first factor, a free module of rank one over $\Z[(-t)^{\pm1}]=\Z[t^{\pm1}]$ with
+generator $\boldsymbol\sigma=T_{-2(1-t)}$, as multiplication by $-t$, and on $F^{(\Z)}$ as the shift. So $\mathsf z\mapsto(\boldsymbol\sigma,1)$, $f\mapsto(1,f)$, $\mathsf b\mapsto\boldsymbol\tau$ defines an isomorphism from
+$(\Z\times F)\wr\Z$.
+
+Identify $W$ with $\mathcal P^{\ev}$. Then $(a,f\mathsf b)(\nu,1)=f\mathsf b$. From $\nu a(z)=-tz-1+t=\mathbf c(z)-2(1-t)$ we get $(\nu,1)(a,f\mathsf b)=\mathsf zf\mathsf b$. Since $(\nu,1)^2=1$,
+\[
+  (a,f\mathsf b)(a,f'\mathsf b)=(a,f\mathsf b)(\nu,1)\cdot(\nu,1)(a,f'\mathsf b)=f\mathsf b\mathsf zf'\mathsf b .
+\]
+Moreover $(a,f\mathsf b)(a,f'\mathsf b)^{-1}=ff'^{-1}$ and $(a,f\mathsf b)^{-1}(a,f'\mathsf b)=\mathsf b^{-1}f^{-1}f'\mathsf b$. These elements and their inverses are all products of two elements of $\Slab$, so $\mathcal Y$ is the image of $X_F$.
+\end{proof}
+
+The products $f\mathsf b\mathsf zf'\mathsf b$ have $k=2$ and are determined by the labels of the edges $0$ and $1$; the elements $f\mathsf b$ and $\mathsf zf\mathsf b$ have $k=1$ and $x_0=1$, $x_0=-1$ respectively; the elements $f$ and $\mathsf b^{-1}f\mathsf b$ with $f\ne1$ carry a label on the edge $0$ and
+on the edge $-1$ respectively. So $|X_F|=2|F|^2+4|F|+2(|F|-1)$.
+
+\begin{proof}[Proof of Theorem~\ref{main:wreath}]
+(ii) By Proposition~\ref{prop:assembly} and Lemma~\ref{lem:evengroup} the growth series of $W$ with respect to $X_F$ is the even section $\sigma_\kappa$ of $\UU_\kappa$ with $\kappa=|F|\ge2$. Use Theorem~\ref{thm:UU}.
+
+(i) More generally let $\Lambda$ be a group with finite symmetric generating set $Y$ and growth series $\ell(x)$. For an element of $\Lambda\wr\Z$ with lamps $(\lambda_j)$ and marker position $m$, let $[l,r]$ be the smallest interval containing
+$0$, $m$ and the support of $\lambda$. A walk on $\Z$ from $0$ to $m$ that visits $l$ and $r$ has length at least $2(r-l)-|m|$, and this is attained. So the length with respect to $Y\cup\{\mathsf b^{\pm1}\}$, with $\mathsf b$ the generator of the top group, is
+$\sum_j|\lambda_j|_Y+2(r-l)-|m|$. The vertices from $0$ to $m$ and the edges between them contribute $\ell\sum_{m\in\Z}(x\ell)^{|m|}=\ell\,\frac{1+x\ell}{1-x\ell}$ after summation over $m$. On each side the interval extends by $n\ge0$ further
+vertices, with nontrivial lamp at the last one if $n\geq1$, and this contributes $1+\sum_{n\ge1}x^{2n}\ell^{n-1}(\ell-1)=\frac{1-x^2}{1-x^2\ell}$. Thus the growth series is
+\begin{equation}\label{eq:parry}
+  \frac{\ell\,(1-x^2)^2\,(1+x\ell)}{(1-x^2\ell)^2\,(1-x\ell)},
+\end{equation}
+which is \cite[Cor.~3.3, $m=2$]{Parry1992}. For $\Lambda=\Z\times F$ and $Y=\{\mathsf z^{\pm1}\}\cup(F\smallsetminus1)$ we have
+$\ell=\frac{1+x}{1-x}\,(1+(|F|-1)x)$, so \eqref{eq:parry} is rational.
+\end{proof}
+
+\paragraph{Formalisation of part (ii).} Part (ii) is the Lean theorem \lean{HTGM13.main_wreath_ii}, for every finite group $F$ with $|F|\ge2$. There $W$ is the restricted wreath product $(\Z\times F)\wr\Z$ as a Lean group (lamp functions with finite support and a position, the type \lean{LL.Wr} of the files on $F\wr\Z$ in \cite{ht-lamp} applied to $\Z\times F$), $X_F$ is the set \lean{HTGM12.XF} of elements of $W$ given by the words of Theorem~\ref{main:wreath}(ii),
+and the length of $w\in W$ is the least number of factors in a product of elements of $X_F$ equal to $w$ (\lean{HTGM12.IsLen}). The following is formal, in the order of the printed proof.
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
+\item Proposition~\ref{prop:label}: \lean{HTGM6.label_metric}, for the model of $\mathcal P_F$ described after that proposition.
+\item In place of Proposition~\ref{prop:assembly} and Theorem~\ref{thm:closed}: \lean{HTGMc.growth_eq_UUcl}, which says that the growth series of $\mathcal P_F$ with respect to $\Slab$ is the right side of Theorem~\ref{thm:closed} for $\kappa=|F|$. This is the composite of the two printed statements at $\kappa=|F|$, and its proof is a different one: the sum over the elements is reduced, by peeling off the outermost
+edge of the hull, to two recurrences in the position; the recurrence \eqref{eq:f} has a unique solution in the $x$-adic topology; and the remaining sum telescopes. No operators and no convergence are used. Neither Proposition~\ref{prop:assembly} nor Theorem~\ref{thm:closed} is formalised as printed: the resolvent $\UU_\kappa$ of \eqref{eq:UU} is not defined in Lean.
+\item Lemma~\ref{lem:evengroup}, as far as it is used: a map from the model of $\mathcal P_F$ to $W$ that restricts to a bijection from the elements of even length onto $W$ and under which the products of two letters of $\Slab$ correspond to the elements of $X_F$ (\lean{HTGM12.pair_mem}, \lean{HTGM12.mem_pair}); hence the sphere of radius $n$ of $W$ for $X_F$ has as many elements as the sphere of radius $2n$
+of $\mathcal P_F$ for $\Slab$ (\lean{HTGM12.card_sphere}), and $X_F$ generates $W$ (\lean{HTGM12.XF_generates}). The subgroup of index $2$ and the isomorphism of the lemma are not Lean statements.
+\item \lean{wreath_even_hypertranscendental}: Theorem~\ref{thm:UU}, for the even section of the right side of Theorem~\ref{thm:closed}.
+\end{enumerate}
+Formalised separately: part (i), \lean{HTWR4.main_wreath_i} (the growth series of $W$ for $\{\mathsf z^{\pm1}\}\cup(F\smallsetminus1)\cup\{\mathsf b^{\pm1}\}$ times an explicit polynomial denominator with constant term $1$ is an explicit polynomial, for every finite group $F$; the Lean statement does not need $F\ne1$, and the proof is by the word length of $\Lambda\wr\Z$, \lean{HTWR.lower} and \lean{HTWR.upper}, and the recurrences behind \eqref{eq:parry}), and the number of elements of $X_F$, \lean{HTGM14.card_XF}, $2|F|^2+6|F|-2$ for every finite $F$. The Lean proof of (ii) uses the word metric of $\Gamma$ in the form of the files \file{HTGM1}--\file{HTGM3} and not Appendix~\ref{sec:metricproof}.
+
+By Proposition~\ref{prop:assembly} and Theorem~\ref{thm:UU} the growth series of $\mathcal P_F$ with respect to the $2|F|+1$ elements of $\Slab$ is differentially transcendental as well (in Lean, for the model of $\mathcal P_F$: \lean{HTGM13.PF_hypertranscendental}). All
+these series depend on $F$ only through $|F|$. The smallest case is $F=\Z/2$, where $|X_F|=18$ and the series begins
+\[
+   1+18x+181x^2+1612x^3+13428x^4+107904x^5+\cdots .
+\]
+As a check, a breadth-first search in $\mathcal P_F$ for $F$ of order $2$ and $3$, for both groups of order $4$ and for the symmetric group of degree $3$ agreed with Proposition~\ref{prop:label} on all elements
+reached (about $1.1\cdot10^7$), and the sphere sizes agreed with \eqref{eq:UU}.
+
+\begin{corollary}\label{cor:Gamma5}
+Let $G$ be the group generated by the reflections $\alpha(z)=\bar z$, $\beta(z)=-\bar z$, $\gamma(z)=t\bar z+1-t$, with the same number $t$ as in \S\ref{sec:metric}; up to a similarity this is the reflection group of a right triangle whose legs have a transcendental ratio \cite{ht-triangle}. Then $\Gamma=\langle a,\nu\rangle$ is the
+group of orientation-preserving elements of the triangle group $G$, it contains $\Z\wr\Z$ as a subgroup of index $2$, and its
+growth series with respect to the five elements $a^{\pm1}$, $\nu$, $(a\nu)^{\pm1}$ is the even section
+\[
+   \sum_{n\ge0}u_{2n}q^n=1+5q+13q^2+34q^3+89q^4+225q^5+\cdots
+\]
+of the growth series $\sum_nu_nx^n$ of $G$ \textup{(}OEIS A396406 \cite{OEIS}\textup{)}. This series satisfies no algebraic differential equation over $\C(q)$.
+\end{corollary}
+\begin{proof}
+Let $r_1(z)=\bar z$, $r_2(z)=-\bar z$, $r_3(z)=t\bar z+1-t$ and $R=\{r_1,r_2,r_3\}$. Then $r_3r_1=a$,
+$r_1r_2=r_2r_1=\nu$ and $r_3r_2=a\nu$, so $R\cdot R\smallsetminus\{1\}=\{a^{\pm1},\nu,(a\nu)^{\pm1}\}$. Every $r_i$
+reverses orientation. So an element of $G$ preserves orientation if and only if its length with respect to $R$
+is even, and these elements form the subgroup generated by $R\cdot R$, which is $\Gamma$. As in the proof of
+Lemma~\ref{lem:evengroup}, on this subgroup the length with respect to $R\cdot R\smallsetminus\{1\}$ is half the
+length with respect to $R$. Hence the growth series is the even section $H_0$ of the growth series $H$ of $G$. By the closed form of the growth series $U$ of $G$ (the theorem ``closed form'' of \cite{ht-triangle}), $H=U$ is given by four $q$-series, and the proof of the theorem on the differential transcendence of $U$ and $V$ in \cite{ht-triangle} shows that
+$H_0$ is hypertranscendental over $\C(q)$; this is part (ii) of the main theorem on $U$ in \cite{ht-triangle}.
+
+It remains to find the subgroup of index $2$. The linear part of $g=(\mathsf s,k,x)$ is $\mathsf st^k$, and $g\mapsto\mathsf st^k$ is a homomorphism $\Gamma\to\C^\times$. As $t$ is not a root
+of unity, $\chi(g)=k+[\mathsf s=-1]$ modulo $2$ is a well-defined homomorphism $\Gamma\to\Z/2$, with $\chi(a)=\chi(\nu)=1$. Let
+$\Gamma^{\ev}$ be its kernel, of index $2$. By Schreier's lemma with the transversal $\{1,\nu\}$, and since $\nu^2=1$, it is generated by
+$\mathbf c=a\nu$ and $\nu a$. Here $\mathbf c(z)=-tz+1-t$ and $\nu a=T_{-2(1-t)}\mathbf c$, where $T_R(z)=z+R$; so
+$\Gamma^{\ev}=\langle\mathbf c,T_{2(1-t)}\rangle$. Since $\mathbf cT_R\mathbf c^{-1}=T_{-tR}$, the elements
+$\mathbf c^nT_{2(1-t)}\mathbf c^{-n}=T_{2(1-t)(-t)^n}$, $n\in\Z$, generate $A=\{T_{2(1-t)R}:R\in\Z[t^{\pm1}]\}$. This group is normalised by
+$\mathbf c$ and contains $T_{2(1-t)}$, so it is normal in $\Gamma^{\ev}$ and $\Gamma^{\ev}=A\langle\mathbf c\rangle$. As $t$ is
+transcendental, the $T_{2(1-t)(-t)^n}$ form a basis of the free abelian group $A$, and conjugation by $\mathbf c$ shifts it. The linear
+part $(-t)^n$ of $\mathbf c^n$ is not $1$ for $n\ne0$, so $A\cap\langle\mathbf c\rangle=1$ and $\mathbf c$ has infinite order. Hence
+$\Gamma^{\ev}=A\rtimes\langle\mathbf c\rangle\cong\Z\wr\Z$.
+\end{proof}
+
+With $r_1=\alpha$, $r_2=\beta$, $r_3=\gamma$ the five elements are those of part (ii) of the main theorem on $U$ in \cite{ht-triangle}. That part of the corollary is also proved in Lean (\lean{Br.triangle_even}, \lean{triangle_even_hypertranscendental}); the subgroup $\Z\wr\Z$ is not. As a check, a breadth-first search in $\Gamma$ with these five generators gave $u_0,u_2,\dots,u_{22}$.
+
+\begin{remark}\label{rem:kappaone}
+For $\kappa=1$ the series $\UU_1$ is the growth series of $\Gamma$ with respect to $\{a^{\pm1},\nu\}$. It is not
+$D$-finite \cite{gamma}. The argument of Theorem~\ref{thm:UU} needs a prime dividing $\kappa$ and gives nothing for
+$\kappa=1$, and Corollary~\ref{cor:Gamma5} concerns another generating set; so Question~\ref{q:Gamma} remains open. We
+do not know a finite generating set of $\Z\wr\Z$ itself whose growth series is differentially transcendental.
+\end{remark}
+
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}\label{q:Gamma}
+Is the growth series of $\Gamma$ with respect to $\{a^{\pm1},\nu\}$ differentially algebraic?
+\end{question}
+
+\begin{remark}\label{rem:isosceles}
+The series of Question~\ref{q:Gamma} is also the growth series, for the three side reflections, of the reflection group
+of an isosceles triangle whose apex angle $\varphi$ has $e^{i\varphi}$ transcendental. To see this, let $t=e^{i\varphi}$, let $G$ and $r_1,r_2,r_3$ be as in the proof of
+Corollary~\ref{cor:Gamma5}, and put $H=\{1,r_1\}$. The linear parts of the elements of $G$ show that $r_1\mapsto r_1$, $r_2,r_3\mapsto1$ defines a homomorphism $G\to H$; let $N$ be its kernel. The
+elements $r_2$, $r_3$, $r_1r_3r_1$ of $N$ are the reflections in the sides of an isosceles triangle with apex $1$ and apex angle $\varphi$; the mirror of $r_2$ is the base and that of
+$r_1$ is the axis. Let $Y$ be the graph with vertex set $G/H$ in which $gH$ is joined to $ghsH$ for $h\in H$, $s\in\{r_2,r_3\}$; it is connected. Each of $N$ and $\Gamma$ contains exactly one element
+of every coset $gH$. For $n\in N$ we have $nhsH=n(hsh^{-1})H$ with $hsh^{-1}\in\{r_2,r_3,r_1r_3r_1\}$, and for $g\in\Gamma$ we have $ghsH=g(hsh')H$ with $h'\in H$ chosen such that
+$hsh'\in\Gamma$, and then $hsh'\in\{\nu,a,a^{-1}\}$. So $Y$ is the Cayley graph of $N$ for the three reflections and that of $\Gamma$ for $\{a^{\pm1},\nu\}$. The first terms of the series are
+$1,3,6,12,24,48,96,185,356$.
+\end{remark}
+
+\appendix
+
+\section{Proof of the word metric of \texorpdfstring{$\Gamma$}{Gamma}}\label{sec:metricproof}
+
+\begin{center}\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Status of this appendix.} This appendix is taken from the supplement of the combined version \cite{combined}. It is not formalised as printed: for the word metric of $\Gamma$, Theorem~\ref{thm:metric}, Lean proves the formula for the concrete maps by another proof (Appendix~\ref{app:lean}); Lemma~\ref{lem:lower} is proved in Lean as well. The printed proof of Theorem~\ref{main:wreath}(ii) uses this appendix; the Lean proof of that theorem does not.
+\end{minipage}}\end{center}
+
+We prove Theorem~\ref{thm:metric}, with the notation of \S\ref{sec:metric}. We begin with a part of the lower bound.
+
+\begin{lemma}\label{lem:lower}
+Let a word in $a^{\pm1},\nu$ represent $g$, and let $m_j$ be the number of its letters $a^{\pm1}$ that move the marker across
+the edge $j$. Then $m_j\ge|x_j|$ and $m_j\equiv x_j\pmod2$, and the number of letters $\nu$ is at least $\mathcal V(g)$.
+\end{lemma}
+\begin{proof}
+Each crossing of $j$ changes $x_j$ by $\pm1$, which gives the first statement. Write the word as
+$M_1\nu M_2\nu\cdots\nu M_n$ with $M_i$ words in $a^{\pm1}$, and let $p_i$ be the marker position after $M_i$, $p_0=0$, $p_n=k$. Then $\mathsf s=+1$ if and only if $n$ is odd. In mode
+$\mathsf s=-1$ the moves do not change $\varphi$; in mode $\mathsf s=+1$ a crossing upwards adds $1$ to $\varphi_j$ and a crossing downwards subtracts
+$1$ (compare $x$ and $\tau$ in \eqref{eq:action}). So $M_i$ with $i$ odd adds to $\varphi_j$ the number $[p_{i-1}\le j]-[p_i\le j]$, and
+$\varphi_v-\varphi_{v-1}=S_v-T_v$ with $S_v=\#\{i\text{ odd}:p_{i-1}=v\}$ and $T_v=\#\{i\text{ odd}:p_i=v\}$. Here
+$S_v-[v=0]\ge0$, because $i=1$ is odd, and $T_v-[v=k][\mathsf s=+1]\ge0$. Hence the summand of $\mathcal V(g)$ at $v$ is at most
+$S_v+T_v-[v=0]-[v=k][\mathsf s=+1]$, and the sum over $v$ is $2\lceil n/2\rceil-1-[\mathsf s=+1]=n-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:metric}]
+\emph{Lower bound.} Let a word represent $g$. The vertices visited by the marker form an interval containing $0$, $k$ and
+both ends of every edge $j$ with $x_j\ne0$, so every edge of $\hull(g)$ is crossed. By Lemma~\ref{lem:lower}, $m_j\ge|x_j|$ and
+$m_j\equiv x_j$ modulo $2$; hence $m_j\ge w(x_j)$ on $\hull(g)$, and there are at least $\mathcal V(g)$ letters $\nu$.
+The length of the word is $\sum_jm_j$ plus the number of letters $\nu$.
+
+\emph{Upper bound.} Let $(\mathsf s,k,\varphi)$ be any triple and $x=2\varphi-\tau$. Call a step of the marker positive or
+negative according to the mode $\mathsf s=\pm1$ in which it is made. By the remark on $\varphi$ after \eqref{eq:action},
+a walk from $0$ to $k$
+that starts in mode $+1$, ends in mode $\mathsf s$, and for every $j$ makes $\varphi_j$ more positive steps up than down across $j$,
+is a word for $(\mathsf s,k,\varphi)$; its length is the number of steps plus the number of changes of sign, where the initial sign $+$ and
+the final sign $\mathsf s$ are taken into account. We construct such a walk with $w(x_j)$ steps across each
+edge $j$ of $\hull(g)$ and $\mathcal V(g)$ changes of sign.
+
+\emph{The arcs.} Over an edge $j$ of $\hull(g)$ place the following signed arcs between $j$ and $j+1$.
+If $x_j>0$: $\varphi_j$ positive arcs up and $\varphi_j-\tau_j$ negative arcs down.
+If $x_j<0$: $-\varphi_j$ positive arcs down and $\tau_j-\varphi_j$ negative arcs up.
+If $x_j=0$, so that $\tau_j=\varphi_j=0$: one arc up and one arc down, both of the same sign. On each maximal run of consecutive edges with
+$x_j=0$ this sign is constant: it is $+$ if the run contains the vertex $0$, it is $\mathsf s$ if the run contains $k$ and not $0$, and
+it is $+$ otherwise. The numbers are nonnegative, because $\varphi_j=\frac12(x_j+\tau_j)$ and $\varphi_j-\tau_j=\frac12(x_j-\tau_j)$.
+There are $w(x_j)$ arcs over $j$, the positive ones have net number $\varphi_j$ upwards, and all of them together have net number $\tau_j$ upwards.
+Add an arc of sign $+$ that enters the vertex $0$ from outside and an arc of sign $\mathsf s$ that leaves the vertex $k$ to the outside.
+Now every vertex has as many incoming as outgoing arcs.
+
+\emph{Pairings.} At each vertex $v$ of $\hull(g)$ pair the incoming with the outgoing arcs so that the number of pairs of unequal sign is
+least. This number is the absolute value of the difference between the numbers of positive outgoing and positive
+incoming arcs, which is the summand of $\mathcal V(g)$ at $v$; and the unequal pairs at $v$ are either all $(+,-)$ or all $(-,+)$.
+At the vertices outside $\hull(g)$ the summand of $\mathcal V(g)$ is $0$.
+The pairings decompose the
+arcs into one trail, from the first extra arc to the last, and closed trails; call these the components. Choose
+the pairings, subject to minimality at every vertex, such that the number of components is least. We claim that it is $1$. Then the trail is
+the required walk.
+
+Suppose there are at least two components. Every edge of $\hull(g)$ carries an arc and the extra arcs end in $\hull(g)$,
+so the arcs form a connected graph, and some vertex $v$ is passed by two different
+components. If pairs $(\alpha,\beta)$ and $(\alpha',\beta')$ at $v$ belong to different components and $\alpha,\alpha'$ have the same
+sign, or $\beta,\beta'$ have, then exchanging $\beta$ and $\beta'$ keeps the number of unequal pairs and joins the two components, a
+contradiction. So any two pairs at $v$ in different components differ in both signs. An unequal pair shares a sign with every pair
+$(+,+)$ and $(-,-)$ and with every unequal pair at $v$. Hence there is no unequal pair at $v$, each component has pairs of one sign only at $v$, and both signs occur.
+
+(1) Suppose an edge $j$ at $v$ with $x_j\ne0$ has arcs in both directions. Then all its positive arcs have one direction and all its negative
+arcs the other. A component with arcs in both directions over $j$ would have both signs at $v$. So each component uses $j$ in
+one direction only. A closed trail crosses $j$ equally often in both directions, so no closed trail uses $j$; and the
+open trail uses $j$ in one direction only. This is a contradiction.
+
+(2) So every edge at $v$ has $x_j=0$ or arcs in one direction only. In the second case $\varphi_j=0$ or $\varphi_j=\tau_j$, hence
+$|x_j|=|\tau_j|=1$, there is a single arc over $j$, and it points from $0$ towards $k$. In particular an edge with
+$\tau_j=0$ has $x_j=0$, and an edge with $\tau_j\neq0$ carries one arc.
+If $v$ lies strictly between $0$ and $k$, only one pair passes $v$, a contradiction.
+If $v=k\ne0$, the edge from the side of $0$ brings one arc, and all other arcs at $v$ have sign $\mathsf s$: the extra arc, and those of the
+other edge, if present; that edge has $x_j=0$, and its run contains $k$ and not $0$. As there is no unequal pair, all signs at $v$ are $\mathsf s$.
+If $v=0\ne k$, in the same way all signs at $v$ are $+$.
+If $v=0=k$, all arcs at $v$ except possibly the outgoing extra arc have sign $+$; as there is no unequal pair, all signs are $+$.
+If $v$ is not between $0$ and $k$, the edges at $v$ belong to one run, and all signs at $v$ are equal.
+In each case only one sign occurs at $v$, a contradiction.
+\end{proof}
+
+\section{The Lean formalisation}\label{app:lean}
+
+The files are in \file{lean/hypertrans/} of \cite{lean}. They use Lean v4.30.0 and Mathlib. For the main theorems the command \texttt{\#print axioms}, which takes the imported files into account,
+reports only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The files have no \lean{sorry} and no \lean{native_decide}. The property
+\texttt{Hypertranscendental f} says that no nonzero polynomial in finitely many of $f,f',f'',\dots$ with coefficients in the polynomial ring vanishes; order $0$ is included. By
+\lean{Hypertranscendental.ratFunc} one may take coefficients in the field of rational functions.
+
+\paragraph{The word metric of $\Gamma$ (files \file{HTGM1}--\file{HTGM3}, namespaces \file{HTGM1}, \file{HTGM2}, \file{HTGM3}).} Let $t\in\C$ be transcendental over $\Q$. The generators are $a^{\pm1}$, $a(z)=tz+(1-t)$, and $\nu(z)=-z$; a triple $g=(\mathsf s,k,\varphi)$ has $x_j=2\varphi_j-\tau_j$, the map \lean{gmap t g} is $z\mapsto\mathsf st^kz+(1-t)\sum_jx_jt^j$, and $\ell(g)=E(g)+V(g)$ with $E$ the sum of $w(x_j)$ over the edges of the hull and $V$ as in Theorem~\ref{thm:metric}. Lean proves: \lean{evalC_eq} (every word evaluates to \lean{gmap t} of a triple, so every element of $\Gamma$ has this form), \lean{gmap_injective} (the map determines the triple), \lean{metric_maps} (every triple is a map of $\Gamma$ given by a word of length $\ell(g)$, and every word for it has length at least $\ell(g)$), \lean{wordLenC_eq} (\texttt{wordLenC t (gmap t g) = ell g}, where \texttt{wordLenC} is the least length of a word) and \lean{word_is_triple}; and in \file{HTGM2}, \lean{lem_lower}, which is Lemma~\ref{lem:lower} (the numbers $m_j$ of crossings satisfy $m_j\ge|x_j|$, $m_j\equiv x_j$ modulo $2$, and there are at least $V(g)$ letters $\nu$). The proof is a copy of \file{lean/GammaMetric.lean} (\lean{wordLength_eq_ell}): $\ell$ is $1$-Lipschitz for the generators and every $g\ne1$ has a neighbour with smaller $\ell$; it is not the printed proof by arcs and pairings. Not formalised: the identification $\Gamma^{\mathrm{ev}}=\Z\wr\Z$, and any link to the word metric \lean{HTWM.word_metric} or \lean{metricAll} of the triangle group (another group and generating set). For Propositions~\ref{prop:label} and~\ref{prop:assembly} see the next paragraph. In the breadth-first search for $\Gamma$ itself, the formula agreed with the distance on all $32408$ elements of radius $14$.
+
+\paragraph{The wreath product $(\Z\times F)\wr\Z$ (files \file{HTGM4}--\file{HTGM13}).} The statement of Theorem~\ref{main:wreath}(ii) in \file{HTGM13.lean} is
+\begin{verbatim}
+def growthW : PowerSeries ℂ :=
+  PowerSeries.mk fun n => (Nat.card {w : W F // IsLen (XF F) w n} : ℂ)
+theorem main_wreath_ii (hF : 2 ≤ Fintype.card F) :
+    Hypertranscendental (growthW F)
+\end{verbatim}
+for a finite group $F$. Here \lean{HTGM12.W} $F$ is \texttt{LL.Wr (Multiplicative $\Z$ $\times$ F)}, the wreath product of the files \file{HTLL*} (see \cite{ht-lamp}) with its group structure; \lean{HTGM12.XF} $F$ is the set of the elements $f\mathsf b\mathsf zf'\mathsf b$, $f\mathsf b$, $\mathsf zf\mathsf b$ and their inverses and of $f$, $\mathsf b^{-1}f\mathsf b$ with $f\ne1$, where $\mathsf b$, $\mathsf z$ and $f$ are the elements \lean{bW}, \lean{zW}, \lean{fW} of $W$;
+and \texttt{IsLen S w n} says that $w$ is a product of $n$ elements of $S$ and of no fewer. \lean{HTGM12.XF_generates} says that every element has a length, and \lean{HTGM13.sphere_finite} that the spheres are finite. The steps are as follows.
+\file{HTGM4}--\file{HTGM6}: the model \lean{PL F} of $\mathcal P_F$ (a triple of \file{HTGM1} and a finitely supported labelling), the letters \lean{GenL F} with their action \lean{actL}, the length \lean{ellL}, and \lean{HTGM6.label_metric}, which is Proposition~\ref{prop:label}; \lean{HTGM6.evalL_g} and \lean{HTGM6.ellL_triv} link the model with that of $\Gamma$ in \file{HTGM1}.
+\file{HTGM7}--\file{HTGM11c}: \lean{HTGMc.growth_eq_UUcl}, which says that the series with coefficients \texttt{Nat.card \{p : PL F // ellL p = n\}} is \lean{UUcl} at $|F|$, the right side of Theorem~\ref{thm:closed} (defined in \file{HTClosed.lean}). The proof uses locally finite sums of power series over arbitrary index sets, a decomposition of an element into two half sequences, the recurrence \eqref{eq:f}, the uniqueness of its solution, and an identity in an arbitrary commutative ring.
+\file{HTGM12}--\file{HTGM12c}: the map $\Phi$ from \lean{PL F} to $W$, with \lean{hat_inj} and \lean{hat_surj} (the model is in bijection with $W\times\{\pm1\}$), \lean{pair_mem}, \lean{mem_pair}, \lean{card_sphere} and \lean{XF_generates}. \file{HTGM13}: \lean{growthW_eq} (the growth series of $W$ is the even part of \lean{UUcl} at $|F|$), \lean{main_wreath_ii}, and \lean{PF_hypertranscendental} for the growth series of the model of $\mathcal P_F$.
+Not formalised: Proposition~\ref{prop:assembly} and Theorem~\ref{thm:closed} as printed, the resolvent $\UU_\kappa$ of \eqref{eq:UU} not being defined in Lean; a group structure on the model of $\mathcal P_F$ and its identification with the fibre product $\Gamma\times_\Z(F\wr\Z)$; Lemma~\ref{lem:evengroup} in the form of a subgroup of index $2$ and an isomorphism.
+The final theorem does not depend on the model being a group: it is a statement on $W$. The files have no \lean{sorry}, no \lean{native_decide} and no added axiom.
+
+\paragraph{Part (i) and the number of elements of $X_F$.} Part (i) is \lean{HTWR4.main_wreath_i}: the growth series of $W$ for $\{\mathsf z^{\pm1}\}\cup(F\smallsetminus1)\cup\{\mathsf b^{\pm1}\}$ times an explicit polynomial denominator with constant term $1$ is an explicit polynomial, for every finite group $F$; the Lean statement does not need $F\ne1$, and the proof is by the word length of $\Lambda\wr\Z$, \lean{HTWR.lower} and \lean{HTWR.upper}, and the recurrences behind \eqref{eq:parry}; the formula \eqref{eq:parry} for a general lamp group is \lean{HTWR.parry_general}. The number of elements of $X_F$ is \lean{HTGM14.card_XF}, $2|F|^2+6|F|-2$ for every finite $F$. The combined version \cite{combined} describes these two statements in the text and in its table row for part (i), but its table row for part (ii) still lists the number of elements of $X_F$ as missing; that row is out of date, and the table below gives the current status.
+
+\paragraph{The criterion.} The ring $\RR$, the rings $\EE_c$ and the maps $\iota_c$ of \S\ref{sec:crit} are not constructed in Lean. In their place the predicate \lean{ExpandsMod} says that $f$ is
+congruent, modulo a power $\pi^k$ with $k\ge\mu$, to a rational function $P/Q$ with $Q(0)$ a unit, and that a given two-sided sequence is, modulo elements of valuation at least $\mu$, the coefficient sequence of the expansion of $P(c+s)/Q(c+s)$; see \cite{ht-valuation}. In the application here (\lean{wreath_even_hypertranscendental}) the hypotheses are verified in Lean.
+
+\paragraph{The triangle group.} Corollary~\ref{cor:Gamma5}, except the subgroup $\Z\wr\Z$, rests on \lean{Br.triangle_even} and \lean{triangle_even_hypertranscendental}, which are described in \cite{ht-triangle}.
+
+\paragraph{Building the files.} The script \file{build_all.sh} compiles the files one at a time with a limit of 3000~MB of memory; four files need a limit of 3400~MB, see \cite[Appendix~A]{combined}.
+
+\paragraph{The table.} ``Yes'' means that the statement is proved in Lean, up to the encoding just described; ``partly'' that only what is listed is proved.
+
+{\small\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+\caption{The numbered statements and their formal counterparts.}\label{tab:lean}\\
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endfirsthead
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\emph{continued}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Thm.~\ref{main:wreath}(i) & yes & \lean{HTWR4.main_wreath_i}; the formula \eqref{eq:parry} for a general lamp group is \lean{HTWR.parry_general}\\
+Thm.~\ref{main:wreath}(ii) & yes & \lean{HTGM13.main_wreath_ii}, with \lean{HTGM12.XF_generates}, \lean{HTGM13.sphere_finite}: every finite $F$ with $|F|\ge2$, the Lean group \texttt{LL.Wr} of $\Z\times F$, the set \lean{HTGM12.XF}. The number of elements of $X_F$ is \lean{HTGM14.card_XF}. The proof does not follow the printed one at Prop.~\ref{prop:assembly} and Thm.~\ref{thm:closed}, see those rows\\
+Lem.~\ref{lem:DA} & yes & \lean{Hypertranscendental.of_evenPart}\\
+Thm.~\ref{thm:Aprime} & yes & \lean{theoremA'}, \lean{theoremA'_general}; for $D=1$ also \lean{criterion_simple} (see \cite{ht-valuation})\\
+Thm.~\ref{thm:metric} & yes, for the concrete maps & \lean{HTGM3.evalC_eq}, \lean{HTGM3.gmap_injective}, \lean{HTGM3.metric_maps}, \lean{HTGM3.wordLenC_eq}, \lean{HTGM3.word_is_triple}, with $t$ transcendental (not necessarily of modulus $1$); another proof than the printed one (Appendix~\ref{sec:metricproof}), a copy of \lean{wordLength_eq_ell} of \file{lean/GammaMetric.lean} in the repository of \cite{gamma}. The word metric of the triangle group $G$ (another group) is \lean{HTWM.word_metric}\\
+Prop.~\ref{prop:label} & yes, for a model of $\mathcal P_F$ & \lean{HTGM6.label_metric}; $\mathcal P_F$ is a set with the action of the letters of $\Slab$, without group structure; another proof than the printed one. Link with the model of $\Gamma$: \lean{HTGM6.evalL_g}, \lean{HTGM6.ellL_triv}\\
+Prop.~\ref{prop:assembly} & no & $\UU_\kappa$ is not defined in Lean. Together with Thm.~\ref{thm:closed} it is replaced by \lean{HTGMc.growth_eq_UUcl}\\
+Thm.~\ref{thm:closed} & no & its right side is defined in Lean (\lean{UUcl}); the equality with $\UU_\kappa$ is not proved there. Proved instead, for $\kappa=|F|$ and by another proof: the growth series of the model of $\mathcal P_F$ is \lean{UUcl} (\lean{HTGMc.growth_eq_UUcl})\\
+Lem.~\ref{lem:X} & partly & \lean{taylor_X}, \lean{Xi1_coeff}: what the residue computation uses\\
+Lem.~\ref{lem:rhopoles} & partly & \lean{rp_pole}, \lean{rho_local}: all but the value of $\pi_{N-1}$, which is only shown to be a unit\\
+Lem.~\ref{lem:Theta} & partly & \lean{Xi1_coeff}, \lean{Xi1_ne}: the coefficient of $x^3$, hence $g_\kappa\ne0$; not the formula for $\Theta_0$\\
+Prop.~\ref{prop:residue} & partly & \lean{loc_reg}, \lean{residue_value}: summed over $j$, as used\\
+Thm.~\ref{thm:UU} & partly & \lean{wreath_even_hypertranscendental}, \lean{wreath_hypertranscendental}, \lean{wreath_nat}: for the right side of Thm.~\ref{thm:closed}, not for the resolvent $\UU_\kappa$\\
+Lem.~\ref{lem:evengroup} & partly & what Thm.~\ref{main:wreath}(ii) uses: \lean{HTGM12.card_sphere}, \lean{HTGM12.XF_generates}, with \lean{HTGM12.pair_mem}, \lean{HTGM12.mem_pair}, \lean{HTGM12.hat_inj}, \lean{HTGM12.hat_surj}. Not the subgroup of index $2$ and the isomorphism\\
+Cor.~\ref{cor:Gamma5} & partly & \lean{Br.triangle_even}, \lean{triangle_even_hypertranscendental}: the even subgroup, its generators and its growth series. Missing: the subgroup $\Z\wr\Z$\\
+Rem.~\ref{rem:kappaone} & no & \\
+Question~\ref{q:Gamma} & -- & \\
+Rem.~\ref{rem:isosceles} & no & \\
+Lem.~\ref{lem:lower}, App.~\ref{sec:metricproof} & yes, for the concrete maps & \lean{HTGM2.lem_lower}; the rest of Appendix~\ref{sec:metricproof} (arcs and pairings) is not formalised\\
+\end{longtable}}
+
+\bigskip
+\noindent\textbf{Use of AI tools.} An AI system (Claude, by Anthropic) was used in obtaining the
+results, in drafting, in computation and in writing the Lean files; the questions, prompts and
+research directions came from the author, who takes responsibility for the content. No
+proof in this version has been checked by a human reader.
+
+\begin{thebibliography}{99}\small
+\bibitem{Bartholdi2017} L.~Bartholdi, \emph{Growth of groups and wreath products}, in: \emph{Groups, Graphs and Random
+Walks}, Cambridge Univ.\ Press, 2017, 1--76; arXiv:1512.07044.
+\bibitem{Bodart2025} C.~Bodart, \emph{On finite extensions of lamplighter groups}, arXiv:2507.13203 (2025).
+\bibitem{gamma} V.~Bonfioli, \emph{A virtually $\Z\wr\Z$ group with a two-element generating set whose growth series is
+not $D$-finite}, preprint (2026), file \file{paper/journal/gamma.tex} of
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.10.8, commit \texttt{c709bd6}. The repository is archived on Zenodo under the concept DOI
+\href{https://doi.org/10.5281/zenodo.20370090}{10.5281/zenodo.20370090}, which resolves to the latest version.
+\bibitem{combined} V.~Bonfioli, \emph{Valuation and archimedean criteria for differential transcendence, with applications to growth and cogrowth series of groups}, v12.17.1, 2026 (combined version).
+\bibitem{ht-valuation} V.~Bonfioli, \emph{A valuation criterion for differential transcendence of $q$-series}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{ht-triangle} V.~Bonfioli, \emph{The growth series of the generic right-triangle reflection group is differentially transcendental}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{ht-lamp} V.~Bonfioli, \emph{Cogrowth series and the word problem of $F\wr\Z$}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{lean} V.~Bonfioli, Lean~4 files for the present paper, directory \file{lean/hypertrans/} of
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.15.0 (2026).
+\bibitem{Cannon1980} J.~W.~Cannon, \emph{The growth of the closed surface groups and the compact hyperbolic Coxeter
+groups}, unpublished manuscript (1980).
+\bibitem{DenefLipshitz1984} J.~Denef and L.~Lipshitz, \emph{Power series solutions of algebraic differential equations},
+Math.\ Ann.\ \textbf{267} (1984), 213--238.
+\bibitem{DuchinShapiro2019} M.~Duchin and M.~Shapiro, \emph{The Heisenberg group is pan-rational}, Adv.\ Math.\
+\textbf{346} (2019), 219--263; arXiv:1411.4201 (there under the title \emph{Rational growth in the Heisenberg group}).
+\bibitem{GrigorchukHarpe1997} R.~Grigorchuk and P.~de la Harpe, \emph{On problems related to growth, entropy, and
+spectrum in group theory}, J.\ Dynam.\ Control Systems \textbf{3} (1997), 51--89.
+\bibitem{Johnson1991} D.~L.~Johnson, \emph{Rational growth of wreath products}, in: \emph{Groups St Andrews 1989},
+Vol.~2, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{160}, Cambridge Univ.\ Press, 1991, 309--315.
+\bibitem{Kolchin1973} E.~R.~Kolchin, \emph{Differential Algebra and Algebraic Groups}, Pure and Applied Mathematics
+\textbf{54}, Academic Press, 1973.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A396406,
+\url{https://oeis.org/A396406}.
+\bibitem{Parry1992} W.~Parry, \emph{Growth series of some wreath products}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{331}
+(1992), 751--759.
+\bibitem{Stoll1996} M.~Stoll, \emph{Rational and transcendental growth series for the higher Heisenberg groups},
+Invent.\ Math.\ \textbf{126} (1996), 85--109.
+\end{thebibliography}
+\end{document}

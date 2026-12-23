@@ -1,0 +1,822 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\WW}{\mathcal{W}}
+\newcommand{\UU}{\mathcal{U}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\hull}{\operatorname{hull}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\trdeg}{\operatorname{tr.deg}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Un}{\operatorname{U}}
+\newcommand{\Slab}{S_{\mathrm{lab}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+
+\title{A valuation criterion for differential transcendence of $q$-series\\[2pt]
+\large preprint}
+\author{Vico Bonfioli\\ \small\texttt{vicobonfioli@gmail.com}}
+\date{24 December 2026}
+
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\C}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\Z}}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb Q}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\Vert}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{22A4}{\ensuremath{\top}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{{}^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{{}^{1}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb R}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{{}_{2}}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent We give a criterion for a power series $f(q)$ to satisfy no algebraic differential equation over $\C(q)$.
+The series is assumed to be a limit, for the Gauss norm over a complete discrete valuation ring of characteristic
+$0$, of rational functions whose denominators have unit constant term; the criterion applies when $f$ has, in
+infinitely many residue classes, polar parts that are small but not too small. A version for differential independence is included. We apply it to series in the base $q$: the product
+$\prod_{n\ge1}(1-aq^n)$ and the Lambert series $\sum_{k\ge1}k^ja^kq^k/(1-q^k)$ are differentially transcendental for every complex number $a\ne0$ that is transcendental or algebraic but not an algebraic unit; the same holds for the series $\sum_k\lambda^kq^{e(k)}/(q;q)_k^m$ for suitable $\lambda$, for the generating functions of the class numbers of $\GL_n(\mathbb F_Q)$ and of $\Un_n(\mathbb F_Q)$, and for the generating function of staircase polygons with a weight $x$ per column for suitable $x$. We also give differential independence statements for several parameters. Most of these statements, and the criterion in an encoding described in the appendix, are theorems in Lean~4; the counting of conjugacy classes by the class-number products and the results on staircase polygons are not formalised.
+\end{abstract}
+
+\paragraph{Status.} This preprint has not been refereed, and no human has checked the proofs. The checking it has had was done by AI systems and by the Lean proof assistant. The text and the Lean files were produced with AI assistance. This paper is one part of a split of the combined version \cite{combined}; its content is that of \S\S2--3 of that version.
+
+\emph{Machine-checked in Lean~4}, with the standard axioms only: the criterion
+(Theorems~\ref{thm:A}, \ref{thm:Aprime} and~\ref{thm:D}, in the encoding described in Appendix~\ref{app:lean}); Theorem~\ref{main:P} for every transcendental $a$ and every algebraic $a$ that is not an algebraic unit, for the product, its inverse and the Lambert series, and Corollary~\ref{cor:lambert} for every $j\ge0$ and every such $a$; Theorem~\ref{thm:lamindep}, the differential independence of the Lambert series for several parameters with the same $j$; Corollary~\ref{cor:classes}(i), as a statement on the three series \eqref{eq:classes}, for every integer $Q\ge2$; and Corollary~\ref{cor:classes}(ii) for the three class-number families $m/P_{Q^{e_i}}$, $m\in\{1,\prod(1-q^n),\prod(1+q^n)\}$, for every integer $Q\ge2$ and strictly increasing exponents $e_i\ge1$.
+
+\emph{Not machine-checked}: the statements on the product and the Lambert series for roots of unity $a$, which are open (Question~\ref{q:unit}); that the class-number products count conjugacy classes (the identities \eqref{eq:classes} are quoted); the independence of the Lambert series $\mathcal L^{(j)}_a$ for several different $j$, and for several parameters outside the hypotheses of Theorem~\ref{thm:lamindep} (it is not claimed here); the dependence of $\mathcal L^{(j)}_a$ and $\mathcal L^{(j)}_{1/a}$ (Remark~\ref{rem:lamdep}, hand proof); the results on staircase polygons. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI
+system and not by a person. Table~\ref{tab:lean} lists every numbered statement.
+
+\emph{AI review of the printed text.} The text of \S\S\ref{sec:criterion}--\ref{sec:qseries}, in the form it had on 22 December 2026 (as part of the combined version), had two AI referee passes, which together re-derived its proofs; the corrections made after the second pass have not been refereed. The following parts are later than both passes. The case $j\ge1$ of Corollary~\ref{cor:lambert} and Corollary~\ref{cor:classes}(ii) in its present generality were checked in one further AI pass each. The comparisons with the literature of 2026 and the description of the
+formalisation are later than all these passes. The hand argument behind Theorem~\ref{thm:lamindep} (one AI pass) was reviewed before the Lean files were written; the printed text of this part and of the Lean statements in Appendix~\ref{app:lean} has had no pass of its own. The present standalone arrangement was made after all these passes. No human has refereed any of it.
+
+\emph{Dependence on other sources.} No printed proof relies on a computer calculation.
+
+\section{Introduction}
+
+A power series $f\in\C[[q]]$ is \emph{differentially algebraic} over $\C(q)$ if $\Omega(f,f',\dots,f^{(N)})=0$ for some
+$N\ge0$ and some nonzero polynomial $\Omega\in\C(q)[Y_0,\dots,Y_N]$; otherwise it is \emph{differentially transcendental},
+or \emph{hypertranscendental}. Several power series are \emph{differentially independent} over $\C(q)$ if they and all their
+derivatives are algebraically independent over $\C(q)$. Most known results on hypertranscendence of $q$-series concern a function of $z$
+satisfying a linear equation under $z\mapsto qz$ with $q$ fixed
+\cite{HardouinSinger2008,AdamczewskiDreyfusHardouin2021}. Here the variable is the base $q$ itself, and no such
+equation is available.
+
+\paragraph{The criterion.} Let $\OO$ be a complete discrete valuation ring of characteristic $0$, for instance
+$\Z_p$ or $\C[[\lambda]]$, with valuation $v$. Consider a series $f$ that is, modulo every power of the maximal ideal, a rational
+function of $q$ whose denominator has unit constant term. Suppose that at infinitely many integral points $c$, no two in the
+same residue class, the polar part of $f$ at $c$ has coefficients of valuation at least $n_c$, with equality for
+one of them, and has bounded order modulo valuation $M_c$. If
+\[
+  \min(M_c,2n_c)-n_c\longrightarrow\infty ,
+\]
+then $f$ is hypertranscendental (Theorem~\ref{thm:Aprime}; the more precise form is Theorem~\ref{thm:A}). The proof is short.
+A nonzero element of the ring in question has the same valuation at almost all points $c$. If $f$ satisfied a
+differential equation, the separant of a minimal equation would therefore have bounded size at the poles of $f$, and an
+equation whose separant is of bounded size cannot absorb a polar part that is small but not too small. Theorem~\ref{thm:D} is a version for the
+differential independence of several series.
+
+The scheme of the proof (a relation of minimal degree, linearisation at the regular part, and a first small pole at infinitely many
+roots of unity) is not new for series in two variables: for $\sum_nT_n(q)u^n$ with $T_n\in\Q(q)$, poles of the $T_n$ at roots of
+unity were used by Rechnitzer \cite{Rechnitzer2003,Rechnitzer2006} and by Tu \cite{Tu2026} against linear equations, and by Li, Li, Qi
+and Sun \cite[\S2.4]{LiLiQiSun2026} against algebraic partial differential equations, with the $u$-adic filtration. Theorem~\ref{thm:A}
+replaces the $u$-adic filtration by the $\pi$-adic one at a single point. When $\OO$ has equal characteristic this is the same mechanism
+in one direction of differentiation. When $\OO$ is $p$-adic there is no free variable, and this is the case needed for series with integer
+coefficients and for Theorem~\ref{main:P} at algebraic parameters (and for the growth series of \cite{ht-triangle}). We did not find a one-variable or $p$-adic form of
+the criterion in the literature.
+
+\paragraph{Series in the base $q$.} Write $(z;q)_n=\prod_{i=0}^{n-1}(1-zq^i)$ and $(z;q)_\infty=\prod_{i\ge0}(1-zq^i)$.
+
+\begin{maintheorem}\label{main:P}
+Let $a$ be a nonzero complex number that is transcendental, or algebraic but not an algebraic unit. Then
+$\prod_{n\ge1}(1-aq^n)$ and $\sum_{k\ge1}a^kq^k/(1-q^k)$ satisfy no algebraic differential equation over $\C(q)$.
+\end{maintheorem}
+
+For $a\in\{0,1,-1\}$ the product is differentially algebraic. A rational number that is an algebraic unit is $\pm1$, so for rational $a$ the
+product is differentially algebraic if and only if $a\in\{0,1,-1\}$ (this dichotomy is a theorem of \cite{ht-arch}). Theorem~\ref{main:P} says nothing about
+algebraic units. For the units of infinite order both series are treated in \cite{ht-arch}, by a different, archimedean method
+(Corollary~W2 there, also a theorem in Lean). The roots of unity are left open: for the product those of order at least $3$, and for the
+Lambert series all of them, the values $a=\pm1$ included (Question~\ref{q:unit}).
+For several parameters with the same $j$ see Theorem~\ref{thm:lamindep}: the series $\mathcal L^{(j)}_{b_i}$ are differentially independent for pairwise distinct rational $b_i$ divisible by one prime $p$ (for $p=2$ with no $b_{i'}=-b_i$), whereas $\mathcal L^{(j)}_a$ and $\mathcal L^{(j)}_{1/a}$ are dependent (Remark~\ref{rem:lamdep}).
+Further applications in \S\ref{sec:qseries} concern the
+series $\sum_k\lambda^kq^{e(k)}/(q;q)_k^m$, the class numbers of $\GL_n(\mathbb F_Q)$ and $\Un_n(\mathbb F_Q)$, and staircase
+polygons counted by area with a weight per column. The criterion is applied in \cite{ht-triangle} to the growth series of a reflection group, in \cite{ht-wreath} to growth series of wreath products and, through Corollary~\ref{cor:lambert}, in \cite{ht-lamp} to cogrowth series of $F\wr\Z$.
+
+\paragraph{Context.} On the side of the criterion, $p$-adic methods for differentially algebraic series go back at least to Sibuya and
+Sperber \cite{SibuyaSperber1981}; see Krattenthaler and Rivoal \cite{KrattenthalerRivoal2025} for recent
+work. Those results bound the valuations of the coefficients and do not restrict series with integer coefficients. Vargas-Montoya
+\cite{VargasMontoya2025} gives a $p$-adic criterion for the algebraic independence of $E$- and $G$-functions.
+A different arithmetic obstruction is classical: the coefficients of a differentially algebraic series lie in a finitely generated field
+\cite[Ch.~8]{Mahler1976}. Li \cite{LiHeat2026} uses it for a series from probability and gives a proof in Lean. It does not restrict
+series with rational coefficients.
+Reductions modulo powers of $2$ of an integer series
+from statistical mechanics whose differential algebraicity is an open question, the susceptibility of the
+square-lattice Ising model, are studied in \cite{GuttmannMaillard2015,BoukraaMaillard2016,GuttmannEtAl2016}. Our criterion does
+not apply to that series as far as we can see. For the $q$-difference point of view with $q$ as a
+second variable see Di~Vizio and Hardouin \cite{DiVizioHardouin2012}; statements with a free argument specialise to transcendental values of the argument (compare \cite[Cor.~2.2]{LiLiQiSun2026}), but not to
+an integer or an algebraic number.
+
+\paragraph{Formalisation.} Part of this paper has been formalised in Lean~4 with Mathlib, without \texttt{sorry}, without \lean{native_decide} and with the
+standard axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} only. The files are in the directory \file{lean/hypertrans/} of the repository \cite{lean}. Formalised are Theorems~\ref{thm:A}, \ref{thm:Aprime}
+and~\ref{thm:D} and most of the results of \S\ref{sec:qseries}. In particular the two series of Theorem~\ref{main:P} are covered, over any field of characteristic $0$, if $a$ is
+transcendental, or algebraic and not an algebraic unit (\lean{HT.PL.prodS_ht_alg}, \lean{HT.PL.prodS_inv_ht_alg}, \lean{HT.PL.lambert_ht_alg}, and \lean{HT.PL.prodS_ht_good} for both cases); these statements do not cover algebraic units. The $k^j$-weighted series of Corollary~\ref{cor:lambert} is covered for every $j\ge0$ and every such $a$ (\lean{HT.PL.lambertJ_ht_alg}, \lean{HT.PL.lambertJ_ht_good}); Theorem~\ref{thm:lamindep} is \lean{HT.LJ.lambertJ_block_indep}. The three products of Corollary~\ref{cor:classes}(i) are covered for every integer $Q\ge2$ (\lean{HT.UN.class_products_ht}), and the families of Corollary~\ref{cor:classes}(ii) for every integer $Q\ge2$ and strictly increasing exponents (\lean{HT.UN.class_products_indep_exp}, \lean{HT.UN.class_products_indep_int}). That the products count conjugacy classes is not formalised. Appendix~\ref{app:lean} describes how the statements
+are encoded and lists, for every numbered statement of the paper, what is formalised.
+
+Formal proofs of differential transcendence exist for a series with irrational coefficients \cite{LiHeat2026}, and formal statements for
+series in two variables \cite{LiLiQiSun2026}.
+
+\paragraph{Notation.} In \S\ref{sec:criterion} $\kappa_c$ is a valuation, and $N$ is the order of a differential polynomial; later $N$ is the order of a root of unity. The letter $D$ is a bound for the order of a pole in \S\ref{sec:criterion} and the derivation $q\,\partial/\partial q$ in the proof of
+Lemma~\ref{lem:theta}. $s=q-c$ is the local coordinate at a point $c$. $G$ is a staircase generating function in \S\ref{sec:qseries}.
+The letter $\pi$ is a uniformiser in \S\ref{sec:criterion} and the number $3.14\ldots$ in the example after
+Theorem~\ref{thm:Pa}.
+
+\paragraph{Organisation.} Section~\ref{sec:criterion} contains the criterion, \S\ref{sec:qseries} the applications
+to $q$-series, and \S\ref{sec:open} open questions. Appendix~\ref{app:lean} describes the formalisation.
+
+\section{The criterion}\label{sec:criterion}
+
+\subsection{Differential algebra}\label{sec:diffalg}
+
+All fields have characteristic $0$. Let $k\subseteq L$ be differential fields and write $k\langle f\rangle$ for the
+differential field generated by $f$ over $k$. An element $f\in L$ is differentially algebraic over $k$ if and only if
+$\trdeg_kk\langle f\rangle<\infty$: if $\Omega(f,\dots,f^{(N)})=0$ with $\Omega\neq0$ of minimal order $N$ and, for that order,
+minimal degree, then $\partial \Omega/\partial Y_N$ does not vanish at $f$, and differentiating the relation gives
+$f^{(N+1)}\in k(f,\dots,f^{(N)})$; the converse is clear. It follows from the additivity of transcendence degrees that the elements of $L$ that are differentially algebraic over $k$ form a
+differential field, and that an element differentially algebraic over this field is differentially algebraic over $k$ (see Kolchin
+\cite{Kolchin1973}). The derivations $d/dq$ and $q\,d/dq$ give the same notion over $\C(q)$. Two consequences are used.
+
+\begin{lemma}\label{lem:DA}
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item Let $u\ne0$ be differentially algebraic over $\C(q)$. Then $f$ is differentially algebraic if and only if $uf$
+is. If $f_1,\dots,f_r$ are differentially independent, so are $uf_1,\dots,uf_r$.
+\item Let $H\in\C[[x]]$ and $H(x)=H_0(x^2)+xH_1(x^2)$. If $H$ is differentially algebraic over $\C(x)$, then
+$H_0(q)$ is differentially algebraic over $\C(q)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The first statement is clear. Suppose the $uf_i$ are not independent. A relation of minimal degree among them
+involves some $uf_i$ with nonvanishing separant, so $uf_i$ is differentially algebraic over
+$\C(q)\langle uf_j:j\ne i\rangle$, hence over $M\langle u\rangle$ with $M=\C(q)\langle f_j:j\neq i\rangle$. As $u$ is
+differentially algebraic over $M$, so are $uf_i$ and $f_i$. Clearing denominators gives a nontrivial
+differential relation among the $f$'s.
+(b) $H(-x)$ is differentially algebraic over $\C(x)$, hence so is $H_0(x^2)=\frac12(H(x)+H(-x))$. Since
+$d/dx=2x\,d/dq$ for $q=x^2$, the field $\C(x)\langle H_0(x^2)\rangle$ is the compositum of $\C(x)$ and $\C(q)\langle H_0(q)\rangle$, and
+$\C(x)$ is algebraic over $\C(q)$. So $\trdeg_{\C(q)}\C(q)\langle H_0\rangle<\infty$.
+\end{proof}
+
+\subsection{The rings}
+
+Let $\OO$ be a complete discrete valuation ring of characteristic $0$ with uniformiser $\pi$, valuation $v$
+($v(\pi)=1$), fraction field $K$ and residue field $k$ of characteristic $p\ge0$. Put
+\[
+   L(m)=v(p)\log_p(m+1)\ \text{ if }p>0,\qquad L(m)=0\ \text{ if }p=0 .
+\]
+For a series $g$ with coefficients in a valued ring, $v(g)$ denotes the infimum of the valuations of its coefficients.
+A finite extension $K'$ of $K$ is given the unique extension of $v$, which may take fractional values; $\OO'$ is its
+valuation ring and $k'$ its residue field. A bar denotes reduction.
+
+\begin{definition}\label{def:R}
+Let $\Sigma=\{d\in\OO[q]:d(0)\in\OO^\times\}$. Then $\OO[q]_\Sigma\subset\OO[[q]]$, and $\RR=\RR_\OO$ is the closure
+of $\OO[q]_\Sigma$ for the Gauss norm: $g\in\RR$ if and only if for every $M$ there is $\varrho\in\OO[q]_\Sigma$ with
+$v(g-\varrho)\ge M$.
+\end{definition}
+
+\begin{lemma}\label{lem:R}
+$\RR$ is a ring stable under $d/dq$, $\RR\cap\pi^M\OO[[q]]=\pi^M\RR$, and $\RR/\pi\RR$ is the localisation of $k[q]$
+at the polynomials with nonzero constant term, a subring of $k(q)$. An element of $\RR$ whose reduction is a unit of
+$\RR/\pi\RR$ is a unit of $\RR$.
+\end{lemma}
+\begin{proof}
+Let $n/d\in\OO[q]_\Sigma\cap\pi^M\OO[[q]]$ with $n\in\OO[q]$ and $d\in\Sigma$. Then $n=d\cdot(n/d)\in\pi^M\OO[[q]]\cap\OO[q]=\pi^M\OO[q]$. So
+$\OO[q]_\Sigma\cap\pi^M\OO[[q]]=\pi^M\OO[q]_\Sigma$. If $g\in\RR\cap\pi^M\OO[[q]]$, approximants of $g$ to precision
+$M+M'$ lie in $\pi^M\OO[q]_\Sigma$; dividing by $\pi^M$ shows $g\in\pi^M\RR$. The first and third statements follow, the third because
+$\RR=\OO[q]_\Sigma+\pi\RR$. If $\bar g$ is a unit, choose $h\in\RR$ with $gh=1-u$, $u\in\pi\RR$; then $h\sum_iu^i$ is
+an inverse of $g$ in $\RR$, which is complete.
+\end{proof}
+
+Let $c\in\OO'$ and $s=q-c$. Put
+\[
+  \EE_c=\Bigl\{\sum_{i\in\Z}a_is^i:\ a_i\in\OO',\ v(a_i)\to\infty\text{ as }i\to-\infty\Bigr\},\qquad
+  \EE_c^{\ge M}=\{g\in\EE_c:v(g)\ge M\}.
+\]
+This is a ring, complete for $v$, on which $d/ds$ acts continuously; $\EE_c^{\ge M}$ is an ideal stable under $d/ds$.
+The reduction of $\EE_c$ modulo the maximal ideal of $\OO'$ is the field $k'((s))$, and an element with nonzero reduction is
+a unit (invert the reduction, lift, and use a geometric series).
+
+\begin{lemma}\label{lem:iota}
+There is a unique continuous ring homomorphism $\iota_c:\RR\to\EE_c$ that extends $\OO\subseteq\OO'$ and has $\iota_c(q)=c+s$. It satisfies
+$\iota_c(\pi^M\RR)\subseteq\EE_c^{\ge M}$ and $\iota_c(g')=\frac{d}{ds}\iota_c(g)$.
+\end{lemma}
+\begin{proof}
+For $d\in\Sigma$ the reduction of $d(c+s)$ is $\bar d(\bar c+s)\ne0$, so $d(c+s)$ is a unit of $\EE_c$. This defines
+$\iota_c$ on $\OO[q]_\Sigma$, compatibly with derivations. By Lemma~\ref{lem:R} it is continuous, and it extends to
+the closure.
+\end{proof}
+
+\begin{lemma}[generic value]\label{lem:generic}
+Let $0\ne g\in\RR$ and $a=v(g)$. There is a finite set $Z_g\subset\bar k$ such that for all $c$ with
+$\bar c\notin Z_g$ the constant coefficient $[s^0]\iota_c(g)$ has valuation exactly $a$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:R}, $g=\pi^aw$ with $w\in\RR$ and $\bar w=n/d\neq0$ in $k(q)$. Let $Z_g$ be the set of zeros of
+$nd$. If $\bar c\notin Z_g$, then the reduction of $\iota_c(w)$ is $n(\bar c+s)/d(\bar c+s)\in k'[[s]]$, with nonzero constant term.
+\end{proof}
+
+\begin{definition}\label{def:polar}
+For $f\in\RR$ write $\iota_c(f)=\sum_ia_is^i$. The \emph{polar coefficients} of $f$ at $c$ are the $a_{-i}$,
+$i\ge1$, and $n_c(f)=\min_{i\ge1}v(a_{-i})$ (with $n_c(f)=\infty$ if they all vanish).
+\end{definition}
+
+\begin{remark}\label{rem:laurent}
+The $a_i$ are the coefficients of the expansion in $\EE_c$. For a rational function whose denominator is a power of
+$s$ times a unit of $\OO'[[s]]$ this is the Laurent expansion at $c$, but in general it is not: over $\Z_2$, the image of
+$1/(1+q)$ in $\EE_1$, where $1+q=2+s$, is $\sum_{i\ge0}(-2)^is^{-i-1}$.
+\end{remark}
+
+\subsection{Statements and proofs}
+
+\begin{theorem}\label{thm:A}
+Let $f\in\RR$. Suppose that there is an infinite sequence of points $c$, each in the valuation ring $\OO'$ of a finite extension of $K$, with pairwise distinct
+reductions in $\bar k$, and for each of them an integer $m_c\ge1$ and real numbers $\kappa_c$, $M_c$ such that
+\begin{equation}\label{eq:A1}
+  v(a_{-m_c})=\kappa_c,\qquad v(a_{-i})\ge M_c\quad\text{for all }i>m_c ,
+\end{equation}
+where $\iota_c(f)=\sum a_is^i$, and such that along the sequence
+\begin{equation}\label{eq:A2}
+  \min\bigl(M_c,2n_c(f)\bigr)-\kappa_c-L(m_c)\longrightarrow\infty .
+\end{equation}
+Then $f$ satisfies no algebraic differential equation over $K(q)$; in particular it is transcendental over $K(q)$. If
+moreover the coefficients of $f$ lie in a subfield $F$ of $K$ and $F$ is embedded in $\C$, then $f$, read in
+$\C[[q]]$, is differentially transcendental over $\C(q)$.
+\end{theorem}
+\begin{proof}
+We first deduce the last statement from the first. The existence of a nonzero $\Omega$ of order at most $N$, total degree at most $e$ and
+with coefficients polynomials in $q$ of degree at most $e'$ such that $\Omega(f)=0$ is the existence of a nontrivial
+solution of a homogeneous system of linear equations with coefficients in $F$. If there is a solution over $\C$,
+there is one over $F$, hence one over $K$.
+
+Suppose that $f$ is differentially algebraic over $K(q)$. Among all nonzero differential polynomials over $K(q)$ that vanish
+at $f$ choose $\Omega$ of minimal total degree. Let $N$ be its order, so that $\Omega\in K(q)[Y_0,\dots,Y_N]$ and $Y_N$
+occurs, and let $S=\partial \Omega/\partial Y_N$. Then $S\ne0$, and $S$ has smaller total degree than $\Omega$, so $S(f)\neq0$. We
+may multiply $\Omega$ by an element of $K[q]$ and assume that its coefficients are in $\OO[q]$. Then $S(f)$ is a nonzero element of $\RR$; let $a=v(S(f))$. For $m\ge1$ we have
+$m(m+1)\cdots(m+N-1)=N!\binom{m+N-1}{N}$. If $p>0$, then $v_p\binom AB\le\log_pA$ by Kummer's theorem, and
+$m+N-1\le(m+1)(N+1)$. So in all cases
+\begin{equation}\label{eq:bm}
+  b_m:=v\bigl(m(m+1)\cdots(m+N-1)\bigr)\le v(N!)+L(m)+L(N).
+\end{equation}
+Write $n=n_c(f)$, $m=m_c$, $\kappa=\kappa_c$, $M=M_c$ and $\mu=\min(M,2n)$. Since $\kappa\ge n$, \eqref{eq:A2} implies
+$n\to\infty$. As the reductions are pairwise distinct, we can fix a point $c$ of the sequence with
+$\bar c\notin Z_{S(f)}$, $n>a$ and
+\begin{equation}\label{eq:choice}
+  \mu-\kappa-L(m)>a+v(N!)+L(N).
+\end{equation}
+
+Work in $\EE=\EE_c$, and write $f$ for $\iota_c(f)$. Decompose $f=f_++h+g$ with
+\[
+  f_+=\sum_{i\ge0}a_is^i\in\OO'[[s]],\qquad h=\sum_{i=1}^{m}a_{-i}s^{-i},\qquad g=\sum_{i>m}a_{-i}s^{-i}.
+\]
+Then $h+g$ and all its derivatives lie in $\EE^{\ge n}$, and $g$ and all its derivatives lie in $\EE^{\ge M}$.
+
+(i) The divided higher partial derivatives of a polynomial with coefficients in $\OO[q]$ have coefficients in $\OO[q]$. So Taylor's formula at
+$f_+$ gives
+\[
+  \Omega(f)=\Omega(f_+)+\sum_{j=0}^{N}c_j\,(h+g)^{(j)}+\rho,\qquad c_j=\frac{\partial \Omega}{\partial Y_j}(f_+)\in\OO'[[s]],
+\]
+where $\rho$ is of degree at least $2$ in the derivatives of $h+g$, hence $\rho\in\EE^{\ge2n}$. Therefore
+\begin{equation}\label{eq:lin}
+  0=\Omega(f)\equiv \Omega(f_+)+\sum_{j=0}^{N}c_jh^{(j)}\pmod{\EE^{\ge\mu}}.
+\end{equation}
+
+(ii) We have $h^{(j)}=\sum_{i=1}^m(-1)^ji(i+1)\cdots(i+j-1)a_{-i}s^{-i-j}$, and $\Omega(f_+)$ and the $c_j$ contain no negative
+powers of $s$. So the coefficient of $s^{-(m+N)}$ in the right side of \eqref{eq:lin} comes only from $j=N$, $i=m$ and
+the constant term of $c_N$, and
+\begin{equation}\label{eq:top}
+  v\bigl(m(m+1)\cdots(m+N-1)\,a_{-m}\,c_N(0)\bigr)\ge\mu .
+\end{equation}
+
+(iii) We have $c_N=S(f_+)$, and $S(f)-S(f_+)$ lies in the ideal generated by the derivatives of $h+g$, so in
+$\EE^{\ge n}$. Hence $[s^0]S(f)-c_N(0)$ has valuation at least $n>a$. By Lemma~\ref{lem:generic},
+$v([s^0]S(f))=a$. So $v(c_N(0))=a$.
+
+(iv) Now \eqref{eq:top} reads $b_m+\kappa+a\ge\mu$, and by \eqref{eq:bm} this contradicts \eqref{eq:choice}.
+\end{proof}
+
+If the orders of the polar parts are bounded, no individual coefficient has to be computed.
+
+\begin{theorem}\label{thm:Aprime}
+Let $f\in\RR$. Suppose that there are an integer $D\ge1$ and an infinite sequence of points $c\in\OO'$ as in Theorem~\ref{thm:A}, with pairwise distinct
+reductions, and numbers $M_c$ with $v(a_{-i})\ge M_c$ for all $i>D$, such that $n_c(f)<M_c$ and
+\begin{equation}\label{eq:Aprime}
+  \min\bigl(M_c,2n_c(f)\bigr)-n_c(f)\longrightarrow\infty .
+\end{equation}
+Then the conclusions of Theorem~\ref{thm:A} hold.
+\end{theorem}
+\begin{proof}
+Fix $c$ and put $n=n_c(f)$, $M=M_c$, $\Delta=(\min(M,2n)-n)/(D+1)$. We may assume $\Delta>0$. For $1\le j\le D$ let
+$m_j$ be the largest $i\le D$ with $v(a_{-i})<n+j\Delta$; it exists because the minimum $n<M$ is attained at some
+$i\le D$. Then $m_1\le m_2\le\dots\le m_D$.
+
+If $m_j=m_{j+1}$ for some $j<D$, put $m=m_j$ and $\kappa=v(a_{-m})$. Then $\kappa<n+j\Delta$, and
+$v(a_{-i})\ge n+(j+1)\Delta>\kappa+\Delta$ for $m<i\le D$. Otherwise $m_1<\dots<m_D$, so $m_D=D$; put $m=D$ and
+$\kappa=v(a_{-D})<n+D\Delta$. In both cases \eqref{eq:A1} holds with $M$ replaced by $M'=\min(M,\kappa+\Delta)$. Moreover
+$M-\kappa>M-n-D\Delta\ge\Delta$ and $2n-\kappa>n-D\Delta\ge\Delta$, so $\min(M',2n)-\kappa\ge\Delta$. Since $m\le D$, the term
+$L(m)$ is bounded, and $\Delta\to\infty$ by \eqref{eq:Aprime}. Theorem~\ref{thm:A} applies.
+\end{proof}
+
+\begin{theorem}[differential independence]\label{thm:D}
+Let $f_1,\dots,f_r\in\RR$. Suppose that there is an infinite sequence of points $c\in\OO'$ as in Theorem~\ref{thm:A}, with pairwise distinct reductions, such that for
+each $c$ and each $i$ the condition \eqref{eq:A1} holds for $f_i$ with data $(m_i,\kappa_i,M_i)$ depending on $c$, and that with $n_i=n_c(f_i)$ and
+\[
+  \mu_i=\min(M_i,\,2n_i,\,n_{i+1},\,\dots,\,n_r)
+\]
+one has $\mu_i-\kappa_i-L(m_i)\to\infty$ for every $i$. Then $f_1,\dots,f_r$ are differentially independent over
+$K(q)$, and over $\C(q)$ if their coefficients lie in a common subfield $F$ of $K$ that is embedded in $\C$.
+\end{theorem}
+\begin{proof}
+The descent to $F$ is as before. Let $\Omega\ne0$ be a differential polynomial over $K(q)$ in $Y_1,\dots,Y_r$ of minimal total
+degree with $\Omega(f_1,\dots,f_r)=0$, scaled to have coefficients in $\OO[q]$. Let $i$ be the smallest index such that a
+derivative of $Y_i$ occurs in $\Omega$, let $N$ be the highest order of $Y_i$ in $\Omega$, and $S=\partial \Omega/\partial Y_i^{(N)}$. By
+minimality $S(f)\ne0$; let $a=v(S(f))$. For $j>i$ we have $n_j\ge\mu_i$ and $\mu_i-\kappa_i\to\infty$ with
+$\kappa_i\ge n_i$; also $\mu_i-\kappa_i\le n_i$. So $n_j\to\infty$ for all $j\ge i$. Choose $c$ in the sequence with
+$\bar c\notin Z_{S(f)}$, $\min_{j\ge i}n_j>a$ and $\mu_i-\kappa_i-L(m_i)>a+v(N!)+L(N)$. Modulo $\EE_c^{\ge\mu_i}$ the
+series $f_j$ with $j>i$ are equal to their regular parts $f_{j,+}$, those with $j<i$ do not occur, and $f_i$ is
+$f_{i,+}+h_i$ with $h_i$ of order $m_i$ and the terms quadratic in $h_i$ negligible. So \eqref{eq:lin} holds modulo
+$\EE_c^{\ge\mu_i}$ with the sum running over the derivatives of $Y_i$ only, and steps (ii)--(iv) of the proof of
+Theorem~\ref{thm:A} apply without change.
+\end{proof}
+
+\begin{remark}\label{rem:termwise}
+The criterion cannot be applied termwise to series outside $\RR$, on which $\iota_c$ is not defined. For $a=2$ the series $\sum_{k\ge1}(a^k-a^{-k})q^k/(1-q^k)$ is differentially algebraic
+(proof of Corollary~\ref{cor:lambert}), while one of its two parts, $\sum_k2^kq^k/(1-q^k)$, is in $\RR_{\Z_2}$ and is
+hypertranscendental by Corollary~\ref{cor:lambert}. The other half has coefficients with unbounded denominators.
+\end{remark}
+
+\section{Series in the base \texorpdfstring{$q$}{q}}\label{sec:qseries}
+
+\subsection{A general family}
+
+\begin{proposition}\label{prop:B}
+Let $F\subseteq\C$ be a field with a discrete valuation $v$, $\OO$ the completed valuation ring, and $\lambda\in F$ with
+$v(\lambda)>0$. Let $r_k\in\OO[q]_\Sigma$ $(k\ge0)$ have coefficients in $F$, with $\ord_qr_k\to\infty$, and put
+$f=\sum_k\lambda^kr_k$. Suppose that there are an integer $D\ge1$, an infinite sequence of points $c\in\OO'$ with pairwise distinct
+reductions, and integers $0<k_1(c)<k_2(c)$ with $k_1\to\infty$ and $k_2-k_1\to\infty$, such that
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $\iota_c(r_k)\in\OO'[[s]]$ for $k<k_1$;
+\item $\iota_c(r_k)\in s^{-D}\OO'[[s]]$ for $k_1\le k<k_2$;
+\item for some $i\in\{1,\dots,D\}$ the coefficient $[s^{-i}]\iota_c(r_{k_1})$ is a unit of $\OO'$.
+\end{enumerate}
+Then $f$ satisfies no algebraic differential equation over $\C(q)$.
+\end{proposition}
+\begin{proof}
+The partial sums of $f$ are in $\OO[q]_\Sigma$ and converge for the Gauss norm, so $f\in\RR$. Since $\ord_qr_k\to\infty$, every coefficient of $f$ is a
+finite sum and lies in $F$, as the passage to $\C$ in Theorem~\ref{thm:Aprime} requires. Further
+$\iota_c(f)=\sum_k\lambda^k\iota_c(r_k)$. By (a) and (b), $v(a_{-i})\ge M:=k_2v(\lambda)$ for $i>D$. All polar coefficients are in
+$\lambda^{k_1}\OO'$, and for the index $i$ of (c), $a_{-i}\in\lambda^{k_1}(\text{unit}+\lambda\OO')$. So
+$n_c(f)=k_1v(\lambda)$ and $\min(M,2n_c)-n_c=\min(k_2-k_1,k_1)\,v(\lambda)\to\infty$. Theorem~\ref{thm:Aprime} applies.
+\end{proof}
+
+\begin{corollary}\label{cor:Phi}
+Let $m\ge1$, let $e:\Z_{\ge0}\to\Z_{\ge0}$ satisfy $e(k)\ge k$, and let $\lambda\in\C$ be transcendental, or algebraic with
+$v_{\mathfrak p}(\lambda)>0$ for some prime $\mathfrak p$ of $\Q(\lambda)$. Then
+\[
+   \Phi(q)=\sum_{k\ge0}\frac{\lambda^kq^{e(k)}}{(q;q)_k^m}
+\]
+satisfies no algebraic differential equation over $\C(q)$.
+\end{corollary}
+\begin{proof}
+Let $F=\Q(\lambda)$, with the $\lambda$-adic valuation if $\lambda$ is transcendental and with $v_{\mathfrak p}$ if it
+is algebraic; let $p\ge0$ be the residue characteristic. Let $N\ge2$, with $p\nmid N$ if $p>0$, and let $c=\zeta$ be
+a primitive $N$-th root of unity. Its reduction has exact order $N$, so different $N$ give different
+reductions. If $N\nmid i$, then $\zeta^i$ is a root of unity of order dividing $N$ and different from $1$, so $1-\zeta^i$ is a unit of $\OO'$ and
+$1-q^i$ is a unit of $\OO'[[s]]$. Further $1-q^N=-N\zeta^{-1}s(1+\cdots)$ is $s$ times a unit of $\OO'[[s]]$. For $k<2N$ the
+only possible multiple of $N$ among $1,\dots,k$ is $N$. So (a) and (b) of Proposition~\ref{prop:B} hold with $k_1=N$, $k_2=2N$, $D=m$. Since
+$\prod_{i=1}^{N-1}(1-\zeta^i)=N$,
+\[
+  [s^{-m}]\,\iota_\zeta\Bigl(\frac{q^{e(N)}}{(q;q)_N^m}\Bigr)=\zeta^{e(N)}\Bigl(-\frac{\zeta}{N^2}\Bigr)^m
+\]
+is a unit, which is (c).
+\end{proof}
+
+For $m=1$ and $e(k)=k$, $k(k+1)/2$, Euler's identities \cite[\S1.3]{GasperRahman2004} give the products
+$1/(\lambda q;q)_\infty$ and $(-\lambda q;q)_\infty$. For $m=1$ and $e(k)=k^2$ one gets the Rogers--Ramanujan series in the base $q$
+with parameter $\lambda$. At $\lambda=1$ this is a modular form up to a power of $q$, hence differentially algebraic, so the
+condition on $\lambda$ cannot be omitted. The case $m=2$, $e(k)=k(k+1)/2$, $\lambda=-z^2$ is a $q$-Bessel series of order $0$
+at a fixed argument.
+
+\subsection{Theta functions at a fixed argument}
+
+The following is classical. We give a proof because we need the statement in this form.
+
+\begin{lemma}\label{lem:theta}
+Let $a\in\C\smallsetminus\{0,1\}$. Then
+\[ \Theta_a(q)=\sum_{n\in\Z}(-1)^na^nq^{n(n-1)/2}\quad\text{and}\quad A_a(q)=\bigl(a\frac{\partial}{\partial a}\Theta_a(q)\bigr)/\Theta_a(q) \]
+are differentially algebraic
+over $\C(q)$.
+\end{lemma}
+\begin{proof}
+Work with power series in $q$ whose coefficients are in $\C[a^{\pm1},(1-a)^{-1}]$, and with the commuting derivations $D=q\,\partial/\partial q$ and
+$\delta=a\,\partial/\partial a$. Note that $\Theta_a=1-a+O(q)$. Write $\Theta=\Theta_a$, $A=\delta\Theta/\Theta$ and $A_2=\delta A$. Termwise,
+$D\Theta=\frac12(\delta^2-\delta)\Theta$, so
+\begin{equation}\label{eq:heat}
+   \frac{D\Theta}{\Theta}=\tfrac12\,(A_2+A^2-A).
+\end{equation}
+By Jacobi's triple product, $\Theta=(1-a)\prod_{n\ge1}(1-aq^n)(1-q^n/a)(1-q^n)$. Hence
+\begin{equation}\label{eq:Alog}
+  A=-\frac a{1-a}-\sum_{n\ge1}\frac{aq^n}{1-aq^n}+\sum_{n\ge1}\frac{q^n/a}{1-q^n/a},\qquad
+  -A_2=\sum_{n\in\Z}\frac{aq^n}{(1-aq^n)^2},
+\end{equation}
+where for $n<0$ the last summand is rewritten as $(q^{|n|}/a)/(1-q^{|n|}/a)^2$. Let $E_2,E_4,E_6$ be the Eisenstein series
+normalised to have constant term $1$. Then $\wp:=-A_2+\frac1{12}E_2$ is the Weierstrass function of the lattice $2\pi i(\Z+\tau\Z)$, $q=e^{2\pi i\tau}$, at $z=\log a$
+(see \cite[Ch.~XX, XXI]{WhittakerWatson}). With $'=\delta$ it satisfies
+\[
+  \wp'^2=4\wp^3-\tfrac1{12}E_4\,\wp+\tfrac1{216}E_6,\qquad \wp''=6\wp^2-\tfrac1{24}E_4,\qquad \wp'''=12\,\wp\wp'.
+\]
+Applying $\delta$, $\delta^2$, $\delta^3$ to \eqref{eq:heat} (that is, to $D\log\Theta$) gives
+\begin{align*}
+  DA&=\tfrac12\bigl(-\wp'+2AA_2-A_2\bigr),\\
+  D\wp&=\tfrac12\bigl(\wp''-2A_2^2+2A\wp'-\wp'\bigr)+\tfrac1{144}(E_2^2-E_4),\\
+  D\wp'&=\tfrac12\bigl(\wp'''+6A_2\wp'+2A\wp''-\wp''\bigr),
+\end{align*}
+where in the second line Ramanujan's equation $DE_2=\frac1{12}(E_2^2-E_4)$ was used. With his other two equations \cite{Ramanujan1916},
+$DE_4=\frac13(E_2E_4-E_6)$ and $DE_6=\frac12(E_2E_6-E_4^2)$, we see that for fixed $a$ the ring
+$\C[E_2,E_4,E_6,A,\wp,\wp']\subset\C[[q]]$ is stable under $D$. It has finite transcendence degree, so all its elements are
+differentially algebraic over $\C$, among them $A$ and, by \eqref{eq:heat}, $D\Theta/\Theta$. Hence $\Theta$ is
+differentially algebraic.
+\end{proof}
+
+We also need the well-known fact that $(q;q)_\infty$ is differentially algebraic. It holds because
+$D\log(q;q)_\infty=\frac1{24}(E_2-1)$. If $g(q)$ is differentially algebraic, so is $g(q^2)$: its derivatives lie in the field generated over
+$\C(q)$ by the $g^{(i)}(q^2)$, which has finite transcendence degree. Hence $(-q;q)_\infty=(q^2;q^2)_\infty/(q;q)_\infty$ is differentially algebraic as well.
+
+\subsection{The product \texorpdfstring{$\prod(1-aq^n)$}{prod(1-a q^n)} and Lambert series}
+
+\begin{theorem}\label{thm:Pa}
+For $a\in\C$ let $P_a(q)=\prod_{n\ge1}(1-aq^n)$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item For $a\in\{0,1,-1\}$, $P_a$ is differentially algebraic over $\C(q)$.
+\item If $a\neq0$ is transcendental, or algebraic and not an algebraic unit, then $P_a$ and $1/P_a$ satisfy no
+algebraic differential equation over $\C(q)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) was just explained. (ii) $P_a$ and $1/P_a$ are differentially algebraic or not at the same time. If $a$ is transcendental or
+$v_{\mathfrak p}(a)>0$ for some prime $\mathfrak p$ of $\Q(a)$, use $1/P_a=\sum_ka^kq^k/(q;q)_k$ and
+Corollary~\ref{cor:Phi}. Otherwise $a$ is algebraic, not a unit, and $v_{\mathfrak p}(a)\le0$ for all $\mathfrak p$; so
+$v_{\mathfrak p}(1/a)>0$ for some $\mathfrak p$, and $P_{1/a}$ is hypertranscendental by the first case. By the triple product,
+$\Theta_a=(1-a)\,P_a\,P_{1/a}\,(q;q)_\infty$, and $a\ne1$. By Lemma~\ref{lem:theta} the nonzero function $P_aP_{1/a}$ is
+differentially algebraic. So $P_a$ is not.
+\end{proof}
+
+For example $\prod(1-2q^n)$, $\prod(1+2q^n)$, $\prod(1-\frac12q^n)$, $\prod(1-\sqrt2\,q^n)$ and $\prod(1-\pi q^n)$ are
+hypertranscendental. The theorem does not decide $\prod(1-(1+\sqrt2)q^n)$ or $\prod(1-e^{2\pi i/3}q^n)$. The first of these is
+hypertranscendental by Corollary~W2 of \cite{ht-arch} (an archimedean argument, for algebraic units of infinite order); the second is open (Question~\ref{q:unit}).
+
+For rational parameters Theorem~\ref{thm:Pa} is a complete answer: a rational number that is an algebraic unit is $\pm1$, so for rational $a$ the product $\prod_{n\ge1}(1-aq^n)$, and its inverse, is differentially algebraic if and only if $a\in\{0,1,-1\}$. This dichotomy is stated and discussed, with its Lean status, as a theorem in \cite{ht-arch}.
+
+\begin{corollary}\label{cor:lambert}
+Let $a$ be as in Theorem~\ref{thm:Pa}\textup{(ii)} and $j\ge0$ an integer. Then
+\[
+  \mathcal L^{(j)}_a(q)=\sum_{k\ge1}\frac{k^ja^kq^k}{1-q^k}=\sum_{n\ge1}\Bigl(\sum_{d\mid n}d^ja^d\Bigr)q^n
+\]
+satisfies no algebraic differential equation over $\C(q)$. For $j=0$ this is
+$\mathcal L_a=\mathcal L^{(0)}_a=\sum_{n\ge1}aq^n/(1-aq^n)$.
+\end{corollary}
+\begin{proof}
+If $a$ is transcendental or $v_{\mathfrak p}(a)>0$ for some $\mathfrak p$, apply Proposition~\ref{prop:B} with
+$\lambda=a$ and $r_k=k^jq^k/(1-q^k)$ at the points $c=\zeta$ of the proof of Corollary~\ref{cor:Phi}, with
+$k_1=N$, $k_2=2N$, $D=1$: for $k<2N$ only $k=N$ gives a pole, and $[s^{-1}]\iota_\zeta(r_N)=-N^{j-1}\zeta$ is a
+unit. Otherwise this case applies to $1/a$. Let $\delta=a\,\partial/\partial a$. Then
+$\delta^j\mathcal L_a=\mathcal L^{(j)}_a$ and $\delta^j(\mathcal L_{1/a})=(-1)^j\mathcal L^{(j)}_{1/a}$, and by
+\eqref{eq:Alog}, $\mathcal L_a-\mathcal L_{1/a}=-A_a-\frac a{1-a}$. So
+$\mathcal L^{(j)}_a-(-1)^j\mathcal L^{(j)}_{1/a}$ is a constant minus $\delta^jA_a$. In the notation of the proof of
+Lemma~\ref{lem:theta}, $\delta A=\frac1{12}E_2-\wp$ and $\delta^jA=-\wp^{(j-1)}$ for $j\ge2$; since
+$\wp''=6\wp^2-\frac1{24}E_4$, these lie in the ring $\C[E_2,E_4,E_6,A,\wp,\wp']$, all of whose elements are
+differentially algebraic over $\C(q)$.
+\end{proof}
+
+For $a=1$ and $j$ odd the series is an Eisenstein series up to a constant, hence differentially algebraic.
+
+Theorem~\ref{thm:Pa} and Corollary~\ref{cor:lambert} give Theorem~\ref{main:P}.
+
+\begin{theorem}\label{thm:lamindep}
+Let $p$ be a prime, $j\ge0$ an integer, and $b_1,\dots,b_r$ pairwise distinct rational numbers with $v_p(b_i)\ge1$ for all $i$; if $p=2$ assume that $b_{i'}\ne-b_i$ for all $i,i'$. Then $\mathcal L^{(j)}_{b_1},\dots,\mathcal L^{(j)}_{b_r}$ are differentially independent over $\C(q)$: all their derivatives are algebraically independent over $\C(q)$.
+\end{theorem}
+\emph{Proof (outline of the hand proof; the Lean proof follows it).} Over the completion at $p$ and then over $\C$ by a transfer lemma, suppose that a nonzero differential polynomial $\Omega$ of least total degree vanishes. Let $B$ be the set of indices of minimal valuation $w$ among those occurring in $\Omega$. At every primitive $N$-th root of unity $\zeta$, $p\nmid N$, the series $\mathcal L^{(j)}_{b_i}$ has modulo a high power of $p$ the polar part $\eta_i/s$ with $\eta_i=-N^{j-1}\zeta b_i^N$, as in the proof of Corollary~\ref{cor:lambert}, and the version of the criterion for a block of indices with the same size gives
+$v\bigl(\sum_{i\in B}N^ju_i^N\,g_i(\zeta)\bigr)\ge N\theta-c$, where $b_i=p^wu_i$ and the $g_i$ are the separants of $\Omega$, evaluated at $\zeta$, with $c$ independent of $N$ and $\zeta$. Since the values at all $\varphi(N)$ primitive roots are available, interpolation turns this into the same inequality for the coefficients of rational approximants of the $g_i$. Taking $N$ in the progression $N_0+pl$, $0\le l<r$, the matrix $(u_i^{N_0+pl})$ is a Vandermonde matrix in the $u_i^p$ up to units; these are pairwise distinct modulo no power of $p$ because $b\mapsto b^p$ is injective on $\Q$ for $p$ odd and identifies only $b$ and $-b$ for $p=2$. So all coefficients of the $g_i$ have valuation larger than the minimum, a contradiction. The hypotheses are used as follows: $v_p(b_i)\ge1$ for the series to lie in the ring of the criterion and for the sizes $Nv_p(b_i)$, $p\nmid N$ for the simple poles with unit residue, and distinctness and the sign condition only in the Vandermonde step. In Lean, the base is the Witt vectors over an algebraic closure of $\mathbb F_p$, with \lean{HT.LJ.lambertJ_block_indep} as capstone and \lean{DiffIndep.transfer} for the passage to every field of characteristic $0$. \qed
+
+\begin{remark}\label{rem:lamdep}
+The condition is sharp in the following sense. For $a\ne0,1$ the series $\mathcal L^{(j)}_a-(-1)^j\mathcal L^{(j)}_{1/a}$ is differentially algebraic (proof of Corollary~\ref{cor:lambert}; in Lean, \lean{HT.UN.DA_lambertJ_sub}), so $\mathcal L^{(j)}_a$ and $\mathcal L^{(j)}_{1/a}$ are differentially dependent over $\C(q)$: apply a nonzero relation of the difference after the substitution $Z_l=Y_1^{(l)}-(-1)^jY_2^{(l)}$. This dependence is proved by hand; the non-independence statement itself is not a Lean statement. For $p=2$ and $(b,-b)$ with equal $j$ the proof breaks down; Theorem~\ref{thm:lamindep} excludes this case, and we make no claim about it here. The reviewed note also treats several different $j$ and families with a transcendental parameter; this is not claimed here.
+\end{remark}
+
+\begin{remark}\label{rem:radical}
+Before Theorem~\ref{thm:Pa}(ii) was formalised for all algebraic non-units, Lean proved the case in which the minimal polynomial of $a$ over $\Q$ is $X^{2^k}-b$, $b\in\Q\smallsetminus\{0,\pm1\}$, by iterating $P_cP_{-c}=P_{c^2}(q^2)$ and the evenness criterion (\lean{HT.UN.prodS_ht_pow2}, \lean{HT.UN.lambert_ht_pow2}); this is now included in \lean{HT.PL.prodS_ht_alg} and \lean{HT.PL.lambertJ_ht_alg}.
+\end{remark}
+
+\subsection{Class numbers of finite classical groups}
+
+Let $Q$ be a prime power, let $\Un_n(\mathbb F_Q)$ be the unitary group of a nondegenerate Hermitian form on $\mathbb F_{Q^2}^n$, let $k(H)$ be the number of conjugacy classes of a finite group $H$, and let $k_n(Q)$ be the number of similarity
+classes of $n\times n$ matrices over $\mathbb F_Q$. Then
+\begin{equation}\label{eq:classes}
+ \sum_{n\ge0}k(\GL_n(\mathbb F_Q))u^n=\prod_{i\ge1}\frac{1-u^i}{1-Qu^i},\quad
+ \sum_{n\ge0}k(\Un_n(\mathbb F_Q))u^n=\prod_{i\ge1}\frac{1+u^i}{1-Qu^i},\quad
+ \sum_{n\ge0}k_n(Q)u^n=\prod_{i\ge1}\frac1{1-Qu^i}.
+\end{equation}
+The first is due to Feit and Fine \cite{FeitFine1960} (see also Macdonald \cite{Macdonald1981}) and the second to Wall \cite{Wall1963}; both are quoted here from
+\cite[\S3]{FulmanGuralnick2012}. The first and third also follow from the rational canonical form: a similarity class is a chain
+$d_1\mid d_2\mid\cdots\mid d_l$ of monic invariant factors, equivalently a sequence of monic polynomials $e_i$ with
+$\sum_ii\deg e_i=n$; there are $Q^b$ choices of $e_i$ of degree $b$, and $Q^b-Q^{b-1}$ choices with $e_i(0)\neq0$ if $b\ge1$.
+
+\begin{corollary}\label{cor:classes}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item For every prime power $Q$, none of the three series in \eqref{eq:classes} satisfies an algebraic differential
+equation over $\C(u)$.
+\item Let $F\subseteq\C$ be a field with a discrete valuation $v$, and let $a_1,\dots,a_r\in F$ with
+$0<v(a_1)<v(a_2)<\dots<v(a_r)$. Then $1/P_{a_1},\dots,1/P_{a_r}$ are differentially independent over $\C(q)$, and
+so are $\mathcal L_{a_1},\dots,\mathcal L_{a_r}$. This applies to $a_i=b^{e_i}$ with $v(b)>0$ and distinct exponents
+$e_i\ge1$, and to complex numbers $a_1,\dots,a_r$ that are algebraically independent over $\Q$. In particular,
+for a prime $p$ and each of the three series in \eqref{eq:classes}, the series attached to $Q=p,p^2,p^3,\dots$
+are differentially independent over $\C(u)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) follows from Theorem~\ref{thm:Pa} with $a=Q$, since $(u;u)_\infty$ and $(-u;u)_\infty$ are nonzero and
+differentially algebraic. 
+(ii) Take $f_i=1/P_{a_i}=\sum_ka_i^kq^k/(q;q)_k$, and $c=\zeta$, $N$ as in the proof of
+Corollary~\ref{cor:Phi}. That proof, with $\lambda=a_i$, shows that \eqref{eq:A1} holds with $m_i=1$,
+$\kappa_i=n_i=N\,v(a_i)$ and $M_i=2N\,v(a_i)$. So in Theorem~\ref{thm:D} we have
+$\mu_i=N\min\bigl(2v(a_i),v(a_{i+1})\bigr)$ for $i<r$ and $\mu_r=2N\,v(a_r)$. Hence
+$\mu_i-\kappa_i=N\min\bigl(v(a_i),v(a_{i+1})-v(a_i)\bigr)$ for $i<r$ and $\mu_r-\kappa_r=N\,v(a_r)$, and both tend
+to infinity with $N$. For $\mathcal L_{a_i}$ the proof of
+Corollary~\ref{cor:lambert} gives \eqref{eq:A1} with the same $m_i$, $\kappa_i$, $M_i$. If $a_1,\dots,a_r$ are
+algebraically independent, let $T,w_2,\dots,w_r$ be indeterminates; then $a_1\mapsto T$, $a_i\mapsto w_iT^i$
+$(i\ge2)$ defines an embedding of $\Q(a_1,\dots,a_r)$ in $\Q(w_2,\dots,w_r)((T))$, because $T,w_2T^2,\dots,w_rT^r$
+are algebraically independent, and for the $T$-adic valuation $v(a_i)=i$. The last statement follows with
+$a_i=p^i$ and Lemma~\ref{lem:DA}(a), applied to the multipliers $(u;u)_\infty$ and $(-u;u)_\infty$.
+\end{proof}
+
+\subsection{Staircase polygons with a weight per column}
+
+A staircase polygon (parallelogram polyomino) is a finite sequence of columns of heights $h_1,\dots,h_l\ge1$ in which
+the lower ends and the upper ends of consecutive columns are weakly increasing and consecutive columns share at least one
+unit edge. Let $G(x;q)$ be the generating function with weight $x$ per column and $q$ per unit of area. The
+following formula is known \cite{BousquetMelouViennot1992}; we include a short proof in the present normalisation.
+
+\begin{lemma}\label{lem:staircase}
+$G=J_1/J_0$, where
+$\displaystyle J_0=\sum_{n\ge0}\frac{(-x)^nq^{n(n+1)/2}}{(q;q)_n^2}$ and
+$\displaystyle J_1=-\sum_{n\ge1}\frac{(-x)^nq^{n(n+1)/2}}{(q;q)_{n-1}(q;q)_n}$.
+\end{lemma}
+\begin{proof}
+A column of height $h'$ can be placed after one of height $h$ in $\min(h,h')$ ways. So the generating function $a_h$ of what
+may follow a column of height $h$ is the unique solution in $\Z[x][[q]]$ of
+\begin{equation}\label{eq:stair}
+   a_h=1+\sum_{h'\ge1}\min(h,h')\,xq^{h'}a_{h'}\qquad(h\ge0),
+\end{equation}
+where we have added the value $a_0=1$. Then
+\[ G=\sum_{h\ge1}xq^ha_h=a_1-a_0,\qquad\text{and we put}\quad
+A_h=\sum_{n\ge0}(-x)^nq^{n(n+1)/2+nh}/(q;q)_n^2. \]
+Comparing coefficients of $x^n$ and using
+$q^n+q^{-n}-2=q^{-n}(1-q^n)^2$, we get
+\[ A_{h+1}-2A_h+A_{h-1}=-xq^hA_h\qquad(h\ge1). \]
+We claim $a_h=A_h/A_0$. Let $b_h$ be the right side of
+\eqref{eq:stair} for this choice of $a$. The second difference of $\min(h,h')$ in $h$ at $h\ge1$ is $-1$ if $h=h'$ and $0$ otherwise, so
+$b-a$ has vanishing second differences, and $b_0=1=a_0$. Hence $b_h-a_h=h\alpha$ with $\alpha\in\Z[x][[q]]$. For
+$h\to\infty$ each coefficient of $b_h$ and of $a_h$ is eventually constant, so $\alpha=0$. Therefore
+$G=(A_1-A_0)/A_0$, and $A_0=J_0$, $A_1-A_0=J_1$.
+\end{proof}
+
+\begin{corollary}\label{cor:staircase}
+Let $x\in\C$ be transcendental, or algebraic with $v_{\mathfrak p}(x)>0$ for some prime $\mathfrak p$ of $\Q(x)$. Then
+$q\mapsto G(x;q)$ satisfies no algebraic differential equation over $\C(q)$. For an indeterminate $x$, the bivariate series $G(x;q)$
+satisfies no algebraic differential equation in $\partial/\partial q$ over $\C(x,q)$.
+\end{corollary}
+\begin{proof}
+For the first statement let $F=\Q(x)$ with the valuation of the proof of Corollary~\ref{cor:Phi} for $\lambda=x$; for the second let
+$\OO=\C[[x]]$, so that $K(q)\supset\C(x,q)$. In both cases use the points $\zeta$ of that proof, of order $N\ge2$ prime to the residue characteristic. Since $J_0\equiv1$ modulo $x$, it is
+a unit of $\RR$, and $G\in\RR$. Modulo $x^{2N}$ only the terms with $n<2N$ matter. They are in $s^{-2}\OO'[[s]]$, and
+those with $n<N$ are in $\OO'[[s]]$. So $\iota_\zeta(J_i)\equiv J_{i,+}+R_i$ modulo $x^{2N}$ with $J_{i,+}\in\OO'[[s]]$
+and $R_i$ a polynomial in $s^{-1}$ without constant term, of degree at most $2$, with coefficients in $x^N\OO'$. Since $R_iR_j\equiv0$,
+\[
+  \iota_\zeta(G)\equiv\frac{J_{1,+}}{J_{0,+}}+\frac{R_1}{J_{0,+}}-\frac{J_{1,+}R_0}{J_{0,+}^2}\pmod{x^{2N}} .
+\]
+So $v(a_{-i})\ge M:=2N\,v(x)$ for $i>2$, and all polar coefficients are in $x^N\OO'$. Now compute $a_{-1}$ modulo $x^{N+1}$. Here
+$J_{0,+}\equiv1$ and $J_{1,+}\equiv0$ modulo $x$, and $R_1$ modulo $x^{N+1}$ comes from the term $n=N$ of $J_1$ alone, whose denominator contains
+the factor $1-q^N$ once. Hence
+\[
+  a_{-1}\equiv-(-x)^N\zeta^{N(N+1)/2}\,\frac{1}{N^2}\Bigl(-\frac\zeta N\Bigr)\pmod{x^{N+1}},
+\]
+which has valuation $N\,v(x)$. So $n_\zeta(G)=N\,v(x)$, and $\min(M,2n_\zeta)-n_\zeta=N\,v(x)\to\infty$. Theorem~\ref{thm:Aprime} applies with $D=2$.
+\end{proof}
+
+The case $x=1$, the generating function by area alone, is not covered.
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}\label{q:unit}
+Let $a$ be an algebraic unit, $a\ne\pm1$. Is $\prod_{n\ge1}(1-aq^n)$ differentially algebraic over $\C(q)$? By Lemma~\ref{lem:theta} the answer is the same for $a$ and $1/a$.
+\end{question}
+
+For the units of infinite order the answer is no, by Corollary~W2 of \cite{ht-arch}, which is a theorem in Lean; it has been checked by AI systems and by Lean, and by no human referee. So the question stands for the roots of unity of order at least $3$. For the Lambert series $\sum_ka^kq^k/(1-q^k)$ the same question is open at every root of unity $a$, the values $a=\pm1$ included; for $a=1$ it is the generating function of the number of divisors.
+
+Luo and Tian \cite{LuoTian2026a,LuoTian2026b} prove differential transcendence of the Ising free energy in a nonzero field from
+denominators $B^{r^2}$ at order $2r$ for a fugacity $A/B$, and for algebraic integers from the size $|\beta|^{r^2}$ at a Galois conjugate
+$\beta$ of modulus greater than $1$. Neither argument applies to $\prod(1-aq^n)$: the coefficient of $q^n$ has degree $O(\sqrt n)$ in $a$,
+so its denominators and all its conjugates stay within the bounds of Sibuya--Sperber \cite{SibuyaSperber1981} and of Maillet \cite{Maillet1903}. In particular they give nothing for
+Question~\ref{q:unit}. The proof of Corollary~W2 of \cite{ht-arch} also passes to a Galois conjugate, but to one of modulus less than $1$, and uses the boundary behaviour of the series and not the size of its coefficients.
+
+\begin{question}\label{q:area}
+Is the area generating function $G(1;q)$ of staircase polygons differentially algebraic over $\C(q)$?
+\end{question}
+
+\appendix
+
+\section{The Lean formalisation}\label{app:lean}
+
+The files are in \file{lean/hypertrans/} of \cite{lean}. They use Lean v4.30.0 and Mathlib. Names below are in the namespace \lean{HT} unless another one is given. For the main theorems the command \texttt{\#print axioms}, which takes the imported files into account,
+reports only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The property
+\texttt{Hypertranscendental f} says that no nonzero polynomial in finitely many of $f,f',f'',\dots$ with coefficients in the polynomial ring vanishes; order $0$ is included. By
+\lean{Hypertranscendental.ratFunc} one may take coefficients in the field of rational functions. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was made by an AI system and not by a person.
+
+\paragraph{Algebraic parameters (files \file{HTPL*.lean}, namespace \file{HT.PL}).} The predicate is
+\begin{verbatim}
+def NonUnitAlg (a : K) : Prop :=
+  IsAlgebraic ℚ a ∧ ¬ (IsIntegral ℤ a ∧ IsIntegral ℤ a⁻¹)
+\end{verbatim}
+for a field $K$ of characteristic $0$; it excludes $0$, $\pm1$, roots of unity and units such as $1+\sqrt2$. The capstones are \lean{prodS_ht_alg} (\texttt{NonUnitAlg a $\to$ Hypertranscendental (prodS a)}), \lean{prodS_inv_ht_alg}, \lean{lambert_ht_alg}, \lean{lambertJ_ht_alg} (every $j$), \lean{phi_ht_alg} (Corollary~\ref{cor:Phi} for algebraic $\lambda$ with $\lambda^{-1}$ not integral over $\Z$) and \lean{prodS_ht_good}, \lean{lambertJ_ht_good} (\texttt{Transcendental $\Q$ a $\vee$ NonUnitAlg a}). The proof embeds, for an algebraic $l$ with $l^{-1}$ not integral, the field $\Q(l^{-1})$ into the complex $p$-adic numbers with $\|\tau l^{-1}\|>1$, and takes the points to be primitive roots of unity of order $2p(i+1)+1$ in the integers of the complex $p$-adic numbers, with the discrete valuation ring $\{y:\|\tau y\|\le1\}$ as base (ramification is allowed, no maximal unramified extension is constructed); the criterion is unchanged and no earlier statement was edited. Algebraic units are not covered.
+
+\paragraph{Several parameters (files \file{HTLJ1}--\file{HTLJ12}, namespace \file{HT.LJ}).} The statement of Theorem~\ref{thm:lamindep} is
+\begin{verbatim}
+theorem lambertJ_block_indep (p : ℕ) [Fact p.Prime] (j r : ℕ) (b : Fin r → ℚ)
+    (hinj : Function.Injective b) (hval : ∀ i, 1 ≤ padicValRat p (b i))
+    (hsign : p = 2 → ∀ i i', b i' ≠ -b i) {L : Type*} [Field L] [CharZero L] :
+    DiffIndep fun i => HT.UN.lambertJ j (((b i : ℚ)) : L)
+\end{verbatim}
+where \lean{HT.UN.lambertJ} $j\,a$ is $\mathcal L^{(j)}_a$ and \texttt{DiffIndep} is the algebraic independence of all derivatives over the field of rational functions. The dependence of $\mathcal L^{(j)}_a$ and $\mathcal L^{(j)}_{1/a}$ of Remark~\ref{rem:lamdep} is not a Lean statement. Dirichlet's theorem is replaced there by \lean{Nat.exists_prime_gt_modEq_one}.
+
+\paragraph{The criterion.} The ring $\RR$, the rings $\EE_c$ and the maps $\iota_c$ of \S\ref{sec:criterion} are not constructed. In their place the predicate \lean{ExpandsMod} says that $f$ is
+congruent, modulo a power $\pi^k$ with $k\ge\mu$, to a rational function $P/Q$ with $Q(0)$ a unit, and that a given two-sided sequence is, modulo elements of valuation at least $\mu$, the coefficient sequence of the expansion of $P(c+s)/Q(c+s)$. The
+theorems ask for this with $\mu=\min(M_c,2n_c)$, which is all the proof uses. That $\iota_c(f)$ has this property follows from Lemma~\ref{lem:iota}: if $v(f-\varrho)\ge k\ge\mu$ with $\varrho=P/Q$, then
+$\iota_c(f)\equiv\iota_c(\varrho)$ modulo $\EE_c^{\ge\mu}$, and $Q(c+s)\,\iota_c(\varrho)=P(c+s)$. This step is on paper only, as is the standard fact that the integers of an algebraic closure of $K$ have the
+properties required in Lean of the ring that contains the points. In the applications listed below the hypotheses are verified in Lean, so those results do not depend on these two remarks.
+
+\paragraph{Parameters.} In the table a number $a$ is called \emph{good} if it is transcendental over $\Q$, or rational, nonzero and with numerator different from $\pm1$ (\lean{GoodParam}); \emph{non-unit} means \lean{HT.PL.NonUnitAlg}, the algebraic numbers that are not algebraic units.
+
+\paragraph{The table.} ``Yes'' means that the statement is proved in Lean, up to the encoding just described; ``partly'' that only what is listed is proved.
+
+{\small\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+\caption{The numbered statements and their formal counterparts.}\label{tab:lean}\\
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endfirsthead
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\emph{continued}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\emph{Introduction}}\\*
+Thm.~\ref{main:P} & yes & \lean{HT.PL.prodS_ht_good}, \lean{HT.PL.prodS_inv_ht_alg}, \lean{HT.PL.lambert_ht_alg}: $a$ transcendental or a non-unit; for rational $a$ also \lean{HT.UN.prodS_ht'}, \lean{HT.UN.prodS_inv_ht'}, \lean{HT.UN.lambert_ht'}. Algebraic units are not part of the theorem; for those of infinite order see Cor.~W2 of \cite{ht-arch}, for roots of unity Question~\ref{q:unit}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:criterion}}}\\*
+Lem.~\ref{lem:DA}(a) & no & only for constant factors: \lean{Hypertranscendental.of_smul}\\
+Lem.~\ref{lem:DA}(b) & yes & \lean{Hypertranscendental.of_evenPart}\\
+Def.~\ref{def:R}, Lem.~\ref{lem:R}, \ref{lem:iota}, Def.~\ref{def:polar} & no & $\RR$, $\EE_c$ and $\iota_c$ are not constructed; \lean{ExpandsMod}, with \lean{Rel.dvd}, \lean{isUnit_xpand}, \lean{ExpandsMod.unique}, replaces them\\
+Lem.~\ref{lem:generic} & partly & \lean{exists_content}, \lean{eventually_unit_value}: in the form used in the proof\\
+Rem.~\ref{rem:laurent}, \ref{rem:termwise} & no & \\
+Thm.~\ref{thm:A} & yes & \lean{theoremA}, \lean{theoremA_general}; passage to $\C$: \lean{Hypertranscendental.transfer}\\
+Thm.~\ref{thm:Aprime} & yes & \lean{theoremA'}, \lean{theoremA'_general}; for $D=1$ also \lean{criterion_simple}\\
+Thm.~\ref{thm:D} & yes & \lean{theoremD}; passage to $\C$: \lean{DiffIndep.transfer}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:qseries}}}\\*
+Prop.~\ref{prop:B} & partly & \lean{propB}: over $\OO$, and only for points that are roots of unity of odd order\\
+Cor.~\ref{cor:Phi} & yes & \lean{phi_hypertranscendental}: for good $\lambda$; \lean{HT.PL.phi_ht_alg}: for algebraic $\lambda$ with $\lambda^{-1}$ not integral over $\Z$, any base field of characteristic $0$\\
+Lem.~\ref{lem:theta} & no & its content, that $P_aP_{1/a}$ is differentially algebraic, is \lean{HT.UN.DA_prodS_pair}, and for the Lambert series \lean{HT.UN.DA_lambertJ_sub}, in the field used there; the case of rational $a$ with $1/a$ a good parameter uses it\\
+Thm.~\ref{thm:Pa}(i) & partly & \lean{HT.UN.DA_prodS_one}, \lean{HT.UN.DA_prodS_neg_one}: $a=\pm1$, with \lean{DA} the negation of \lean{Hypertranscendental}. The case $a=0$ is not stated\\
+Thm.~\ref{thm:Pa}(ii) & yes & \lean{HT.PL.prodS_ht_alg}, \lean{HT.PL.prodS_inv_ht_alg}, \lean{HT.PL.prodS_ht_good}\\
+Cor.~\ref{cor:lambert} & yes & \lean{HT.PL.lambertJ_ht_alg}, \lean{HT.PL.lambertJ_ht_good}: every $j\ge0$, one parameter $a$ transcendental or a non-unit ($j=0$: \lean{HT.PL.lambert_ht_alg})\\
+Thm.~\ref{thm:lamindep} & yes & \lean{HT.LJ.lambertJ_block_indep}\\
+Rem.~\ref{rem:lamdep} & partly & \lean{HT.UN.DA_lambertJ_sub}: the difference is differentially algebraic; the dependence is not a Lean statement\\
+Rem.~\ref{rem:radical} & yes & \lean{HT.UN.prodS_ht_pow2}, \lean{HT.UN.lambert_ht_pow2}\\
+Cor.~\ref{cor:classes}(i) & yes, as a statement on the series & \lean{HT.UN.class_products_ht}: the three products of \eqref{eq:classes}, every integer $Q\ge2$. Not formalised: that they count conjugacy classes, i.e.\ \eqref{eq:classes} itself\\
+Cor.~\ref{cor:classes}(ii) & partly & \lean{prodS_inv_pow_indep}, \lean{lambert_pow_indep}: $a_i=b^{e_i}$ with $b$ good and $1\le e_1<e_2<\cdots$ (the Lambert series for $j=0$ only). Class-number families: \lean{HT.UN.class_products_indep_exp}, \lean{HT.UN.class_products_indep_int}: the series $m\,P_{Q^{e_i}}^{-1}$, $m\in\{1,P_1,P_{-1}\}$, every integer $Q\ge2$, strictly increasing $e_i\ge1$. For several parameters with the same $j$ see Thm.~\ref{thm:lamindep}. Missing: general valuations, algebraically independent $a_i$, independence of $\mathcal L^{(j)}_a$ for several different $j$, the counting\\
+Lem.~\ref{lem:staircase}, Cor.~\ref{cor:staircase} & no & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:open}}}\\*
+Questions~\ref{q:unit}, \ref{q:area} & -- & \\
+\end{longtable}}
+
+\begin{thebibliography}{99}\small
+\bibitem{AdamczewskiDreyfusHardouin2021} B.~Adamczewski, T.~Dreyfus and C.~Hardouin, \emph{Hypertranscendence and
+linear difference equations}, J.\ Amer.\ Math.\ Soc.\ \textbf{34} (2021), 475--503.
+\bibitem{combined} V.~Bonfioli, \emph{Valuation and archimedean criteria for differential transcendence, with applications to growth and cogrowth series of groups}, v12.17.1, 2026 (combined version).
+\bibitem{ht-arch} V.~Bonfioli, \emph{An archimedean criterion for differential transcendence}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{ht-triangle} V.~Bonfioli, \emph{The growth series of the generic right-triangle reflection group is differentially transcendental}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{ht-wreath} V.~Bonfioli, \emph{Growth of the wreath products $(\Z\times F)\wr\Z$: rational and differentially transcendental}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{ht-lamp} V.~Bonfioli, \emph{Cogrowth series and the word problem of $F\wr\Z$}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{lean} V.~Bonfioli, Lean~4 files for the present paper, directory \file{lean/hypertrans/} of
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.15.0 (2026).
+\bibitem{BoukraaMaillard2016} S.~Boukraa and J.-M.~Maillard, \emph{Selected non-holonomic functions in lattice
+statistical mechanics and enumerative combinatorics}, J.\ Phys.\ A \textbf{49} (2016), 074001; arXiv:1510.04651.
+\bibitem{BousquetMelouViennot1992} M.~Bousquet-M\'elou and X.~G.~Viennot, \emph{Empilements de segments et
+$q$-\'enum\'eration de polyominos convexes dirig\'es}, J.\ Combin.\ Theory Ser.\ A \textbf{60} (1992), 196--224.
+\bibitem{DiVizioHardouin2012} L.~Di~Vizio and C.~Hardouin, \emph{Descent for differential Galois theory of difference
+equations: confluence and $q$-dependence}, Pacific J.\ Math.\ \textbf{256} (2012), 79--104; arXiv:1103.5067.
+\bibitem{FeitFine1960} W.~Feit and N.~J.~Fine, \emph{Pairs of commuting matrices over a finite field}, Duke Math.\ J.\
+\textbf{27} (1960), 91--94.
+\bibitem{FulmanGuralnick2012} J.~Fulman and R.~Guralnick, \emph{Bounds on the number and sizes of conjugacy classes in
+finite Chevalley groups with applications to derangements}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{364} (2012),
+3023--3070; arXiv:0902.2238 (section number as in the arXiv version).
+\bibitem{GasperRahman2004} G.~Gasper and M.~Rahman, \emph{Basic Hypergeometric Series}, 2nd ed., Cambridge Univ.\
+Press, 2004.
+\bibitem{GuttmannEtAl2016} A.~J.~Guttmann, I.~Jensen, J.-M.~Maillard and J.~Pantone, \emph{Is the full susceptibility
+of the square-lattice Ising model a differentially algebraic function?}, J.\ Phys.\ A \textbf{49} (2016), 504002;
+arXiv:1607.04168.
+\bibitem{GuttmannMaillard2015} A.~J.~Guttmann and J.-M.~Maillard, \emph{Automata and the susceptibility of the square
+lattice Ising model modulo powers of primes}, J.\ Phys.\ A \textbf{48} (2015), 474001; arXiv:1507.02872.
+\bibitem{HardouinSinger2008} C.~Hardouin and M.~F.~Singer, \emph{Differential Galois theory of linear difference
+equations}, Math.\ Ann.\ \textbf{342} (2008), 333--377.
+\bibitem{Kolchin1973} E.~R.~Kolchin, \emph{Differential Algebra and Algebraic Groups}, Pure and Applied Mathematics
+\textbf{54}, Academic Press, 1973.
+\bibitem{KrattenthalerRivoal2025} C.~Krattenthaler and T.~Rivoal, \emph{Arithmetic properties of the Taylor
+coefficients of differentially algebraic power series}, arXiv:2502.09259 (2025).
+\bibitem{LiHeat2026} T.~Li, \emph{Heat equation persistence is differentially transcendental in every dimension except two},
+preprint, 1 December 2026, revised 11 December 2026.
+\bibitem{LiLiQiSun2026} J.~Li, Y.~Li, Y.~Qi and H.-Y.~Sun, \emph{Differential transcendence and non-holonomicity of the
+three-dimensional Ising model}, arXiv:2612.02396 (2026).
+\bibitem{LuoTian2026a} R.~Luo and J.~Tian, \emph{Droplets obstruct Onsager-type solutions of the Ising model in a magnetic
+field}, arXiv:2610.20569 (2026).
+\bibitem{LuoTian2026b} R.~Luo and J.~Tian, \emph{Galois conjugation, droplet growth, and the differential transcendence of the
+Ising model in nonzero field}, arXiv:2611.08033 (2026).
+\bibitem{Macdonald1981} I.~G.~Macdonald, \emph{Numbers of conjugacy classes in some finite classical groups}, Bull.\
+Austral.\ Math.\ Soc.\ \textbf{23} (1981), 23--48.
+\bibitem{Mahler1976} K.~Mahler, \emph{Lectures on Transcendental Numbers}, Lecture Notes in Math.\ \textbf{546}, Springer, 1976.
+\bibitem{Ramanujan1916} S.~Ramanujan, \emph{On certain arithmetical functions}, Trans.\ Cambridge Philos.\ Soc.\
+\textbf{22} (1916), no.~9, 159--184.
+\bibitem{Rechnitzer2003} A.~Rechnitzer, \emph{Haruspicy and anisotropic generating functions}, Adv.\ Appl.\ Math.\ \textbf{30} (2003),
+228--257.
+\bibitem{Rechnitzer2006} A.~Rechnitzer, \emph{Haruspicy 2: the anisotropic generating function of self-avoiding polygons is not
+D-finite}, J.\ Combin.\ Theory Ser.~A \textbf{113} (2006), 520--546.
+\bibitem{SibuyaSperber1981} Y.~Sibuya and S.~Sperber, \emph{Arithmetic properties of power series solutions of
+algebraic differential equations}, Ann.\ of Math.\ \textbf{113} (1981), 111--157.
+\bibitem{Tu2026} Z.~C.~Tu, \emph{Cyclotomic resonances and generic non-D-finiteness of the three-dimensional Ising model},
+arXiv:2611.37518 (2026).
+\bibitem{VargasMontoya2025} D.~Vargas-Montoya, \emph{On the algebraic independence of $E$- and $G$-functions, I: a
+$p$-adic criterion}, arXiv:2502.00768 (2025).
+\bibitem{Wall1963} G.~E.~Wall, \emph{On the conjugacy classes in the unitary, symplectic and orthogonal groups},
+J.\ Austral.\ Math.\ Soc.\ \textbf{3} (1963), 1--62.
+\bibitem{WhittakerWatson} E.~T.~Whittaker and G.~N.~Watson, \emph{A Course of Modern Analysis}, 4th ed., Cambridge Univ.\
+Press; reissued 1996.
+\bibitem{Maillet1903} E.~Maillet, Sur les s\'eries divergentes et les \'equations diff\'erentielles, Ann. Sci. \'Ecole Norm. Sup. (3) 20 (1903), 487--518.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,8 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.17.1, 2026-12-24.
+Version 12.18.0, 2026-12-24.
+
+**New in 12.18.0.** The combined paper `paper/journal/hypertrans.pdf` (80 pages) is split into six standalone papers in `paper/journal/split/`: `ht1_valuation` (a valuation criterion for differential transcendence of q-series, 17 pp), `ht2_archimedean` (an archimedean criterion, Theorem W, 15 pp), `ht3_triangle` (the growth series of the generic right-triangle reflection group, 30 pp), `ht4_wreath` (growth of (Z x F) wr Z, rational and differentially transcendental, 20 pp), `ht5_sln` (cogrowth of SL(n,Z) and GL(n,Z), 11 pp), `ht6_lamplighter` (cogrowth and the word problem of F wr Z, 8 pp). Each has its own Lean appendix and keeps every status and caveat of the combined version; the split itself has had no review. The combined version stays in place. Fixes in all versions: a stale table row on |X_F|, a spurious exponent in the definition of A in the SL(n,Z) section, missing references (Dicks-Schick 2002, Maillet 1903), and Rem. rem:geoiff added to the list of statements not machine-checked. The papers linked from the OEIS entries (`paper1`, `paper1b`) are unchanged.
 
 **New in 12.17.1.** `.github/workflows/lean-hypertrans.yml` now passes: GitHub's runner rebuilt all 274 files of `lean/hypertrans` from scratch (about 20 minutes), with no sorry, sorryAx or ofReduceBool. Fixes: the workflow builds the `with_mathlib` libraries that hypertrans imports; the build order puts `HTWR1`-`HTWR5` after `HTGM12c`. New file `HTA0`: the product at `a = 0` is the constant 1 and is not hypertranscendental. No change to the paper.
 

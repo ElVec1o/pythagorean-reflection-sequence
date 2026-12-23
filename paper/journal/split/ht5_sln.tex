@@ -1,0 +1,530 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+
+\title{Differentially transcendental cogrowth series of $\operatorname{SL}(n,\Z)$ and $\GL(n,\Z)$\\[2pt]
+\large preprint}
+\author{Vico Bonfioli\\ \small\texttt{vicobonfioli@gmail.com}}
+\date{24 December 2026}
+
+\DeclareUnicodeCharacter{2102}{\ensuremath{\C}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\Z}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{22A4}{\ensuremath{\top}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{{}^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{{}^{1}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent The cogrowth series of a finite symmetric multiset $T$ in a group counts the words in $T$ that are equal to $1$, by length. We give an explicit symmetric set of $27$ matrices in $\GL(82,\Z)$, and another one in $\GL(8,\Z)$, whose cogrowth series satisfy no algebraic differential equation over $\C(z)$. For $n\ge7$ the groups $\operatorname{SL}(n,\Z)$ and $\GL(n,\Z)$ have finite symmetric generating multisets, and for $n\ge11$ finite symmetric generating sets, with this property. The proof is a parity argument; its main ideas (a commutator gadget, many copies of additional generators, a parity lemma) are due to Garrabrant, Pak and Soukup. These statements are theorems in Lean~4, proved there from the definition of cogrowth, except the remark that the $27$ matrices in $\GL(8,\Z)$ generate a proper subgroup.
+\end{abstract}
+
+\paragraph{Status.} This preprint has not been refereed, and no human has checked the proofs. The checking it has had was done by AI systems and by the Lean proof assistant. The text and the Lean files were produced with AI assistance. This paper is one part of a longer text, V.~Bonfioli, \emph{Valuation and archimedean criteria for differential transcendence, with applications to growth and cogrowth series of groups}, v12.17.1, 2026 (combined version) \cite{combined}, whose \S7 it reproduces.
+
+\emph{Machine-checked in Lean~4}, with the standard axioms only: Theorem~\ref{main:cog}, except for the remark that the $27$ matrices in $\GL(8,\Z)$ generate a proper subgroup. Table~\ref{tab:lean} lists every numbered statement. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI system and not by a person.
+
+\emph{AI review of the printed text.} The hand proofs of Theorem~\ref{main:cog} were re-derived in one AI pass for each of its two constructions; that pass found a gap in the case of generating sets, and the argument printed here for that case follows the Lean proof and was written later. On 24 December 2026 the result for $n\ge7$ and $n\ge11$ (Theorem~\ref{thm:sln}) had one further independent AI hostile review (a single pass, by one model). It found no wrong statement and confirmed the parity lemma (Lemma~\ref{lem:parity2}). It found one gap in the case $n\ge11$: the statement that the letters in between commute with $K$ is false. Its repair is already the argument printed in the proof of Theorem~\ref{thm:sln}(2): one conjugates by the intermediate products, using that $\langle T_1\rangle$ normalises $K$. That review is not a human referee report. No human has refereed any of this text. The description of the formalisation is later than the AI passes made before 24 December 2026.
+
+\emph{Dependence on other sources.} Apart from the use of Lean just mentioned, no printed proof relies on a computer calculation; the values of $a_5,\dots,a_{11}$ at the end of \S\ref{sec:cogrowth} are mentioned only as checks.
+
+\section{Introduction}
+
+A power series $f\in\C[[z]]$ is \emph{differentially algebraic} over $\C(z)$ if $\Omega(f,f',\dots,f^{(N)})=0$ for some
+$N\ge0$ and some nonzero polynomial $\Omega\in\C(z)[Y_0,\dots,Y_N]$; otherwise it is \emph{differentially transcendental},
+or \emph{hypertranscendental}.
+
+The \emph{cogrowth series} of a finite symmetric multiset $T$ in a group is $\sum_na_n(T)z^n$, where $a_n(T)$ is the number of words of length $n$ in the elements of $T$ that are equal to $1$; all words are counted, not only the reduced ones, and equal elements of a multiset are different
+letters. If $T$ has $d$ letters, then $a_n(T)/d^n$ is the probability that the random walk with steps in $T$ is at its starting point at time $n$, and $\sum_na_n(T)(z/d)^n$ is the Green function $G(1,1|z)$ at the identity, as a function of $z$.
+
+\begin{maintheorem}\label{main:cog}
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item There is an explicit symmetric set of $27$ matrices in $\GL(82,\Z)$ whose cogrowth series satisfies no algebraic differential equation over $\C(z)$.
+\item For every $n\ge7$ each of the groups $\operatorname{SL}(n,\Z)$ and $\GL(n,\Z)$ has a finite symmetric generating multiset with this property; for $n\ge11$ it can be taken to be a set.
+\item There is an explicit symmetric set of $27$ matrices in $\GL(8,\Z)$ with this property. It generates a proper subgroup.
+\end{enumerate}
+In \textup{(ii)} and \textup{(iii)} the Green function at the identity, as a function of $z$, satisfies no algebraic differential equation either.
+\end{maintheorem}
+
+The last sentence follows from the others by the substitution $z\mapsto z/d$. The generating sets are artificial: the theorem says nothing about natural generators of $\operatorname{SL}(n,\Z)$ or about all generating sets, nor about the Green function away from the identity. For $n=2$ the group is virtually free, and the cogrowth
+series is algebraic for every finite symmetric generating set; for $3\le n\le6$ we know nothing. The proof (\S\ref{sec:cogrowth}) does not use the valuation criterion of \cite{ht-valuation}. It is a parity argument, and its main ingredients are not ours: the commutator gadget, the use of many copies of additional generators and the idea of a parity lemma are due to
+Garrabrant and Pak \cite{GarrabrantPak2017} and to Pak and Soukup \cite{PakSoukup2022}.
+
+As for the history of the question: Garrabrant and Pak \cite{GarrabrantPak2017} showed, answering a question of Kontsevich, that for an element $u$ of the group ring of $\operatorname{SL}(4,\Z)$ the series $\sum_n[1]u^n\,z^n$ need not be $D$-finite. They record a question of Katzarkov, Kontsevich and Stanley, whether the examples constructed in
+that paper satisfy an algebraic differential equation; we do not treat those examples. According to Pak and Soukup \cite[\S1.2]{PakSoukup2022} the question of these three authors is whether the cogrowth series is always differentially algebraic, and in this form Theorem~\ref{main:cog} gives a negative answer.
+Pak \cite[Open Problem~2.17]{Pak2018} asks for an explicit example with a symmetric set; for the lamplighter groups see \cite{ht-lamp}. Examples without explicit construction are known: by a counting argument of Kassabov and Pak \cite{KassabovPak2024}, as reported in \cite[\S2.4]{Pak2018}, uncountably many spectral radii occur; this does not apply to
+linear groups over $\Z$. Explicit examples were announced before us: a version of \cite{GarrabrantPak2017} dated July 2016 on Pak's web page \cite{GarrabrantPak2016} announces a paper that constructs groups whose cogrowth series satisfy no algebraic differential equation, and \cite[\S2.4]{Pak2018} announces an
+explicit non-symmetric set in a product of two free groups. We did not find a published proof of either. Our searches were by topic and are only moderate evidence.
+
+\paragraph{Formalisation.} Theorem~\ref{main:cog} has been formalised in Lean~4 with Mathlib, without \texttt{sorry}, without \lean{native_decide} and with the
+standard axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} only. The files are in the directory \file{lean/hypertrans/} of the repository \cite{lean}. Theorem~\ref{main:cog} is \lean{HK.theoremK} for (i), \lean{HS.SL_multiset}, \lean{HS.GL_multiset}, \lean{HS.SL_set}, \lean{HS.GL_set} for (ii)
+and \lean{HS.GL8_27} for (iii); that the matrices in (iii) generate a proper subgroup is proved only here. Appendix~\ref{app:lean} lists, for every numbered statement, what is formalised.
+
+\paragraph{Notation.} The letters $a,b,c$, $A,B$, $P,Q,R$, $D$, $X,Y,Z$ have the meaning given in \S\ref{sec:cogrowth}.
+
+\section{Cogrowth series of integer matrix groups}\label{sec:cogrowth}
+
+This section proves Theorem~\ref{main:cog}. For a finite symmetric multiset $T$ in a group, $a_n(T)$ is the number of words of
+length $n$ in $T$ that are equal to $1$. We use freely that sums, products and derivatives of differentially algebraic series, and the sections $\sum_ja_{mj+r}s^j$ of a differentially algebraic series $\sum a_nz^n$, are differentially algebraic. Credits are given in the introduction; in particular the commutator gadget (Lemma~\ref{lem:gadget})
+and the parity lemma (Lemma~\ref{lem:parity}) are essentially due to Garrabrant, Pak and Soukup. What is added here is the passage to words of odd length in a free product, where the count modulo $2$ becomes simple, the choice of the equations, the finite decorations, and Lemma~\ref{lem:parity2}.
+
+\subsection{The free product}
+Put
+\[
+a=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad b=\begin{pmatrix}1&-2\\0&-1\end{pmatrix},\quad
+c=\begin{pmatrix}1&0\\2&-1\end{pmatrix},\quad
+A=ab=\begin{pmatrix}1&-2\\0&1\end{pmatrix},\quad B=ac=\begin{pmatrix}1&0\\-2&1\end{pmatrix}.
+\]
+These involutions act on the upper half plane as the reflections in the sides of the ideal triangle
+$0,1,\infty$. By Poincar\'e's theorem they generate a free product $D=C_2*C_2*C_2$, and the
+representation $\mu\colon D\to\GL(2,\Z)$ is faithful. Let $|g|$ be the word length in $D$.
+
+\begin{lemma}\label{lem:tree}
+The generating function of the words in $a,b,c$ equal to $g\in D$ is $GF^{|g|}$, where $F=z+2zF^2$
+and $G=1/(1-3zF)$. Modulo $2$ it is $z^{|g|}/(1+z^2)$.
+\end{lemma}
+\begin{proof}
+The Cayley graph is the $3$-regular tree; decompose by first passages. Modulo $2$ we get $F=z$ and
+$G=1/(1-3z^2)=1/(1+z^2)$.
+\end{proof}
+
+\subsection{The equations}
+Call $f\colon D\to\Z$ a \emph{coefficient} if $f(g)=r\rho(g)c$ with $\rho$ an integral
+representation of $D$, $r$ an integral row and $c$ an integral column. Direct sums and tensor products show
+that coefficients form a ring. Let $J=\begin{pmatrix}1&1\\0&1\end{pmatrix}$,
+$d=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, $U=\begin{pmatrix}2&1\\1&1\end{pmatrix}$,
+$a_0=\begin{pmatrix}1&-1\\0&-1\end{pmatrix}$. As $a_0Ua_0=U^{-1}$, the following assignments
+$(a,b,c)\mapsto\cdot$ are representations; let $E,X,Y$ be their $(1,2)$ entries:
+\[
+E:(d,dJ,d),\qquad X:(d,d,dJ),\qquad Y:(a_0,a_0,a_0U^6).
+\]
+On $\langle A,B\rangle$, $E$ and $X$ are the exponent sums of $A$ and $B$, and $Y=F_{12X}$, a Fibonacci
+number, since $U^n$ has $(1,2)$ entry $F_{2n}$. Put $Z=E-Y$ and consider the five equations
+\begin{equation}\label{eq:sys}
+X=4Z^2+2Z,\qquad
+\mu(g)=\begin{pmatrix}1+4ZX&-2Z-2Y(1+4ZX)\\-2X&1+4XY\end{pmatrix}\;\bigl(=A^ZB^XA^Y\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:sol}
+The solutions $g\in D$ of \eqref{eq:sys} are exactly $g_z=A^zB^xA^y$ with $z\in\Z$, $x=4z^2+2z$,
+$y=F_{12x}$.
+\end{lemma}
+\begin{proof}
+If \eqref{eq:sys} holds, then $g=A^ZB^XA^Y$ because $\mu$ is faithful. Hence $g\in\langle A,B\rangle$ and
+$Y=F_{12X}$. The converse is clear, as $x\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:len}
+Let $\ell(z)=|g_z|/2$. The integers $\ell(z)$ are distinct. In increasing order $n_1<n_2<\cdots$ they satisfy
+$n_{i+1}/n_i\to\infty$, and every residue class modulo every power of $2$ contains infinitely many of them.
+\end{lemma}
+\begin{proof}
+Writing $A=ab$, $B=ac$ and cancelling, $\ell(z)=z+x+y$ for $z\ge0$ and $\ell(z)=|z|+x+y-1$ for $z<0$.
+The values of $x$ are the numbers $m(m+1)$, $m\ge0$, each taken once, with gaps $2(m+1)$, and $y=F_{12x}$
+dominates; this gives the first two claims. Let $z>0$, so $\ell(z)=4z^2+3z+F_{12x}$. If $z$ increases by
+$2^j$, then $x$ changes by a multiple of $2^{j+1}$. As $U^6\equiv1\pmod 8$, $U^{6x}$ is unchanged modulo
+$2^{j+4}$. Hence $\ell(z+2^j)\equiv\ell(z)+2^j\pmod{2^{j+1}}$ for all $j\ge0$, so $\ell$ induces a bijection of
+$\Z/2^\beta$ for every $\beta$.
+\end{proof}
+
+\subsection{The set \texorpdfstring{$T$}{T}}
+Write the equations \eqref{eq:sys} as $f_i(g)=0$ with coefficients $f_i=r_i\rho_ic_i$, $1\le i\le5$. Expanding into
+monomials in the entries of $\mu$, $E$, $X$, $Y$ gives $\deg\rho_i=18,4,7,11,20$ (in the order: first equation, then
+the entries $(2,1),(2,2),(1,1),(1,2)$). Let $H$ be the group of diagonal $\pm1$ matrices of size $2$. Define
+block diagonal matrices $a,b,c,P,Q,R$ and $h\in H$; what is not mentioned is $1$. $E_{ij}$ is a matrix unit.
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
+\item For each $i$, a block of size $\deg\rho_i+2$: $a,b,c\mapsto 1\oplus\rho_i\oplus1$; $P$ has first row
+$(1,r_i,0)$; $Q$ has last column $(0,c_i,1)^{\top}$. (Total size $70$.)
+\item A block of size $6=2+2+2$: $a,b,c\mapsto 1\oplus1\oplus\mu$; $P$ and $Q$ have an identity matrix in the
+$2\times2$ positions $(1,3)$ and $(2,3)$ respectively.
+\item A block of size $3$: $P=1+E_{12}$, $Q=1+E_{23}$, $R=1-E_{13}$.
+\item A block of size $1$: $a,b,c,P,Q\mapsto-1$, $R\mapsto1$.
+\item A block of size $2$ on which $h\in H$ acts.
+\end{enumerate}
+Let $T=\{a,b,c\}\cup\{P^{\pm1}h,\,Q^{\pm1}h,\,R^{\pm1}h: h\in H\}$. It is symmetric, has $27$ elements, and
+the matrices have size $70+6+3+1+2=82$. All entries of the $27$ matrices are written out in the file \file{HKDefs.lean}. As they are block diagonal, $T$ does not generate $\GL(82,\Z)$.
+
+\begin{lemma}\label{lem:gadget}
+Let $V_i$ be words in $a,b,c$ with values $v_i\in D$. Then
+\[
+  PV_1QV_2P^{-1}V_3Q^{-1}V_4=1\quad\text{in the blocks \textup{(1)} and \textup{(2)}}
+\]
+if and only if $v_2=v_4=v_1^{-1}$, $v_3=v_1$, and $v_1$
+satisfies \eqref{eq:sys}.
+\end{lemma}
+\begin{proof}
+In block (2) the last column of the product is $\bigl((v_1v_2-1)v_3v_4,\,(v_2v_3-1)v_4,\,v_1v_2v_3v_4\bigr)$ under $\mu$,
+which gives the relations between the $v_i$. The product is then $[P,v_1Qv_1^{-1}]$, which in the $i$-th block of
+type (1) equals $1+f_i(v_1)E_{1,\mathrm{last}}$.
+\end{proof}
+
+Let $c_N$ be the number of words $PV_1QV_2P^{-1}V_3Q^{-1}V_4$ of length $N$ that are $1$ in the blocks (1) and (2).
+
+\begin{lemma}\label{lem:count}
+If $n\equiv5\pmod8$, then $a_n(T)\equiv2^{11}c_{n-1}\pmod{2^{12}}$.
+\end{lemma}
+\begin{proof}
+Let $n$ be odd and let $w$ be a word of length $n$ equal to $1$. By block (4) the number of letters $R^{\pm1}h$ is odd.
+By block (3) the exponent sums of $P$ and $Q$ vanish, and the word in $P,Q$ is a nontrivial central element; so $P$ and $Q$ both
+occur, each an even number of times. Hence the number $m$ of letters outside $\{a,b,c\}$ is $5$ or at least $7$.
+Block (5) allows exactly $4^{m-1}$ choices of the elements $h$, so words with $m\ge7$ contribute $0$ modulo $2^{12}$.
+Let $m=5$ and ignore the $h$. Inversion exchanges the words containing $R$ and those containing $R^{-1}$. In a word containing $R$, the
+matrix $R$ is central and can stand in $n$ places. After its deletion the word is $1+E_{13}$ in block (3) and
+trivial in the blocks (1), (2), (4); so the cyclic order of the other four letters is $P,Q,P^{-1},Q^{-1}$. This element is central, so the word
+can be rotated to begin with its only letter $P$, and there are $n-1$ rotations. In total we get
+$4^4\cdot2\cdot n(n-1)c_{n-1}$ words, and $n-1$ is $4$ times an odd number.
+\end{proof}
+
+\begin{lemma}\label{lem:kmod2}
+Let $h_j=2^{-11}a_{8j+5}(T)\in\Z$. Then $(1+s)\sum_jh_js^j\equiv\sum_{z\in\Z}s^{\ell(z)}\pmod2$.
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{lem:tree}, \ref{lem:sol} and~\ref{lem:gadget}, and $|g|=|g^{-1}|$,
+\[
+ \sum_N c_Nv^N=v^4\sum_{z\in\Z}\bigl(G(v)F(v)^{|g_z|}\bigr)^4\equiv v^4(1+v^8)^{-1}\sum_{z\in\Z}v^{8\ell(z)}\pmod2 .
+\]
+Put $s=v^8$ and use Lemma~\ref{lem:count}.
+\end{proof}
+
+\subsection{The parity lemma}
+
+\begin{lemma}[Garrabrant--Pak, unpublished; cf.\ {\cite[Lemma 3.6, Remark 3.7]{PakSoukup2022}}]\label{lem:parity}
+Let $h=\sum h_ns^n\in\Z[[s]]$ and let $\{n:h_n\text{ odd}\}=\{n_1<n_2<\cdots\}$. If $n_{i+1}/n_i\to\infty$ and
+every residue class modulo every power of $2$ contains infinitely many $n_i$, then $h$ is not differentially algebraic.
+\end{lemma}
+\begin{proof}
+We give a proof that also covers repeated indices. Suppose $\Omega(h)=0$ with $\Omega\ne0$. As $h$ has rational
+coefficients, we may take $\Omega\in\Z[s][Y_0,\dots,Y_k]$, where $Y_i$ stands for $(s\,d/ds)^ih$. Let $\mathsf d$ be its
+degree in the $Y_i$ and $\mathsf c$ its degree in $s$. Fix $i_0$ and substitute $h=\tilde h+\sum_{n\le n_{i_0}}h_ns^n$. We get a
+nonzero equation for $\tilde h=\sum_{n>n_{i_0}}h_ns^n$, with integral coefficients, degree $\mathsf d$, and degree at most
+$\mathsf c'=\mathsf c+\mathsf dn_{i_0}$ in $s$. Choose $i_0$ so large that $n_i>\mathsf dn_{i-1}+\mathsf c+\mathsf dn_{i_0}$ for all $i>i_0+1$, and also for $i=i_0+1$. The coefficient of $s^n$ gives
+\begin{equation}\label{eq:coef}
+\sum_{e\le\mathsf c',\,\delta\le\mathsf d}\ \sum_{\nu}q_e(\nu)\prod_{i\in\nu}\tilde h_i=0,
+\end{equation}
+where $\nu$ runs over the multisets of size $\delta$ and sum $n-e$, and $q_e(\nu)$ is the sum of an integral
+polynomial $P_{e,\delta}$ over the distinct orderings of $\nu$. Some $q_e(\nu)$ with $\delta\ge1$ is nonzero: otherwise the
+symmetrisations of all $P_{e,\delta}$, $\delta\ge1$, vanish at all points with distinct entries, hence identically, and the
+equation has the form $p(s)=0$ with $0\ne p\in\Z[s]$, which is impossible. Let $\mathsf v$ be the least $2$-adic valuation of a nonzero
+$q_e(\nu)$ with $\delta\ge1$, attained at $(e_0,\lambda)$. Replace the distinct entries of $\lambda$ by distinct, large numbers $n_i$,
+$i>i_0$, congruent to them modulo $2^{\mathsf v+1}$, keeping multiplicities. The resulting multiset $\nu_0$ has
+$v_2(q_{e_0}(\nu_0))=\mathsf v$. Take $n=e_0+\sum\nu_0>\mathsf c'$ in \eqref{eq:coef}; then terms with $\delta=0$ do not occur. The term $(e_0,\nu_0)$ has
+valuation $\mathsf v$. A term with an even factor $\tilde h_i$ has valuation at least $\mathsf v+1$. In any other nonzero term all
+entries of $\nu$ are numbers $n_i$ with $i>i_0$, and the sums of $\nu$ and $\nu_0$ differ by at most $\mathsf c'$. Cancel common entries.
+If something is left, its largest element $n_i$ satisfies $n_i\le\mathsf dn_{i-1}+\mathsf c'$, a contradiction. So $\nu=\nu_0$ and
+$e=e_0$. Hence the left side of \eqref{eq:coef} has valuation $\mathsf v$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:K}
+The cogrowth series of the set $T\subset\GL(82,\Z)$ satisfies no algebraic differential equation over $\C(z)$.
+\end{theorem}
+\begin{proof}
+If $\sum a_n(T)z^n$ is differentially algebraic, then so are $\sum_ja_{8j+5}(T)s^j$ and $(1+s)\sum_jh_js^j$. By Lemmas~\ref{lem:len} and
+\ref{lem:kmod2} the last series satisfies the hypotheses of Lemma~\ref{lem:parity}, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:over}
+Every finitely generated group $L$ that contains a copy of $\langle T\rangle$ has a finite symmetric generating
+multiset whose cogrowth series is not differentially algebraic.
+\end{corollary}
+\begin{proof}
+Add to $T$ $2^{12}$ copies of a finite symmetric generating set of $L$. Words that use a new letter contribute a
+multiple of $2^{12}$ to $a_n$, and the proof of Theorem~\ref{thm:K} uses only $a_n$ modulo $2^{12}$ for $n\equiv 5\pmod 8$.
+\end{proof}
+
+\subsection{A smaller core}\label{sec:core}
+The matrices become much smaller if the condition $n_{i+1}/n_i\to\infty$ is given up. Let $S=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $W=\begin{pmatrix}15&4\\-4&-1\end{pmatrix}$, so $SWS=W^{-1}$. Put
+$\sigma(a)=\sigma(b)=S$ and $\sigma(c)=SW$; these are involutions, so $\sigma$ is a representation of $D$, with
+$\sigma(A)=1$ and $\sigma(B)=W$. Write $7=2+4+1$, and let $x\in D$ act as $1_2\oplus(\mu(x)\oplus\sigma(x))\oplus1$. Let
+\[
+R_0=\begin{pmatrix}0&1&0&0\\1&0&-1&0\end{pmatrix},\qquad c_0=(0,1,1,0)^\top,\qquad \tau=(1,-1)^\top,
+\]
+and let $P,Q,R$ be the unipotent matrices with the block $R_0$ in position $(1,2)$, $c_0$ in position $(2,3)$ and $\tau$ in
+position $(1,3)$. Let $\mathcal C=\langle a,b,c,P,Q,R\rangle\subset\GL(7,\Z)$; as $\det\mu(x)\det\sigma(x)=1$ for $x\in D$, it lies in $\operatorname{SL}(7,\Z)$. The matrix $R$ is central in $\mathcal C$, and
+$[P,xQx^{-1}]$ has corner $f(x):=R_0xc_0=(\mu(x)_{22},\ \mu(x)_{12}-\sigma(x)_{11})^\top$. Let $w_k=(W^k)_{11}$.
+
+\begin{lemma}\label{lem:core}
+Let $x\in D$.
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
+\item $f(x)=\tau$ if and only if $x=g_k:=A^{(1-w_k)/2}B^k$ for some $k\in\Z$. Never $f(x)=-\tau$.
+\item $R_0x=R_0$ or $xc_0=c_0$ only for $x=1$. Never $R_0x=-R_0$ or $xc_0=-c_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have $\mu(x)\equiv1$ and $\sigma(x)\equiv S^{|x|}\pmod2$, and $\mu(x)_{11}\equiv1\pmod4$. Hence
+$\mu(x)_{22}\equiv\det\mu(x)=(-1)^{|x|}\pmod4$.
+If $\mu(x)_{22}=-1$, then $|x|$ is odd and $\mu(x)_{12}-\sigma(x)_{11}$ is even, so $f(x)\neq-\tau$. If $\mu(x)_{22}=1$, then
+$\det\mu(x)=1$, so $\mu(x)=\mu(A^yB^k)$ with $y=-\mu(x)_{12}/2$ and $k=-\mu(x)_{21}/2$. As $\mu$ is faithful, $x=A^yB^k$ and
+$\sigma(x)=W^k$. The second coordinate of $f(x)=\tau$ reads $-2y-w_k=-1$, and $w_k$ is odd. This proves (1).
+If $R_0x=\pm R_0$, then $\mu(x)=\pm1$, and $-1\notin\mu(D)$. If $xc_0=c_0$, then $\mu(x)$ has last column $(0,1)^\top$, so $\mu(x)_{11}=1$,
+$x=B^k$, and $W^ke_1=e_1$ gives $k=0$. If $xc_0=-c_0$, then $|x|$ is odd and $\sigma(x)e_1\equiv e_2\pmod2$, a contradiction.
+\end{proof}
+
+From now on let $c_N$ be the number of words $PV_1QV_2P^{-1}V_3Q^{-1}V_4$ of length $N$, with $V_i$ words in $a,b,c$ whose values are
+$g,g^{-1},g,g^{-1}$ for some $g$ with $f(g)=\tau$.
+
+\begin{lemma}\label{lem:five}
+A word of odd length $n$ in $a,b,c,P^{\pm1},Q^{\pm1},R^{\pm1}$ that is equal to $1$ in $\mathcal C$ has $m=5$ or $m\ge7$ letters outside
+$\{a,b,c\}$, $m$ odd. Exactly $2n(n-1)c_{n-1}$ of these words have $m=5$.
+\end{lemma}
+\begin{proof}
+The middle block has product $1$, and $\det\mu$ shows that the number of letters $a,b,c$ is even; so $m$ is odd. Collecting the letters of
+$D$, the row block gives $\sum\varepsilon_iR_0x_i=0$ over the letters $P^{\varepsilon_i}$, and the column block gives
+$\sum\varepsilon'_jy_jc_0=0$ over the letters $Q^{\varepsilon'_j}$, with $x_i,y_j\in D$. Modulo $2$ we see that the numbers of letters $P^{\pm1}$
+and of letters $Q^{\pm1}$ are even, so that of $R^{\pm1}$ is odd. If no $P^{\pm1}$ or no $Q^{\pm1}$ occurs, the corner is an odd multiple of
+$\tau$, which is not $0$. So $m\ge5$. Let $m=5$. By Lemma~\ref{lem:core}(2) the two letters $P^{\pm1}$ have opposite signs and
+$x_1=x_2$; similarly for $Q$. Delete the central letter $R^{\pm1}$. The rest is central, so we may rotate it to begin with $P$. If $P$ and $P^{-1}$ are
+cyclically adjacent, the rest is $1$, which is impossible. Otherwise it is $[P,xQ^{\pm1}x^{-1}]$ with corner $\pm f(x)$. By
+Lemma~\ref{lem:core}(1), $f(x)=\tau$, and the signs of $Q$ and $R$ are opposite. Inversion exchanges the two cases. The letter $R^{\pm1}$ has $n$ places,
+and there are $n-1$ rotations.
+\end{proof}
+
+\begin{lemma}\label{lem:ell}
+Put $p_k=(w_k+2k-1)/4$ for $k\ge1$. The $p_k$ are integers and
+\[
+\sum_{k\in\Z}s^{|g_k|/2}=1+s^2+(1+s^3)s^{-1}\sum_{k\ge1}s^{2p_k}.
+\]
+For all $r,\beta$ there is a residue class modulo $2^{\beta+1}$ such that $p_k\equiv r\pmod{2^\beta}$ for all $k$ in it.
+\end{lemma}
+\begin{proof}
+With $A=ab$, $B=ac$ and cancellation, $|g_k|/2=2p_k-1$ for $k\ge1$. As $w_{-j}=-w_{j-1}$, also $|g_{-k-1}|/2=2p_k+2$ for $k\ge1$; moreover
+$|g_0|=0$, $|g_{-1}|=4$. Since $W^2\equiv1\pmod8$, we have $w_{k+2}\equiv w_k\pmod8$, and $p_1=4$, $p_2=53$; so all $p_k$ are integers. Also
+$W^{2^i}\equiv1\pmod{2^{i+2}}$ for $i\ge1$, hence $2p_{k+2^i}\equiv2p_k+2^i\pmod{2^{i+1}}$. So $k'\mapsto p_{2k'}$ induces a bijection of
+$\Z/2^\beta$.
+\end{proof}
+
+\subsection{A parity lemma for bounded ratios}
+Let $\lambda=7+4\sqrt3$. Then $w_k=\theta\lambda^k+\theta'\lambda^{-k}$ with $\theta=\frac12+\frac1{\sqrt3}$,
+$\theta'=\frac12-\frac1{\sqrt3}$. The ratios $p_{k+1}/p_k$ are bounded, and there are relations such as
+$p_{k+1}+p_{k-1}+6k-3=14p_k$; so neither Lemma~\ref{lem:parity} nor \cite[Lemma 3.6]{PakSoukup2022} applies.
+
+\begin{lemma}\label{lem:parity2}
+Let $h\in\Z[[s]]$ have odd coefficients exactly at the exponents $p_k$, $k\ge1$. Then $h$ is not differentially algebraic.
+\end{lemma}
+\begin{proof}
+Otherwise, as in the proof of Lemma~\ref{lem:parity}, there are integers $\mathsf c,\mathsf d$ such that for all $n$
+\begin{equation}\label{eq:star}
+\sum_{e\le\mathsf c,\ \delta\le\mathsf d}\ \sum_{|\nu|=\delta,\ \sum\nu=n-e}q_e(\nu)\prod_{i\in\nu}h_i=0,
+\end{equation}
+where $\nu$ runs over multisets, $q_e(\nu)$ is the sum of an integral polynomial over the distinct orderings of $\nu$, and
+some $q_e(\nu)$ with $|\nu|\ge1$ is nonzero. Let $\mathsf v$ be the least $2$-adic valuation of the $q_e(\nu)$ with $|\nu|\ge1$. Among the
+$(e,\nu)$ of valuation $\mathsf v$ choose $(e_0,\kappa)$ with $|\kappa|$ maximal. Let $\kappa$ have the distinct entries $\kappa_1,\dots,\kappa_r$ with multiplicities
+$m_1,\dots,m_r$. Fix an integer $\mathsf g$ with $\lambda^{\mathsf g}\ge16\mathsf d^2$. Below, $C_1,C_2,\dots>0$ do not depend on $M$.
+
+\emph{Choice.} For $M$ large take $k_1,\dots,k_r\in[M,2M]$ with mutual distances $>2\mathsf d\mathsf g$ and $p_{k_i}\equiv\kappa_i\pmod{2^{\mathsf v+1}}$. By
+Lemma~\ref{lem:ell} there are at least $C_1M^r$ such tuples. Let $\nu_0$ have the entries $p_{k_i}$ with multiplicities $m_i$. Then
+$q_{e_0}(\nu_0)$ has valuation $\mathsf v$. Take $n=e_0+\sum\nu_0>\mathsf c$ in \eqref{eq:star}. Terms with $\delta=0$ vanish, and terms with an even factor $h_i$ have
+valuation $>\mathsf v$. Let $(e,\nu)$ be another term, so all entries of $\nu$ are numbers $p_k$; let $c_k$ be the multiplicity of $p_k$ in $\nu$ minus that in
+$\nu_0$. Then
+\begin{equation}\label{eq:rel}
+\sum|c_k|\le2\mathsf d,\qquad\sum c_kp_k=e_0-e,\qquad c_k<0\ \text{only if}\ k\in\{k_1,\dots,k_r\}.
+\end{equation}
+
+\emph{Clusters.} All $k$ with $c_k\ne0$ are at most $2M+C_2$, so $|\sum c_kw_k|\le C_3M$. Cut $\{k:c_k\neq0\}$ into clusters at the gaps
+$\ge\mathsf g$. A cluster has diameter less than $2\mathsf d\mathsf g$, so it contains at most one $k_i$. For a cluster $I$ with minimum $j$ put
+$q_I(X)=\sum_{k\in I}c_kX^{k-j}$. Suppose that $q_I(\lambda)\neq0$ for some $I$, and take the highest one. The norm $q_I(\lambda)q_I(\lambda^{-1})$ is a
+nonzero integer, so $|q_I(\lambda)|\ge1/(2\mathsf d)$. Higher clusters satisfy $q(\lambda)=q(\lambda^{-1})=0$ and contribute $0$ to $\sum c_kw_k$. Lower
+clusters contribute at most $2\mathsf d(\theta+|\theta'|)\lambda^{j-\mathsf g}\le\theta\lambda^j/(4\mathsf d)$. Hence $\lambda^j\le C_4M$. So $I$ and all lower clusters lie below $C_5\log M$;
+call them \emph{low}. For large $M$ they contain no $k_i$, so their $c_k$ are positive. Any other cluster has $q(\lambda)=q(\lambda^{-1})=0$. So it has a negative
+coefficient, contains exactly one $k_i$, and $-c_{k_i}=\sum_{k\ne k_i}c_k\cosh((k-k_i)\log\lambda)$. So the sum of its coefficients is $-d_i$ with
+$1\le d_i\le\mathsf d$.
+
+\emph{Generic choice.} Let $\mathcal I$ be the set of $i$ such that $k_i$ lies in a cluster that is not low. Inserting $4p_k=w_k+2k-1$ in \eqref{eq:rel} gives
+\[
+2\sum_{i\in\mathcal I}d_ik_i=4\sum_{k\ \mathrm{low}}c_kp_k+O(1).
+\]
+The right side takes at most $C_6(\log M)^{\mathsf d}$ values. So for given $\mathcal I\neq\emptyset$ and $(d_i)$ at most $C_7M^{r-1}(\log M)^{\mathsf d}$ tuples admit a solution. For
+large $M$ there is a tuple that admits none, for any $\mathcal I\ne\emptyset$ and $(d_i)$. We use this tuple. Then $\mathcal I=\emptyset$, and $\nu$ is the union of $\nu_0$ and a multiset $\nu_1$ of low entries.
+
+\emph{End.} If $\nu_1\neq\emptyset$, then $|\nu|>|\kappa|$, and $q_e(\nu)$ has valuation $>\mathsf v$ by the choice of $\kappa$. If $\nu_1=\emptyset$, then $e=e_0$. So exactly
+one term of \eqref{eq:star} has valuation $\mathsf v$ and all others have larger valuation, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:criterion}
+Let $e\ge0$, and let $(a_n)$ be integers with $a_n\equiv2^ec_{n-1}\pmod{2^{e+1}}$ for all $n\equiv5\pmod8$. Then $\sum a_nz^n$ is not differentially algebraic.
+\end{proposition}
+\begin{proof}
+Let $h_j=2^{-e}a_{8j+5}$. By Lemma~\ref{lem:tree}, $\sum c_Nv^N\equiv v^4(1+v^8)^{-1}\sum_kv^{4|g_k|}\pmod2$, so
+$(1+s)\sum h_js^j\equiv\sum_ks^{|g_k|/2}\pmod2$. If $\sum a_nz^n$ is differentially algebraic, so is
+$u=s\bigl((1+s)\sum h_js^j-1-s^2\bigr)/(1+s^3)$. By Lemma~\ref{lem:ell}, $u\in\Z[[s]]$ and $u\equiv\sum_{k\ge1}s^{2p_k}\pmod2$. The even part of
+$u$, with $s^2$ replaced by $s$, contradicts Lemma~\ref{lem:parity2}.
+\end{proof}
+
+\subsection{\texorpdfstring{$\operatorname{SL}(n,\Z)$ and $\GL(n,\Z)$}{SL(n,Z) and GL(n,Z)}}
+
+\begin{theorem}\label{thm:sln}
+Let $L=\operatorname{SL}(n,\Z)$ or $\GL(n,\Z)$.
+\begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
+\item If $n\ge7$, then $L$ has a finite symmetric generating multiset whose cogrowth series is not differentially algebraic.
+\item If $n\ge11$, then $L$ has a finite symmetric generating set with this property.
+\item There is an explicit symmetric set of $27$ matrices in $\GL(8,\Z)$ with this property. It generates
+a proper subgroup.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Note that $n(n-1)$ is $4$ times an odd number if $n\equiv5\pmod8$. To avoid confusion we write $l$ for the length of words and $n$ for the size of the matrices. We embed $\mathcal C$ in $\GL(n,\Z)$ by $g\mapsto g\oplus1$.
+
+(1) Take $a,b,c$ once, $P^{\pm1},Q^{\pm1},R^{\pm1}$ four times each, and $2^{14}$ copies of a
+finite symmetric generating set of $L$. Words with one of the latter letters contribute multiples of $2^{14}$. By Lemma~\ref{lem:five}, for
+$l\equiv5\pmod8$, $a_l\equiv4^5\cdot2l(l-1)c_{l-1}\equiv2^{13}c_{l-1}\pmod{2^{14}}$. Use Proposition~\ref{prop:criterion}.
+
+(3) Let $H=\{\varepsilon1_7\oplus\delta:\varepsilon,\delta=\pm1\}$ and
+$T_1=\{a,b,c\}\cup\{P^{\pm1}h,Q^{\pm1}h,R^{\pm1}h:h\in H\}$. The group $H$ centralises $\mathcal C$ and $H\cap\mathcal C=1$, because elements of $\mathcal C$ have
+upper left entry $1$. So $m$ letters outside $\{a,b,c\}$ admit $4^{m-1}$ decorations, and
+$a_l(T_1)\equiv4^4\cdot2l(l-1)c_{l-1}\equiv2^{11}c_{l-1}\pmod{2^{12}}$ for $l\equiv5\pmod8$. The $27$ elements are distinct for the same reason. All elements of $T_1$ map the first basis vector $e_1$ to $\pm e_1$, so
+$\langle T_1\rangle\neq\GL(8,\Z)$.
+
+(2) Let $K_4$ be the group of all signed permutation matrices of size $4$, of order $384$, and
+\[
+  K=\{\det(p)1_7\oplus p\oplus1_{n-11}:p\in K_4\}\subset\operatorname{SL}(n,\Z).
+\]
+It centralises $\mathcal C$. Let $H\subset K$ be the subgroup of
+order $4$ given by $p=\diag(\pm1,\pm1,1,1)$, and define $T_1$ as in (3) with this $H$. As $K\cap\mathcal C=1$, again $a_l(T_1)\equiv2^{11}c_{l-1}\pmod{2^{12}}$ for
+$l\equiv5\pmod8$. Since $H\subset K$, the group $\langle T_1\rangle\subset\mathcal CK$ normalises $K$.
+
+\emph{Good matrices.} Call $x\in L$ \emph{good} if its first row $(x_{1j})$ has a nonzero entry with $j\le7$ and if $x_{1,8},x_{1,9},x_{1,10},x_{1,11}$ are nonzero and have distinct absolute values. If $x$ is good and $xk=k'x$ with $k,k'\in K$, then $k=k'=1$. To see this let $k$, $k'$ belong to $p$, $p'$. The first row of $k'x$ is $\det(p')$ times that of $x$.
+Comparing an entry with $j\le7$ gives $\det p=\det p'=:\varepsilon$. Comparing the entries $8$ to $11$ gives $(x_{1,8},\dots,x_{1,11})\,p=\varepsilon(x_{1,8},\dots,x_{1,11})$. As the absolute values are distinct, $p$ is diagonal, hence $p=\varepsilon1_4$ and $\varepsilon=\det p=\varepsilon^4=1$. This property ``$xk=k'x$ implies $k=k'=1$'' passes from $x$ to $x^{-1}$ and to all elements of $KxK$.
+
+\emph{The additional letters.} Let $x_0=1+3E_{1,8}+9E_{1,9}+27E_{1,10}+81E_{1,11}$, and let $Y$ be the set of the elementary matrices $1+E_{ij}$, $i\ne j$, together with $\diag(-1,1,\dots,1)$ if $L=\GL(n,\Z)$; it generates $L$. The matrix $x_0$ is good, and so is $x_0g$ for every $g\in Y$: multiplication by $1+E_{ij}$ on the right adds to the $j$-th entry of the first row
+$(1,0,\dots,0,3,9,27,81,0,\dots,0)$ the $i$-th one, and the numbers $3,9,27,81$ remain nonzero and distinct in absolute value if one of them is increased by $1$ or by another one of them, while the first entry stays positive; multiplication by $\diag(-1,1,\dots,1)$ only changes the sign of the first entry. Let $X$ be the union of the double cosets $Kx^{\pm1}K$, $x\in\{x_0\}\cup x_0Y$. It is finite and symmetric. Let $\mathcal B$ be the group of all $g\in L$ such that the entries of $g$ and $g^{-1}$ in the rows $1$ to $7$ and the columns
+from $8$ on vanish. It contains $T_1$ and $K$, and no good matrix; so $X\cap\mathcal B=\emptyset$. In particular $X$ is disjoint from $T_1$. As $x_0$ and $x_0g$ are in $X$, the symmetric set $T_1\cup X$ generates $L$.
+
+\emph{The count.} Consider the words $u_0x_1u_1x_2\cdots x_ru_r=1$ of length $l$ with $x_i\in X$ and $u_i$ words in $T_1$, for fixed $r\ge1$ and fixed $u_i$. For $r=1$ there are none, because
+$x_1\notin\mathcal B$. Let $r\ge2$. For $k,k'\in K$ put $k^*=u_1^{-1}ku_1$ and $k'^*=v^{-1}k'v$ with $v=(u_ru_0)^{-1}$; both are in $K$. Replace $x_1$ by
+$k'^{-1}x_1k$, then multiply $x_2$ by $(k^*)^{-1}$ on the left, then multiply $x_r$ by $k'^*$ on the right. Since $x_1u_1\cdots x_r=v$, the product becomes
+$u_0k'^{-1}v\,k'^*u_r=u_0vu_r=1$. This defines an action of $K\times K$. It is free, because $k'^{-1}x_1k=x_1$ implies $k=k'=1$. Hence the number of
+these words is a multiple of $384^2$, so of $2^{12}$, and $a_l(T_1\cup X)\equiv a_l(T_1)\pmod{2^{12}}$. Use Proposition~\ref{prop:criterion}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:cog}]
+Part (i) is Theorem~\ref{thm:K}, parts (ii) and (iii) are Theorem~\ref{thm:sln}. For the last sentence note that $f(z/d)$ is differentially algebraic if and only if $f(z)$ is, for every nonzero number $d$.
+\end{proof}
+
+\begin{remark}\label{rem:cog}
+Theorem~\ref{thm:sln}(1) and its proof hold for every finitely generated group that contains a copy of $\mathcal C$, for instance $\operatorname{Sp}(2g,\Z)$ with $g\ge7$. The core itself does not generate $\operatorname{SL}(7,\Z)$: its elements fix the first two basis vectors.
+\end{remark}
+
+The formal proof has the same structure. It proves the faithfulness of $\mu$ without Poincar\'e's theorem, by moving a positive definite form; it computes the counts modulo $2$ by recursion and by involutions instead of generating functions; and in Lemma~\ref{lem:parity2} it chooses the indices one at a time and analyses only the highest cluster. As a check, the numbers
+$a_5,a_7,a_9,a_{11}=10240,\ 7827456,\ 4536410112,\ 2409849221120$, which are the same for the two sets of $27$ matrices, were computed by enumeration and agree with the congruences.
+
+\section{Open questions}\label{sec:open}
+The questions collected in the combined version \cite[\S9]{combined} do not concern this paper. We repeat only what is said after Theorem~\ref{main:cog}: for $3\le n\le6$ we know nothing about the cogrowth series of $\operatorname{SL}(n,\Z)$ and $\GL(n,\Z)$, and the theorem says nothing about natural generating sets.
+
+\appendix
+
+\section{The Lean formalisation}\label{app:lean}
+
+The files are in \file{lean/hypertrans/} of \cite{lean}. They use Lean v4.30.0 and Mathlib. For the main theorems the command \texttt{\#print axioms}, which takes the imported files into account,
+reports only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI system and not by a person.
+
+\paragraph{Theorem~\ref{main:cog}.} Part (i) is, in \file{HKMain.lean},
+\begin{verbatim}
+theorem HK.theoremK : T.card = 27 ∧ (∀ g ∈ T, g⁻¹ ∈ T) ∧
+    Hypertranscendental (PowerSeries.mk fun n => (cogrowth T n : ℂ))
+\end{verbatim}
+where \lean{T} is a finite set of elements of $\GL(82,\Z)$ and \texttt{cogrowth T n} is the number of words of length $n$ in $T$ with product $1$. The property
+\texttt{Hypertranscendental f} says that no nonzero polynomial in finitely many of $f,f',f'',\dots$ with coefficients in the polynomial ring vanishes; order $0$ is included. By
+\lean{Hypertranscendental.ratFunc} one may take coefficients in the field of rational functions. For $\operatorname{SL}(n,\Z)$ the statements in \file{HKSLMain.lean} are
+\begin{verbatim}
+theorem HS.SL_multiset (hn : 7 ≤ n) :
+    ∃ S : Multiset (SpecialLinearGroup (Fin n) ℤ), S.map (·⁻¹) = S ∧
+      Subgroup.closure {g | g ∈ S} = ⊤ ∧ Hyper (cogrowthM S) S.card
+theorem HS.SL_set (hn : 11 ≤ n) :
+    ∃ S : Finset (SpecialLinearGroup (Fin n) ℤ), (∀ g ∈ S, g⁻¹ ∈ S) ∧
+      Subgroup.closure (S : Set (SpecialLinearGroup (Fin n) ℤ)) = ⊤ ∧
+      Hyper (cogrowth S) S.card
+\end{verbatim}
+and \lean{HS.GL_multiset}, \lean{HS.GL_set} are the same for $\GL(n,\Z)$. \texttt{Hyper a d} says that over every field of characteristic $0$ both $\sum a_nz^n$ and $\sum(a_n/d^n)z^n$ are hypertranscendental. \lean{HS.GL8_27} says that an explicit set of $27$ elements of $\GL(8,\Z)$ is symmetric and
+has the property \texttt{Hyper}. Not formalised: that this set, or the set in $\GL(82,\Z)$, generates a proper subgroup; anything on the Green function away from the identity.
+
+\paragraph{Building the files.} The script \file{build_all.sh} of \cite{lean} compiles the files one at a time with a limit of 3000~MB of memory; a stopped attempt is not an error in a proof.
+
+\paragraph{The table.} ``Yes'' means that the statement is proved in Lean; ``partly'' that only what is listed is proved.
+
+{\small\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+\caption{The numbered statements and their formal counterparts.}\label{tab:lean}\\
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endfirsthead
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\emph{continued}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Thm.~\ref{main:cog} & yes, but one remark & \lean{HK.theoremK}, \lean{HS.SL_multiset}, \lean{HS.GL_multiset}, \lean{HS.SL_set}, \lean{HS.GL_set}, \lean{HS.GL8_27}. Missing: that the set in $\GL(8,\Z)$ generates a proper subgroup\\
+Lem.~\ref{lem:tree} & partly & \lean{HK.red_eq_of_mu}: $\mu$ is faithful; \lean{HK.Nw_eq}: the count modulo $2$, as used. Not the formula for $G$, $F$\\
+Lem.~\ref{lem:sol} & yes & \lean{HK.Sol_iff}\\
+Lem.~\ref{lem:len} & partly & \lean{HK.red_gs}, \lean{HK.ell_strictMono}, \lean{HK.ell_gap}, \lean{HK.ell_residue}: as used\\
+Lem.~\ref{lem:gadget} & partly & \lean{HK.gadget}: for the word with a letter $R$ in front and all blocks, as used\\
+Lem.~\ref{lem:count}, \ref{lem:kmod2} & partly & \lean{HK.cogrowth_mod}: the resulting congruence modulo $2^{12}$\\
+Lem.~\ref{lem:parity} & yes & \lean{HK.parity_lemma}\\
+Thm.~\ref{thm:K} & yes & \lean{HK.theoremK}, \lean{HK.cogrowth_T_ht}. Not that $T$ generates a proper subgroup\\
+Cor.~\ref{cor:over} & yes & \lean{HK.theoremK_overgroup}\\
+Lem.~\ref{lem:core}, \ref{lem:five} & partly & \lean{HS.gadget_mp}, \lean{HS.gadget_mpr}, \lean{HS.Sol7_iff}, \lean{HS.card_five7}: as used\\
+Lem.~\ref{lem:ell} & partly & \lean{HS.ell_even}, \lean{HS.ell_odd}, \lean{HS.p_residue}: not the generating function\\
+Lem.~\ref{lem:parity2} & yes & \lean{HS.parity_generic}, \lean{HS.ht_of_p}; the indices are chosen one at a time\\
+Prop.~\ref{prop:criterion} & yes & \lean{HS.criterion}, with $c_{n-1}$ replaced by its value modulo $2$\\
+Thm.~\ref{thm:sln} & yes, but one remark & as for Thm.~\ref{main:cog}; more generally \lean{HS.multi_of_core}, \lean{HS.set_of_core}. The free action in (2) is replaced by a computation in the group ring. Missing: the last sentence of (3)\\
+Rem.~\ref{rem:cog} & partly & \lean{HS.multi_of_core}: the first sentence, without the example $\operatorname{Sp}$\\
+\end{longtable}}
+
+\begin{thebibliography}{99}\small
+\bibitem{combined} V.~Bonfioli, \emph{Valuation and archimedean criteria for differential transcendence, with applications to growth and cogrowth series of groups}, v12.17.1, 2026 (combined version), \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{GarrabrantPak2017} S.~Garrabrant and I.~Pak, \emph{Words in linear groups, random walks, automata and P-recursiveness},
+J.\ Comb.\ Algebra \textbf{1} (2017), 127--144; arXiv:1502.06565 (2015). We used the arXiv version.
+\bibitem{GarrabrantPak2016} S.~Garrabrant and I.~Pak, \emph{Words in linear groups, random walks, automata and P-recursiveness},
+author version of 6 July 2016 on the web page of I.~Pak, \S6.2.
+\bibitem{ht-lamp} V.~Bonfioli, \emph{Cogrowth series and the word problem of $F\wr\Z$}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{ht-valuation} V.~Bonfioli, \emph{A valuation criterion for differential transcendence of $q$-series}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{KassabovPak2024} M.~Kassabov and I.~Pak, \emph{Monotone parameters on Cayley graphs of finitely generated groups},
+arXiv:2404.10870 (2024).
+\bibitem{lean} V.~Bonfioli, Lean~4 files for the present paper, directory \file{lean/hypertrans/} of
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.15.0 (2026).
+\bibitem{Pak2018} I.~Pak, \emph{Complexity problems in enumerative combinatorics}, arXiv:1803.06636 (2018); numbering of the arXiv version.
+\bibitem{PakSoukup2022} I.~Pak and D.~Soukup, \emph{Algebraic and arithmetic properties of the cogrowth sequence of nilpotent
+groups}, arXiv:2210.09419 (2022).
+\end{thebibliography}
+\end{document}

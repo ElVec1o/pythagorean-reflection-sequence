@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\WW}{\mathcal{W}}
+\newcommand{\UU}{\mathcal{U}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\hull}{\operatorname{hull}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\trdeg}{\operatorname{tr.deg}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Un}{\operatorname{U}}
+\newcommand{\Slab}{S_{\mathrm{lab}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+
+
+\title{Cogrowth series and the word problem of \texorpdfstring{$F\wr\Z$}{F wr Z}\\[2pt]
+\large preprint}
+\author{Vico Bonfioli\\ \small\texttt{vicobonfioli@gmail.com}}
+\date{24 December 2026}
+
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\C}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\Z}}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb Q}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\Vert}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{22A4}{\ensuremath{\top}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{{}^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{{}^{1}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb R}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{{}_{2}}}
+
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Let $F$ be a finite group with $F\ne1$, $W=F\wr\Z$ the restricted wreath product, $t$ a generator of the top group, and $S_F=\{ft:f\in F\}^{\pm1}$. We show that the cogrowth series of $(W,S_F)$ satisfies no algebraic differential equation over $\C(z)$. For $F=\Z/2$ this is the lamplighter group with the generators of Grigorchuk and \.Zuk. The proof writes the cogrowth series through the Lambert series $\sum_kk\,|F|^{-k}q^k/(1-q^k)$ after an algebraic change of variable, and applies a valuation criterion proved elsewhere. We also give Lean certificates that the word problem of $(W,S_F)$ is decided by a Mathlib multi-stack machine in $2n+5$ blocks (at most $12n+30$ elementary statements) and by a single-tape Mathlib $\mathrm{TM0}$ machine in at most $3(2n+5)(42n+106)$ steps. The theorem on the cogrowth series is a theorem in Lean~4, for the count of words in the Lean group $F\wr\Z$, by a proof that differs from the printed one. We do not claim an answer to Pak's Open Problem~2.17.
+\end{abstract}
+
+\paragraph{Status.} This preprint has not been refereed, and no human has checked the proofs. The checking it has had was done by AI systems and by the Lean proof assistant.
+
+\emph{Machine-checked in Lean~4}, with the standard axioms only: Theorem~\ref{main:lamp} (cogrowth of $F\wr\Z$), with the word-problem certificates of Proposition~\ref{prop:wp} (a Mathlib \texttt{FinTM2} machine in $2n+5$ blocks, at most $12n+30$ elementary statements, a single-tape \texttt{TM0} machine in at most $3(2n+5)(42n+106)$ steps; the reduction to another finite generating set is certified with the substitution placed in the input encoding, see Appendix~\ref{app:lean}). The Lean proof of Theorem~\ref{main:lamp} uses the Lean form of the corollary on Lambert series of \cite{ht-valuation}.
+
+\emph{Not machine-checked}: the proofs by hand of the formula for the cogrowth numbers of $F\wr\Z$ in terms of the Lambert series (\S\ref{sec:lamp}; Lean proves the theorem by another route); Remark~\ref{rem:sws}; the computability argument of Remark~\ref{rem:pak}. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI
+system and not by a person. Table~\ref{tab:lean} lists every numbered statement.
+
+\emph{AI review of the printed text.} The hand arguments behind \S\ref{sec:lamp} (two AI passes) were reviewed before the Lean files were written; the printed text of this part and of the Lean statements in Appendix~\ref{app:lean} has had no pass of its own. The present text was split off from the combined version on 24 December 2026; the split itself (new introduction, abstract and references) has had no review. No human has refereed any of it.
+
+\emph{Dependence on other sources.} The proof of Theorem~\ref{main:lamp} uses the corollary on the Lambert series $\mathcal L^{(j)}_a$ of \cite{ht-valuation}, quoted as Corollary~\ref{cor:lambertq}. Apart from the use of Lean, no printed proof relies on a computer calculation; the counts mentioned in Remark~\ref{rem:sws} are only checks.
+
+\section{Introduction}
+
+A power series $f\in\C[[q]]$ is \emph{differentially algebraic} over $\C(q)$ if $\Omega(f,f',\dots,f^{(N)})=0$ for some
+$N\ge0$ and some nonzero polynomial $\Omega\in\C(q)[Y_0,\dots,Y_N]$; otherwise it is \emph{differentially transcendental},
+or \emph{hypertranscendental}. This paper is one of several parts into which the combined version \cite{combined} has been split; its content is
+\S8 of that version, with the parts of its introduction, open questions and Lean appendix that concern it.
+
+\paragraph{Cogrowth of lamplighter groups.} Let $F\ne1$ be a finite group, $W=F\wr\Z$ the restricted wreath product, $t$ a generator of the top group $\Z$, and $S_F=\{ft:f\in F\}^{\pm1}$, a symmetric set of $2|F|$ elements.
+
+\begin{maintheorem}\label{main:lamp}
+The cogrowth series of $(F\wr\Z,S_F)$ satisfies no algebraic differential equation over $\C(z)$.
+\end{maintheorem}
+
+For $F=\Z/2$ this is the lamplighter group with the generators of Grigorchuk and \.Zuk; the cogrowth numbers are $1,4,32,304,3200,35904,\dots$ for $n=0,2,4,\dots$. The formula for the cogrowth numbers in terms of the spectral measure is known; the differential transcendence is what is new here. The proof (\S\ref{sec:lamp}) writes the cogrowth series through the Lambert series $\mathcal L^{(1)}_{1/|F|}$ and applies the corollary on Lambert series of \cite{ht-valuation}. It is a theorem in Lean (\lean{LL.cogrowth_ht}), for the count of words in the Lean group $F\wr\Z$.
+
+Pak \cite[Open Problem~2.17]{Pak2018} asks for an explicit example with a symmetric set. Examples without explicit construction are known: by a counting argument of Kassabov and Pak \cite{KassabovPak2024}, as reported in \cite[\S2.4]{Pak2018}, uncountably many spectral radii occur. Explicit symmetric sets in $\GL(n,\Z)$ and $\operatorname{SL}(n,\Z)$ with differentially transcendental cogrowth series, by a parity method whose main ideas are due to Garrabrant, Pak and Soukup \cite{GarrabrantPak2017,PakSoukup2022}, are given in \cite{ht-sln}.
+
+\emph{On Pak's problem.} Problem~2.17 of \cite{Pak2018} has no complexity hypothesis in its statement; in his \S2.4 Pak adopts, without naming a machine model, the convention that the groups considered have a faithful rational representation or a word problem solvable in polynomial time. Without a convention of this kind the problem is easy (Remark~\ref{rem:pak}). Besides Theorem~\ref{main:lamp} we give Lean certificates for the word problem of $(F\wr\Z,S_F)$ (Proposition~\ref{prop:wp}): a Mathlib multi-stack machine decides it in $2n+5$ blocks (at most $12n+30$ elementary statements), and a single-tape Mathlib \texttt{TM0} machine in at most $3(2n+5)(42n+106)$ steps (input convention of Mathlib, reversed word with a marked first cell; alphabet not binary; constants crude); the bound transfers to any finite generating set with the substitution placed in the input encoding, which Lean certifies as a reduction and a bound and not as a computation of the substitution by a machine. We state the result and make no claim to have answered Pak's problem beyond this; the reader may judge it. Pak's problem is credited to \cite{Pak2018}; the explicit examples of Garrabrant and Pak and of Pak and Soukup concern other groups.
+
+\section{Preliminaries}
+
+\subsection{Differential algebra}\label{sec:diffalg}
+
+All fields have characteristic $0$. Let $k\subseteq L$ be differential fields and write $k\langle f\rangle$ for the
+differential field generated by $f$ over $k$. An element $f\in L$ is differentially algebraic over $k$ if and only if
+$\trdeg_kk\langle f\rangle<\infty$: if $\Omega(f,\dots,f^{(N)})=0$ with $\Omega\neq0$ of minimal order $N$ and, for that order,
+minimal degree, then $\partial \Omega/\partial Y_N$ does not vanish at $f$, and differentiating the relation gives
+$f^{(N+1)}\in k(f,\dots,f^{(N)})$; the converse is clear. It follows from the additivity of transcendence degrees that the elements of $L$ that are differentially algebraic over $k$ form a
+differential field, and that an element differentially algebraic over this field is differentially algebraic over $k$ (see Kolchin
+\cite{Kolchin1973}). The derivations $d/dq$ and $q\,d/dq$ give the same notion over $\C(q)$.
+
+\begin{lemma}[Lemma~(b) on differential algebra in \cite{ht-valuation}]\label{lem:DA}
+Let $H\in\C[[x]]$ and $H(x)=H_0(x^2)+xH_1(x^2)$. If $H$ is differentially algebraic over $\C(x)$, then
+$H_0(q)$ is differentially algebraic over $\C(q)$.
+\end{lemma}
+\begin{proof}
+$H(-x)$ is differentially algebraic over $\C(x)$, hence so is $H_0(x^2)=\frac12(H(x)+H(-x))$. Since
+$d/dx=2x\,d/dq$ for $q=x^2$, the field $\C(x)\langle H_0(x^2)\rangle$ is the compositum of $\C(x)$ and $\C(q)\langle H_0(q)\rangle$, and
+$\C(x)$ is algebraic over $\C(q)$. So $\trdeg_{\C(q)}\C(q)\langle H_0\rangle<\infty$.
+\end{proof}
+
+\subsection{A result quoted from \texorpdfstring{\cite{ht-valuation}}{the valuation paper}}
+
+The following statement is proved in \cite{ht-valuation} with the valuation criterion there; it is not proved here.
+
+\begin{corollary}[the corollary on Lambert series in \cite{ht-valuation}]\label{cor:lambertq}
+Let $a\ne0$ be transcendental, or algebraic and not an algebraic unit, and $j\ge0$ an integer. Then
+\[
+  \mathcal L^{(j)}_a(q)=\sum_{k\ge1}\frac{k^ja^kq^k}{1-q^k}=\sum_{n\ge1}\Bigl(\sum_{d\mid n}d^ja^d\Bigr)q^n
+\]
+satisfies no algebraic differential equation over $\C(q)$.
+\end{corollary}
+
+In Lean this is \lean{HT.PL.lambertJ_ht_alg} and \lean{HT.PL.lambertJ_ht_good}; the Lean proof of Theorem~\ref{main:lamp} uses \lean{HT.UN.lambertJ_ht'} for $j=1$ and $a=1/|F|$.
+
+\section{Cogrowth series of wreath products \texorpdfstring{$F\wr\Z$}{F wr Z}}\label{sec:lamp}
+
+Let $F$ be a finite group of order $m\ge2$ and $W=F\wr\Z$ the restricted wreath product. Its elements are pairs $(\eta,k)$, with $\eta:\Z\to F$ finitely supported (the lamps) and $k\in\Z$ (the position). The generator $t$ moves the position by $+1$; in a product $g\cdot ft$ the lamp at the position of $g$ is multiplied on the right by $f$ and then the position increases by $1$. Let $S_F=\{ft:f\in F\}\cup\{(ft)^{-1}:f\in F\}$; these are $2m$ distinct elements. Let $a_n$ be the number of words of length $n$ in $S_F$ that are equal to $1$ (all words are counted), and $A(z)=\sum_na_nz^n$; $a_n=0$ for odd $n$. For $F=\Z/2=\langle s\rangle$ we have $S_F=\{t,st,t^{-1},t^{-1}s\}$: this is the lamplighter group with the generators of Grigorchuk and \.Zuk \cite{GrigorchukZuk2001}, and $a_0,a_2,a_4,\dots=1,4,32,304,3200,35904,\dots$.
+
+The group side is known: the spectral measure of the random walk, and hence the formula of Lemma~\ref{lem:lformula}, is due to Grigorchuk and \.Zuk for $m=2$ and to Dicks and Schick \cite{DicksSchick2002}, to Kambites, Silva and Steinberg \cite{KambitesSilvaSteinberg2007} and to Bartholdi and Woess \cite{BartholdiWoess2005} in general. The proofs of Lemmas~\ref{lem:lcount}, \ref{lem:lformula} and Proposition~\ref{prop:lgen} below are a short self-contained derivation. What is new here is only the differential transcendence. Lean proves Theorem~\ref{main:lamp} by a route that differs from the printed one in these three steps (see below).
+
+\begin{lemma}\label{lem:lcount}
+$a_n=\sum_\gamma m^{\,n-e(\gamma)}$, the sum over the closed paths $\gamma$ of length $n$ from $0$ in the graph $\Z$, where $e(\gamma)$ is the number of distinct edges that $\gamma$ uses.
+\end{lemma}
+\begin{proof}
+The letter $ft$ multiplies the lamp at $k$ by $f$ and crosses the edge $\{k,k+1\}$ upwards. The letter $(ft)^{-1}=t^{-1}f^{-1}$ crosses it downwards and then multiplies the lamp at $k$ by $f^{-1}$. So the lamp at $k$ changes exactly at the crossings of the edge $\{k,k+1\}$, each time by an element of $F$ chosen freely. A word of length $n$ is a path of length $n$ in $\Z$ with one element of $F$ per step. It is equal to $1$ if and only if the path is closed and, for every edge that is crossed $c\ge1$ times, the product of the $c$ chosen elements (with the signs given by the directions, in the order of time) is $1$; this leaves $m^{c-1}$ choices. The product over the edges is $m^{n-e}$.
+\end{proof}
+
+\begin{lemma}\label{lem:lformula}
+Let $A_k$ be the adjacency matrix of the path with $k$ vertices. Then
+\[
+ a_n=(m-1)^2\sum_{k\ge1}m^{\,n-k-1}\operatorname{tr}(A_k^n)=m^n(m-1)^2\sum_{N\ge2}m^{-N}\sum_{j=1}^{N-1}\Bigl(2\cos\frac{j\pi}N\Bigr)^n .
+\]
+\end{lemma}
+\begin{proof}
+Open each edge of $\Z$ independently with probability $1/m$. Then $m^{-e(\gamma)}$ is the probability that all edges of $\gamma$ are open, so $\sum_\gamma m^{-e(\gamma)}$ is the expected number of closed $n$-paths from $0$ inside the open cluster of $0$. The cluster is a given interval of $k$ vertices containing $0$ with probability $m^{-(k-1)}(1-1/m)^2$; summing the closed paths over the $k$ positions of $0$ in the interval gives $\operatorname{tr}(A_k^n)$. Multiply by $m^n$ and use Lemma~\ref{lem:lcount}. The eigenvalues of $A_k$ are $2\cos(j\pi/(k+1))$, $1\le j\le k$.
+\end{proof}
+
+\begin{proposition}\label{prop:lgen}
+Let $q\in z^2\Q[[z^2]]$ be the series with $q/(1+q)^2=m^2z^2$, and $\Lambda_m(q)=\sum_{k\ge1}k\,m^{-k}q^k/(1-q^k)=\mathcal L^{(1)}_{1/m}(q)$. Then
+\begin{equation}\label{eq:lamgen}
+ A(z)=\frac{1+q}{1-q}\Bigl(1-\frac{2(m-1)q}{1-q}+2(m-1)^2\Lambda_m(q)\Bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:lformula}, $A=(m-1)^2\sum_{N\ge2}m^{-N}\sum_{j=1}^{N-1}(1-2mz\cos\theta_j)^{-1}$ with $\theta_j=j\pi/N$. Put $mz=y/(1+y^2)$, $q=y^2$. Then
+$(1-2mz\cos\theta)^{-1}=(1+y^2)/(1-2y\cos\theta+y^2)=\frac{1+q}{1-q}\bigl(1+2\sum_{r\ge1}y^r\cos r\theta\bigr)$, and $\sum_{j=1}^{N-1}\cos(rj\pi/N)=N[2N\mid r]-\frac12(1+(-1)^r)$ for $r\ge1$. So the inner sum is $\frac{1+q}{1-q}\bigl(N-1+2Nq^N/(1-q^N)-2q/(1-q)\bigr)$. Now $\sum_{N\ge2}(N-1)m^{-N}=(m-1)^{-2}$ and $\sum_{N\ge2}m^{-N}=1/(m(m-1))$. The term $N=1$ of $\Lambda_m$ is $q/(m(1-q))$, and $(m-1)^2/m+(m-1)/m=m-1$. This gives \eqref{eq:lamgen}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:lamp}]
+Suppose that $A$ is differentially algebraic over $\C(z)$. Since $A$ is even, $A(z)=B(z^2)$, and $B$ is differentially algebraic over $\C(w)$ by Lemma~\ref{lem:DA}(b). Let $r(q)=q/(m^2(1+q)^2)$, so that $z^2=r(q)$ and the series of \eqref{eq:lamgen} is $\Phi=B\circ r$. The substitution $w\mapsto r(q)$ is an injective ring homomorphism $\C((w))\to\C((q))$, because $r$ has order $1$. By \S\ref{sec:diffalg}, $B^{(N+1)}\in\C(w)(B,\dots,B^{(N)})$ for some $N$, hence so is every higher derivative; applying the homomorphism, and using $(B\circ r)^{(n)}\in\C(q)[B^{(i)}\circ r:i\le n]$, we get that $\Phi$ is differentially algebraic over $\C(q)$. By \eqref{eq:lamgen}, $2(m-1)^2\Lambda_m=\frac{1-q}{1+q}\Phi-1+\frac{2(m-1)q}{1-q}$, so $\mathcal L^{(1)}_{1/m}=\Lambda_m$ is differentially algebraic. But $1/m$ is algebraic and not an algebraic unit, so the corollary on the weighted Lambert series $\mathcal L^{(j)}_a$ in \cite{ht-valuation} (Corollary~\ref{cor:lambertq} below), with $j=1$, says that it is not.
+\end{proof}
+
+\begin{remark}\label{rem:sws}
+Let $S'_F=\{ft^{\pm1}f':f,f'\in F\}$, $2m^2$ distinct elements; for $F=\Z/2$ this is the walk ``switch, step, switch'' mentioned by Pak after Theorem~2.15 of \cite{Pak2018}. By the argument of Lemma~\ref{lem:lcount}, the lamp at a vertex $v$ is multiplied at each of the $2n$ endpoints of steps, so the number of words of length $n\ge1$ equal to $1$ is $\sum_\gamma m^{2n-(e(\gamma)+1)}=m^{n-1}a_n$. Hence its cogrowth series is $1+(A(mz)-1)/m$, also differentially transcendental. This remark is proved by hand only (two AI passes, and a comparison with brute-force counts for $n\le8$); it is not formalised.
+\end{remark}
+
+\subsection{The word problem}
+
+Let the letters of $S_F$ be written $(\mathsf{true},f)\mapsto ft$ and $(\mathsf{false},f)\mapsto(ft)^{-1}$, and for a word $w$ of $n$ letters let $\mathrm{WP}_F(w)\in\{\mathsf{true},\mathsf{false}\}$ say whether $w=1$ in $W$.
+
+\begin{proposition}\label{prop:wp}
+Let $F$ be a finite group. The following are theorems in Lean (Appendix~\ref{app:lean}).
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item There is a deterministic multi-stack machine, in the sense of the Mathlib structure \texttt{Turing.FinTM2} (finitely many stacks, labels and states, finite stack alphabets), that started with the word $w$ on its input stack halts with $[\mathrm{WP}_F(w)]$ on its output stack and all other stacks empty, after at most $2n+5$ applications of the step function. One application executes one block (a finite tree of push, peek, pop, load, branch and goto statements); counting every such elementary statement once, the run has at most $12n+30$ of them. The machine depends on $F$ in its alphabet, its control and its table only.
+\item The machine obtained from (a) by the translations of Mathlib into a machine with one tape (\texttt{TM2to1}, \texttt{TM1to0}), a \texttt{TM0} machine in which each step is one move or one write, halts from the initial tape of Mathlib on $w$ after at most $3(2n+5)(42n+106)$ steps, with the answer under the head. The input convention is that of Mathlib: the tape holds $w$ reversed, the head is on the last letter, and the first cell carries a mark on an extra track; so, read from the head to the right, the machine decides the word problem of the reversed word with the letters flipped. The alphabet is finite and not binary, the constants come from a crude bound for the stack heights, and no claim is made on any other machine model.
+\item For every finite family $h:\beta\to W$ (in particular for every finite generating set of $W$) there are a substitution $\sigma:\beta\to\{\text{words in }S_F\}$ with $\prod\sigma(b)=h(b)$ in $W$ and a number $m$ with $|\sigma(b)|\le m$, such that the machine of (a) decides, for the input $\sigma(w)=\sigma(b_1)\cdots\sigma(b_n)$, whether $h(b_1)\cdots h(b_n)=1$, within $2m|w|+5$ blocks.
+\end{enumerate}
+\end{proposition}
+
+Part (c) says what the Lean statement says and no more: Lean certifies the reduction and the bound, with the substitution placed in the encoding of the input (in Mathlib's structure the encoding is an arbitrary function). It does not certify that a Turing machine computes $w\mapsto\sigma(w)$; this is a letter-by-letter homomorphism of free monoids, but composing machines is not available in Mathlib. The hand argument for (a) is a two-stack algorithm (the stacks hold the lamps to the left and to the right of the marker; the cell of position $0$ is marked; at the end all stored lamps must be $1$ and the marker at the top of the right stack must be the marked cell).
+
+\begin{remark}\label{rem:pak}
+\emph{Pak's Open Problem~2.17.} Pak \cite[Open Problem~2.17]{Pak2018} asks for an explicit Cayley graph $\Gamma(G,S)$ with $S$ symmetric whose cogrowth sequence is $D$-transcendental. As printed, the problem carries no complexity hypothesis, and without one it has an easy answer: a differentially algebraic series with rational coefficients is determined by a differential equation and finitely many coefficients, so its coefficients are computable, and in a recursively presented group the number $a_n$ solves the word problem for words of length $n$ (enumerate the trivial words until $a_n$ of them have appeared); so every finitely presented group with unsolvable word problem has a differentially transcendental cogrowth series for every finite symmetric generating set. We have not formalised this argument. In \S2.4 of \cite{Pak2018}, after the examples that follow the problem, Pak writes that everywhere above he assumes implicitly that the group has a faithful rational representation or, more generally, a word problem solvable in polynomial time; no machine model is named. This is a standing convention of that section, not part of the statement of the problem. The group $F\wr\Z$ with $F\ne1$ has no faithful representation of this kind over a field of characteristic $0$ (it has an infinite torsion subgroup). Theorem~\ref{main:lamp} gives an explicit symmetric set $S_F$ in the explicit group $F\wr\Z$, with a differentially transcendental cogrowth series; Proposition~\ref{prop:wp} gives Lean certificates for the word problem of $(F\wr\Z,S_F)$ in the models stated there, and transfers the bound to every finite generating set at the level of the input encoding, as explained above. We do not claim an answer to Pak's problem beyond what is stated here; the reader may judge whether it satisfies the problem under the convention of his \S2.4. We have not asked Pak or any specialist whether the problem is still regarded as open. The result is for one generating set of each group: the cogrowth series for the standard generators $\{s,t^{\pm1}\}$ of $\Z/2\wr\Z$, for every finite generating set, for $F\wr\Z^2$ and for $\operatorname{GL}(k,\Z)$ is not treated here, and it is not an answer to the question of Katzarkov, Kontsevich and Stanley about the examples of Garrabrant and Pak in $\operatorname{SL}(4,\Z)$ \cite{GarrabrantPak2017}.
+\end{remark}
+
+\emph{Lean.} Theorem~\ref{main:lamp} is \lean{LL.cogrowth_ht}, for every finite group $F$ with \lean{Nontrivial F}, and \lean{LL.lamplighter_ht} for $F=\Z/2$; the count \lean{cogrowth (S F) n} is the number of words of length $n$ over $\{(\delta_f,1)^{\pm1}\}$ that are equal to $1$ in the Lean group \lean{Wr F}. The Lean proof does not use Lemmas~\ref{lem:lcount} and~\ref{lem:lformula} in the printed form. It proves a formula for the number of words equal to a given element $(\eta,K)$ as a sum over $\pm1$-paths from $0$ to $K$ with the support of $\eta$ in the set of crossed edges, solves the recursion for walks confined to a strip $[-p,r]$ explicitly, sums over exact ranges with an Abel summation step, and arrives at the identity \eqref{eq:lamgen} in the form $A(Y/m)\,(1-q)=(1+q)\bigl(1-2(m-1)\,\tfrac{q}{1-q}+2(m-1)^2\,\iota(L_{1/m})\bigr)$ with $Y=x/(1+x^2)$, $q=x^2$, $\iota f(x)=f(x^2)$, $L_{1/m}=\Lambda_m$, which is then combined with \lean{HT.UN.lambertJ_ht'} for $j=1$ and $a=1/m$. Proposition~\ref{prop:wp} is formalised in the files \file{HTLL16}--\file{HTLL23} and \file{HTTM1}--\file{HTTM5}; see Appendix~\ref{app:lean}.
+
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}\label{q:lamstd}
+Is the cogrowth series of $\Z/2\wr\Z$ for the standard generators $\{s,t^{\pm1}\}$ differentially algebraic? Is that of $F\wr\Z$ for $S_F$ and for other generating sets differentially transcendental? Do the cogrowth numbers of $(F\wr\Z,S_F)$ satisfy no polynomial recurrence (compare the theorem on polynomial recurrences for the growth series of the right-triangle group in \cite{ht-triangle})?
+\end{question}
+
+\appendix
+
+\section{The Lean formalisation}\label{app:lean}
+
+The files are in \file{lean/hypertrans/} of \cite{lean}. They use Lean v4.30.0 and Mathlib. For the main theorems the command \texttt{\#print axioms}, which takes the imported files into account,
+reports only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+\paragraph{Cogrowth of $F\wr\Z$ (files \file{HTLL1}--\file{HTLL23}, \file{HTTM1}--\file{HTTM5}, namespace \file{LL}).} \lean{Wr F} is the restricted wreath product (lamp function with finite support, position) as a Lean group, \lean{gen b f} is $ft$ for \texttt{b = true} and $(ft)^{-1}$ otherwise, \lean{S F} is their image, and \lean{cogrowth S n} is the number of $w:\texttt{Fin n}\to S$ whose product is $1$ (the same text as \lean{HK.cogrowth}). The capstones are
+\begin{verbatim}
+theorem cogrowth_ht {F : Type*} [Group F] [Fintype F] [DecidableEq F]
+    [DecidableEq (Wr F)] [Nontrivial F] :
+    HT.Hypertranscendental (PowerSeries.mk fun n => ((cogrowth (S F) n : ℕ) : ℂ))
+\end{verbatim}
+and \lean{lamplighter_ht} for \texttt{F = Multiplicative (ZMod 2)}. The property
+\texttt{Hypertranscendental f} says that no nonzero polynomial in finitely many of $f,f',f'',\dots$ with coefficients in the polynomial ring vanishes; order $0$ is included. The count is the word count in the Lean group, not a closed form. Proposition~\ref{prop:wp}: (a) is \lean{wordProblem_linearTime} (a \texttt{TM2ComputableInPolyTime} structure with \texttt{time = 2 * X + 5}, over $F:\texttt{Type}$) and \lean{wordProblem_elementaryOps}, in which the counter \lean{runOps} of elementary statements is our definition, with at most $6$ per block, giving $12n+30$; the algorithm itself is \lean{wp} with \lean{wp_correct}. \lean{cogrowth_ht_polyTime} combines the machine, the identity \lean{cogrowth_eq_wordTrivial} (the cogrowth numbers count the accepted words of length $n$) and \lean{cogrowth_ht}. (b) is \lean{wordProblem_oneTape_quadratic}: the machine \lean{wpTM0 F} is \texttt{TM1to0.tr (TM2to1.tr (mProg F))}, and the statement is that there are $m\le3(2n+5)(42n+106)$ and a halting configuration reached in exactly $m$ steps with \texttt{c.Tape.head.2 MK.out = some (wordTrivial w)}; \lean{wordTrivial_reverse} is the input convention. Mathlib only has an unbounded translation (\texttt{TransGen}) from TM1 to TM0, and the exact step counts were proved here. (c) is \lean{wordProblem_anyGenerators}, together with \lean{gen_subgroup_closure}, \lean{gen_closure} (the letters generate $W$ as a group and as a monoid) and \lean{WP_subst}. The statement is: for every finite family \texttt{h : $\beta\to$ Wr F} there are $\sigma$, $m$ with $\prod\sigma(b)=h(b)$, $|\sigma(b)|\le m$ and a machine, with \texttt{time = 2 * X + 5}, for the function \texttt{WP h} on the \emph{encoding} \texttt{w.flatMap $\sigma$}. This certifies the reduction and the bound; it does not certify that a machine computes \texttt{w $\mapsto$ w.flatMap $\sigma$}, since in Mathlib's structure the encoding is an arbitrary function and composition of such machines is not available. The files have no \lean{sorry}, no \lean{native_decide} and no added axiom.
+
+\paragraph{Lemma~\ref{lem:DA} and Corollary~\ref{cor:lambertq}.} Lemma~\ref{lem:DA} is \lean{Hypertranscendental.of_evenPart}. Corollary~\ref{cor:lambertq} is proved in Lean as described in \cite{ht-valuation}.
+
+\paragraph{The table.} ``Yes'' means that the statement is proved in Lean; ``partly'' that only what is listed is proved; ``other route'' that the Lean proof replaces the statement by a different argument.
+
+{\small\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+\caption{The numbered statements and their formal counterparts.}\label{tab:lean}\\
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endfirsthead
+\toprule
+Statement & In Lean & Lean name, and what is missing\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\emph{continued}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Thm.~\ref{main:lamp} & yes & \lean{LL.cogrowth_ht}, \lean{LL.lamplighter_ht}; the Lean proof uses another route, see \S\ref{sec:lamp}\\
+Lem.~\ref{lem:DA} & yes & \lean{Hypertranscendental.of_evenPart}\\
+Cor.~\ref{cor:lambertq} & yes & quoted from \cite{ht-valuation}: \lean{HT.PL.lambertJ_ht_alg}, \lean{HT.PL.lambertJ_ht_good}\\
+Lem.~\ref{lem:lcount}, \ref{lem:lformula}, Prop.~\ref{prop:lgen} & other route & the identity \eqref{eq:lamgen} is proved in Lean in the form $A(Y/m)(1-q)=\cdots$ by a strip recursion and an Abel step (\lean{LL} files \file{HTLL2}--\file{HTLL14}); the printed spectral proof is not formalised\\
+Rem.~\ref{rem:sws} & no & \\
+Prop.~\ref{prop:wp}(a) & yes & \lean{LL.wordProblem_linearTime}, \lean{LL.wordProblem_elementaryOps} (own counter of elementary statements)\\
+Prop.~\ref{prop:wp}(b) & yes, with Mathlib's input convention & \lean{LL.wordProblem_oneTape_quadratic}, \lean{LL.wordTrivial_reverse}\\
+Prop.~\ref{prop:wp}(c) & partly & \lean{LL.wordProblem_anyGenerators}: reduction and bound, with the substitution in the input encoding; no machine for the substitution\\
+Rem.~\ref{rem:pak} & no & the computability argument is not formalised\\
+Question~\ref{q:lamstd} & -- & \\
+\end{longtable}}
+
+\begin{thebibliography}{99}\small
+\bibitem{BartholdiWoess2005} L.~Bartholdi and W.~Woess, \emph{Spectral computations on lamplighter groups and Diestel--Leader graphs}, arXiv:math/0405182.
+\bibitem{combined} V.~Bonfioli, \emph{Valuation and archimedean criteria for differential transcendence, with applications to growth and cogrowth series of groups}, v12.17.1, 2026 (combined version).
+\bibitem{ht-valuation} V.~Bonfioli, \emph{A valuation criterion for differential transcendence of $q$-series}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{ht-triangle} V.~Bonfioli, \emph{The growth series of the generic right-triangle reflection group is differentially transcendental}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{ht-sln} V.~Bonfioli, \emph{Differentially transcendental cogrowth series of {SL}$(n,\Z)$ and {GL}$(n,\Z)$}, preprint, 2026, \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.
+\bibitem{lean} V.~Bonfioli, Lean~4 files for the present paper, directory \file{lean/hypertrans/} of
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.15.0 (2026).
+\bibitem{GarrabrantPak2017} S.~Garrabrant and I.~Pak, \emph{Words in linear groups, random walks, automata and P-recursiveness},
+J.\ Comb.\ Algebra \textbf{1} (2017), 127--144; arXiv:1502.06565 (2015). We used the arXiv version.
+\bibitem{GrigorchukZuk2001} R.~I.~Grigorchuk and A.~\.Zuk, \emph{The lamplighter group as a group generated by a 2-state automaton, and its spectrum}, Geom.\ Dedicata \textbf{87} (2001), 209--244.
+\bibitem{KambitesSilvaSteinberg2007} M.~Kambites, P.~V.~Silva and B.~Steinberg, \emph{The spectra of lamplighter groups and Cayley machines}, arXiv:math/0412412.
+\bibitem{KassabovPak2024} M.~Kassabov and I.~Pak, \emph{Monotone parameters on Cayley graphs of finitely generated groups},
+arXiv:2404.10870 (2024).
+\bibitem{Kolchin1973} E.~R.~Kolchin, \emph{Differential Algebra and Algebraic Groups}, Pure and Applied Mathematics
+\textbf{54}, Academic Press, 1973.
+\bibitem{Pak2018} I.~Pak, \emph{Complexity problems in enumerative combinatorics}, arXiv:1803.06636 (2018); numbering of the arXiv version.
+\bibitem{PakSoukup2022} I.~Pak and D.~Soukup, \emph{Algebraic and arithmetic properties of the cogrowth sequence of nilpotent
+groups}, arXiv:2210.09419 (2022).
+\bibitem{DicksSchick2002} W.~Dicks and T.~Schick, The spectral measure of certain elements of the complex group ring of a wreath product, Geom. Dedicata 93 (2002), 121--137.
+\end{thebibliography}
+\end{document}
