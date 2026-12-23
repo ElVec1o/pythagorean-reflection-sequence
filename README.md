@@ -1,6 +1,8 @@
 # The Universal Right-Triangle Reflection Sequence
 
-Version 12.14.0, 2026-12-23.
+Version 12.15.0, 2026-12-23.
+
+**New in 12.15.0.** Checked in Lean 4 (`lean/hypertrans/`, standard axioms only): the cogrowth series of `F wr Z` with generators `{ft}^+-1` is differentially transcendental for every finite group `F != 1` (lamplighter `Z/2` included); the word problem of these groups is decided on a Mathlib stack machine in `2n+5` blocks, in at most `12n+30` elementary statements, and in quadratic time on a single-tape machine; polynomial time transfers to any finite generating set (substitution in the input encoding); differential transcendence of `prod(1-aq^n)` and the Lambert series for every algebraic `a` that is not an algebraic unit; independence of `L_j(b_i)` for several parameters with the stated valuation hypotheses; the word metric of `Gamma` for transcendental `t`. Not formalised: algebraic units (including `a=+-1`), the labelling and assembly steps for `Gamma`. Pak's problem is not claimed to be answered: its statement names no machine model. AI-reviewed only, not refereed by a person.
 
 **New in 12.14.0.** More of `paper/journal/hypertrans.tex` is now checked in Lean 4 (`lean/hypertrans/`, standard axioms only):
 differential transcendence of `prod(1-aq^n)`, its inverse and the Lambert series for every rational `a` outside `{0,+-1}` and every transcendental `a`;

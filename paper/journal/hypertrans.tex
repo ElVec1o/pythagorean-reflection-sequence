@@ -55,6 +55,8 @@
 \DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
 \DeclareUnicodeCharacter{2102}{\ensuremath{\C}}
 \DeclareUnicodeCharacter{2124}{\ensuremath{\Z}}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb Q}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
 \DeclareUnicodeCharacter{2016}{\ensuremath{\Vert}}
 \DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
 \DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
@@ -86,9 +88,9 @@ the series $U(\pm x^k)$, $k$ odd and positive, and all their derivatives are alg
 independent over $\C(x)$; and the coefficients $u_n$ satisfy no polynomial recurrence $P(n,u_n,\dots,u_{n+r})=0$, linear or not.
 We also show that the language of geodesic words of $G$ is not context-free. By a different method, whose main ideas are due to Garrabrant, Pak and Soukup, we give an explicit symmetric set of $27$ matrices in $\GL(82,\Z)$, and another one
 in $\GL(8,\Z)$, whose cogrowth series are not differentially algebraic; for $n\ge7$ the groups $\operatorname{SL}(n,\Z)$ and $\GL(n,\Z)$ have finite symmetric generating multisets,
-and for $n\ge11$ generating sets, with this property. These statements on $G$ and on cogrowth are theorems in Lean~4, proved there from the definitions of word length and of cogrowth. The same holds for the series in the base $q$ for all rational $a\notin\{0,\pm1\}$ and all transcendental $a$, for the three class-number products for every integer $Q\ge2$, and for their differential independence; in Lean, the word metric of $G$ in the form used in the supplement and a transfer formula for its growth series are also proved. Finally, for every nontrivial finite
+and for $n\ge11$ generating sets, with this property. For every finite group $F\ne1$, the cogrowth series of the wreath product $F\wr\Z$ for the generators $\{ft\}^{\pm1}$ is differentially transcendental; for $F=\Z/2$ this is the lamplighter group with the generators of Grigorchuk and \.Zuk. We also give Lean certificates that the word problem of $F\wr\Z$ for these generators is decided by a Mathlib multi-stack machine in $2n+5$ blocks (at most $12n+30$ elementary statements) and by a single-tape Mathlib $\mathrm{TM0}$ machine in at most $3(2n+5)(42n+106)$ steps. These statements on $G$ and on cogrowth are theorems in Lean~4, proved there from the definitions of word length and of cogrowth. The same holds for the series in the base $q$ for all transcendental $a$ and all algebraic $a$ that are not algebraic units (algebraic units, $a=\pm1$ included, remain open); for the three class-number products for every integer $Q\ge2$; for their differential independence; and for the differential independence of $\sum_kk^ja_i^kq^k/(1-q^k)$, with $j$ fixed, for pairwise distinct rational $a_i$ divisible by one prime $p$ (for $p=2$ with no $a_{i'}=-a_i$). In Lean, the word metric of $G$ in the form used in the supplement and a transfer formula for its growth series are also proved, and so is the word-metric formula for the concrete maps of $\Gamma$ ($t$ transcendental). Finally, for every nontrivial finite
 group $F$ the wreath product $(\Z\times F)\wr\Z$ has a rational growth series for its standard generators and a
-differentially transcendental one for an explicit finite generating set; this last result is not formalised, and neither are the irrational algebraic $a$, the counting of conjugacy classes by the class-number products, or the word metric of $\Gamma$ of \S\ref{sec:wreath}.
+differentially transcendental one for an explicit finite generating set; this last result is not formalised, and neither are the counting of conjugacy classes by the class-number products, nor the labelling and assembly steps (Propositions~\ref{prop:label} and~\ref{prop:assembly}) for $\Gamma$ of \S\ref{sec:wreath}.
 \end{abstract}
 
 \paragraph{Status.} This preprint has not been refereed, and no human has checked the proofs. The checking it has had was done by AI systems and by the Lean proof assistant.
@@ -96,9 +98,9 @@ differentially transcendental one for an explicit finite generating set; this la
 \emph{Machine-checked in Lean~4}, with the standard axioms only:
 Theorem~\ref{main:U}, for every right triangle with transcendental leg ratio and for the even subgroup; Theorems~\ref{main:indep} and~\ref{main:rec}, for $U$ and for the companion series $V$ (for
 Theorem~\ref{main:rec} by a proof different from the printed one, see the end of \S\ref{sec:rec}); Theorem~\ref{main:cog}, except for the remark that the $27$ matrices in $\GL(8,\Z)$ generate a proper subgroup; Theorem~\ref{main:geo}; the closed form of $U$ and $V$ (Theorem~\ref{thm:closedU}); the criterion
-(Theorems~\ref{thm:A}, \ref{thm:Aprime} and~\ref{thm:D}, in the encoding described in Appendix~\ref{app:lean}); and Theorem~\ref{main:P} for every rational $a\notin\{0,\pm1\}$ and every transcendental $a$, for the product, its inverse and the Lambert series, and Corollary~\ref{cor:lambert} for every $j\ge0$ and a single such $a$. Also machine-checked: Corollary~\ref{cor:classes}(i), as a statement on the three series \eqref{eq:classes}, for every integer $Q\ge2$; and Corollary~\ref{cor:classes}(ii) for the three class-number families $m/P_{Q^{e_i}}$, $m\in\{1,\prod(1-q^n),\prod(1+q^n)\}$, for every integer $Q\ge2$ and strictly increasing exponents $e_i\ge1$. In the supplement, Lean proves a word metric for $G$ in the form $\ell_R+2c$, in the printed form with the minimum of local costs, and a transfer formula for the growth series of $G$ (Appendix~\ref{app:lean}); this is not the word metric of $\Gamma$ in Theorem~\ref{thm:metric}.
+(Theorems~\ref{thm:A}, \ref{thm:Aprime} and~\ref{thm:D}, in the encoding described in Appendix~\ref{app:lean}); and Theorem~\ref{main:P} for every transcendental $a$ and every algebraic $a$ that is not an algebraic unit, for the product, its inverse and the Lambert series, and Corollary~\ref{cor:lambert} for every $j\ge0$ and every such $a$. Also machine-checked: Theorem~\ref{main:lamp} (cogrowth of $F\wr\Z$), with the word-problem certificates of Proposition~\ref{prop:wp} (a Mathlib \texttt{FinTM2} machine in $2n+5$ blocks, at most $12n+30$ elementary statements, a single-tape \texttt{TM0} machine in at most $3(2n+5)(42n+106)$ steps; the reduction to another finite generating set is certified with the substitution placed in the input encoding, see Appendix~\ref{app:lean}); and Theorem~\ref{thm:lamindep}, the differential independence of the Lambert series for several parameters with the same $j$. Also machine-checked: Corollary~\ref{cor:classes}(i), as a statement on the three series \eqref{eq:classes}, for every integer $Q\ge2$; and Corollary~\ref{cor:classes}(ii) for the three class-number families $m/P_{Q^{e_i}}$, $m\in\{1,\prod(1-q^n),\prod(1+q^n)\}$, for every integer $Q\ge2$ and strictly increasing exponents $e_i\ge1$. In the supplement, Lean proves a word metric for $G$ in the form $\ell_R+2c$, in the printed form with the minimum of local costs, and a transfer formula for the growth series of $G$ (Appendix~\ref{app:lean}); this is not the word metric of $\Gamma$ in Theorem~\ref{thm:metric}. For $\Gamma$ itself, Lean proves the word-metric formula for the concrete maps $z\mapsto\mathsf st^kz+(1-t)\sum_jx_jt^j$ with $t$ transcendental (the triples, their injectivity, the formula $\ell=E+\mathcal V$, and Lemma~\ref{lem:lower}); the labelling and the assembly (Propositions~\ref{prop:label} and~\ref{prop:assembly}) are not formalised.
 
-\emph{Not machine-checked}: Theorem~\ref{main:P} for irrational algebraic $a$; Remark~\ref{rem:recother}; that the class-number products count conjugacy classes (the identities \eqref{eq:classes} are quoted); the independence of the Lambert series $\mathcal L^{(j)}_a$ for several $j$ or several parameters (it is not claimed here); the results on staircase polygons; the subgroup $\Z\wr\Z$ in Corollary~\ref{cor:Gamma5}; the rest of the supplement (\S\ref{sec:supp}), in particular the proof of Theorem~\ref{thm:metric} for $\Gamma$; and Theorem~\ref{main:wreath}: for its part (ii) only the differential transcendence of the closed form is
+\emph{Not machine-checked}: Theorem~\ref{main:P} for algebraic units $a$ (open, not only unformalised); Remark~\ref{rem:recother}; that the class-number products count conjugacy classes (the identities \eqref{eq:classes} are quoted); the independence of the Lambert series $\mathcal L^{(j)}_a$ for several different $j$, and for several parameters outside the hypotheses of Theorem~\ref{thm:lamindep} (it is not claimed here); the dependence of $\mathcal L^{(j)}_a$ and $\mathcal L^{(j)}_{1/a}$ (Remark~\ref{rem:lamdep}, hand proof); the proofs by hand of the formula for the cogrowth numbers of $F\wr\Z$ in terms of the Lambert series (\S\ref{sec:lamp}; Lean proves the theorem by another route); the results on staircase polygons; the subgroup $\Z\wr\Z$ in Corollary~\ref{cor:Gamma5}; the rest of the supplement (\S\ref{sec:supp}), in particular the printed proof of Theorem~\ref{thm:metric} for $\Gamma$ and Propositions~\ref{prop:label} and~\ref{prop:assembly}; and Theorem~\ref{main:wreath}: for its part (ii) only the differential transcendence of the closed form is
 checked, not its link to the group. The Lean files were written by an AI system, and the comparison of the Lean statements with the printed ones was also made by an AI
 system and not by a person. Table~\ref{tab:lean} lists every numbered statement.
 
@@ -106,7 +108,7 @@ system and not by a person. Table~\ref{tab:lean} lists every numbered statement.
 Remark~\ref{rem:generic}, the proof of the word metric (Theorem~\ref{thm:metric}), Corollary~\ref{cor:Gamma5} and
 Remark~\ref{rem:isosceles} were checked in one further AI pass each; the final wording of Remark~\ref{rem:isosceles} and the present proof of Corollary~\ref{cor:Gamma5} are later than that pass. The hand proofs of Theorems~\ref{main:indep} and~\ref{main:rec} were re-derived in one AI pass each; the text of \S\S\ref{sec:oddsec}--\ref{sec:rec} was
 adapted from them afterwards. The hand proofs of Theorem~\ref{main:cog} were re-derived in one AI pass for each of its two constructions; that pass found a gap in the case of generating sets, and the argument printed here for that case follows the Lean proof and was written later. The printed proof of Theorem~\ref{main:geo} is the one that was formalised; its text has had no separate review. The comparisons with the literature of 2026, the arrangement of \S\ref{sec:closedU} and of the supplement, and the description of the
-formalisation are later than all these passes.
+formalisation are later than all these passes. The hand arguments behind \S\ref{sec:lamp} (two AI passes) and Theorem~\ref{thm:lamindep} (one AI pass) were reviewed before the Lean files were written; the printed text of these two parts and of the new Lean statements in Appendix~\ref{app:lean} has had no pass of its own.
 
 \emph{Dependence on other sources.} The printed proofs of Theorems~\ref{main:U}, \ref{main:indep} and~\ref{main:rec} start from the closed form, Theorem~\ref{thm:closedU}. This theorem has a formal proof and, in the main text, no printed proof; from there on every step is printed.
 The supplement contains a second derivation of the closed form, by hand, from a transfer formula quoted from the unrefereed preprints
@@ -158,6 +160,7 @@ $\prod_{n\ge1}(1-aq^n)$ and $\sum_{k\ge1}a^kq^k/(1-q^k)$ satisfy no algebraic di
 For $a\in\{0,1,-1\}$ the product is differentially algebraic. For the product, the case of the other algebraic
 units, among them the roots of unity of order at least $3$ and the units of infinite order, is left open. The
 Lambert series is not treated here for any algebraic unit $a$, the values $a=\pm1$ included.
+For several parameters with the same $j$ see Theorem~\ref{thm:lamindep}: the series $\mathcal L^{(j)}_{b_i}$ are differentially independent for pairwise distinct rational $b_i$ divisible by one prime $p$ (for $p=2$ with no $b_{i'}=-b_i$), whereas $\mathcal L^{(j)}_a$ and $\mathcal L^{(j)}_{1/a}$ are dependent (Remark~\ref{rem:lamdep}).
 Further applications in \S\ref{sec:qseries} concern the
 series $\sum_k\lambda^kq^{e(k)}/(q;q)_k^m$, the class numbers of $\GL_n(\mathbb F_Q)$ and $\Un_n(\mathbb F_Q)$, and staircase
 polygons counted by area with a weight per column.
@@ -234,9 +237,19 @@ Garrabrant and Pak \cite{GarrabrantPak2017} and to Pak and Soukup \cite{PakSouku
 
 As for the history of the question: Garrabrant and Pak \cite{GarrabrantPak2017} showed, answering a question of Kontsevich, that for an element $u$ of the group ring of $\operatorname{SL}(4,\Z)$ the series $\sum_n[1]u^n\,z^n$ need not be $D$-finite. They record a question of Katzarkov, Kontsevich and Stanley, whether the examples constructed in
 that paper satisfy an algebraic differential equation; we do not treat those examples. According to Pak and Soukup \cite[\S1.2]{PakSoukup2022} the question of these three authors is whether the cogrowth series is always differentially algebraic, and in this form Theorem~\ref{main:cog} gives a negative answer.
-Pak \cite[Open Problem~2.17]{Pak2018} asks for an explicit example with a symmetric set. Examples without explicit construction are known: by a counting argument of Kassabov and Pak \cite{KassabovPak2024}, as reported in \cite[\S2.4]{Pak2018}, uncountably many spectral radii occur; this does not apply to
+Pak \cite[Open Problem~2.17]{Pak2018} asks for an explicit example with a symmetric set; see Theorem~\ref{main:lamp} below for what we prove about it. Examples without explicit construction are known: by a counting argument of Kassabov and Pak \cite{KassabovPak2024}, as reported in \cite[\S2.4]{Pak2018}, uncountably many spectral radii occur; this does not apply to
 linear groups over $\Z$. Explicit examples were announced before us: a version of \cite{GarrabrantPak2017} dated July 2016 on Pak's web page \cite{GarrabrantPak2016} announces a paper that constructs groups whose cogrowth series satisfy no algebraic differential equation, and \cite[\S2.4]{Pak2018} announces an
 explicit non-symmetric set in a product of two free groups. We did not find a published proof of either. Our searches were by topic and are only moderate evidence.
+
+\paragraph{Cogrowth of lamplighter groups.} Let $F\ne1$ be a finite group, $W=F\wr\Z$ the restricted wreath product, $t$ a generator of the top group $\Z$, and $S_F=\{ft:f\in F\}^{\pm1}$, a symmetric set of $2|F|$ elements.
+
+\begin{maintheorem}\label{main:lamp}
+The cogrowth series of $(F\wr\Z,S_F)$ satisfies no algebraic differential equation over $\C(z)$.
+\end{maintheorem}
+
+For $F=\Z/2$ this is the lamplighter group with the generators of Grigorchuk and \.Zuk; the cogrowth numbers are $1,4,32,304,3200,35904,\dots$ for $n=0,2,4,\dots$. The formula for the cogrowth numbers in terms of the spectral measure is known; the differential transcendence is what is new here. The proof (\S\ref{sec:lamp}) writes the cogrowth series through the Lambert series $\mathcal L^{(1)}_{1/|F|}$ and applies Corollary~\ref{cor:lambert}. It is a theorem in Lean (\lean{LL.cogrowth_ht}), for the count of words in the Lean group $F\wr\Z$.
+
+\emph{On Pak's problem.} Problem~2.17 of \cite{Pak2018} has no complexity hypothesis in its statement; in his \S2.4 Pak adopts, without naming a machine model, the convention that the groups considered have a faithful rational representation or a word problem solvable in polynomial time. Without a convention of this kind the problem is easy (Remark~\ref{rem:pak}). Besides Theorem~\ref{main:lamp} we give Lean certificates for the word problem of $(F\wr\Z,S_F)$ (Proposition~\ref{prop:wp}): a Mathlib multi-stack machine decides it in $2n+5$ blocks (at most $12n+30$ elementary statements), and a single-tape Mathlib \texttt{TM0} machine in at most $3(2n+5)(42n+106)$ steps (input convention of Mathlib, reversed word with a marked first cell; alphabet not binary; constants crude); the bound transfers to any finite generating set with the substitution placed in the input encoding, which Lean certifies as a reduction and a bound and not as a computation of the substitution by a machine. We state the result and make no claim to have answered Pak's problem beyond this; the reader may judge it. Pak's problem is credited to \cite{Pak2018}; the explicit examples of Garrabrant and Pak and of Pak and Soukup discussed above concern other groups.
 
 \paragraph{Geodesic words.} The last theorem uses neither the criterion nor the closed form.
 
@@ -283,12 +296,12 @@ formal proof of one in the same repository. Part (ii) is \lean{triangle_even_hyp
 and \lean{HS.GL8_27} for (iii); that the matrices in (iii) generate a proper subgroup is proved only here.
 Also formalised are Theorems~\ref{thm:A}, \ref{thm:Aprime}
 and~\ref{thm:D}, Corollary~\ref{cor:Fm}, and most of the results of \S\ref{sec:qseries}. In particular the two series of Theorem~\ref{main:P} are covered, over any field of characteristic $0$, if $a$ is
-transcendental, or rational and not in $\{0,1,-1\}$ (\lean{HT.UN.prodS_ht'}, \lean{HT.UN.prodS_inv_ht'}, \lean{HT.UN.lambert_ht'}); the irrational algebraic numbers are not. The $k^j$-weighted series of Corollary~\ref{cor:lambert} is covered for every $j\ge0$ and one such $a$ (\lean{HT.UN.lambertJ_ht'}). The three products of Corollary~\ref{cor:classes}(i) are covered for every integer $Q\ge2$ (\lean{HT.UN.class_products_ht}), and the families of Corollary~\ref{cor:classes}(ii) for every integer $Q\ge2$ and strictly increasing exponents (\lean{HT.UN.class_products_indep_exp}, \lean{HT.UN.class_products_indep_int}). That the products count conjugacy classes is not formalised.
+transcendental, or algebraic and not an algebraic unit (\lean{HT.PL.prodS_ht_alg}, \lean{HT.PL.prodS_inv_ht_alg}, \lean{HT.PL.lambert_ht_alg}, and \lean{HT.PL.prodS_ht_good} for both cases); the algebraic units, $a=\pm1$ included, are open. The $k^j$-weighted series of Corollary~\ref{cor:lambert} is covered for every $j\ge0$ and every such $a$ (\lean{HT.PL.lambertJ_ht_alg}, \lean{HT.PL.lambertJ_ht_good}); Theorem~\ref{thm:lamindep} is \lean{HT.LJ.lambertJ_block_indep}. Theorem~\ref{main:lamp} is \lean{LL.cogrowth_ht} and \lean{LL.lamplighter_ht}, and the word-problem certificates of Proposition~\ref{prop:wp} are \lean{LL.wordProblem_linearTime}, \lean{LL.wordProblem_elementaryOps}, \lean{LL.wordProblem_oneTape_quadratic} and \lean{LL.wordProblem_anyGenerators}. For $\Gamma$, Lean proves the word-metric formula for the concrete maps (\lean{HTGM3.metric_maps}, \lean{HTGM3.wordLenC_eq}). The three products of Corollary~\ref{cor:classes}(i) are covered for every integer $Q\ge2$ (\lean{HT.UN.class_products_ht}), and the families of Corollary~\ref{cor:classes}(ii) for every integer $Q\ge2$ and strictly increasing exponents (\lean{HT.UN.class_products_indep_exp}, \lean{HT.UN.class_products_indep_int}). That the products count conjugacy classes is not formalised.
 
 Formal proofs of differential transcendence exist for a series with irrational coefficients \cite{LiHeat2026}, and formal statements for
 series in two variables \cite{LiLiQiSun2026}. We are not aware of another formal proof for a series in one variable with integer coefficients.
 
-Theorem~\ref{main:wreath} is not formalised. For part (ii), Lean proves that the right side of Theorem~\ref{thm:closed} is differentially transcendental for every
+Theorem~\ref{main:wreath} is not formalised. For part (ii), Lean proves the word metric of $\Gamma$ for the concrete maps with $t$ transcendental (Theorem~\ref{thm:metric}; \lean{HTGM3.evalC_eq}, \lean{HTGM3.gmap_injective}, \lean{HTGM3.metric_maps}, \lean{HTGM3.wordLenC_eq}, with Lemma~\ref{lem:lower} as \lean{HTGM2.lem_lower}); the labelling (Proposition~\ref{prop:label}) and the assembly of the growth series as a resolvent (Proposition~\ref{prop:assembly}) are not formalised. Also, Lean proves that the right side of Theorem~\ref{thm:closed} is differentially transcendental for every
 integer $\kappa\ge2$ (\lean{wreath_nat}), and that its even section is. It is \emph{not} proved in Lean that this series is the growth series of any group: the word metric, the labelled group
 $\mathcal P_F$, the resolvent \eqref{eq:UU} and Theorem~\ref{thm:closed} itself have no formal counterpart in these files. Appendix~\ref{app:lean} describes how the statements
 are encoded and lists, for every numbered statement of the paper, what is formalised.
@@ -303,8 +316,8 @@ variable of the growth series, and $x_j\in\Z$ is the value on the edge $j$ of th
 $\Gamma$.
 
 \paragraph{Organisation.} Section~\ref{sec:criterion} contains the criterion, \S\ref{sec:qseries} the applications
-to $q$-series, \S\ref{sec:triangle} the triangle group with its geodesic words, \S\ref{sec:wreath} the wreath products and \S\ref{sec:cogrowth} the cogrowth series. Open questions
-are collected in \S\ref{sec:open}. Appendix~\ref{app:lean} describes the formalisation. The supplement, \S\ref{sec:supp}, contains the transfer formula, a second derivation of the closed form of \S\ref{sec:triangle}, and the proof of the word metric of $\Gamma$ used in \S\ref{sec:wreath}. Only part of it is formalised: for the triangle group $G$, Lean proves a word metric and a transfer formula (Appendix~\ref{app:lean}); the proof for $\Gamma$ is not formalised.
+to $q$-series, \S\ref{sec:triangle} the triangle group with its geodesic words, \S\ref{sec:wreath} the wreath products, \S\ref{sec:cogrowth} the cogrowth series of integer matrix groups and \S\ref{sec:lamp} the cogrowth series of $F\wr\Z$. Open questions
+are collected in \S\ref{sec:open}. Appendix~\ref{app:lean} describes the formalisation. The supplement, \S\ref{sec:supp}, contains the transfer formula, a second derivation of the closed form of \S\ref{sec:triangle}, and the proof of the word metric of $\Gamma$ used in \S\ref{sec:wreath}. Only part of it is formalised: for the triangle group $G$, Lean proves a word metric and a transfer formula, and for $\Gamma$ the word metric of the concrete maps (Appendix~\ref{app:lean}); the printed proof for $\Gamma$ is not formalised. \S\ref{sec:lamp} treats the cogrowth of $F\wr\Z$.
 
 \section{The criterion}\label{sec:criterion}
 
@@ -667,6 +680,20 @@ differentially algebraic over $\C(q)$.
 For $a=1$ and $j$ odd the series is an Eisenstein series up to a constant, hence differentially algebraic.
 
 Theorem~\ref{thm:Pa} and Corollary~\ref{cor:lambert} give Theorem~\ref{main:P}.
+
+\begin{theorem}\label{thm:lamindep}
+Let $p$ be a prime, $j\ge0$ an integer, and $b_1,\dots,b_r$ pairwise distinct rational numbers with $v_p(b_i)\ge1$ for all $i$; if $p=2$ assume that $b_{i'}\ne-b_i$ for all $i,i'$. Then $\mathcal L^{(j)}_{b_1},\dots,\mathcal L^{(j)}_{b_r}$ are differentially independent over $\C(q)$: all their derivatives are algebraically independent over $\C(q)$.
+\end{theorem}
+\emph{Proof (outline of the hand proof; the Lean proof follows it).} Over the completion at $p$ and then over $\C$ by a transfer lemma, suppose that a nonzero differential polynomial $\Omega$ of least total degree vanishes. Let $B$ be the set of indices of minimal valuation $w$ among those occurring in $\Omega$. At every primitive $N$-th root of unity $\zeta$, $p\nmid N$, the series $\mathcal L^{(j)}_{b_i}$ has modulo a high power of $p$ the polar part $\eta_i/s$ with $\eta_i=-N^{j-1}\zeta b_i^N$, as in the proof of Corollary~\ref{cor:lambert}, and the version of the criterion for a block of indices with the same size gives
+$v\bigl(\sum_{i\in B}N^ju_i^N\,g_i(\zeta)\bigr)\ge N\theta-c$, where $b_i=p^wu_i$ and the $g_i$ are the separants of $\Omega$, evaluated at $\zeta$, with $c$ independent of $N$ and $\zeta$. Since the values at all $\varphi(N)$ primitive roots are available, interpolation turns this into the same inequality for the coefficients of rational approximants of the $g_i$. Taking $N$ in the progression $N_0+pl$, $0\le l<r$, the matrix $(u_i^{N_0+pl})$ is a Vandermonde matrix in the $u_i^p$ up to units; these are pairwise distinct modulo no power of $p$ because $b\mapsto b^p$ is injective on $\Q$ for $p$ odd and identifies only $b$ and $-b$ for $p=2$. So all coefficients of the $g_i$ have valuation larger than the minimum, a contradiction. The hypotheses are used as follows: $v_p(b_i)\ge1$ for the series to lie in the ring of the criterion and for the sizes $Nv_p(b_i)$, $p\nmid N$ for the simple poles with unit residue, and distinctness and the sign condition only in the Vandermonde step. In Lean, the base is the Witt vectors over an algebraic closure of $\mathbb F_p$, with \lean{HT.LJ.lambertJ_block_indep} as capstone and \lean{DiffIndep.transfer} for the passage to every field of characteristic $0$. \qed
+
+\begin{remark}\label{rem:lamdep}
+The condition is sharp in the following sense. For $a\ne0,1$ the series $\mathcal L^{(j)}_a-(-1)^j\mathcal L^{(j)}_{1/a}$ is differentially algebraic (proof of Corollary~\ref{cor:lambert}; in Lean, \lean{HT.UN.DA_lambertJ_sub}), so $\mathcal L^{(j)}_a$ and $\mathcal L^{(j)}_{1/a}$ are differentially dependent over $\C(q)$: apply a nonzero relation of the difference after the substitution $Z_l=Y_1^{(l)}-(-1)^jY_2^{(l)}$. This dependence is proved by hand; the non-independence statement itself is not a Lean statement. For $p=2$ and $(b,-b)$ with equal $j$ the proof breaks down; Theorem~\ref{thm:lamindep} excludes this case, and we make no claim about it here. The reviewed note also treats several different $j$ and families with a transcendental parameter; this is not claimed here.
+\end{remark}
+
+\begin{remark}\label{rem:radical}
+Before Theorem~\ref{thm:Pa}(ii) was formalised for all algebraic non-units, Lean proved the case in which the minimal polynomial of $a$ over $\Q$ is $X^{2^k}-b$, $b\in\Q\smallsetminus\{0,\pm1\}$, by iterating $P_cP_{-c}=P_{c^2}(q^2)$ and the evenness criterion (\lean{HT.UN.prodS_ht_pow2}, \lean{HT.UN.lambert_ht_pow2}); this is now included in \lean{HT.PL.prodS_ht_alg} and \lean{HT.PL.lambertJ_ht_alg}.
+\end{remark}
 
 \subsection{Class numbers of finite classical groups}
 
@@ -1240,7 +1267,7 @@ and both ends of every edge $j$ with $x_j\ne0$. Put $w(0)=2$, $w(m)=|m|$ for $m\
 Every triple $(\mathsf s,k,\varphi)$ with $\varphi:\Z\to\Z$ finitely supported belongs to $\Gamma$, and its word length with
 respect to $\{a^{\pm1},\nu\}$ is $\sum_{j}w(x_j)+\mathcal V(g)$, the first sum being over the edges of $\hull(g)$.
 \end{theorem}
-This is \cite[\texttt{thm:metric}]{gamma}. A proof that is different from the one given there and does not use it is in the supplement, \S\ref{sec:metricproof}, together with Lemma~\ref{lem:lower}, which is used below. So this section, and with it Theorem~\ref{main:wreath}(ii), depends on that part of the supplement; neither is formalised. The Lean word metric of the triangle group (\lean{HTWM.word_metric}) is a different statement, about another group and generating set.
+This is \cite[\texttt{thm:metric}]{gamma}. A proof that is different from the one given there and does not use it is in the supplement, \S\ref{sec:metricproof}, together with Lemma~\ref{lem:lower}, which is used below. So this section, and with it Theorem~\ref{main:wreath}(ii), depends on that part of the supplement; the printed proof is not formalised. Lean proves the same formula for the concrete maps $z\mapsto\mathsf st^kz+(1-t)\sum_jx_jt^j$ with $t$ transcendental (the condition $|t|=1$ is not used) by another proof, by showing that $\mathcal V$ plus the edge sum is $1$-Lipschitz and decreases along a generator at every element other than $1$; the lower bound of Lemma~\ref{lem:lower} is proved there too. The labelling and assembly steps that follow in this section are not formalised. The Lean word metric of the triangle group (\lean{HTWM.word_metric}) is a different statement, about another group and generating set.
 
 \subsection{Adding labels}
 
@@ -2025,6 +2052,70 @@ Theorem~\ref{thm:sln}(1) and its proof hold for every finitely generated group t
 The formal proof has the same structure. It proves the faithfulness of $\mu$ without Poincar\'e's theorem, by moving a positive definite form; it computes the counts modulo $2$ by recursion and by involutions instead of generating functions; and in Lemma~\ref{lem:parity2} it chooses the indices one at a time and analyses only the highest cluster. As a check, the numbers
 $a_5,a_7,a_9,a_{11}=10240,\ 7827456,\ 4536410112,\ 2409849221120$, which are the same for the two sets of $27$ matrices, were computed by enumeration and agree with the congruences.
 
+\section{Cogrowth series of wreath products \texorpdfstring{$F\wr\Z$}{F wr Z}}\label{sec:lamp}
+
+Let $F$ be a finite group of order $m\ge2$ and $W=F\wr\Z$ the restricted wreath product. Its elements are pairs $(\eta,k)$, with $\eta:\Z\to F$ finitely supported (the lamps) and $k\in\Z$ (the position). The generator $t$ moves the position by $+1$; in a product $g\cdot ft$ the lamp at the position of $g$ is multiplied on the right by $f$ and then the position increases by $1$. Let $S_F=\{ft:f\in F\}\cup\{(ft)^{-1}:f\in F\}$; these are $2m$ distinct elements. Let $a_n$ be the number of words of length $n$ in $S_F$ that are equal to $1$ (all words are counted), and $A(z)=\sum_na_nz^n$; $a_n=0$ for odd $n$. For $F=\Z/2=\langle s\rangle$ we have $S_F=\{t,st,t^{-1},t^{-1}s\}$: this is the lamplighter group with the generators of Grigorchuk and \.Zuk \cite{GrigorchukZuk2001}, and $a_0,a_2,a_4,\dots=1,4,32,304,3200,35904,\dots$.
+
+The group side is known: the spectral measure of the random walk, and hence the formula of Lemma~\ref{lem:lformula}, is due to Grigorchuk and \.Zuk for $m=2$ and to Dicks and Schick, to Kambites, Silva and Steinberg \cite{KambitesSilvaSteinberg2007} and to Bartholdi and Woess \cite{BartholdiWoess2005} in general. The proofs of Lemmas~\ref{lem:lcount}, \ref{lem:lformula} and Proposition~\ref{prop:lgen} below are a short self-contained derivation. What is new here is only the differential transcendence. Lean proves Theorem~\ref{main:lamp} by a route that differs from the printed one in these three steps (see below).
+
+\begin{lemma}\label{lem:lcount}
+$a_n=\sum_\gamma m^{\,n-e(\gamma)}$, the sum over the closed paths $\gamma$ of length $n$ from $0$ in the graph $\Z$, where $e(\gamma)$ is the number of distinct edges that $\gamma$ uses.
+\end{lemma}
+\begin{proof}
+The letter $ft$ multiplies the lamp at $k$ by $f$ and crosses the edge $\{k,k+1\}$ upwards. The letter $(ft)^{-1}=t^{-1}f^{-1}$ crosses it downwards and then multiplies the lamp at $k$ by $f^{-1}$. So the lamp at $k$ changes exactly at the crossings of the edge $\{k,k+1\}$, each time by an element of $F$ chosen freely. A word of length $n$ is a path of length $n$ in $\Z$ with one element of $F$ per step. It is equal to $1$ if and only if the path is closed and, for every edge that is crossed $c\ge1$ times, the product of the $c$ chosen elements (with the signs given by the directions, in the order of time) is $1$; this leaves $m^{c-1}$ choices. The product over the edges is $m^{n-e}$.
+\end{proof}
+
+\begin{lemma}\label{lem:lformula}
+Let $A_k$ be the adjacency matrix of the path with $k$ vertices. Then
+\[
+ a_n=(m-1)^2\sum_{k\ge1}m^{\,n-k-1}\operatorname{tr}(A_k^n)=m^n(m-1)^2\sum_{N\ge2}m^{-N}\sum_{j=1}^{N-1}\Bigl(2\cos\frac{j\pi}N\Bigr)^n .
+\]
+\end{lemma}
+\begin{proof}
+Open each edge of $\Z$ independently with probability $1/m$. Then $m^{-e(\gamma)}$ is the probability that all edges of $\gamma$ are open, so $\sum_\gamma m^{-e(\gamma)}$ is the expected number of closed $n$-paths from $0$ inside the open cluster of $0$. The cluster is a given interval of $k$ vertices containing $0$ with probability $m^{-(k-1)}(1-1/m)^2$; summing the closed paths over the $k$ positions of $0$ in the interval gives $\operatorname{tr}(A_k^n)$. Multiply by $m^n$ and use Lemma~\ref{lem:lcount}. The eigenvalues of $A_k$ are $2\cos(j\pi/(k+1))$, $1\le j\le k$.
+\end{proof}
+
+\begin{proposition}\label{prop:lgen}
+Let $q\in z^2\Q[[z^2]]$ be the series with $q/(1+q)^2=m^2z^2$, and $\Lambda_m(q)=\sum_{k\ge1}k\,m^{-k}q^k/(1-q^k)=\mathcal L^{(1)}_{1/m}(q)$. Then
+\begin{equation}\label{eq:lamgen}
+ A(z)=\frac{1+q}{1-q}\Bigl(1-\frac{2(m-1)q}{1-q}+2(m-1)^2\Lambda_m(q)\Bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:lformula}, $A=(m-1)^2\sum_{N\ge2}m^{-N}\sum_{j=1}^{N-1}(1-2mz\cos\theta_j)^{-1}$ with $\theta_j=j\pi/N$. Put $mz=y/(1+y^2)$, $q=y^2$. Then
+$(1-2mz\cos\theta)^{-1}=(1+y^2)/(1-2y\cos\theta+y^2)=\frac{1+q}{1-q}\bigl(1+2\sum_{r\ge1}y^r\cos r\theta\bigr)$, and $\sum_{j=1}^{N-1}\cos(rj\pi/N)=N[2N\mid r]-\frac12(1+(-1)^r)$ for $r\ge1$. So the inner sum is $\frac{1+q}{1-q}\bigl(N-1+2Nq^N/(1-q^N)-2q/(1-q)\bigr)$. Now $\sum_{N\ge2}(N-1)m^{-N}=(m-1)^{-2}$ and $\sum_{N\ge2}m^{-N}=1/(m(m-1))$. The term $N=1$ of $\Lambda_m$ is $q/(m(1-q))$, and $(m-1)^2/m+(m-1)/m=m-1$. This gives \eqref{eq:lamgen}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:lamp}]
+Suppose that $A$ is differentially algebraic over $\C(z)$. Since $A$ is even, $A(z)=B(z^2)$, and $B$ is differentially algebraic over $\C(w)$ by Lemma~\ref{lem:DA}(b). Let $r(q)=q/(m^2(1+q)^2)$, so that $z^2=r(q)$ and the series of \eqref{eq:lamgen} is $\Phi=B\circ r$. The substitution $w\mapsto r(q)$ is an injective ring homomorphism $\C((w))\to\C((q))$, because $r$ has order $1$. By \S\ref{sec:diffalg}, $B^{(N+1)}\in\C(w)(B,\dots,B^{(N)})$ for some $N$, hence so is every higher derivative; applying the homomorphism, and using $(B\circ r)^{(n)}\in\C(q)[B^{(i)}\circ r:i\le n]$, we get that $\Phi$ is differentially algebraic over $\C(q)$. By \eqref{eq:lamgen}, $2(m-1)^2\Lambda_m=\frac{1-q}{1+q}\Phi-1+\frac{2(m-1)q}{1-q}$, so $\mathcal L^{(1)}_{1/m}=\Lambda_m$ is differentially algebraic. But $1/m$ is algebraic and not an algebraic unit, so Corollary~\ref{cor:lambert} with $j=1$ says that it is not.
+\end{proof}
+
+\begin{remark}\label{rem:sws}
+Let $S'_F=\{ft^{\pm1}f':f,f'\in F\}$, $2m^2$ distinct elements; for $F=\Z/2$ this is the walk ``switch, step, switch'' mentioned by Pak after Theorem~2.15 of \cite{Pak2018}. By the argument of Lemma~\ref{lem:lcount}, the lamp at a vertex $v$ is multiplied at each of the $2n$ endpoints of steps, so the number of words of length $n\ge1$ equal to $1$ is $\sum_\gamma m^{2n-(e(\gamma)+1)}=m^{n-1}a_n$. Hence its cogrowth series is $1+(A(mz)-1)/m$, also differentially transcendental. This remark is proved by hand only (two AI passes, and a comparison with brute-force counts for $n\le8$); it is not formalised.
+\end{remark}
+
+\subsection{The word problem}
+
+Let the letters of $S_F$ be written $(\mathsf{true},f)\mapsto ft$ and $(\mathsf{false},f)\mapsto(ft)^{-1}$, and for a word $w$ of $n$ letters let $\mathrm{WP}_F(w)\in\{\mathsf{true},\mathsf{false}\}$ say whether $w=1$ in $W$.
+
+\begin{proposition}\label{prop:wp}
+Let $F$ be a finite group. The following are theorems in Lean (Appendix~\ref{app:lean}).
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item There is a deterministic multi-stack machine, in the sense of the Mathlib structure \texttt{Turing.FinTM2} (finitely many stacks, labels and states, finite stack alphabets), that started with the word $w$ on its input stack halts with $[\mathrm{WP}_F(w)]$ on its output stack and all other stacks empty, after at most $2n+5$ applications of the step function. One application executes one block (a finite tree of push, peek, pop, load, branch and goto statements); counting every such elementary statement once, the run has at most $12n+30$ of them. The machine depends on $F$ in its alphabet, its control and its table only.
+\item The machine obtained from (a) by the translations of Mathlib into a machine with one tape (\texttt{TM2to1}, \texttt{TM1to0}), a \texttt{TM0} machine in which each step is one move or one write, halts from the initial tape of Mathlib on $w$ after at most $3(2n+5)(42n+106)$ steps, with the answer under the head. The input convention is that of Mathlib: the tape holds $w$ reversed, the head is on the last letter, and the first cell carries a mark on an extra track; so, read from the head to the right, the machine decides the word problem of the reversed word with the letters flipped. The alphabet is finite and not binary, the constants come from a crude bound for the stack heights, and no claim is made on any other machine model.
+\item For every finite family $h:\beta\to W$ (in particular for every finite generating set of $W$) there are a substitution $\sigma:\beta\to\{\text{words in }S_F\}$ with $\prod\sigma(b)=h(b)$ in $W$ and a number $m$ with $|\sigma(b)|\le m$, such that the machine of (a) decides, for the input $\sigma(w)=\sigma(b_1)\cdots\sigma(b_n)$, whether $h(b_1)\cdots h(b_n)=1$, within $2m|w|+5$ blocks.
+\end{enumerate}
+\end{proposition}
+
+Part (c) says what the Lean statement says and no more: Lean certifies the reduction and the bound, with the substitution placed in the encoding of the input (in Mathlib's structure the encoding is an arbitrary function). It does not certify that a Turing machine computes $w\mapsto\sigma(w)$; this is a letter-by-letter homomorphism of free monoids, but composing machines is not available in Mathlib. The hand argument for (a) is a two-stack algorithm (the stacks hold the lamps to the left and to the right of the marker; the cell of position $0$ is marked; at the end all stored lamps must be $1$ and the marker at the top of the right stack must be the marked cell).
+
+\begin{remark}\label{rem:pak}
+\emph{Pak's Open Problem~2.17.} Pak \cite[Open Problem~2.17]{Pak2018} asks for an explicit Cayley graph $\Gamma(G,S)$ with $S$ symmetric whose cogrowth sequence is $D$-transcendental. As printed, the problem carries no complexity hypothesis, and without one it has an easy answer: a differentially algebraic series with rational coefficients is determined by a differential equation and finitely many coefficients, so its coefficients are computable, and in a recursively presented group the number $a_n$ solves the word problem for words of length $n$ (enumerate the trivial words until $a_n$ of them have appeared); so every finitely presented group with unsolvable word problem has a differentially transcendental cogrowth series for every finite symmetric generating set. We have not formalised this argument. In \S2.4 of \cite{Pak2018}, after the examples that follow the problem, Pak writes that everywhere above he assumes implicitly that the group has a faithful rational representation or, more generally, a word problem solvable in polynomial time; no machine model is named. This is a standing convention of that section, not part of the statement of the problem. The group $F\wr\Z$ with $F\ne1$ has no faithful representation of this kind over a field of characteristic $0$ (it has an infinite torsion subgroup). Theorem~\ref{main:lamp} gives an explicit symmetric set $S_F$ in the explicit group $F\wr\Z$, with a differentially transcendental cogrowth series; Proposition~\ref{prop:wp} gives Lean certificates for the word problem of $(F\wr\Z,S_F)$ in the models stated there, and transfers the bound to every finite generating set at the level of the input encoding, as explained above. We do not claim an answer to Pak's problem beyond what is stated here; the reader may judge whether it satisfies the problem under the convention of his \S2.4. We have not asked Pak or any specialist whether the problem is still regarded as open. The result is for one generating set of each group: the cogrowth series for the standard generators $\{s,t^{\pm1}\}$ of $\Z/2\wr\Z$, for every finite generating set, for $F\wr\Z^2$ and for $\operatorname{GL}(k,\Z)$ is not treated here, and it is not an answer to the question of Katzarkov, Kontsevich and Stanley about the examples of Garrabrant and Pak in $\operatorname{SL}(4,\Z)$ \cite{GarrabrantPak2017}.
+\end{remark}
+
+\emph{Lean.} Theorem~\ref{main:lamp} is \lean{LL.cogrowth_ht}, for every finite group $F$ with \lean{Nontrivial F}, and \lean{LL.lamplighter_ht} for $F=\Z/2$; the count \lean{cogrowth (S F) n} is the number of words of length $n$ over $\{(\delta_f,1)^{\pm1}\}$ that are equal to $1$ in the Lean group \lean{Wr F}. The Lean proof does not use Lemmas~\ref{lem:lcount} and~\ref{lem:lformula} in the printed form. It proves a formula for the number of words equal to a given element $(\eta,K)$ as a sum over $\pm1$-paths from $0$ to $K$ with the support of $\eta$ in the set of crossed edges, solves the recursion for walks confined to a strip $[-p,r]$ explicitly, sums over exact ranges with an Abel summation step, and arrives at the identity \eqref{eq:lamgen} in the form $A(Y/m)\,(1-q)=(1+q)\bigl(1-2(m-1)\,\tfrac{q}{1-q}+2(m-1)^2\,\iota(L_{1/m})\bigr)$ with $Y=x/(1+x^2)$, $q=x^2$, $\iota f(x)=f(x^2)$, $L_{1/m}=\Lambda_m$, which is then combined with \lean{HT.UN.lambertJ_ht'} for $j=1$ and $a=1/m$. Proposition~\ref{prop:wp} is formalised in the files \file{HTLL16}--\file{HTLL23} and \file{HTTM1}--\file{HTTM5}; see Appendix~\ref{app:lean}.
+
+
 \section{Open questions}\label{sec:open}
 
 \begin{question}\label{q:unit}
@@ -2051,6 +2142,10 @@ of every coset $gH$. For $n\in N$ we have $nhsH=n(hsh^{-1})H$ with $hsh^{-1}\in\
 $hsh'\in\Gamma$, and then $hsh'\in\{\nu,a,a^{-1}\}$. So $Y$ is the Cayley graph of $N$ for the three reflections and that of $\Gamma$ for $\{a^{\pm1},\nu\}$. The first terms of the series are
 $1,3,6,12,24,48,96,185,356$.
 \end{remark}
+
+\begin{question}\label{q:lamstd}
+Is the cogrowth series of $\Z/2\wr\Z$ for the standard generators $\{s,t^{\pm1}\}$ differentially algebraic? Is that of $F\wr\Z$ for $S_F$ and for other generating sets differentially transcendental? Do the cogrowth numbers of $(F\wr\Z,S_F)$ satisfy no polynomial recurrence (compare Theorem~\ref{main:rec})?
+\end{question}
 
 \begin{question}\label{q:area}
 Is the area generating function $G(1;q)$ of staircase polygons differentially algebraic over $\C(q)$?
@@ -2111,6 +2206,32 @@ theorem HTGeo.triangle_geo_not_contextFree {A B C : ℂ} {ρ : ℝ}
 \paragraph{The word metric and the transfer formula of $G$ (files \file{HTWM*.lean}).} Here $\zeta$ is a complex number of modulus $1$ that is transcendental, \lean{cayleyLengthC} $\zeta$ is the least word length for the three generators $z\mapsto\bar z$, $z\mapsto-\bar z$, $z\mapsto\zeta^{-1}\bar z+1-\zeta^{-1}$, and a state \lean{St} is the data $(k,y,d,e)$ of an element (marker position, edge values $y$ with the parity condition, and two signs), which \lean{St.map} sends to a map of $\C$. For a state that is not the trivial one, \lean{HTWM.word_metric} says that there is $n$ such that $n$ is the least element of the set \lean{St.costs} of the printed local costs and that
 $\texttt{cayleyLengthC}\,\zeta\,(X.\texttt{map}\,\zeta^{-1})+[d=-1]=2\bigl(\sum_jX.\texttt{wt}\,j+n\bigr)$; \lean{HTWM.length_kappa} is the same with the table $\kappa$ in place of the minimum, and \lean{HTWM.length_trivial} gives the value for the trivial state. The proof is not the printed one. It goes from the formula $\ell_R+2c$ of \lean{metricAll} by a change of coordinates ($t=\zeta^{-1}$, $k$ replaced by $-k$, $y_j=d_{-j-1}$), one telescoping sum, and local identities at the two marked vertices; that the table $\kappa$ is the minimum of the local costs is proved case by case. The lemmas of the printed text on the lower bound are not used, and the files do not prove the word metric of $\Gamma$ of Theorem~\ref{thm:metric}. \lean{HT.transfer_formula} states, for every \lean{Disp}, an identity $2x\,U=\sum_s\texttt{lamD}_s\,v_s+2x\,\texttt{W0D}$ for the growth series of $G$ over $\C$, where \lean{Disp} is a structure of displacement data of which \lean{HT.dispM3} proves the existence; the identification of this identity with the printed series \eqref{eq:M3} is not a Lean statement. The files have no \lean{sorry}, no \lean{native_decide} and no added axiom; \texttt{\#print axioms} reports \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
 
+\paragraph{Algebraic parameters (files \file{HTPL*.lean}, namespace \file{HT.PL}).} The predicate is
+\begin{verbatim}
+def NonUnitAlg (a : K) : Prop :=
+  IsAlgebraic ℚ a ∧ ¬ (IsIntegral ℤ a ∧ IsIntegral ℤ a⁻¹)
+\end{verbatim}
+for a field $K$ of characteristic $0$; it excludes $0$, $\pm1$, roots of unity and units such as $1+\sqrt2$. The capstones are \lean{prodS_ht_alg} (\texttt{NonUnitAlg a $\to$ Hypertranscendental (prodS a)}), \lean{prodS_inv_ht_alg}, \lean{lambert_ht_alg}, \lean{lambertJ_ht_alg} (every $j$), \lean{phi_ht_alg} (Corollary~\ref{cor:Phi} for algebraic $\lambda$ with $\lambda^{-1}$ not integral over $\Z$) and \lean{prodS_ht_good}, \lean{lambertJ_ht_good} (\texttt{Transcendental $\Q$ a $\vee$ NonUnitAlg a}). The proof embeds, for an algebraic $l$ with $l^{-1}$ not integral, the field $\Q(l^{-1})$ into the complex $p$-adic numbers with $\|\tau l^{-1}\|>1$, and takes the points to be primitive roots of unity of order $2p(i+1)+1$ in the integers of the complex $p$-adic numbers, with the discrete valuation ring $\{y:\|\tau y\|\le1\}$ as base (ramification is allowed, no maximal unramified extension is constructed); the criterion is unchanged and no earlier statement was edited. Algebraic units are not covered.
+
+\paragraph{Several parameters (files \file{HTLJ1}--\file{HTLJ12}, namespace \file{HT.LJ}).} The statement of Theorem~\ref{thm:lamindep} is
+\begin{verbatim}
+theorem lambertJ_block_indep (p : ℕ) [Fact p.Prime] (j r : ℕ) (b : Fin r → ℚ)
+    (hinj : Function.Injective b) (hval : ∀ i, 1 ≤ padicValRat p (b i))
+    (hsign : p = 2 → ∀ i i', b i' ≠ -b i) {L : Type*} [Field L] [CharZero L] :
+    DiffIndep fun i => HT.UN.lambertJ j (((b i : ℚ)) : L)
+\end{verbatim}
+where \lean{HT.UN.lambertJ} $j\,a$ is $\mathcal L^{(j)}_a$ and \texttt{DiffIndep} is the algebraic independence of all derivatives over the field of rational functions. The dependence of $\mathcal L^{(j)}_a$ and $\mathcal L^{(j)}_{1/a}$ of Remark~\ref{rem:lamdep} is not a Lean statement. Dirichlet's theorem is replaced there by \lean{Nat.exists_prime_gt_modEq_one}.
+
+\paragraph{Cogrowth of $F\wr\Z$ (files \file{HTLL1}--\file{HTLL23}, \file{HTTM1}--\file{HTTM5}, namespace \file{LL}).} \lean{Wr F} is the restricted wreath product (lamp function with finite support, position) as a Lean group, \lean{gen b f} is $ft$ for \texttt{b = true} and $(ft)^{-1}$ otherwise, \lean{S F} is their image, and \lean{cogrowth S n} is the number of $w:\texttt{Fin n}\to S$ whose product is $1$ (the same text as \lean{HK.cogrowth}). The capstones are
+\begin{verbatim}
+theorem cogrowth_ht {F : Type*} [Group F] [Fintype F] [DecidableEq F]
+    [DecidableEq (Wr F)] [Nontrivial F] :
+    HT.Hypertranscendental (PowerSeries.mk fun n => ((cogrowth (S F) n : ℕ) : ℂ))
+\end{verbatim}
+and \lean{lamplighter_ht} for \texttt{F = Multiplicative (ZMod 2)}. The count is the word count in the Lean group, not a closed form. Proposition~\ref{prop:wp}: (a) is \lean{wordProblem_linearTime} (a \texttt{TM2ComputableInPolyTime} structure with \texttt{time = 2 * X + 5}, over $F:\texttt{Type}$) and \lean{wordProblem_elementaryOps}, in which the counter \lean{runOps} of elementary statements is our definition, with at most $6$ per block, giving $12n+30$; the algorithm itself is \lean{wp} with \lean{wp_correct}. \lean{cogrowth_ht_polyTime} combines the machine, the identity \lean{cogrowth_eq_wordTrivial} (the cogrowth numbers count the accepted words of length $n$) and \lean{cogrowth_ht}. (b) is \lean{wordProblem_oneTape_quadratic}: the machine \lean{wpTM0 F} is \texttt{TM1to0.tr (TM2to1.tr (mProg F))}, and the statement is that there are $m\le3(2n+5)(42n+106)$ and a halting configuration reached in exactly $m$ steps with \texttt{c.Tape.head.2 MK.out = some (wordTrivial w)}; \lean{wordTrivial_reverse} is the input convention. Mathlib only has an unbounded translation (\texttt{TransGen}) from TM1 to TM0, and the exact step counts were proved here. (c) is \lean{wordProblem_anyGenerators}, together with \lean{gen_subgroup_closure}, \lean{gen_closure} (the letters generate $W$ as a group and as a monoid) and \lean{WP_subst}. The statement is: for every finite family \texttt{h : $\beta\to$ Wr F} there are $\sigma$, $m$ with $\prod\sigma(b)=h(b)$, $|\sigma(b)|\le m$ and a machine, with \texttt{time = 2 * X + 5}, for the function \texttt{WP h} on the \emph{encoding} \texttt{w.flatMap $\sigma$}. This certifies the reduction and the bound; it does not certify that a machine computes \texttt{w $\mapsto$ w.flatMap $\sigma$}, since in Mathlib's structure the encoding is an arbitrary function and composition of such machines is not available. The files have no \lean{sorry}, no \lean{native_decide} and no added axiom.
+
+\paragraph{The word metric of $\Gamma$ (files \file{HTGM1}--\file{HTGM3}, namespaces \file{HTGM1}, \file{HTGM2}, \file{HTGM3}).} Let $t\in\C$ be transcendental over $\Q$. The generators are $a^{\pm1}$, $a(z)=tz+(1-t)$, and $\nu(z)=-z$; a triple $g=(\mathsf s,k,\varphi)$ has $x_j=2\varphi_j-\tau_j$, the map \lean{gmap t g} is $z\mapsto\mathsf st^kz+(1-t)\sum_jx_jt^j$, and $\ell(g)=E(g)+V(g)$ with $E$ the sum of $w(x_j)$ over the edges of the hull and $V$ as in Theorem~\ref{thm:metric}. Lean proves: \lean{evalC_eq} (every word evaluates to \lean{gmap t} of a triple, so every element of $\Gamma$ has this form), \lean{gmap_injective} (the map determines the triple), \lean{metric_maps} (every triple is a map of $\Gamma$ given by a word of length $\ell(g)$, and every word for it has length at least $\ell(g)$), \lean{wordLenC_eq} (\texttt{wordLenC t (gmap t g) = ell g}, where \texttt{wordLenC} is the least length of a word) and \lean{word_is_triple}; and in \file{HTGM2}, \lean{lem_lower}, which is Lemma~\ref{lem:lower} (the numbers $m_j$ of crossings satisfy $m_j\ge|x_j|$, $m_j\equiv x_j$ modulo $2$, and there are at least $V(g)$ letters $\nu$). The proof is a copy of \file{lean/GammaMetric.lean} (\lean{wordLength_eq_ell}): $\ell$ is $1$-Lipschitz for the generators and every $g\ne1$ has a neighbour with smaller $\ell$; it is not the printed proof by arcs and pairings. Not formalised: Proposition~\ref{prop:label} (the labelled group $\mathcal P$; checked by breadth-first search to radius $10$ for $F=\Z/2$ only), Proposition~\ref{prop:assembly} (the growth series as a resolvent), the identification $\Gamma^{\mathrm{ev}}=\Z\wr\Z$, and any link to \lean{HTWM} or \lean{metricAll}. In the breadth-first search for $\Gamma$ itself, the formula agreed with the distance on all $32408$ elements of radius $14$.
+
 \paragraph{Building the files.} The script \file{build_all.sh} compiles the files one at a time with a limit of 3000~MB of memory. Several files, \file{SF11.lean}, \file{SF12.lean}, \file{SF13.lean} and some with names \file{HTBr*.lean} and \file{HTGeo*.lean}, need up to about 3000~MB, nearly all of it for their imports. Under this limit they are sometimes stopped and need several attempts, which the script makes (up to eight for each); a stopped attempt is not an error in a proof.
 
 \paragraph{The criterion.} The ring $\RR$, the rings $\EE_c$ and the maps $\iota_c$ of \S\ref{sec:criterion} are not constructed. In their place the predicate \lean{ExpandsMod} says that $f$ is
@@ -2119,7 +2240,7 @@ theorems ask for this with $\mu=\min(M_c,2n_c)$, which is all the proof uses. Th
 $\iota_c(f)\equiv\iota_c(\varrho)$ modulo $\EE_c^{\ge\mu}$, and $Q(c+s)\,\iota_c(\varrho)=P(c+s)$. This step is on paper only, as is the standard fact that the integers of an algebraic closure of $K$ have the
 properties required in Lean of the ring that contains the points. In the applications listed below the hypotheses are verified in Lean, so those results do not depend on these two remarks.
 
-\paragraph{Parameters.} In the table a number $a$ is called \emph{good} if it is transcendental over $\Q$, or rational, nonzero and with numerator different from $\pm1$ (\lean{GoodParam}).
+\paragraph{Parameters.} In the table a number $a$ is called \emph{good} if it is transcendental over $\Q$, or rational, nonzero and with numerator different from $\pm1$ (\lean{GoodParam}); \emph{non-unit} means \lean{HT.PL.NonUnitAlg}, the algebraic numbers that are not algebraic units.
 
 \paragraph{The table.} ``Yes'' means that the statement is proved in Lean, up to the encoding just described; ``partly'' that only what is listed is proved; ``other route'' that the Lean proof of the theorem in question (Theorem~\ref{thm:scalar}, \ref{thm:rec} or~\ref{thm:sln}) replaces the statement by a different argument.
 
@@ -2140,7 +2261,8 @@ Statement & In Lean & Lean name, and what is missing\\
 \bottomrule
 \endlastfoot
 \multicolumn{3}{@{}l}{\emph{Introduction}}\\*
-Thm.~\ref{main:P} & partly & \lean{HT.UN.prodS_ht'}, \lean{HT.UN.prodS_inv_ht'}, \lean{HT.UN.lambert_ht'}: for $a$ transcendental or rational, $a\notin\{0,1,-1\}$. Missing: irrational algebraic $a$\\
+Thm.~\ref{main:P} & yes & \lean{HT.PL.prodS_ht_good}, \lean{HT.PL.prodS_inv_ht_alg}, \lean{HT.PL.lambert_ht_alg}: $a$ transcendental or a non-unit; for rational $a$ also \lean{HT.UN.prodS_ht'}, \lean{HT.UN.prodS_inv_ht'}, \lean{HT.UN.lambert_ht'}. Algebraic units are not part of the theorem (open)\\
+Thm.~\ref{main:lamp} & yes & \lean{LL.cogrowth_ht}, \lean{LL.lamplighter_ht}; the Lean proof uses another route, see \S\ref{sec:lamp}\\
 Thm.~\ref{main:U} & yes & \lean{triangle_hypertranscendental}, \lean{triangle_even_hypertranscendental} with \lean{Br.triangle_even}\\
 Thm.~\ref{main:wreath}(i) & no & \\
 Thm.~\ref{main:wreath}(ii) & no & only the closed form, see Thm.~\ref{thm:UU}; not linked to the group\\
@@ -2161,13 +2283,16 @@ Thm.~\ref{thm:D} & yes & \lean{theoremD}; passage to $\C$: \lean{DiffIndep.trans
 \midrule
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:qseries}}}\\*
 Prop.~\ref{prop:B} & partly & \lean{propB}: over $\OO$, and only for points that are roots of unity of odd order\\
-Cor.~\ref{cor:Phi} & partly & \lean{phi_hypertranscendental}: for good $\lambda$. Missing: irrational algebraic $\lambda$\\
+Cor.~\ref{cor:Phi} & yes & \lean{phi_hypertranscendental}: for good $\lambda$; \lean{HT.PL.phi_ht_alg}: for algebraic $\lambda$ with $\lambda^{-1}$ not integral over $\Z$, any base field of characteristic $0$\\
 Lem.~\ref{lem:theta} & no & its content, that $P_aP_{1/a}$ is differentially algebraic, is \lean{HT.UN.DA_prodS_pair}, and for the Lambert series \lean{HT.UN.DA_lambertJ_sub}, in the field used there; the case of rational $a$ with $1/a$ a good parameter uses it\\
 Thm.~\ref{thm:Pa}(i) & no & \\
-Thm.~\ref{thm:Pa}(ii) & partly & \lean{HT.UN.prodS_ht'}, \lean{HT.UN.prodS_inv_ht'}: $a$ transcendental or rational, $a\notin\{0,1,-1\}$. Missing: irrational algebraic $a$\\
-Cor.~\ref{cor:lambert} & partly & \lean{HT.UN.lambertJ_ht'}: every $j\ge0$, one parameter $a$ transcendental or rational, $a\notin\{0,1,-1\}$ ($j=0$: \lean{HT.UN.lambert_ht'}). Missing: irrational algebraic $a$\\
+Thm.~\ref{thm:Pa}(ii) & yes & \lean{HT.PL.prodS_ht_alg}, \lean{HT.PL.prodS_inv_ht_alg}, \lean{HT.PL.prodS_ht_good}\\
+Cor.~\ref{cor:lambert} & yes & \lean{HT.PL.lambertJ_ht_alg}, \lean{HT.PL.lambertJ_ht_good}: every $j\ge0$, one parameter $a$ transcendental or a non-unit ($j=0$: \lean{HT.PL.lambert_ht_alg})\\
+Thm.~\ref{thm:lamindep} & yes & \lean{HT.LJ.lambertJ_block_indep}\\
+Rem.~\ref{rem:lamdep} & partly & \lean{HT.UN.DA_lambertJ_sub}: the difference is differentially algebraic; the dependence is not a Lean statement\\
+Rem.~\ref{rem:radical} & yes & \lean{HT.UN.prodS_ht_pow2}, \lean{HT.UN.lambert_ht_pow2}\\
 Cor.~\ref{cor:classes}(i) & yes, as a statement on the series & \lean{HT.UN.class_products_ht}: the three products of \eqref{eq:classes}, every integer $Q\ge2$. Not formalised: that they count conjugacy classes, i.e.\ \eqref{eq:classes} itself\\
-Cor.~\ref{cor:classes}(ii) & partly & \lean{prodS_inv_pow_indep}, \lean{lambert_pow_indep}: $a_i=b^{e_i}$ with $b$ good and $1\le e_1<e_2<\cdots$ (the Lambert series for $j=0$ only). Class-number families: \lean{HT.UN.class_products_indep_exp}, \lean{HT.UN.class_products_indep_int}: the series $m\,P_{Q^{e_i}}^{-1}$, $m\in\{1,P_1,P_{-1}\}$, every integer $Q\ge2$, strictly increasing $e_i\ge1$. Missing: general valuations, algebraically independent $a_i$, independence of $\mathcal L^{(j)}_a$ for several $j$ or several $a_i$, the counting\\
+Cor.~\ref{cor:classes}(ii) & partly & \lean{prodS_inv_pow_indep}, \lean{lambert_pow_indep}: $a_i=b^{e_i}$ with $b$ good and $1\le e_1<e_2<\cdots$ (the Lambert series for $j=0$ only). Class-number families: \lean{HT.UN.class_products_indep_exp}, \lean{HT.UN.class_products_indep_int}: the series $m\,P_{Q^{e_i}}^{-1}$, $m\in\{1,P_1,P_{-1}\}$, every integer $Q\ge2$, strictly increasing $e_i\ge1$. For several parameters with the same $j$ see Thm.~\ref{thm:lamindep}. Missing: general valuations, algebraically independent $a_i$, independence of $\mathcal L^{(j)}_a$ for several different $j$, the counting\\
 Lem.~\ref{lem:staircase}, Cor.~\ref{cor:staircase} & no & \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:triangle}}}\\*
@@ -2189,8 +2314,8 @@ Lem.~\ref{lem:notgeod} & yes & \lean{HTGeo.relation}, \lean{HTGeo.not_geod_W}\\
 Rem.~\ref{rem:geoiff} & no & \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:wreath}}}\\*
-Thm.~\ref{thm:metric} & no & proved by hand in \S\ref{sec:metricproof}; a Lean proof of the same statement is \file{lean/GammaMetric.lean} (\lean{wordLength_eq_ell}, \lean{metric_affine}) in the repository of \cite{gamma}, not used here. The word metric of the triangle group $G$ (another group) is \lean{HTWM.word_metric}, see the row for step (2) below\\
-Prop.~\ref{prop:label}, \ref{prop:assembly} & no & \\
+Thm.~\ref{thm:metric} & yes, for the concrete maps & \lean{HTGM3.evalC_eq}, \lean{HTGM3.gmap_injective}, \lean{HTGM3.metric_maps}, \lean{HTGM3.wordLenC_eq}, \lean{HTGM3.word_is_triple}, with $t$ transcendental (not necessarily of modulus $1$); another proof than the printed one (\S\ref{sec:metricproof}), a copy of \lean{wordLength_eq_ell} of \file{lean/GammaMetric.lean} in the repository of \cite{gamma}. The word metric of the triangle group $G$ (another group) is \lean{HTWM.word_metric}, see the row for step (2) below\\
+Prop.~\ref{prop:label}, \ref{prop:assembly} & no & not formalised (the labelling was checked by breadth-first search for $F=\Z/2$ to radius $10$)\\
 Thm.~\ref{thm:closed} & no & its right side is defined in Lean (\lean{UUcl}); the equality with $\UU_\kappa$ is not proved there\\
 Lem.~\ref{lem:X} & partly & \lean{taylor_X}, \lean{Xi1_coeff}: what the residue computation uses\\
 Lem.~\ref{lem:rhopoles} & partly & \lean{rp_pole}, \lean{rho_local}: all but the value of $\pi_{N-1}$, which is only shown to be a unit\\
@@ -2217,8 +2342,16 @@ Prop.~\ref{prop:criterion} & yes & \lean{HS.criterion}, with $c_{n-1}$ replaced 
 Thm.~\ref{thm:sln} & yes, but one remark & as for Thm.~\ref{main:cog}; more generally \lean{HS.multi_of_core}, \lean{HS.set_of_core}. The free action in (2) is replaced by a computation in the group ring. Missing: the last sentence of (3)\\
 Rem.~\ref{rem:cog} & partly & \lean{HS.multi_of_core}: the first sentence, without the example $\operatorname{Sp}$\\
 \midrule
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:lamp}}}\\*
+Lem.~\ref{lem:lcount}, \ref{lem:lformula}, Prop.~\ref{prop:lgen} & other route & the identity \eqref{eq:lamgen} is proved in Lean in the form $A(Y/m)(1-q)=\cdots$ by a strip recursion and an Abel step (\lean{LL} files \file{HTLL2}--\file{HTLL14}); the printed spectral proof is not formalised\\
+Rem.~\ref{rem:sws} & no & \\
+Prop.~\ref{prop:wp}(a) & yes & \lean{LL.wordProblem_linearTime}, \lean{LL.wordProblem_elementaryOps} (own counter of elementary statements)\\
+Prop.~\ref{prop:wp}(b) & yes, with Mathlib's input convention & \lean{LL.wordProblem_oneTape_quadratic}, \lean{LL.wordTrivial_reverse}\\
+Prop.~\ref{prop:wp}(c) & partly & \lean{LL.wordProblem_anyGenerators}: reduction and bound, with the substitution in the input encoding; no machine for the substitution\\
+Rem.~\ref{rem:pak} & no & the computability argument is not formalised\\
+\midrule
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:open}}}\\*
-Questions~\ref{q:unit}, \ref{q:Gamma}, \ref{q:area} & -- & \\
+Questions~\ref{q:unit}, \ref{q:Gamma}, \ref{q:lamstd}, \ref{q:area} & -- & \\
 Rem.~\ref{rem:isosceles} & no & \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Supplement, \S\ref{sec:supp}} (for $\WW^{\mathrm{Lean}}$ see \S\ref{sec:input})}\\*
@@ -2231,7 +2364,7 @@ Lem.~\ref{lem:rho0}, \ref{lem:TPhi} & other route & \lean{Tr.GV_eq}, \lean{Tr.GV
 Lem.~\ref{lem:N2} and \S\ref{app:collect} & other route & \lean{Tr.W0_sol}, \lean{Tr.VV_step}, \lean{Tr.VV_zero}: a telescoping certificate\\
 Step (2) of the proof of Thm.~\ref{thm:model} (word length of $G$) & yes, for the specialisation $t=\zeta^{-1}$ & \lean{HTWM.word_metric}, \lean{HTWM.length_kappa}, \lean{HTWM.length_trivial}, with \lean{metricAll} (earlier files): the printed form of the metric of $G$, as the minimum of local costs. The printed proof is not followed, see Appendix~\ref{app:lean}\\
 Transfer formula for the growth series of $G$ & yes, for any \lean{Disp} & \lean{HT.transfer_formula}, with \lean{HT.transfer_disp}, \lean{HT.dispM3}. That its right side is the series $\WW$ of \eqref{eq:M3} is not a Lean statement\\
-Lem.~\ref{lem:lower}, \S\ref{sec:metricproof} & no & the word metric of $\Gamma$ is not formalised\\
+Lem.~\ref{lem:lower}, \S\ref{sec:metricproof} & yes, for the concrete maps & \lean{HTGM2.lem_lower}; the rest of \S\ref{sec:metricproof} (arcs and pairings) is not formalised\\
 \end{longtable}}
 
 
@@ -2241,7 +2374,7 @@ Lem.~\ref{lem:lower}, \S\ref{sec:metricproof} & no & the word metric of $\Gamma$
 \textbf{Status of this supplement.} The printed text is the human-readable version. Lean proves, for the triangle group $G$ and a transcendental $\zeta$ of modulus $1$, the word metric in the form $\ell_R+2c$ and in the printed form with the minimum of local costs (\lean{HTWM.word_metric}, \lean{HTWM.length_kappa}, \lean{HTWM.length_trivial}), and a transfer formula for the growth series (\lean{HT.transfer_formula}), by routes that differ from the printed ones where Appendix~\ref{app:lean} says so. It is not stated in Lean that this transfer formula is the printed series \eqref{eq:M3}, and the sections \S\ref{app:scalar}--\ref{app:collect} and \S\ref{sec:metricproof} below are not formalised: in particular the word metric of $\Gamma$, Theorem~\ref{thm:metric}, is not a Lean statement of this paper. The main theorems do not depend on the supplement; they are Theorems~\ref{main:U}, \ref{main:indep}, \ref{main:rec}, \ref{main:cog} and~\ref{main:geo}, and Theorem~\ref{main:P} does not depend on it either. The exception is Theorem~\ref{main:wreath}(ii), which is not formalised and uses \S\ref{sec:metricproof}.
 \end{minipage}}\end{center}
 
-Sections~\ref{sec:input} to~\ref{app:collect} give a second derivation of Theorem~\ref{thm:closedU}: a transfer formula is quoted from preprints and evaluated by hand. The evaluation is the printed counterpart of a computation that Lean carries out for another definition of the same series. Section~\ref{sec:metricproof} proves the word metric of $\Gamma$, Theorem~\ref{thm:metric}; this proof is not formalised.
+Sections~\ref{sec:input} to~\ref{app:collect} give a second derivation of Theorem~\ref{thm:closedU}: a transfer formula is quoted from preprints and evaluated by hand. The evaluation is the printed counterpart of a computation that Lean carries out for another definition of the same series. Section~\ref{sec:metricproof} proves the word metric of $\Gamma$, Theorem~\ref{thm:metric}; this printed proof is not formalised (Lean proves the formula for the concrete maps by another proof, Appendix~\ref{app:lean}).
 
 \subsection{The transfer model}\label{sec:input}
 
@@ -2624,7 +2757,7 @@ $D$-finite}, preprint (2026), file \file{paper/journal/paper2a.tex} of the same 
 \bibitem{paper2b} V.~Bonfioli, \emph{The growth series of the generic right-triangle reflection group: block assembly,
 analytic estimates and certificates}, preprint (2026), file \file{paper/journal/paper2b.tex} of the same repository and release.
 \bibitem{lean} V.~Bonfioli, Lean~4 files for the present paper, directory \file{lean/hypertrans/} of
-\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.14.0 (2026).
+\url{https://github.com/ElVec1o/pythagorean-reflection-sequence}, release v12.15.0 (2026).
 \bibitem{BoukraaMaillard2016} S.~Boukraa and J.-M.~Maillard, \emph{Selected non-holonomic functions in lattice
 statistical mechanics and enumerative combinatorics}, J.\ Phys.\ A \textbf{49} (2016), 074001; arXiv:1510.04651.
 \bibitem{BousquetMelouViennot1992} M.~Bousquet-M\'elou and X.~G.~Viennot, \emph{Empilements de segments et
@@ -2683,6 +2816,9 @@ Austral.\ Math.\ Soc.\ \textbf{23} (1981), 23--48.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A396406,
 \url{https://oeis.org/A396406}.
 \bibitem{Ogden1968} W.~Ogden, \emph{A helpful result for proving inherent ambiguity}, Math.\ Systems Theory \textbf{2} (1968), 191--194.
+\bibitem{GrigorchukZuk2001} R.~I.~Grigorchuk and A.~\.Zuk, \emph{The lamplighter group as a group generated by a 2-state automaton, and its spectrum}, Geom.\ Dedicata \textbf{87} (2001), 209--244.
+\bibitem{KambitesSilvaSteinberg2007} M.~Kambites, P.~V.~Silva and B.~Steinberg, \emph{The spectra of lamplighter groups and Cayley machines}, arXiv:math/0412412.
+\bibitem{BartholdiWoess2005} L.~Bartholdi and W.~Woess, \emph{Spectral computations on lamplighter groups and Diestel--Leader graphs}, arXiv:math/0405182.
 \bibitem{Pak2018} I.~Pak, \emph{Complexity problems in enumerative combinatorics}, arXiv:1803.06636 (2018); numbering of the arXiv version.
 \bibitem{PakSoukup2022} I.~Pak and D.~Soukup, \emph{Algebraic and arithmetic properties of the cogrowth sequence of nilpotent
 groups}, arXiv:2210.09419 (2022).

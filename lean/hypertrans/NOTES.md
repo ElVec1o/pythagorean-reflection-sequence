@@ -406,3 +406,408 @@ Memory: any file importing Mathlib-level M3Port files peaks at 2.9 GB just from 
 are kept tiny for that reason; HTWM3a, 3c, 3d, 3e do not import M3Port.
 Namespace notes: HTWM0-2 live in `M3` (names `M3.isNeg`, `M3.nsum_congrw` renamed to avoid clashes with M3ChainRec, M3Sums).
 Not formalised: Lemmas 2.2, 2.3 and 3.x of the paper (not needed by this route). `word_metric` states the printed minimum as `IsLeast X.costs n`.
+
+## Added 2026-12-23 (al)
+
+## Added 2026-12-23 (pl)
+
+Status 2026-12-23: DONE, 851 lines in 7 files, no sorry / native_decide / axioms (`#print axioms` of every
+capstone = propext, Classical.choice, Quot.sound). Build: `./build_par.sh $(cat build_list_pl.txt)`.
+Peak RSS 2.6-2.9 GB of the 3000 MB cap (the Mathlib.NumberTheory.Padics.Complex import); HTPL2 does not import it.
+
+## Statement (HTPL7, namespace HT.PL)
+`NonUnitAlg a := IsAlgebraic Q a /\ not (IsIntegral Z a /\ IsIntegral Z a^-1)`  (algebraic, not an algebraic unit;
+excludes 0, 1, -1, roots of unity, 1+sqrt 2, ...).
+- `of_padic_places`: S compatible with ring maps + hypertranscendental at every `RootPlace O V` (any base O, point
+  ring V) => `S l` hypertranscendental for algebraic `l` with `l^-1` not integral over Z.
+- `phi_ht_alg` (cor:Phi), `prodS_ht_alg`, `prodS_inv_ht_alg` (thm:Pa(ii)), `lambertJ_ht_alg` (all j), `lambert_ht_alg`
+  (cor:lambert), and `prodS_ht_good`, `lambertJ_ht_good`: `Transcendental Q a \/ NonUnitAlg a`.
+NOT claimed (open): algebraic units, in particular a = 1, -1. The criterion is unchanged; no existing statement edited.
+
+## Route (REPORT_B confirmed; no maximal unramified extension)
+Base `O = NV tau = {y in F | ||tau y|| <= 1}` (ValuationSubring of F = Q(l^-1), discrete: ramified allowed),
+point ring `V = NV id` = integers of `PadicAlgCl p` (Mathlib), real valuation `-log||x||/s` normalised so `v(pi) = 1`.
+Discreteness: `||tau y||^(n!) in p^Z` (spectralNorm_eq_norm_coeff_zero_rpow, degree <= finrank), giving an integer
+`ord`; `pi` = element of minimal positive ord, `l = u pi^e` by Euclidean division. Points: primitive roots of unity of
+order `N i = 2p(i+1)+1` in V (`1 - eta` is a unit because `(eta-1) | N`, an elementary geometric-sum identity).
+Embedding: coefficient of `minpoly Q b` with `den != 1` gives prime p with norm > 1; a root of norm > 1 by an
+induction on `prod (X - C a)` (not spectralValue); `algHomAdjoinIntegralEquiv` gives tau.
+
+## Files
+HTPL1 `isUnit_one_sub_of_pow_eq_one`, `RootPlace.ofPrimitiveRoots` (2nd constructor, base /= point ring).
+HTPL2 `NV` (valuation subring of a norm), `isUnit_NV`, `NVhom`, `logv`, `addVal`.
+HTPL3 p-adic facts: root of unity norm 1, `||n|| = 1`, `exists_prim_root`, `norm_pow_factorial_mem`.
+HTPL4 `ord`, `ord_mul/pow/inv`, `norm_le_one_iff_ord` etc.
+HTPL5 `exists_place_padic` (the place: B, l, u, e with `l = u * B.pi^e`).
+HTPL6 `exists_padic_embedding` (non-integral algebraic b => p, tau with ||tau b|| > 1).
+HTPL7 capstones.
+
+## Risks seen
+Memory: files importing Padics.Complex peak at 2.8-2.9 GB; do not add imports (esp. Mathlib.Tactic) to them.
+Gotchas: `algebraMap _ _` needs explicit rings (instance `instAlgebraNV` in HTPL5); notation `Q[b]` needs
+`open scoped IntermediateField`; `spectralNorm.spectralNorm_eq_norm_coeff_zero_rpow` takes K, L explicitly.
+
+## Added 2026-12-23 (gm)
+
+Build: `./build_par.sh HTGM1.lean HTGM2.lean HTGM3.lean` (list in `build_list_gm.txt`; 3 s each, peak 2.3 GB, only HTGM3 imports Mathlib, narrow imports).
+No sorry, no native_decide, no axiom; `#print axioms` = propext, Classical.choice, Quot.sound for all capstones
+(HTGM1 `wordLength_eq_ell`, HTGM2 `lem_lower`, HTGM3 `metric_maps`, `wordLenC_eq`, `gmap_injective`, `word_is_triple`).
+
+## Statement (HTGM3, concrete maps)
+t : C with `Transcendental Q t` (no |t| = 1 needed). `genC`: a z = t z + (1-t), a^-1 z = (z-(1-t))/t, nu z = -z.
+`evalC t w = (((id o g1) o g2) o ...)` (right multiplication). Triple g = (s,k,phi) (`HTGM1.G`, phi : Z -> Z finitely supported),
+x_j = 2 phi_j - tau_j (`xf`), `gmap t g z = s t^k z + (1-t) * sum_j x_j t^j` (= paper's z -> s t^k z + sum x_j (t^j - t^(j+1))).
+`ell g = E(g) + V(g)`: E = sum over edges of hull(g) of w(x_j) (w(0)=2), V = sum_v |phi_v - phi_{v-1} - [v=0] + [v=k][s=+1]|.
+* `evalC_eq`: every word is the map gmap of `eval w` (so every element of Gamma has the form (s,k,x)).
+* `gmap_injective`: the map determines the triple (t not a root of unity, t transcendental).
+* `metric_maps`: every triple is a map of Gamma, with a word of length ell g, and every word for it has length >= ell g.
+* `wordLenC_eq`: `wordLenC t (gmap t g) = ell g` (wordLenC = sInf of lengths of words).
+* `lem_lower` (HTGM2): m_j >= |x_j|, m_j = x_j mod 2, #nu >= V(g), for every word (m_j = `crossCnt`).
+
+## Lemma list / files
+HTGM1 (930 lines): copy of lean/GammaMetric.lean (namespace renamed, proofs unchanged; was built under v4.13.0, builds unchanged under v4.30.0).
+  Proof: ell is 1-Lipschitz (`ell_act_le`, from the local effect of a generator) and every g != 1 has a neighbour with smaller ell (`descent`, case by case). NOT the referee's arcs/pairings proof.
+HTGM2 (~120): lem:lower by induction on the word (`edge_aux`, `V_actA/Ai/Nu`, `V_foldl_le`, `lem_lower`).
+HTGM3 (~330): lamp sum (finsum), `gmap_actA/Ai/Nu`, `evalC_eq`, `pow_eq_pm` (t^n = +-1 => n = 0), `finsum_zero_coeff`
+  (Laurent polynomial in transcendental t vanishes => coefficients 0), `gmap_injective`, `metric_maps`, `wordLenC_eq`.
+
+## Exact checks before formalising (Rust, BFS, < 50 MB)
+Gamma: radius 14, 32408 elements, formula = BFS distance on all, 0 mismatches; spheres 1,3,6,12,24,48,96,185,356,673,1268,2361,4392,8091,14892.
+P_F, F=Z/2, generators (a,f b)^{+-1}, nu: radius 10, 166576 elements, formula of prop:label (hull includes labelled edges) 0 mismatches;
+spheres 1,5,18,58,181,545,1612,4672,13428,38152,107904. Also checked by hand: right multiplication rules (ga etc.) and xf changes by sg(s) at one edge for each generator (these are `xf_actA`, `xf_actAi`).
+
+## Printed proof of thm:metric (arcs, pairings)
+Not formalised. No false step found in what was read; the lines marked CHECK in CHECK.md 3.2 were not mechanised. Replaced by the Lipschitz/descent proof, which proves the same theorem.
+
+## Not done (outside the lane / not attempted)
+* prop:label (Gamma x_Z (F wr Z), generators S_lab): not formalised. Would need a lower bound via crossing counts of labelled edges (lem_lower plus visited interval) and an upper bound by detours inserted in a geodesic word, est. 700-1200 lines. Verified by BFS only.
+* prop:assembly (growth series = resolvent U_kappa): not formalised; power-series/resolvent identity, est. > 3000 lines.
+* Not linked to `HTWM`/`metricAll`; Gamma^ev = Z wr Z (lem:index) not done.
+
+## Added 2026-12-23 (lj)
+
+Status 2026-12-23: PLAN ONLY. Estimated size is above 2500 lines, so by the brief nothing was formalised. No Lean file written.
+
+## Exact target (HTLJ-final, namespace HT.LJ)
+
+    theorem lambertJ_block_indep (p : ℕ) [Fact p.Prime] (j r : ℕ) (b : Fin r → ℚ)
+        (hinj : Function.Injective b) (hval : ∀ i, 1 ≤ padicValRat p (b i))
+        (hsign : p = 2 → ∀ i i', b i' ≠ -b i)
+        {L : Type} [Field L] [CharZero L] :
+        HT.DiffIndep fun i => HT.UN.lambertJ j ((b i : ℚ) : L)
+
+(1 ≤ padicValRat forces b i ≠ 0. For p = 2 and b i ≠ 0 the sign hypothesis is exactly "no b i' = - b i".)
+Proof route: W = WittVector p (AlgebraicClosure (ZMod p)) as in `of_places'` (HTIndepApp), `DiffIndep.transfer` to L.
+Hand proof: PROOF.md Lemmas R, K, I, V (fixed j: ordinary Vandermonde only; REVIEW 3.1/4). Review verdict: no step false.
+
+## Lemmas (23)
+
+New files HTLJ1 .. HTLJ8 (order in build_list_lj.txt).
+1. HTLJ1 `AllRoots`: structure `RootPlaceAll W p`: for every N >= 2 prime to p a finite set of all phi(N) primitive N-th roots
+   (Teichmuller lifts), units N, 1 - zeta^k (N not dividing k), pairwise differences units. Built on `exists_place_witt` method.
+2. HTLJ1 `lambertJ_data_all`: at each such zeta: ExpandsMod of lambertJ j (u p^w) modulo 2 N w, polar part
+   eta = -N^(j-1) zeta b^N of exact valuation N w, higher polar terms >= 2Nw. (Lemma R; copy of `lambertJ_place`/`propB_data` but
+   N any integer prime to p, not only odd.)
+3. HTLJ2 `evalADEs` Taylor for a block: `taylor_sq_zero'` reused; new `block_taylor` with several indices at top order.
+4. HTLJ2 `block_bound` (Lemma K): generalisation of `point_bound'` (HTIndepCore): index set B, sum over i in B of S_i value times eta_i
+   has valuation >= mu - v(D!). Main new work (~450 lines, copy of point_bound' with a Finset of indices).
+5. HTLJ3 `exists_minimal`: minimal total degree annihilator and S_i(f) != 0 (as in `indep_general`, lines 113-140), block version.
+6. HTLJ3 `value_ne_zero`: g in R nonzero has generic value of valuation v(g) at all large primitive roots (`exists_content`, `eventually_unit_value`, reuse).
+7. HTLJ4 `rational_approx` (Lemma I, part 1): g_i = P_i/d mod pi^M, d(zeta) unit for large N (from ExpandsMod / `exists_quotient`).
+8. HTLJ4 `lagrange_small` (Lemma I, part 2): polynomial Q of degree <= Bd with v(Q(zeta)) >= M at Bd+1 primitive N-th roots (unit differences) has all coefficients of valuation >= M.
+9. HTLJ4 `coeffs_small_of_values` (Lemma I): combines 7, 8.
+10. HTLJ5 `vandermonde_val` (Lemma V step 1 for one j): det of (u_i^(N0+p l)) over l < r is a unit times prod (u_i^p - u_k^p); finite valuation. Uses `Matrix.det_vandermonde`.
+11. HTLJ5 `adjugate_bound`: W x = s with v(s) >= M implies v(x) >= M - v(det W).
+12. HTLJ5 `lemmaV`: for units u_i of W with u_i^p pairwise distinct (units in Z_p cast), N^j factor divides out; there is delta with (V1) => v(x_i) >= M - delta.
+13. HTLJ6 `rat_pow_inj`: b -> b^p injective on the family (p odd: Q has no p-th roots of unity but -1 with p odd fine; p = 2: hsign).
+14. HTLJ6 `block_choice`: I_0, w, B, w', theta from the minimal annihilator.
+15. HTLJ6 `star_inequality` (inequality (*)): v(sum_{i in B} N^j u_i^N g_i(zeta)) >= N theta - v(D!), from 4, 2, 14 (outside B: size N w').
+16. HTLJ7 `contradiction_step`: M = A + delta + 1; 9, 12 give v(g_i) >= A+1 for i in B, contradiction (Theorem 1 step 2).
+17. HTLJ7 `block_place_indep`: DiffIndep over W (no more than `fun i => lambertJ j (b i)` with b i in W as above).
+18. HTLJ8 `witt_cast`: rational b_i with v_p >= 1 become p^w u, u a W-unit (Z_(p) -> W), v computed via `realVal`.
+19. HTLJ8 `lambertJ_block_indep` (capstone), via `DiffIndep.transfer` as in `of_places'`.
+20. HTLJ8 `lambertJ_block_indep_C`: L = C, and corollary j = 0, b_i = p^i style (sanity: matches `lambert_pow_indep` hypotheses for r = 1).
+21. HTLJ8 `corollary_equal_val`: example b = (2, 6) at p = 2 (equal valuation) and (3, 6, 12) at p = 3.
+22. (optional) HTLJ8 `DiffIndep.add_DA` (Lemma S, additive twin of `mul_DA`, HTUN14) only for Theorem 2 / inverses; NOT needed for Statement L.
+23. (optional) confluent determinant for several j with same b; NOT needed for Statement L.
+
+Lemmas 22 and 23 are outside Statement L and not planned.
+
+## Reuse (statements unchanged)
+
+HT.DiffIndep, evalADEs (HTIndep/HTIndepCore); `point_bound'` as template; `taylor_sq_zero'`, `eval₂_sub_mem'`, `evalADEs_congr`,
+`Rel.evalADEs`; ExpandsMod, Rel, Pol, geom, qsum, `qsum_C_dvd`, `propB_data` (HTLocal/HTIndepData) as templates;
+`lambertJ`, `lambertJ_eq_qsum`, `map_lambertJ` (HTUN9); `exists_place_witt` pattern, `realVal` (HTPlaces, HTField);
+`DiffIndep.transfer`, `.fraction`, `.of_map`, `.extend` (HTIndepTransfer); `exists_content`, `eventually_unit_value` (HTCriterion).
+The existing `RootPlace` carries ONE odd root per N, i+3 <= N i; it cannot serve Lemma I (needs all primitive N-th roots, all N prime to p),
+so item 1 is new. `indep_general` assumes a linear order of the exponents, so the block step (items 3-5) is new.
+
+## Expected size
+
+| File | Lines |
+|---|---|
+| HTLJ1 (items 1-2) | 450 |
+| HTLJ2 (3-4) | 550 |
+| HTLJ3 (5-6) | 350 |
+| HTLJ4 (7-9) | 400 |
+| HTLJ5 (10-12) | 350 |
+| HTLJ6 (13-15) | 450 |
+| HTLJ7 (16-17) | 250 |
+| HTLJ8 (18-21) | 250 |
+| Total | about 3000, with debugging risk on HTLJ2 and HTLJ4 (ExpandsMod / ideal-quotient bookkeeping) |
+
+Memory: HTIndepCore-style files peak near 2500 MB; HTLJ2 must import only HTIndepCore, not SF*.
+
+## Hand-proof points to attack first in Lean
+
+Lemma V Step 2 is not needed for Statement L. Lemma K uses n >= 0 (add the hypothesis). Letter M is used twice in Theorem 1 (rename).
+
+## STATUS (final): COMPLETE. Files HTLJ1..HTLJ12 (see build_list_lj.txt), no sorry/native_decide/axioms.
+Capstone `HT.LJ.lambertJ_block_indep` (HTLJ12): axioms [propext, Classical.choice, Quot.sound].
+W-level theorem `HT.LJ.lj_W` (HTLJ10). Deviation from plan: 12 files; Dirichlet replaced by
+`Nat.exists_prime_gt_modEq_one` (PrimesInAP import exceeds the 3000 MB cap). No false step found.
+
+## Added 2026-12-23 (ll)
+
+Plan written 2026-12-23, before any Lean. Sources: internal research notes.
+Build only with `./build_par.sh`; file order in `build_list_ll.txt`. NOTES.md and build_all.sh are not touched.
+
+## 1. Exact Lean statement (final file HTLL8)
+
+    structure LL.Wr (F) [Group F]          -- restricted wreath product F wr Z: (lamp : Z -> F with finite mulSupport, pos : Z)
+    LL.gen (b : Bool) (f : F) : Wr F        -- b = true: f t = (delta_f, 1); b = false: (f t)^-1
+    LL.S F : Finset (Wr F)  := image of gen -- the 2|F| generators {ft}^{+-1}
+    LL.cogrowth S n := Fintype.card {w : Fin n -> S // (List.ofFn fun i => (w i : Wr F)).prod = 1}   -- same text as HK.cogrowth (HKSet)
+    theorem LL.cogrowth_ht (F) [Group F] [Fintype F] [Nontrivial F] :
+      HT.Hypertranscendental (PowerSeries.mk fun n => ((cogrowth (S F) n : ℕ) : ℂ))
+    theorem LL.lamplighter_ht : same for F = Multiplicative (ZMod 2)  (Grigorchuk-Zuk generators)
+
+`HT.Hypertranscendental f` (HTCriterion): no nonzero P in C[X][Y_0, Y_1, ...] with P(f, f', f'', ...) = 0, i.e. no algebraic
+differential equation over C[z]; by `Hypertranscendental.ratFunc` (HTTransfer) the same over C(z).
+The count is the true word count in the group (Lean `Group` instance on `Wr F`, proved), not a closed form.
+Proved over Q (coefficients), then `Hypertranscendental.extend` to C.
+
+## 2. Mathematics, checked by exact computation (scratch Rust/PARI, peak < 250 MB, deleted afterwards)
+
+m = |F|, rho = 1/m, q = x^2, Y = x/(1+x^2) (so Y^2 = q/(1+q)^2), b_n = a_n/m^n.
+* V1 (Rust, S_3 wr Z, nonabelian, n <= 8, every reachable group element, 5.6 million states): the number of words of length n
+  equal to (eta, K) is  sum over +-1 paths g from 0 to K with supp(eta) in E(g) of m^(n-|E(g)|),  E(g) = set of edges crossed.
+  0 mismatches (a_n = 12, 576, 32400, 2125440). This target-general form is what the induction needs.
+* V2 (PARI): closed walks from 0 in the strip [-p, r]: sum_j N_{2j} (q/(1+q)^2)^j = g(p,r) :=
+  (1+q)(1-q^(p+1))(1-q^(r+1)) / ((1-q)(1-q^(p+r+2))); p,r <= 3.
+* V3: exact-range counts C_e = sum_{p+r=e} [g(p,r)-g(p-1,r)-g(p,r-1)+g(p-1,r-1)] = S_e - 2S_(e-1) + S_(e-2), S_e = sum_{p+r=e} g(p,r);
+  C_e = 2(1+q)/(1-q) (phi(e+2) - 2 phi(e+1) + phi(e)), phi(N) = N q^N/(1-q^N), e >= 1; C_0 = 1. Also from raw walk counts.
+* V4: the Dirichlet family  gh_K = alpha (x^K - x^(2r+2-K)) (K >= 0), beta (x^-K - x^(2p+2+K)) (K <= 0), 0 outside [-p, r],
+  alpha = (1+q)(1-q^(p+1))/((1-q)(1-q^D)), beta = same with r, D = p+r+2, solves  V_K = delta_K0 + Y(V_(K-1)[edge] + V_(K+1)[edge]).
+* V5: sum_e rho^e C_e = (1+q)/(1-q) (1 - 2(m-1) q/(1-q) + 2(m-1)^2 L_{1/m}(q)), L_a = sum_k k a^k q^k/(1-q^k), m = 2,3,4 to q^14;
+  the resulting series gives a_n = 1, 4, 32, 304, 3200, 35904 (m = 2), as in REVIEW.
+Abel step (finite, by induction on K, boundary = phi(K+1), phi(K+2) of order > K):
+  sum_{e=1}^K rho^e (phi_(e+2) - 2 phi_(e+1) + phi_e) = rho phi_1 + rho^2 (1-2m) phi_2 + (m-1)^2 sum_{N=3}^K rho^N phi_N + boundary.
+Then  A(Y/m) = (1+q)/(1-q) (1 - 2(m-1) q/(1-q) + 2(m-1)^2 iota(L_{1/m})),  iota(f)(x) = f(x^2).  (Review: Prop. 3, verified.)
+
+Proof of the theorem from this, all over Q: if A were differentially algebraic (DA), then A(Y/m) is DA (composition with a rational
+series, new lemma; `Y` and `dq Y` are algebraic over Q[x]), hence iota(L_{1/m}) is DA (closure: HTUN5 `DA.mul/sub/inv/of_mul_left`),
+hence L_{1/m} is DA only if... no: the direction used is `Hypertranscendental.of_evenPart`: L_{1/m} HT ==> iota(L_{1/m}) = dbl L HT.
+`HT.UN.lambertJ_ht' 1 (1/m)` gives L_{1/m} HT (GoodParam' (1/m): rational, m >= 2). Contradiction.
+So the duality a <-> 1/a and the x -> x^2 change of variable are not needed separately: the Lean analytic input is exactly
+lambertJ_ht' with j = 1, a = 1/m. No new classical input.
+
+## 3. Lemmas (<= 20)
+
+| # | File | Statement |
+|---|---|---|
+| 1 | HTLL1 | `Wr F` is a group; `gen`, `S F`, `card S = 2|F|`; words over `S` = words over `Bool x F` (`cogrowth_eq`) |
+| 2 | HTLL1 | `cogrowthSeries`, definition only |
+| 3 | HTLL2 | paths `Fin n -> Bool`; `endp`, `edgs`; append recursion `PS (n+1) K Phi = sum_b PS n (K - step b) (Phi o insert e)` |
+| 4 | HTLL2 | edge set of a walk 0 -> K is `Ico lo hi`, `lo <= min 0 K`, `hi >= max 0 K`; `|E| <= n` |
+| 5 | HTLL3 | word-count recursion `cnt (n+1) h = sum_{(b,f)} cnt n (h gen(b,f)^-1)` |
+| 6 | HTLL3 | target-general formula: `cnt n (eta,K) = m^n PS n K (E |-> [supp eta in E] rho^|E|)` (induction on n; pointwise lemma sum_f ... = m [..] rho^|insert|) |
+| 7 | HTLL4 | strip recursion `V_K = [K=0] + X (flag V_(K-1) + flag V_(K+1))` for confined walk counts, and its `subst Y` |
+| 8 | HTLL4 | uniqueness of solutions (order argument) |
+| 9 | HTLL4 | explicit solution; value at 0 is `g(p,r)` (also `1` if p < 0 or r < 0) |
+| 10 | HTLL5 | exact range: for a closed walk with E nonempty, `sum_{p+r=e} (ind differences) = [|E| = e]`; `c_n(e) = sum_{p+r=e} DeltaDelta N'` |
+| 11 | HTLL5 | series `S_e`, `C_e`; coefficient of `sum_n b_n Y^n` equals `sum_{e<=N} rho^e [x^N] C_e` |
+| 12 | HTLL6 | `phi_N` series, relation `phi_N (1-q^N) = N q^N`, coefficients of `iota L` |
+| 13 | HTLL6 | Abel step and rational identity: `A(Y/m) (1-q) = (1+q)(1 - 2(m-1) psi_1 + 2(m-1)^2 iota L)` |
+| 14 | HTLL7 | composition: `DA f ==> DA (f.subst r)` for `r` with `(r, dq r)` algebraic over `Q[x]` |
+| 15 | HTLL8 | `cogrowth_ht`, `lamplighter_ht`, `#print axioms` |
+
+Existing files used: HTUN10 (`lambertJ_ht'`, `GoodParam'`), HTUN5/HTAL1 (DA closure), HTParity (`of_evenPart`, `dbl`),
+HTTransfer (`extend`), HTCriterion/HTCore (`Hypertranscendental`, `dq`), HKSet (definition of cogrowth, copied, not imported:
+HKSet imports GL(82)). Not reused: HTWreath* (closed form of a different series), HTBr*/HK* counts.
+Expected size: 1300 to 1800 lines in 8 files.
+
+## 4. Review remarks that affect the Lean statement
+* REVIEW correction 1: the paper's cor:lambert covers j = 0 only; this is now closed by HTUN9/HTUN10 (`lambertJ_ht'`).
+* REVIEW2: Pak's Problem 2.17 assumes a polynomial-time word problem for the group; lamplighter groups have one.
+  This is a remark on the problem, not a hypothesis of the Lean theorem.
+
+## 5. Outcome (2026-12-23)
+Done, 15 files HTLL1..HTLL15 (build order in `build_list_ll.txt`), 1801 lines, each built with `./build_par.sh`
+(peak RSS 2.2 to 2.85 GB under the 3000 MB cap). No sorry, no native_decide, no new axioms;
+`#print axioms LL.cogrowth_ht` and `LL.lamplighter_ht`: propext, Classical.choice, Quot.sound.
+Capstones (HTLL15): `LL.cogrowth_ht` (every finite F with Nontrivial F; `cogrowth (S F) n` is the Lean count of words of
+length n over {(delta_f,1)^{+-1}} equal to 1 in `Wr F`) and `LL.lamplighter_ht` (F = Multiplicative (ZMod 2),
+generators t^{+-1}, (a t)^{+-1}). Conclusion: `HT.Hypertranscendental` over C.
+Actual file split differs from the plan: HTLL5/6 = strip sums and Abel step, HTLL7 = composition, HTLL8..11 = exact
+edge-count series, HTLL12..14 = assembly, HTLL15 = capstone. No hand step was found false.
+Not formalised: Pak's Problem 2.17 remark (word problem), nothing else outstanding for this statement.
+
+## Added 2026-12-23 (pt)
+
+Files (build with ./build_par.sh, peak 2.8 GB for HTLL20, others ~1.8 GB), order in build_list_pt.txt:
+HTLL16 pure two-list algorithm `wp`, `wp_correct : wp w = true <-> (w.map gen).prod = 1` (no machine, no time).
+HTLL17 Mathlib `Turing.FinTM2` `wpTM F` (stacks inp,left,right,out; labels main,loop,drR,drL), exact one-step lemmas.
+HTLL18 exact step counts: `run_exact`, plus `runWP_len`.
+HTLL19 `wpComputable : TM2ComputableInPolyTime (fun w => w) (fun b => [b]) wordTrivial`, time = 2*X+5.
+HTLL20 `wordProblem_polyTime`, `wordProblem_linearTime`, `cogrowth_eq_wordTrivial`, `cogrowth_ht_polyTime`.
+No sorry, no native_decide, no axioms beyond propext/Classical.choice/Quot.sound (printed in HTLL20).
+
+## What is certified
+For every finite group F (in `Type`, Group, Fintype, DecidableEq): a deterministic multi-stack Turing machine
+(Mathlib `Turing.TM2`, finite K, Lambda, sigma, finite stack alphabets) started on the input stack holding the word
+`w : List (Bool x F)` (one symbol per generator label; (true,f) = f t, (false,f) = (f t)^-1, as `LL.gen`) halts with
+`[b]` on the output stack, all other stacks empty, where `b = decide ((w.map gen).prod = 1)`, in at most 2|w|+5
+applications of `TM2.step`. `cogrowth_ht_polyTime` adds: cogrowth numbers = number of accepted words of length n, and
+the cogrowth series is hypertranscendental (for F nontrivial).
+
+## What is NOT certified
+- One `TM2.step` runs a whole statement block (at most 4 stack operations here: pop/peek/push/load/branch/goto).
+  Constant factor only, but the bound 2n+5 is in blocks, not in elementary operations.
+- Passage from Mathlib TM2 to a textbook one-tape/multitape machine with an explicit time bound is not formalised
+  (classical, polynomial overhead).
+- Independence of generating set; uniformity in F (machine depends on F, as in Pak's per-group convention).
+- Input encoding: one stack symbol per letter, alphabet Bool x F (finite). Output [b].
+- That this settles Pak's Open Problem 2.17 (informal "explicit"): not claimed.
+- `wordTrivial` itself is defined with classical `decide` (spec only); the machine is the computable content.
+
+## Added 2026-12-23 (alg)
+
+## What the paper claims
+- thm:Pa(ii): `a != 0` transcendental, or algebraic and not an algebraic unit => `P_a = prod(1-a q^n)` and `1/P_a`
+  have no algebraic differential equation over C(q).
+- Proof, case A (`a` transcendental, or `v_p(a) > 0` for some prime p of Q(a)): `1/P_a = sum a^k q^k/(q;q)_k`, cor:Phi
+  (criterion prop:B at Teichmuller-type roots of unity `zeta` of orders N, `p` not dividing N, in the unit group of the
+  integers of an extension of Q(a) with the valuation `v_p`). Case B (non-unit with `v_p(a) <= 0` for all p, i.e. `1/a`
+  has `v_p > 0`): reduction to case A for `1/a` through `Theta_a = (1-a) P_a P_{1/a} (q;q)_inf` and lem:theta
+  (`P_a P_{1/a}` differentially algebraic). In Lean case B is DONE for rational `a` (`GoodParam'`, HTUN8 `DA_prodS_pair`).
+- cor:lambert: same `a`, any `j >= 0`: case A by prop:B with `r_k = k^j q^k/(1-q^k)`; case B via `L_a - L_{1/a}` and
+  the Weierstrass/Eisenstein ring. Lean has `j = 0` only (HTUN8 `lambert_ht'`), and `j >= 0` for a single rational/transcendental `a`.
+
+## What case A needs for irrational algebraic `a`
+A DVR `V` of characteristic 0 with `RootPlace V V` (HTPlaces): `pi` uniformiser, odd `N_i >= i+3`, `c_i^N_i = 1`,
+`N_i` unit, `1 - c_i^j` unit for `N_i` not dividing `j`, `c_i - c_j` unit; and a ring hom `Q(a) -> Frac V` with
+`a -> nonzero non-unit`. `W(k)` has `Frac W(k)` unramified over `Q_p`, so a ramified `Q(a)_p` does NOT embed: one needs
+the maximal unramified extension of the completion `Q(a)_p`, or an equivalent DVR with residue field containing
+roots of unity of unbounded odd order. Then `Hypertranscendental.transfer` (HTTransfer) with `F = Q(a)`.
+
+## Mathlib (checked in with_mathlib)
+Has: `IsDedekindDomain.HeightOneSpectrum`, `adicCompletion`, `adicCompletionIntegers` (complete DVR, FINITE residue
+field), `NumberField.RingOfIntegers`, `Valuation.Extension` basics, `WittVector` (alg. closed residue field only),
+`minpoly.exists_algEquiv_of_root'`, `IsAlgClosed.lift`. Does NOT have: the maximal unramified extension of a local
+field, Cohen structure theorem, Hensel-lifted Teichmuller lifts over a ramified complete DVR with residue field
+extension tower, or a DVR union-of-unramified-DVRs lemma (value group stays Z).
+
+## Estimate for the general case (route R1)
+Build `V = union_m O_p[T]/(f_m)` (unramified towers, `f_m` lifts of irreducible polynomials over `F_q`, Hensel for
+compatible embeddings), prove it is a DVR with uniformiser `pi` and `Z`-valued `realVal`, extract `c_i` as
+Teichmuller-type lifts, embed `Q(a)`, and prove `v_p(a) > 0` from `HeightOneSpectrum.valuation < 1`: about 3000-5000
+lines, 40-80 h. Not attempted.
+
+## Ranked ways (and what was found)
+1. R1 above (full case, valuation theory, > 1500 lines).
+2. Specialisation / automorphism reduction to the transcendental case: does NOT work (`a` algebraic is not a
+   specialisation-stable condition; `a = 1` is a bad algebraic point, so no soft argument can exist).
+3. Components over Q (write `f = sum e_i f_i`): `f_i` rational series but of the form `sum_{k = r mod m} ...`; the pole
+   coefficient at `k = N` may vanish for the odd `N` that the places force. Dead.
+4. Norm `prod_sigma P_{sigma a} = prod_n Q(q^n)`, `Q` the reversed minimal polynomial: needs a new theorem on `prod_n Q(q^n)`
+   (multi-index sums, higher-order poles). Not covered by the criterion as stated.
+5. **Radical base change `a -> a^2` (DONE, no valuations).** If a field endomorphism `sigma` sends `c` to `-c`, then
+   `P_c P_{-c} = P_{c^2}(q^2)` and `L_c + L_{-c} = 2 L_{c^2}(q^2)`; products, conjugates and `of_evenPart` give
+   `HT(P_{c^2}) => HT(P_c)` (resp. Lambert). Iterating from a rational `b` (HTUN8, all rational `b != 0, 1, -1`,
+   including `b = 1/n`) covers `a` with `minpoly Q a = X^(2^k) - b`.
+6. Same with `d`-th roots, `d` not a power of 2: needs the `d`-section analogue of `of_evenPart` (substitution
+   `q -> q^d` commutes with `q d/dq` up to the factor `d`; split the coefficients of `K[q]` by residue mod `d`), about 300 lines, then
+   `prod_{omega^d = 1} P_{omega a} = P_{a^d}(q^d)` (`IsPrimitiveRoot.pow_sub_pow_eq_prod_sub_mul`) and conjugacy
+   from `minpoly = X^d - b`. Not done.
+
+## Files (build_list_alg.txt, build with ./build_par.sh; each `#print axioms` = propext, Classical.choice, Quot.sound)
+- HTAL1: `DA.mul`, `DA.map`, `map_prodS`, `prodS_mul_neg`, `evenPart_expand`, `prodS_ht_of_sq`.
+- HTAL2: `prodS_ht_pow2_QB` (over AlgebraicClosure Q), `prodS_ht_pow2` (any char-0 field K).
+- HTAL3: `lambert_add_neg_even`, `lambert_ht_of_sq`.
+- HTAL4: `lambert_ht_pow2_QB`, `lambert_ht_pow2`.
+Hypothesis of the capstones: `minpoly Q a = X^(2^k) - C b`, `b` rational, `b != 0, 1, -1`. Examples: sqrt 2, 2^(1/4),
+sqrt(1/3), sqrt(-2) (b = -2... with k=1: minpoly X^2+2). Not covered: non-radical algebraic `a` such as roots of
+`x^2 - 2x - 2`, `1 + sqrt 3`; units are not an issue for the product only when `a^(2^k)` is rational.
+Gotcha: inside HT files `AlgebraicClosure Q` instances (`Algebra.IsAlgebraic`, `Normal`) are not found by inference;
+HTAL2 builds them with `convert AlgebraicClosure.isAlgebraic Q` and `IsAlgClosure.normal`.
+
+## Added 2026-12-23 (pt2)
+
+Build with ./build_par.sh (prereqs HTLL1, HTLL16-19 must have oleans). Order: build_list_pt2.txt. All three built, no sorry,
+no native_decide, no new axioms; `#print axioms` gives [propext, Classical.choice, Quot.sound] on every capstone.
+HTLL1-20 untouched. Peak RSS ~1.8 GB each.
+
+## HTLL21 (imports HTLL1): `gen` generates `Wr F`
+- `LL.gen_subgroup_closure F : Subgroup.closure (Set.range gen) = ⊤`
+- `LL.gen_closure : Submonoid.closure (Set.range gen) = ⊤` (letter set is closed under inverses)
+- `LL.exists_word h : ∃ w : List (Bool × F), (w.map gen).prod = h`
+No finiteness hypothesis on F. Proof: delta f k = (f at k, lamplighter 0) is up f * (up 1)^-1 conjugated by up 1; finite-support
+induction (Finset.induction_on) on pos-0 elements; then multiply by (up 1)^(-pos).
+Certifies: S generates F wr Z. Does not certify anything about complexity.
+
+## HTLL22 (imports HTLL19, HTLL21): independence of the finite generating set
+- `WP g w := decide ((w.map g).prod = 1)` for letters `g : α → G`; `WP_subst`: `WP h w = WP g (w.flatMap σ)` when
+  `((σ b).map g).prod = h b`; `length_flatMap_le`; `exists_subst` (finite β, monoid-generating g: σ and uniform bound m).
+- `polyTime_precomp`: from `TM2ComputableInPolyTime (fun w : List A => w) eb f` build, for any `e : I → List A` with
+  `f (e w) = f' w`, the same machine and polynomial with encoding `e`.
+- `polyTime_anyGenerators` (any monoid G, finite family h, hypothesis: letters of g generate G as a monoid): exists σ, m, and
+  c' : TM2ComputableInPolyTime (fun w : List β => w.flatMap σ) eb (WP h) with c'.tm = c.tm, c'.time = c.time, and for all w:
+  |w.flatMap σ| <= m|w| and c'.time.eval |w.flatMap σ| <= c.time.eval (m |w|).
+- `monoid_closure_letters`: for a group generating family g (Subgroup.closure = ⊤) the letters `Sum.elim g (g ·)⁻¹` generate as monoid.
+- `wordProblem_anyGenerators` (F finite group): for every finite family h : β → Wr F (so every finite generating set), exist σ, m
+  with product condition, bound m, and a machine with time 2X+5 for WP h on the input encoding `w.flatMap σ`; step count
+  <= 2 m |w| + 5.
+WHAT IS CERTIFIED: the same FinTM2 machine decides the word problem of the new generating set on the recoded input, within the
+same polynomial evaluated at the recoded length (<= m n). WHAT IS NOT: that a Turing machine (or finite transducer) computes
+the recoding w -> w.flatMap σ. In Mathlib's structure the encoding `ea` is an arbitrary function, so the substitution lives
+there; it is a letter-by-letter homomorphism of free monoids and any reader must be told so. The in-machine version (composition,
+Mathlib `proof_wanted TM2ComputableInPolyTime.comp`) is NOT done. Nothing is claimed for infinite generating sets (finiteness of β
+is used, via Finite β, to get m). Independence is stated as an implication in either direction (swap roles); no Iff with identical
+encodings.
+
+## HTLL23 (imports HTLL19): block -> elementary statement counter
+- `Turing.TM2.Stmt.ops`, `stepAuxOps` (mirrors `stepAux`), `stepAuxOps_le`, `runOps`, `runOps_le : runOps M n c <= n * B` if every block has ops <= B.
+- `LL.mProg_ops : (mProg F l).ops <= 6`.
+- `LL.wordProblem_elementaryOps w`: exists k, Reach k init final, k <= 2|w|+5, runOps (mProg F) k init <= 12|w|+30.
+Certifies: at most 12n+30 elementary TM2 statements (push/peek/pop/load/branch/goto/halt counted once each) along the run.
+Does NOT certify: that this is Mathlib's notion of a step (the counter is our definition, generic and 12 lines), the sharper
+hand count 6n+3(|L|+|R|)+14 <= 9n+17 (not formalised), any one-tape/TM0 bound (B1/B2 of the report not done), binary alphabet.
+Note: the report's bound 12n+30 is the best here; "at most 6 per block" is an upper bound by `ops` (longest path), as the report said.
+
+## Added 2026-12-23 (tm)
+
+Built with ./build_par.sh, order in build_list_tm.txt. No sorry/native_decide/axioms; #print axioms = propext, Classical.choice, Quot.sound. Existing HTLL files unchanged (HTTM4 adds `instance : Inhabited ML`, Fintype (MΓ F k)).
+Peak 1.8 GB. About 640 lines. The untimed fallback was NOT needed; the timed bound is proved.
+
+## Statement (HTTM4 `LL.wordProblem_oneTape_quadratic`)
+Machine `wpTM0 F = TM1to0.tr (TM2to1.tr (mProg F))` : Mathlib `TM0.Machine` (one tape, each step ONE move or ONE write).
+From `TM0.init (TM2to1.trInit MK.inp w)`, `StepsTo (TM0.step wpTM0) m init c` (exactly m steps), `TM0.step c = none` (halted),
+`c.Tape.head.2 MK.out = some (wordTrivial w)`, and `m <= 3 (2n+5)(42n+106)` (n = |w|; = 252n^2+1266n+1590).
+`wordProblem_oneTape_correct`: head output `some true` iff `(w.map gen).prod = 1`. `wpTM0_supports`: finite support (TM0.Supports with trStmts/trSupp); alphabet `TM2to1.Γ'` is Fintype.
+HTTM5 `wordTrivial_reverse`: input convention, see below.
+
+## Method
+HTTM1: `StepsTo` (exact step count), `mw`, `tm1_to_tm0_steps`: one TM1 step costs <= mw+1 TM0 steps (Mathlib only has TransGen).
+HTTM2: counted TM2->TM1: `aux_steps`, `stmt_steps`, `tr_respects_steps`, `tr_steps`. Reuses Mathlib `tr_respects_aux₂`, `stk_nth_val` unchanged. Block cost: stack action on stacks <= H costs 2H+3; dispatch 1.
+HTTM3: `mw_tr <= 2`, so 1 TM1 step <= 3 TM0 steps; `tm2_to_tm0_steps`.
+HTTM4: instantiation: acts <= 3, cost <= 6H+15, heights <= n + 3k (crude, no run invariant), k <= 2n+5 from HTLL18 `run_exact`.
+
+## What it certifies
+A finitely supported single-tape Post-Turing machine over a finite alphabet, started on the encoded input, halts within O(n^2) TM0 steps with the answer under the head.
+## What it does NOT certify
+- Input convention (Mathlib's, not removable): the tape holds w REVERSED, head on the last letter, first cell carries the bottom mark (extra track). Reading u from the head rightwards, the machine decides `wordTrivial u.reverse`, equivalent to the word problem of u with letters flipped (`flipL`). A prelude machine to avoid this is not built.
+- Alphabet is Bool x (tracks of Option), not binary; no multitape/RAM statement; textbook quintuple format follows (TM0 is a special case) but is not formalised.
+- Constants come from crude height bound (true heights <= n+1 would give about 36n^2 with a run invariant). Not optimised.
+- Generating-set change / in-machine substitution not done.
+- No false steps found in the REPORT's plan; its line estimate (600-950) was high.

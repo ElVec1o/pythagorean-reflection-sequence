@@ -53,10 +53,64 @@ HTWM4b
 HTWM4c
 HTWM4d
 HTWM4e
-HTWM5"
+HTWM5
+HTAL1
+HTAL2
+HTAL3
+HTAL4
+HTPL1
+HTPL2
+HTPL3
+HTPL4
+HTPL5
+HTPL6
+HTPL7
+HTGM1
+HTGM2
+HTGM3
+HTLJ1
+HTLJ2
+HTLJ3
+HTLJ4
+HTLJ5
+HTLJ6
+HTLJ7
+HTLJ8
+HTLJ9
+HTLJ10
+HTLJ11
+HTLJ12
+HTLL1
+HTLL2
+HTLL3
+HTLL4
+HTLL5
+HTLL6
+HTLL7
+HTLL8
+HTLL9
+HTLL10
+HTLL11
+HTLL12
+HTLL13
+HTLL14
+HTLL15
+HTLL16
+HTLL17
+HTLL18
+HTLL19
+HTLL20
+HTLL21
+HTLL22
+HTLL23
+HTTM1
+HTTM2
+HTTM3
+HTTM4
+HTTM5"
 # The imports of SF11, SF12 and SF13 alone take 2940 to 3030 MB, so the cap sometimes stops them: up to 8 attempts, same cap.
 for f in $F; do
-  n=1; case "$f" in SF11|SF12|SF13|HTBr*|HTGeo*|HTWM*|HTUN*) n=8;; esac
+  n=1; case "$f" in SF11|SF12|SF13|HTBr*|HTGeo*|HTWM*|HTUN*|HTAL*|HTPL*|HTLJ*|HTLL*|HTGM*|HTTM*) n=8;; esac
   until "$(dirname "$0")/build.sh" "$f.lean"; do n=$((n-1)); [ $n -le 0 ] && exit 1; done
 done
 echo "ALL BUILT"
