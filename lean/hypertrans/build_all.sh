@@ -159,13 +159,14 @@ HTGM11c
 HTGM12
 HTGM12b
 HTGM14
+HTGM12c
+HTGM13
 HTWR1
 HTWR2
 HTWR3
 HTWR4
 HTWR5
-HTGM12c
-HTGM13"
+HTA0"
 # The imports of SF11, SF12 and SF13 alone take 2940 to 3030 MB, so the cap sometimes stops them: up to 8 attempts, same cap.
 # HTW1 to HTW15 (Theorem W) are in this order; their analysis imports take 2740 to 2880 MB, same retry rule.
 # HTW16 to HTW21 (Theorem W for HT.Hypertranscendental, Corollaries W1 and W2), then the Eisenstein files
