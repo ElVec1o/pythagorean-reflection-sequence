@@ -166,19 +166,19 @@ HTWR2
 HTWR3
 HTWR4
 HTWR5
-HTA0 HTR0 HTR1 HTR2 HTR3 HTR4 HTR5 HTR6 HTR7a HTR7b HTR8 ZP8a ZP8b ZP8c ZP8d ZP8e ZP8f ZP0_Link ZP1_Gvert ZP2_LamBound ZP3_ZetaStrip ZP4a_Dseries ZP4b_GammaV ZP4c_MellinG ZP4d_MB ZP7a_Beta ZP7b_Kernel ZP7c_KHol ZP7d_Rotate ZP5a_Rect ZP5b_Resid ZP5c_ResVal ZP5d_Shift ZP6a_FE ZP6b_GDecay ZP6c_MBcx ZP6d_Fubini ZP6e_Period ZP9_Period ZP9z_Final PW1_Abel PW2_Cone PW3_N PW4_Lip PW7_H PW5_Outer PW6_Inner PW8a_Analytic PW8b_Descent PW8_Final"
+HTA0 HTR0 HTR1 HTR2 HTR3 HTR4 HTR5 HTR6 HTR7a HTR7b HTR8 ZP8a ZP8b ZP8c ZP8d ZP8e ZP8f ZP0_Link ZP1_Gvert ZP2_LamBound ZP3_ZetaStrip ZP4a_Dseries ZP4b_GammaV ZP4c_MellinG ZP4d_MB ZP7a_Beta ZP7b_Kernel ZP7c_KHol ZP7d_Rotate ZP5a_Rect ZP5b_Resid ZP5c_ResVal ZP5d_Shift ZP6a_FE ZP6b_GDecay ZP6c_MBcx ZP6d_Fubini ZP6e_Period ZP9_Period ZP9z_Final PW1_Abel PW2_Cone PW3_N PW4_Lip PW7_H PW5_Outer PW6_Inner PW8a_Analytic PW8b_Descent PW8_Final LZ1_Primitive LZ2a_Series LZ2b_Nm LZ2_Period LZ3_Galois LZ4_Final"
 # The imports of SF11, SF12 and SF13 alone take 2940 to 3030 MB, so the cap sometimes stops them: up to 8 attempts, same cap.
 # HTW1 to HTW15 (Theorem W) are in this order; their analysis imports take 2740 to 2880 MB, same retry rule.
 # HTW16 to HTW21 (Theorem W for HT.Hypertranscendental, Corollaries W1 and W2), then the Eisenstein files
 # (HTDAClosure to HTQuasimodMain, Theorem thm:quasimod), then HTGM4 to HTGM13 (Theorem C(ii)); same retry rule.
 # HTGM10 needs HTClosed and SF3, HTGM12 needs HTLL1, HTGM13 needs HTWreath, HTQuasimodMain needs HTBrU: all are earlier in the list.
 #
-# HTW16, HTW20, HTW21, HTQuasimodMain and PW8_Final need a Lean process of about 3400 MB: their imports alone peak near 3.0 GB
+# HTW16, HTW20, HTW21, HTQuasimodMain, PW8_Final and LZ4_Final need a Lean process of about 3400 MB: their imports alone peak near 3.0 GB
 # (measured 2980 to 3130 MB), which the 3000 MB cap of build.sh stops every time. They are compiled with build_w2.sh
 # (cap 3400 MB, one Lean at a time, starts only at >= 55% free memory). ci_build.sh (used by .github/workflows/lean-hypertrans.yml) builds the same list with no cap, for runners with 16 GB.
 for f in $F; do
   n=1; case "$f" in SF11|SF12|SF13|HTBr*|HTGeo*|HTWM*|HTUN*|HTAL*|HTPL*|HTLJ*|HTLL*|HTGM*|HTTM*|HTW[0-9]*|HTDA*|HTEis*|HTRamanujan|HTQuasimod*|HTLaurentDeriv) n=8;; esac
-  b=build.sh; case "$f" in HTW16|HTW20|HTW21|HTQuasimodMain|PW8_Final) b=build_w2.sh;; esac
+  b=build.sh; case "$f" in HTW16|HTW20|HTW21|HTQuasimodMain|PW8_Final|LZ4_Final) b=build_w2.sh;; esac
   until "$(dirname "$0")/$b" "$f.lean"; do n=$((n-1)); [ $n -le 0 ] && exit 1; done
 done
 echo "ALL BUILT"
